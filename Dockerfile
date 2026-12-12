@@ -14,7 +14,7 @@ COPY web/site/ ./
 COPY web/shared/ /src/web/shared/
 RUN npm run build
 
-FROM golang:1.26.11-alpine AS go-builder
+FROM golang:1.26.12-alpine AS go-builder
 ARG VERSION=dev
 ARG COMMIT=local
 ARG BUILD_TIME=unknown
