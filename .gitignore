@@ -1,6 +1,8 @@
 .env
 .env.production
 .env.production.local
+.env.images
+deploy/vm/certs/
 .scheduler-env-rotation-*.tmp
 .scheduler-env-rotation-*.bak
 .secrets/

@@ -1,0 +1,45 @@
+# Сайт и админка Scheduler за общим Caddy карты выпускников.
+# Хосты без схемы. Значения по умолчанию — боевые имена; контейнер caddy
+# подставит SCHEDULER_SITE_DOMAIN / SCHEDULER_ADMIN_DOMAIN из своего окружения,
+# если они туда переданы (см. deploy/vm/README.md).
+# Файл кладётся в ~/alumni_map/deploy/compose/extra/scheduler.caddy (CI туда не пишет).
+
+{$SCHEDULER_SITE_DOMAIN:schedule.jskonst.ru} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	reverse_proxy scheduler-site:8080 {
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+		header_up -CF-Connecting-IP
+	}
+}
+
+{$SCHEDULER_ADMIN_DOMAIN:scheduleradm.jskonst.ru} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# Приложение само отдаёт CSP с frame-ancestors https://web.telegram.org.
+		# DENY или второй, более узкий frame-ancestors ломает Mini App.
+		-X-Frame-Options
+	}
+	@metrics path /metrics /metrics/*
+	handle @metrics {
+		respond 404
+	}
+	handle {
+		reverse_proxy scheduler-admin:8080 {
+			header_up X-Forwarded-For {remote_host}
+			header_up X-Forwarded-Proto {scheme}
+			header_up X-Forwarded-Host {host}
+			header_up -CF-Connecting-IP
+		}
+	}
+}
