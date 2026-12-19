@@ -14,6 +14,12 @@ permissions:
 jobs:
   image:
     runs-on: ubuntu-latest
+    outputs:
+      app_image: ${{ steps.promote.outputs.app_image }}
+      backup_image: ${{ steps.promote.outputs.backup_image }}
+      app_digest: ${{ steps.build.outputs.digest }}
+      backup_digest: ${{ steps.backup-build.outputs.digest }}
+      vm_deploy: ${{ steps.vm-gate.outputs.enabled }}
     env:
       BOT_TOKEN: 123456:release-smoke-not-a-real-token
       DATABASE_NAME: scheduler
@@ -216,3 +222,100 @@ jobs:
           subject-name: ${{ steps.promote.outputs.backup_image }}
           subject-digest: ${{ steps.backup-build.outputs.digest }}
           push-to-registry: true
+      - name: Record whether VM deploy secrets are configured
+        id: vm-gate
+        env:
+          SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -n "$SSH_HOST" ] && [ -n "$SSH_USER" ] && [ -n "$SSH_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "DEPLOY_SSH_HOST, DEPLOY_SSH_USER, or DEPLOY_SSH_KEY is unset. deploy-vm will be skipped."
+          fi
+
+  # Copies compose files to ~/scheduler and rolls out the digests just promoted.
+  # Skipped when DEPLOY_SSH_HOST, DEPLOY_SSH_USER, or DEPLOY_SSH_KEY is absent.
+  # The server .env.production is never read or written. Setup: deploy/vm/README.md.
+  deploy-vm:
+    needs: image
+    if: needs.image.result == 'success' && needs.image.outputs.vm_deploy == 'true'
+    runs-on: ubuntu-latest
+    environment: prod
+    permissions:
+      contents: read
+    env:
+      SSH_PORT: ${{ secrets.DEPLOY_SSH_PORT || '22' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Prepare SSH key
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+      - name: Upload compose and VM files
+        env:
+          SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+        run: |
+          ssh_opts=(-i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20)
+          scp_opts=(-i ~/.ssh/deploy_key -P "$SSH_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20)
+          remote_home=$(ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" 'printf %s "$HOME"')
+          ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "mkdir -p \"$remote_home/scheduler/deploy/vm/postgres\" \"$remote_home/scheduler/deploy/vm/caddy\" \"$remote_home/scheduler/deploy/vm/scripts\""
+          scp "${scp_opts[@]}" docker-compose.yml docker-compose.production.yml \
+            "$SSH_USER@$SSH_HOST:$remote_home/scheduler/"
+          scp "${scp_opts[@]}" deploy/vm/docker-compose.vm.yml deploy/vm/README.md deploy/vm/.env.production.example \
+            "$SSH_USER@$SSH_HOST:$remote_home/scheduler/deploy/vm/"
+          scp "${scp_opts[@]}" deploy/vm/postgres/start.sh deploy/vm/postgres/pg_hba.conf deploy/vm/postgres/issue-certs.sh \
+            "$SSH_USER@$SSH_HOST:$remote_home/scheduler/deploy/vm/postgres/"
+          scp "${scp_opts[@]}" deploy/vm/caddy/scheduler.caddy \
+            "$SSH_USER@$SSH_HOST:$remote_home/scheduler/deploy/vm/caddy/"
+          scp "${scp_opts[@]}" deploy/vm/scripts/compose.sh deploy/vm/scripts/setup-offsite-loop.sh \
+            deploy/vm/scripts/age-recipient.sh deploy/vm/scripts/check-rendered-config.py \
+            "$SSH_USER@$SSH_HOST:$remote_home/scheduler/deploy/vm/scripts/"
+          ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "chmod 755 \"$remote_home/scheduler/deploy/vm/postgres/\"*.sh \"$remote_home/scheduler/deploy/vm/scripts/\"*.sh"
+      - name: Pin digests and run the production order
+        env:
+          SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+          APP_IMAGE: ${{ needs.image.outputs.app_image }}
+          APP_DIGEST: ${{ needs.image.outputs.app_digest }}
+          BACKUP_IMAGE: ${{ needs.image.outputs.backup_image }}
+          BACKUP_DIGEST: ${{ needs.image.outputs.backup_digest }}
+        run: |
+          case "$APP_DIGEST" in
+            sha256:*) ;;
+            *) echo "Unexpected application digest." >&2; exit 1 ;;
+          esac
+          case "$BACKUP_DIGEST" in
+            sha256:*) ;;
+            *) echo "Unexpected backup digest." >&2; exit 1 ;;
+          esac
+          ssh_opts=(-i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20)
+          remote_home=$(ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" 'printf %s "$HOME"')
+          ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" bash -s -- \
+            "$remote_home" "$APP_IMAGE" "$APP_DIGEST" "$BACKUP_IMAGE" "$BACKUP_DIGEST" <<'EOF'
+          set -eu
+          remote_home=$1
+          app_image=$2
+          app_digest=$3
+          backup_image=$4
+          backup_digest=$5
+          cd "$remote_home/scheduler"
+          umask 077
+          printf 'SCHEDULER_IMAGE=%s@%s\nSCHEDULER_BACKUP_IMAGE=%s@%s\n' \
+            "$app_image" "$app_digest" "$backup_image" "$backup_digest" > .env.images
+          chmod 600 .env.images
+          ./deploy/vm/scripts/compose.sh config --quiet
+          ./deploy/vm/scripts/compose.sh pull
+          ./deploy/vm/scripts/compose.sh run --rm --no-deps preflight
+          ./deploy/vm/scripts/compose.sh up -d bot parser-worker privacy-worker admin site
+          ./deploy/vm/scripts/compose.sh run --rm --no-deps preflight --database
+          ./deploy/vm/scripts/compose.sh ps
+          EOF

@@ -1,0 +1,110 @@
+# Addon for one small VM that already runs isuct-alumni-map.
+# Caddy in that project terminates TLS. This file publishes no host ports for
+# admin, site, or PostgreSQL. Load it last:
+#
+#   deploy/vm/scripts/compose.sh config --quiet
+#
+# Requires Docker Compose v2.24 or newer (same as docker-compose.production.yml).
+
+services:
+  postgres:
+    # Production overlay hides the dev database behind the local-database profile.
+    # This VM runs its own PostgreSQL, separate from the alumni PostGIS container.
+    profiles: !reset null
+    ports: !reset []
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    entrypoint: ["/bin/sh", "/vm-tls/start.sh"]
+    volumes:
+      - ./deploy/vm/postgres/start.sh:/vm-tls/start.sh:ro
+      - ./deploy/vm/postgres/pg_hba.conf:/vm-tls/pg_hba.conf:ro
+      - ${VM_POSTGRES_CERT_DIR:?VM_POSTGRES_CERT_DIR is required}:/vm-tls/certs:ro
+
+  postgres-bootstrap:
+    mem_limit: 128m
+    cpus: 0.5
+    depends_on:
+      postgres:
+        condition: service_healthy
+      # backup-preflight is behind the backup profile. Without that profile the
+      # dependency is skipped so bootstrap can finish. With --profile backup it
+      # still has to succeed first.
+      backup-preflight:
+        condition: service_completed_successfully
+        required: false
+
+  migrator:
+    mem_limit: 192m
+    cpus: 0.5
+    environment:
+      DATABASE_MAX_OPEN_CONNECTIONS: "5"
+      DATABASE_MAX_IDLE_CONNECTIONS: "2"
+
+  bot:
+    mem_limit: 256m
+    cpus: 0.75
+    environment:
+      DATABASE_MAX_OPEN_CONNECTIONS: "5"
+      DATABASE_MAX_IDLE_CONNECTIONS: "2"
+
+  parser-worker:
+    mem_limit: 256m
+    cpus: 0.75
+    environment:
+      DATABASE_MAX_OPEN_CONNECTIONS: "5"
+      DATABASE_MAX_IDLE_CONNECTIONS: "2"
+
+  privacy-worker:
+    mem_limit: 128m
+    cpus: 0.25
+    environment:
+      DATABASE_MAX_OPEN_CONNECTIONS: "5"
+      DATABASE_MAX_IDLE_CONNECTIONS: "2"
+
+  admin:
+    ports: !reset []
+    mem_limit: 192m
+    cpus: 0.5
+    environment:
+      DATABASE_MAX_OPEN_CONNECTIONS: "5"
+      DATABASE_MAX_IDLE_CONNECTIONS: "2"
+    networks:
+      default: {}
+      shared:
+        aliases:
+          - scheduler-admin
+
+  site:
+    ports: !reset []
+    mem_limit: 128m
+    cpus: 0.5
+    environment:
+      DATABASE_MAX_OPEN_CONNECTIONS: "5"
+      DATABASE_MAX_IDLE_CONNECTIONS: "2"
+    networks:
+      default: {}
+      shared:
+        aliases:
+          - scheduler-site
+
+  # Off by default on this VM. Enable later with --profile backup.
+  backup-preflight:
+    profiles: ["backup"]
+
+  backup:
+    profiles: ["backup"]
+    mem_limit: 256m
+    cpus: 0.5
+    environment:
+      DATABASE_MAX_OPEN_CONNECTIONS: "5"
+      DATABASE_MAX_IDLE_CONNECTIONS: "2"
+
+  log-reader:
+    mem_limit: 96m
+    cpus: 0.25
+
+networks:
+  shared:
+    external: true
+    name: vm-shared

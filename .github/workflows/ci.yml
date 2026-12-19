@@ -655,3 +655,46 @@ jobs:
         if: always()
         shell: bash
         run: sudo rm -rf -- "$TLS_CERT_DIR" "$RUNNER_TEMP/scheduler-tls-offsite" "$RUNNER_TEMP/scheduler-tls-preflight-key"
+
+  vm-compose:
+    name: VM compose config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check scripts, certificates, and the VM compose file
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq shellcheck
+          shellcheck -s sh deploy/vm/postgres/start.sh deploy/vm/postgres/issue-certs.sh \
+            deploy/vm/scripts/compose.sh deploy/vm/scripts/setup-offsite-loop.sh \
+            deploy/vm/scripts/age-recipient.sh
+          work=$(mktemp -d)
+          sudo deploy/vm/postgres/issue-certs.sh "$work"
+          sudo openssl verify -CAfile "$work/ca.crt" "$work/server.crt"
+          sudo openssl x509 -in "$work/server.crt" -noout -ext subjectAltName | grep -q 'DNS:postgres'
+          docker network inspect vm-shared >/dev/null 2>&1 || docker network create vm-shared
+          # Default VM config must succeed without age, an offsite path, or the backup profile.
+          docker compose --env-file deploy/vm/.env.production.example \
+            -f docker-compose.yml \
+            -f docker-compose.production.yml \
+            -f deploy/vm/docker-compose.vm.yml \
+            config --quiet
+          docker compose --env-file deploy/vm/.env.production.example \
+            -f docker-compose.yml \
+            -f docker-compose.production.yml \
+            -f deploy/vm/docker-compose.vm.yml \
+            config --format json > "$work/rendered.json"
+          python3 deploy/vm/scripts/check-rendered-config.py "$work/rendered.json"
+          docker compose --env-file deploy/vm/.env.production.example \
+            -f docker-compose.yml \
+            -f docker-compose.production.yml \
+            -f deploy/vm/docker-compose.vm.yml \
+            --profile backup config --quiet
+          docker compose --env-file deploy/vm/.env.production.example \
+            -f docker-compose.yml \
+            -f docker-compose.production.yml \
+            -f deploy/vm/docker-compose.vm.yml \
+            --profile backup config --format json > "$work/rendered-backup.json"
+          python3 deploy/vm/scripts/check-rendered-config.py "$work/rendered-backup.json" backup
+          sudo rm -rf "$work"
