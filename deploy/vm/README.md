@@ -134,6 +134,16 @@ chmod 755 ~/scheduler/deploy/vm/postgres/*.sh ~/scheduler/deploy/vm/scripts/*.sh
 Дальше те же файлы обновляет CI. Сертификаты, `.env.production` и `.env.images` он
 не затирает: их нет в списке копирования.
 
+Если на этой ВМ `scheduler-bot` ходит к `api.telegram.org` через локальный
+прокси, положите рядом со стеком обычный файл `~/scheduler/docker-compose.proxy.yml`
+и нужные ему локальные файлы, например в `~/scheduler/proxy/`. Их нет в
+репозитории: не коммитьте конфиг прокси, адреса и учётные данные. `compose.sh`
+сам добавляет `-f ~/scheduler/docker-compose.proxy.yml` после
+`deploy/vm/docker-compose.vm.yml`, если этот путь — обычный файл. Если тот же
+файл уже указан в аргументах, второй раз он не подключается. Job `deploy-vm`
+обновляет `compose.sh` и остальные файлы из списка копирования и не удаляет и
+не перезаписывает `~/scheduler/docker-compose.proxy.yml` и `~/scheduler/proxy/`.
+
 ## 4. TLS для PostgreSQL
 
 Сертификат выписан на DNS-имя сервиса внутри Compose (`postgres`), потому что
