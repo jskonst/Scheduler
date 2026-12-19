@@ -674,6 +674,7 @@ jobs:
           sudo openssl verify -CAfile "$work/ca.crt" "$work/server.crt"
           sudo openssl x509 -in "$work/server.crt" -noout -ext subjectAltName | grep -q 'DNS:postgres'
           docker network inspect vm-shared >/dev/null 2>&1 || docker network create vm-shared
+          # Default VM config must succeed without age, an offsite path, or the backup profile.
           docker compose --env-file deploy/vm/.env.production.example \
             -f docker-compose.yml \
             -f docker-compose.production.yml \
@@ -685,4 +686,15 @@ jobs:
             -f deploy/vm/docker-compose.vm.yml \
             config --format json > "$work/rendered.json"
           python3 deploy/vm/scripts/check-rendered-config.py "$work/rendered.json"
+          docker compose --env-file deploy/vm/.env.production.example \
+            -f docker-compose.yml \
+            -f docker-compose.production.yml \
+            -f deploy/vm/docker-compose.vm.yml \
+            --profile backup config --quiet
+          docker compose --env-file deploy/vm/.env.production.example \
+            -f docker-compose.yml \
+            -f docker-compose.production.yml \
+            -f deploy/vm/docker-compose.vm.yml \
+            --profile backup config --format json > "$work/rendered-backup.json"
+          python3 deploy/vm/scripts/check-rendered-config.py "$work/rendered-backup.json" backup
           sudo rm -rf "$work"

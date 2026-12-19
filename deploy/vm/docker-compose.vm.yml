@@ -27,6 +27,12 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      # backup-preflight is behind the backup profile. Without that profile the
+      # dependency is skipped so bootstrap can finish. With --profile backup it
+      # still has to succeed first.
+      backup-preflight:
+        condition: service_completed_successfully
+        required: false
 
   migrator:
     mem_limit: 192m
@@ -82,7 +88,12 @@ services:
         aliases:
           - scheduler-site
 
+  # Off by default on this VM. Enable later with --profile backup.
+  backup-preflight:
+    profiles: ["backup"]
+
   backup:
+    profiles: ["backup"]
     mem_limit: 256m
     cpus: 0.5
     environment:

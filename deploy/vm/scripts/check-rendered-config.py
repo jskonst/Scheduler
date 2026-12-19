@@ -33,6 +33,7 @@ def published_ports(service):
 
 
 def main():
+    profile_backup = len(sys.argv) > 2 and sys.argv[2] == "backup"
     with open(sys.argv[1], encoding="utf-8") as handle:
         config = json.load(handle)
     services = config["services"]
@@ -59,10 +60,24 @@ def main():
             if published not in ("", "None"):
                 fail(f"{name} publishes host port {published}")
 
-    for name in ("backup", "backup-preflight"):
-        value = env_map(services[name]).get("BACKUP_REQUIRE_OFFSITE")
-        if value != "true":
-            fail(f"{name} BACKUP_REQUIRE_OFFSITE={value!r}, production requires true")
+    depends = services["postgres-bootstrap"].get("depends_on") or {}
+    backup_dep = depends.get("backup-preflight") or {}
+    if backup_dep.get("required", True):
+        fail("postgres-bootstrap must treat backup-preflight as optional")
+
+    if profile_backup:
+        for name in ("backup", "backup-preflight"):
+            if name not in services:
+                fail(f"{name} must be present when profile backup is enabled")
+            if "backup" not in (services[name].get("profiles") or []):
+                fail(f"{name} must stay behind the backup profile")
+            value = env_map(services[name]).get("BACKUP_REQUIRE_OFFSITE")
+            if value != "true":
+                fail(f"{name} BACKUP_REQUIRE_OFFSITE={value!r}, production requires true")
+    else:
+        for name in ("backup", "backup-preflight"):
+            if name in services:
+                fail(f"{name} must stay disabled unless profile backup is enabled")
 
     admin_env = env_map(admin)
     if admin_env.get("DATABASE_SSLMODE") != "verify-full":

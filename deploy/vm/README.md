@@ -33,11 +33,13 @@
 | Сервис | Потолок |
 | --- | --- |
 | postgres | 512 МБ, `shared_buffers=128MB`, `max_connections=40` |
-| bot, parser-worker, backup | по 256 МБ |
+| bot, parser-worker | по 256 МБ |
 | admin, migrator (разовый) | 192 МБ |
 | site, privacy-worker, postgres-bootstrap (разовый) | 128 МБ |
 | log-reader | 96 МБ |
-| preflight, backup-preflight (разовые) | 128 МБ, как в production-файле |
+| preflight (разовый) | 128 МБ, как в production-файле |
+| backup (только с `--profile backup`) | 256 МБ |
+| backup-preflight (только с `--profile backup`, разовый) | 128 МБ |
 
 Пул соединений runtime-ролей в этом файле — 5. Вместе с лимитом Postgres это
 рассчитано на ВМ около 4 ГБ, где уже есть другие контейнеры.
@@ -47,30 +49,49 @@
 - `docker-compose.monitoring.yml`: Prometheus (512 МБ), Alertmanager (128 МБ),
   Blackbox (128 МБ), Node Exporter (128 МБ). Файл в команду деплоя не входит.
 - `sync` (профиль `tools`) и `telegram-mock` (профиль `ci`).
+- `backup` и `backup-preflight` (профиль `backup`). Обычный `up -d` и job
+  `deploy-vm` их не стартуют. `age`, `BACKUP_AGE_RECIPIENT` и
+  `/mnt/scheduler-offsite` для первого запуска не нужны.
 
 Журналы по-прежнему идут syslog на `127.0.0.1:15140/udp` (`SCHEDULER_LOG_PORT`).
 Это loopback хоста, не публичный порт приложения.
 
-## Резервные копии: только эта ВМ
+## Резервные копии выключены
 
-`docker-compose.production.yml` задаёт `BACKUP_REQUIRE_OFFSITE=true`. Скрипт
-backup при `DEPLOYMENT_ENV=production` отвергает `false` (и healthcheck тоже).
-Выключать проверку в override нельзя: это ослабило бы production-проверку.
+На этой ВМ копирование по умолчанию не запускается. Сервисы `backup` и
+`backup-preflight` стоят за профилем Compose `backup`. Код приложения не менялся:
+`BACKUP_REQUIRE_OFFSITE=false` по-прежнему отвергается, если backup всё же
+запущен в production.
 
-Вместо S3 здесь loop-файл на том же диске, смонтированный отдельной файловой
-системой. Маркер `.scheduler-offsite` создаётся только внутри неё. Если образ не
-смонтирован, каталог пустой, preflight останавливается и не пишет копии в пустую
-папку на корневом диске. Копии на этом томе шифруются `age`. Незашифрованный
-локальный dump по-прежнему лежит в томе Docker `pgbackups`.
+`postgres-bootstrap` зависит от `backup-preflight` только когда этот сервис
+включён профилем (`required: false`). Без профиля стек поднимается без `age` и
+без `/mnt/scheduler-offsite`. Образ `SCHEDULER_BACKUP_IMAGE` всё равно нужен:
+из него запускается bootstrap ролей.
 
-Это не независимая копия. Поломка диска или удаление ВМ забирает и базу, и
-зашифрованные файлы. Закрытый ключ `age` после генерации нужно унести с ВМ:
-оставленный рядом с томом ключ снимает смысл шифрования при доступе к хосту.
+Когда копирование понадобится:
 
-Позже, когда появится отдельное хранилище: остановить `backup`, размонтировать
-loop, смонтировать новое хранилище на тот же путь (или сменить
-`PRODUCTION_OFFSITE_PATH`), создать маркер уже на новом томе и снова запустить
-`backup`. Флаг `BACKUP_REQUIRE_OFFSITE` не менять.
+1. `sudo apt-get install -y age` и `sudo ~/scheduler/deploy/vm/scripts/age-recipient.sh`.
+   Identity унесите с ВМ. В `.env.production` впишите только публичный
+   `BACKUP_AGE_RECIPIENT`.
+2. `sudo ~/scheduler/deploy/vm/scripts/setup-offsite-loop.sh`. Это loop-файл на
+   том же диске, не отдельный сервер. Маркер `.scheduler-offsite` пишется только
+   внутрь смонтированной ФС. Поломка диска забирает и базу, и эти копии.
+3. Раскомментируйте в `.env.production` `PRODUCTION_OFFSITE_PATH`,
+   `BACKUP_AGE_RECIPIENT` и `BACKUP_OFFSITE_RETENTION_MODE`.
+4. Запускайте команды с `--profile backup`, например:
+
+```bash
+cd ~/scheduler
+./deploy/vm/scripts/compose.sh --profile backup run --rm --no-deps backup-preflight
+./deploy/vm/scripts/compose.sh --profile backup up -d backup
+```
+
+`compose.sh` проверяет маркер и точку монтирования только если включён профиль
+`backup` или в команде явно названы `backup` / `backup-preflight`.
+
+Позже отдельное хранилище монтируется на тот же путь (или меняется
+`PRODUCTION_OFFSITE_PATH`), маркер создаётся уже на новом томе. Флаг
+`BACKUP_REQUIRE_OFFSITE` не менять.
 
 ## 1. DNS
 
@@ -127,7 +148,10 @@ sudo ~/scheduler/deploy/vm/postgres/issue-certs.sh
 `VM_POSTGRES_CERT_DIR` и `PRODUCTION_DB_CA_FILE`. Приватный ключ сервера в контейнеры
 приложения не монтируется.
 
-## 5. Получатель age
+## 5. Получатель age (необязательно)
+
+Пропустите этот шаг, пока копирование выключено. Он нужен только вместе с
+`--profile backup`.
 
 Нужен пакет `age` (`sudo apt-get install -y age`) либо уже скачанный backup-образ
 в `SCHEDULER_BACKUP_IMAGE`.
@@ -142,7 +166,9 @@ sudo ~/scheduler/deploy/vm/scripts/age-recipient.sh
 контейнер `backup` его не подключают: он нужен только когда вы сами проверяете
 восстановление.
 
-## 6. Каталог копий
+## 6. Каталог копий (необязательно)
+
+Пропустите этот шаг, пока копирование выключено.
 
 Проверьте свободное место (`df -h /`). По умолчанию образ 1 ГБ. Если место есть
 и дампы будут больше, задайте размер до первого запуска, например
@@ -199,8 +225,8 @@ openssl rand -base64 32
 - `DATABASE_RESTORE_PASSWORD`
 - `ADMIN_METRICS_TOKEN`
 
-`BOT_TOKEN` возьмите у BotFather, не из `openssl`. `BACKUP_AGE_RECIPIENT` — из шага 5.
-`ADMIN_TRUSTED_PROXY_CIDRS` — подсеть из шага 2 (если адресов несколько, через
+`BOT_TOKEN` возьмите у BotFather, не из `openssl`. `BACKUP_AGE_RECIPIENT` нужен
+только если включаете `--profile backup` (шаг 5). `ADMIN_TRUSTED_PROXY_CIDRS` — подсеть из шага 2 (если адресов несколько, через
 запятую, без пробела вокруг `0.0.0.0/0`). Пока там пример `192.0.2.0/24`,
 `compose.sh` откажется поднимать стек.
 
@@ -314,8 +340,7 @@ CodeQL и smoke-теста), не на каждом push в `master`. Job `deplo
 ./deploy/vm/scripts/compose.sh config --quiet
 ./deploy/vm/scripts/compose.sh pull
 ./deploy/vm/scripts/compose.sh run --rm --no-deps preflight
-./deploy/vm/scripts/compose.sh run --rm --no-deps backup-preflight
-./deploy/vm/scripts/compose.sh up -d bot parser-worker privacy-worker admin site backup
+./deploy/vm/scripts/compose.sh up -d bot parser-worker privacy-worker admin site
 ./deploy/vm/scripts/compose.sh run --rm --no-deps preflight --database
 ```
 
@@ -323,7 +348,8 @@ CodeQL и smoke-теста), не на каждом push в `master`. Job `deplo
 migrator. Роли те же, что создаёт `scheduler-postgres-bootstrap` из backup-образа.
 Следующий шаг скрипт не начинает, если предыдущий завершился с ошибкой.
 
-Первый успешный прогон возможен только после шагов 1–9. Если job пропустился из-за
+Первый успешный прогон возможен после обязательных шагов 1–4 и 7–9. Шаги 5 и 6
+нужны только для `--profile backup`. Если job пропустился из-за
 пустых секретов, добавьте секреты и перезапустите workflow этого тега (Re-run all
 jobs).
 

@@ -315,8 +315,7 @@ jobs:
           ./deploy/vm/scripts/compose.sh config --quiet
           ./deploy/vm/scripts/compose.sh pull
           ./deploy/vm/scripts/compose.sh run --rm --no-deps preflight
-          ./deploy/vm/scripts/compose.sh run --rm --no-deps backup-preflight
-          ./deploy/vm/scripts/compose.sh up -d bot parser-worker privacy-worker admin site backup
+          ./deploy/vm/scripts/compose.sh up -d bot parser-worker privacy-worker admin site
           ./deploy/vm/scripts/compose.sh run --rm --no-deps preflight --database
           ./deploy/vm/scripts/compose.sh ps
           EOF
