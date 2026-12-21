@@ -279,6 +279,7 @@ jobs:
           scp "${scp_opts[@]}" deploy/vm/scripts/compose.sh deploy/vm/scripts/setup-offsite-loop.sh \
             deploy/vm/scripts/age-recipient.sh deploy/vm/scripts/check-rendered-config.py \
             "$SSH_USER@$SSH_HOST:$remote_home/scheduler/deploy/vm/scripts/"
+          # Local ~/scheduler/docker-compose.proxy.yml and ~/scheduler/proxy/ stay on the VM.
           ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "chmod 755 \"$remote_home/scheduler/deploy/vm/postgres/\"*.sh \"$remote_home/scheduler/deploy/vm/scripts/\"*.sh"
       - name: Pin digests and run the production order
         env:

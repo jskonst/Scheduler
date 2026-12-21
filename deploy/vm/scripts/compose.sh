@@ -57,6 +57,23 @@ if [ "$1" != "config" ]; then
   fi
 fi
 
+# Optional local override, not copied by CI. Loaded after the VM file unless
+# the caller already named docker-compose.proxy.yml.
+if [ -f "$root/docker-compose.proxy.yml" ]; then
+  proxy_already=false
+  for arg in "$@"; do
+    case "$arg" in
+      *docker-compose.proxy.yml)
+        proxy_already=true
+        break
+        ;;
+    esac
+  done
+  if [ "$proxy_already" = false ]; then
+    set -- -f "$root/docker-compose.proxy.yml" "$@"
+  fi
+fi
+
 if [ -f .env.images ]; then
   exec docker compose \
     --env-file .env.production \
