@@ -17,6 +17,7 @@ import (
 	"github.com/J0es1ick/Scheduler/internal/connectorapi"
 	"github.com/J0es1ick/Scheduler/internal/database"
 	"github.com/J0es1ick/Scheduler/internal/logging"
+	"github.com/J0es1ick/Scheduler/internal/maxbot"
 	"github.com/J0es1ick/Scheduler/internal/parserruntime"
 	"github.com/J0es1ick/Scheduler/internal/repository"
 	"github.com/J0es1ick/Scheduler/internal/servicelogs"
@@ -39,6 +40,7 @@ func main() {
 		os.Stdout,
 		slog.LevelInfo,
 		cfg.BotToken,
+		cfg.MaxBotToken, cfg.MaxWebhookSecret,
 		cfg.Database.Password,
 		cfg.Admin.AccessToken,
 		cfg.Admin.MetricsToken,
@@ -89,7 +91,15 @@ func main() {
 	auth.UseSessionStore(store)
 	workerMonitor := worker.NewMonitor()
 	workerMonitor.Register(worker.ConnectorWorkerName, 35*time.Minute)
+	maxBot := maxbot.New(db.DB, cfg.MaxBotToken, cfg.MaxWebhookSecret, cfg.Admin.PublicURL)
+	if maxBot != nil && cfg.MaxCACertPEM != "" {
+		if err := maxBot.AddTrustedCA(cfg.MaxCACertPEM); err != nil {
+			logger.Error("MAX custom certificate unavailable", "err", err)
+			maxBot = nil
+		}
+	}
 	adminServer, err := admin.NewServer(store, auth, parserService, admin.ServerOptions{
+		MaxBot:            maxBot,
 		BotUsername:       cfg.BotUsername,
 		ServiceLogs:       servicelogs.NewClient(cfg.Admin.LogSocket),
 		MetricsToken:      cfg.Admin.MetricsToken,
@@ -118,6 +128,13 @@ func main() {
 	rootCtx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 	adminServer.UseBackgroundContext(rootCtx)
+	maxDone := make(chan struct{})
+	go func() {
+		defer close(maxDone)
+		if maxBot != nil {
+			maxBot.Run(rootCtx)
+		}
+	}()
 	connectorDone := worker.NewConnectorWorker(connectorService, 2*time.Second).Start(rootCtx, workerMonitor)
 	retentionDone := startAdminRetention(rootCtx, store)
 	serverErrors := make(chan error, 1)
@@ -149,6 +166,11 @@ func main() {
 	case <-connectorDone:
 	case <-shutdownCtx.Done():
 		logger.Warn("connector worker did not stop before deadline", "err", shutdownCtx.Err())
+	}
+	select {
+	case <-maxDone:
+	case <-shutdownCtx.Done():
+		logger.Warn("MAX worker did not stop before deadline")
 	}
 	select {
 	case <-retentionDone:

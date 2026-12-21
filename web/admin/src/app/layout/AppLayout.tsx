@@ -5,7 +5,11 @@ import buttonStyles from "../../ui/button/Button.module.css";
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { installSurfaceLight } from "../../../../shared/surfaceLight";
 import {
-  Activity,
+  Settings2,
+  PanelsTopLeft,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Send,
   CalendarDays,
   Database,
   History,
@@ -17,10 +21,15 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import { useViewState } from "../../shared/hooks/useViewState";
+import { AppearanceContext, useAppearance } from "./appearance";
+import { CombinedNavigation } from "./CombinedNavigation";
+import { QuickNav } from "./QuickNav";
 import { LogoMark } from "../../ui";
 import type { AdminIdentity, AdminRole } from "../../shared/model";
 
 export type ViewName =
+  | "settings"
   | "overview"
   | "editor"
   | "sources"
@@ -32,53 +41,43 @@ export type ViewName =
   | "audit"
   | "broadcasts";
 
-const navigation: Array<{
+interface NavigationItem {
   id: ViewName;
   label: string;
   icon: typeof LayoutDashboard;
   minimumRole: AdminRole;
-}> = [
+}
+
+const sections: Array<{ title: string; items: NavigationItem[] }> = [
   {
-    id: "overview",
-    label: "Обзор",
-    icon: LayoutDashboard,
-    minimumRole: "read_only",
+    title: "Рабочая область",
+    items: [
+      { id: "overview", label: "Обзор", icon: LayoutDashboard, minimumRole: "read_only" },
+      { id: "data", label: "Расписание", icon: Database, minimumRole: "read_only" },
+      { id: "editor", label: "Редактор", icon: CalendarDays, minimumRole: "editor" },
+    ],
   },
   {
-    id: "editor",
-    label: "Редактор",
-    icon: CalendarDays,
-    minimumRole: "editor",
+    title: "Аудитория",
+    items: [
+      { id: "users", label: "Пользователи", icon: Users, minimumRole: "owner" },
+      { id: "support", label: "Обращения", icon: MessagesSquare, minimumRole: "support" },
+      { id: "broadcasts", label: "Рассылки", icon: Send, minimumRole: "owner" },
+    ],
   },
   {
-    id: "sources",
-    label: "Источники",
-    icon: RadioTower,
-    minimumRole: "reviewer",
+    title: "Система",
+    items: [
+      { id: "sources", label: "Источники", icon: RadioTower, minimumRole: "reviewer" },
+      { id: "connectors", label: "Интеграции", icon: PlugZap, minimumRole: "operator" },
+      { id: "logs", label: "Логи", icon: History, minimumRole: "read_only" },
+      { id: "audit", label: "Аудит", icon: ShieldCheck, minimumRole: "operator" },
+      { id: "settings", label: "Настройки", icon: Settings2, minimumRole: "read_only" },
+    ],
   },
-  {
-    id: "connectors",
-    label: "Интеграции",
-    icon: PlugZap,
-    minimumRole: "operator",
-  },
-  { id: "logs", label: "Логи", icon: History, minimumRole: "read_only" },
-  { id: "data", label: "Расписание", icon: Database, minimumRole: "read_only" },
-  {
-    id: "support",
-    label: "Обращения",
-    icon: MessagesSquare,
-    minimumRole: "support",
-  },
-  {
-    id: "broadcasts",
-    label: "Рассылки",
-    icon: MessagesSquare,
-    minimumRole: "owner",
-  },
-  { id: "users", label: "Пользователи", icon: Users, minimumRole: "owner" },
-  { id: "audit", label: "Аудит", icon: ShieldCheck, minimumRole: "operator" },
 ];
+
+const navigation = sections.flatMap((section) => section.items);
 
 const roleLabels: Record<AdminRole, string> = {
   none: "Нет доступа",
@@ -105,6 +104,7 @@ export function canAccessView(view: ViewName, role: AdminRole): boolean {
 }
 
 const pageCopy: Record<ViewName, { title: string; subtitle: string }> = {
+  settings: { title: "Настройки", subtitle: "Мессенджеры и оформление" },
   broadcasts: {
     title: "Рассылки",
     subtitle: "Обновления сервиса и важные объявления",
@@ -144,6 +144,13 @@ export function AppLayout({
   themeControl: ReactNode;
   children: ReactNode;
 }) {
+  const appearance = useAppearance(user.id);
+  const { hidden, tabs, dense, reduced } = appearance.value;
+  const allowed = (id: ViewName) => canAccessView(id, user.role) && !hidden.includes(id);
+  const modules = navigation.filter(
+    (item) => canAccessView(item.id, user.role) && item.id !== "overview" && item.id !== "settings",
+  );
+  const [compact, setCompact] = useViewState("AppLayout:compact", window.innerWidth < 1160);
   const navigationRef = useRef<HTMLElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -163,106 +170,150 @@ export function AppLayout({
     const observer = new ResizeObserver(measure);
     observer.observe(nav);
     return () => observer.disconnect();
-  }, [view, user.role]);
+  }, [view, user.role, compact, hidden, dense, tabs]);
   const current = pageCopy[view];
-  const date = new Intl.DateTimeFormat("ru-RU", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  }).format(new Date());
+  const groups = sections
+    .map((section) => ({
+      ...section,
+      items: section.items
+        .filter((item) => allowed(item.id) || item.id === view)
+        .map((item) => ({ ...item, ...pageCopy[item.id] })),
+    }))
+    .filter((group) => group.items.length > 0);
+  const links = groups.flatMap((group) => group.items);
 
   return (
-    <div className={styles["app-shell"]} ref={shellRef}>
-      <aside className={styles["sidebar"]}>
-        <LogoMark />
-        <nav ref={navigationRef} className={styles["desktop-nav"]} aria-label="Основная навигация">
-          <span className={styles["nav-indicator"]} aria-hidden="true" />
-          <span className={styles["nav-caption"]}>Управление</span>
-          {navigation
-            .filter((item) => canAccessView(item.id, user.role))
-            .map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  aria-current={view === item.id ? "page" : undefined}
-                  className={view === item.id ? stateStyles["is-active"] : undefined}
-                  onClick={() => onNavigate(item.id)}
-                >
-                  <Icon size={19} />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-        </nav>
-        <div className={styles["sidebar-status"]}>
-          <Activity size={15} />
-          <span>Scheduler · административный доступ</span>
-        </div>
-        <div className={styles["sidebar-user"]}>
-          <div className={styles["avatar"]}>
-            {user.name.replace("@", "").slice(0, 1).toUpperCase()}
+    <div
+      className={styles["app-shell"]}
+      ref={shellRef}
+      data-combined={tabs}
+      data-compact={!tabs && compact}
+      data-dense={dense}
+      data-reduced={reduced}
+    >
+      {tabs ? (
+        <CombinedNavigation
+          groups={groups}
+          view={view}
+          onNavigate={onNavigate}
+          onLogout={onLogout}
+          themeControl={themeControl}
+          username={user.name}
+          role={roleLabels[user.role]}
+        />
+      ) : (
+        <aside className={styles["sidebar"]}>
+          <div className={styles.brand}>
+            <LogoMark compact={compact} />
+            <button
+              type="button"
+              onClick={() => setCompact(!compact)}
+              title={compact ? "Развернуть меню" : "Свернуть меню"}
+              aria-expanded={!compact}
+              aria-controls="admin-navigation"
+            >
+              {compact ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+            </button>
           </div>
-          <div>
-            <strong>{user.name}</strong>
-            <span>
-              {user.auth_method === "telegram"
-                ? roleLabels[user.role]
-                : `Локальный · ${roleLabels[user.role]}`}
-            </span>
+          <nav
+            id="admin-navigation"
+            ref={navigationRef}
+            className={styles["desktop-nav"]}
+            aria-label="Основная навигация"
+          >
+            <span className={styles["nav-indicator"]} aria-hidden="true" />
+            {groups.map((group) => (
+              <div key={group.title}>
+                <span className={styles["nav-caption"]}>{group.title}</span>
+                {group.items.map(({ id, icon: Icon, label }) => (
+                  <button
+                    key={id}
+                    title={compact ? label : undefined}
+                    aria-label={label}
+                    aria-current={view === id ? "page" : undefined}
+                    onClick={() => onNavigate(id)}
+                  >
+                    <Icon size={18} />
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </nav>
+          <div className={styles["sidebar-user"]} title={user.name + " · " + roleLabels[user.role]}>
+            <div className={styles["avatar"]}>
+              {user.name.replace("@", "").slice(0, 1).toUpperCase()}
+            </div>
+            <div>
+              <strong>{user.name}</strong>
+              <span>
+                {user.auth_method === "telegram"
+                  ? roleLabels[user.role]
+                  : `Локальный · ${roleLabels[user.role]}`}
+              </span>
+            </div>
+            <button onClick={onLogout} title="Выйти">
+              <LogOut size={17} />
+            </button>
           </div>
-          <button onClick={onLogout} title="Выйти">
-            <LogOut size={17} />
-          </button>
-        </div>
-      </aside>
+        </aside>
+      )}
 
       <main className={styles["main-area"]}>
-        <header className={styles["topbar"]}>
-          <div className={styles["topbar-heading"]} key={view}>
-            <span className={styles["mobile-brand"]}>
-              <LogoMark compact />
-            </span>
-            <p>{date}</p>
-            <h1>{current.title}</h1>
-            <span>{current.subtitle}</span>
-          </div>
-          <div className={styles["topbar-actions"]}>
-            <a className={classNames(buttonStyles["button"], buttonStyles["button-ghost"])} href="/app">
-              К выбору сервиса
-            </a>
-            {themeControl}
-            {canAccessView("audit", user.role) && (
-              <button
-                className={styles["topbar-audit"]}
-                onClick={() => onNavigate("audit")}
-                aria-label="Открыть аудит"
+        {tabs ? (
+          <h1 className={styles.srTitle}>{current.title}</h1>
+        ) : (
+          <>
+            <header className={styles["topbar"]}>
+              <div className={styles["topbar-heading"]} key={view}>
+                <span className={styles["mobile-brand"]}>
+                  <LogoMark compact />
+                </span>
+                <h1>{current.title}</h1>
+                {import.meta.env.MODE === "demo" && (
+                  <span title="Тестовые данные. Изменения не сохраняются">Демо</span>
+                )}
+              </div>
+              <div className={styles["topbar-actions"]}>
+                <QuickNav items={links} onNavigate={onNavigate} />
+                <a
+                  className={styles.services}
+                  href="/app"
+                  aria-label="К выбору сервиса"
+                  title="К выбору сервиса"
+                >
+                  <PanelsTopLeft size={17} /> <span>К выбору сервиса</span>
+                </a>
+                {themeControl}
+              </div>
+            </header>
+            <div className={styles["mobile-sections"]}>
+              <label htmlFor="mobile-section">Раздел</label>
+              <select
+                id="mobile-section"
+                value={view}
+                onChange={(event) => onNavigate(event.target.value as ViewName)}
               >
-                <ShieldCheck size={20} />
+                {links.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+              <button
+                className={classNames(buttonStyles["button"], buttonStyles["button-ghost"])}
+                onClick={onLogout}
+              >
+                Выйти
               </button>
-            )}
-          </div>
-        </header>
-        <div className={styles["mobile-sections"]}>
-          <label htmlFor="mobile-section">Раздел</label>
-          <select
-            id="mobile-section"
-            value={view}
-            onChange={(event) => onNavigate(event.target.value as ViewName)}
-          >
-            {navigation
-              .filter((item) => canAccessView(item.id, user.role))
-              .map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.label}
-                </option>
-              ))}
-          </select>
-          <button className={classNames(buttonStyles["button"], buttonStyles["button-ghost"])} onClick={onLogout}>
-            Выйти
-          </button>
+            </div>
+          </>
+        )}
+        <div className={styles["content-area"]}>
+          <AppearanceContext.Provider value={{ ...appearance, modules }}>
+            {children}
+          </AppearanceContext.Provider>
         </div>
-        <div className={styles["content-area"]}>{children}</div>
       </main>
 
       <nav className={styles["mobile-nav"]} aria-label="Мобильная навигация">
@@ -276,7 +327,7 @@ export function AppLayout({
             <span>Обзор</span>
           </button>
         )}
-        {canAccessView("sources", user.role) && (
+        {allowed("sources") && (
           <button
             className={view === "sources" ? stateStyles["is-active"] : undefined}
             aria-current={view === "sources" ? "page" : undefined}
@@ -286,9 +337,12 @@ export function AppLayout({
             <span>Источники</span>
           </button>
         )}
-        {canAccessView("editor", user.role) && (
+        {allowed("editor") && (
           <button
-            className={classNames(styles["mobile-primary"], view === "editor" ? stateStyles["is-active"] : undefined)}
+            className={classNames(
+              styles["mobile-primary"],
+              view === "editor" ? stateStyles["is-active"] : undefined,
+            )}
             aria-current={view === "editor" ? "page" : undefined}
             onClick={() => onNavigate("editor")}
             aria-label="Редактор"
@@ -296,7 +350,7 @@ export function AppLayout({
             <CalendarDays size={24} />
           </button>
         )}
-        {canAccessView("support", user.role) && (
+        {allowed("support") && (
           <button
             className={view === "support" ? stateStyles["is-active"] : undefined}
             aria-current={view === "support" ? "page" : undefined}
@@ -306,7 +360,7 @@ export function AppLayout({
             <span>Заявки</span>
           </button>
         )}
-        {canAccessView("users", user.role) && (
+        {allowed("users") && (
           <button
             className={view === "users" ? stateStyles["is-active"] : undefined}
             aria-current={view === "users" ? "page" : undefined}

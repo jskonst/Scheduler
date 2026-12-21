@@ -75,7 +75,7 @@ func (r *NotificationRepository) ClaimPending(ctx context.Context, limit int) ([
 			WHERE d.status='pending'
 			  AND d.next_attempt_at<=clock_timestamp()
 			  AND (d.claim_token='' OR d.lease_expires_at<=clock_timestamp())
-			  AND q.policy_decision='ready'
+			  AND q.policy_decision='ready' AND EXISTS (SELECT 1 FROM telegram_delivery_scope sc WHERE sc.queue_type=q.queue_type AND sc.id=q.id)
 			ORDER BY d.created_at, d.id
 			FOR UPDATE OF d SKIP LOCKED
 			LIMIT $1
@@ -125,7 +125,7 @@ func (r *NotificationRepository) ClaimBotOutbox(ctx context.Context, limit int) 
 		WITH ordinary AS (
  SELECT o.id FROM bot_outbox o JOIN notification_queue_eligibility q ON q.queue_type='outbox' AND q.id=o.id
  WHERE o.status='pending' AND o.kind<>'lesson_reminder' AND o.next_attempt_at<=clock_timestamp()
- AND (o.claim_token='' OR o.lease_expires_at<=clock_timestamp()) AND q.policy_decision='ready'
+ AND (o.claim_token='' OR o.lease_expires_at<=clock_timestamp()) AND q.policy_decision='ready' AND EXISTS (SELECT 1 FROM telegram_delivery_scope sc WHERE sc.queue_type=q.queue_type AND sc.id=q.id)
  ORDER BY o.created_at,o.id FOR UPDATE OF o SKIP LOCKED LIMIT GREATEST(1,$1/5)
  ), reminders AS (
 			SELECT o.id
@@ -135,7 +135,7 @@ func (r *NotificationRepository) ClaimBotOutbox(ctx context.Context, limit int) 
 			WHERE o.status='pending' AND o.id NOT IN (SELECT id FROM ordinary)
 			  AND o.next_attempt_at<=clock_timestamp()
 			  AND (o.claim_token='' OR o.lease_expires_at<=clock_timestamp())
-			  AND q.policy_decision='ready'
+			  AND q.policy_decision='ready' AND EXISTS (SELECT 1 FROM telegram_delivery_scope sc WHERE sc.queue_type=q.queue_type AND sc.id=q.id)
 			ORDER BY o.expires_at NULLS LAST, o.created_at, o.id
 			FOR UPDATE OF o SKIP LOCKED
 			LIMIT ($1-(SELECT COUNT(*) FROM ordinary))
@@ -366,8 +366,8 @@ func (r *NotificationRepository) queueDecision(
 ) (NotificationQueueDecision, error) {
 	var decision string
 	err := r.db.GetContext(ctx, &decision, `
-		SELECT policy_decision
-		FROM notification_queue_eligibility
+		SELECT CASE WHEN q.policy_decision='ready' AND NOT EXISTS (SELECT 1 FROM telegram_delivery_scope sc WHERE sc.queue_type=q.queue_type AND sc.id=q.id) THEN 'defer' ELSE q.policy_decision END
+		FROM notification_queue_eligibility q
 		WHERE queue_type=$1 AND id=$2 AND status='pending'
 		  AND claim_token=$3 AND lease_expires_at>clock_timestamp()`,
 		queueType, id, claimToken)

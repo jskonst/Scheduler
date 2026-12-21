@@ -1,145 +1,83 @@
+import { useState } from "react";
+import { ArrowUpRight, Braces, ChevronRight, CloudUpload, FileJson } from "lucide-react";
 import { classNames } from "../../../../../../shared/classNames";
 import sectionStyles from "../../../../shared/ui/section/Section.module.css";
 import styles from "./ConnectorSection.module.css";
-import {
-  ArrowUpRight,
-  Braces,
-  CloudUpload,
-  FileJson,
-  ServerCog,
-  ShieldCheck,
-} from "lucide-react";
 
-interface ConnectorSectionProps {
-  projectURL: string;
-}
-
-const steps = [
+const modes = [
   {
-    number: "01",
-    title: "Передайте парсер",
-    text: "Основной путь: реализуйте компактный контракт и отправьте код. Scheduler сам будет запускать и наблюдать его.",
-    icon: ServerCog,
+    name: "Управляемый парсер",
+    icon: Braces,
+    description:
+      "Опишите, как читать сайт вуза. Scheduler запустит парсер по расписанию и повторит запросы при сбоях.",
+    links: [
+      ["Как написать парсер", "blob/master/docs/managed-parsers.md"],
+      ["Parser SDK v1", "tree/master/parser/v1"],
+      ["Пример ИВГПУ", "tree/master/integrations/ivgpu"],
+    ],
   },
   {
-    number: "02",
-    title: "Укажите JSON URL",
-    text: "Если источник уже отдаёт Snapshot v1, Scheduler может безопасно забирать его по публичному HTTPS адресу.",
+    name: "Готовый JSON",
     icon: FileJson,
+    description:
+      "Опубликуйте расписание в формате Snapshot v1 по открытой HTTPS-ссылке. Сервис сам загрузит и проверит данные.",
+    links: [
+      ["JSON Schema", "blob/master/docs/schema/schedule-snapshot-v1.json"],
+      ["Документация", "blob/master/docs/connector-api.md"],
+    ],
   },
   {
-    number: "03",
-    title: "Размещайте сами",
-    text: "Для независимого размещения остаётся подписанный Connector API с Go и Python SDK.",
+    name: "Свой сервер",
     icon: CloudUpload,
-  },
-  {
-    number: "04",
-    title: "Единая проверка",
-    text: "Независимо от способа первый снимок проверяется человеком, а аномальные изменения уходят в карантин.",
-    icon: ShieldCheck,
+    description:
+      "Запускайте сбор данных на своей стороне и передавайте подписанные снимки через Connector API.",
+    links: [
+      ["Внешний Connector API", "blob/master/docs/connector-api.md"],
+      ["Go SDK", "tree/master/connector/v1"],
+      ["Python SDK", "tree/master/sdk/python"],
+    ],
   },
 ];
 
-export function ConnectorSection({ projectURL }: ConnectorSectionProps) {
-  const repository = projectURL.replace(/\/$/, "");
-  const docsURL = `${repository}/blob/master/docs/managed-parsers.md`;
-  const connectorDocsURL = `${repository}/blob/master/docs/connector-api.md`;
-  const schemaURL = `${repository}/blob/master/docs/schema/schedule-snapshot-v1.json`;
-  const goURL = `${repository}/tree/master/connector/v1`;
-  const pythonURL = `${repository}/tree/master/sdk/python`;
-  const parserURL = `${repository}/tree/master/parser/v1`;
-  const exampleURL = `${repository}/tree/master/integrations/ivgpu`;
-
+export function ConnectorSection({ projectURL }: { projectURL: string }) {
+  const [index, setIndex] = useState(0);
+  const selected = modes[index];
   return (
-    <section className={classNames(sectionStyles["public-section"], styles["public-connectors"])} id="connectors">
-      <div className={sectionStyles["public-container"]}>
-        <div className={sectionStyles["public-section-heading"]} data-reveal>
+    <section className={classNames(sectionStyles["public-section"], styles.connectors)} id="connectors">
+      <div className={sectionStyles["public-container"]} data-reveal>
+        <div className={sectionStyles["public-section-heading"]}>
           <div>
-            <span className={sectionStyles["public-kicker"]}>Открытые интеграции</span>
-            <h2>Напишите парсер — его запуск возьмёт на себя Scheduler</h2>
+            <span className={sectionStyles["public-kicker"]}>Разработчикам</span>
+            <h2>Подключите свой вуз</h2>
           </div>
           <p>
-            Для основного сценария не нужны VPS, Docker или доступ к базе.
-            Передайте код по открытому контракту — Scheduler обеспечит
-            расписание запусков, повторы, снимки, карантин и публикацию.
+            Выберите способ передачи данных. Первый снимок проверит администратор. При резких изменениях
+            сервис приостановит публикацию до проверки.
           </p>
         </div>
-
-        <div className={styles["public-connector-steps"]} data-reveal>
-          {steps.map((step) => {
-            const Icon = step.icon;
-            return (
-              <article key={step.number}>
-                <header>
-                  <span>{step.number}</span>
-                  <Icon size={20} />
-                </header>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </article>
-            );
-          })}
-        </div>
-
-        <div className={styles["public-connector-kit"]} data-reveal>
-          <div>
-            <span className={sectionStyles["public-kicker"]}>Быстрый старт</span>
-            <h3>Начните с управляемого парсера</h3>
-            <p>
-              Парсер отвечает только за особенности конкретного сайта. Если
-              передать код нельзя, остаются JSON pull и внешний подписанный
-              Connector API.
-            </p>
-            <div className={styles["public-connector-links"]}>
-              <a href={docsURL} target="_blank" rel="noreferrer">
-                Как написать парсер <ArrowUpRight size={15} />
-              </a>
-              <a href={connectorDocsURL} target="_blank" rel="noreferrer">
-                Внешний Connector API <ArrowUpRight size={15} />
-              </a>
-              <a href={schemaURL} target="_blank" rel="noreferrer">
-                JSON Schema <ArrowUpRight size={15} />
-              </a>
+        <div className={styles.resources}>
+          <div role="group" aria-label="Способ подключения">
+            {modes.map(({ name, icon: Icon }, i) => (
+              <button key={name} onClick={() => setIndex(i)} aria-pressed={i === index}>
+                <Icon size={20} /> {name} <ChevronRight size={18} />
+              </button>
+            ))}
+          </div>
+          <article key={index} aria-live="polite">
+            <p>{selected.description}</p>
+            <div>
+              {selected.links.map(([label, path]) => (
+                <a
+                  key={path}
+                  href={projectURL.replace(/\/$/, "") + "/" + path}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {label} <ArrowUpRight size={16} />
+                </a>
+              ))}
             </div>
-          </div>
-          <div className={styles["public-sdk-options"]}>
-            <a href={parserURL} target="_blank" rel="noreferrer">
-              <Braces size={18} />
-              <span>
-                <strong>Parser SDK v1</strong>
-                <small>Три метода для управляемого парсера</small>
-              </span>
-              <ArrowUpRight size={15} />
-            </a>
-            <a href={goURL} target="_blank" rel="noreferrer">
-              <Braces size={18} />
-              <span>
-                <strong>Go SDK</strong>
-                <small>Типизированные модели и клиент</small>
-              </span>
-              <ArrowUpRight size={15} />
-            </a>
-            <a href={pythonURL} target="_blank" rel="noreferrer">
-              <Braces size={18} />
-              <span>
-                <strong>Python SDK</strong>
-                <small>Удобен для существующих парсеров</small>
-              </span>
-              <ArrowUpRight size={15} />
-            </a>
-            <a href={exampleURL} target="_blank" rel="noreferrer">
-              <Braces size={18} />
-              <span>
-                <strong>Пример ИВГПУ</strong>
-                <small>Рабочий парсер без собственного контейнера</small>
-              </span>
-              <ArrowUpRight size={15} />
-            </a>
-            <pre>
-              <code>FetchGroups(ctx){"\n"}FetchSchedule(ctx, groupID)</code>
-            </pre>
-          </div>
+          </article>
         </div>
       </div>
     </section>

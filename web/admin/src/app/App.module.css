@@ -2,13 +2,17 @@
 
 .page-transition {
   min-width: 0;
-  animation: ui-fade-in var(--motion-control) ease-out;
+  animation: appear 0.28s var(--ease-out);
 }
-
 .page-transition > .sharedPageStack > .sharedCardSurface {
-  animation: ui-fade-in 420ms ease-out backwards;
+  animation: appear 0.42s var(--ease-out) backwards;
 }
-
 .page-transition > .sharedPageStack > .sharedCardSurface:nth-child(n + 3) {
-  animation-delay: 70ms;
+  animation-delay: 80ms;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
 }

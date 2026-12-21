@@ -166,3 +166,25 @@ test("saving preserves the visible day and returns keyboard focus", async ({ pag
   await expect(heading).toBeFocused();
   expect(Math.abs(await page.evaluate(() => scrollY) - position)).toBeLessThan(2);
 });
+
+
+test("week overview skips empty days in totals and jumps to a selected date", async ({page}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page, false, { week: true });
+  await page.goto("/app");
+  const open = page.getByRole("button", {name: "Обзор недели"});
+  await open.click();
+  const modal = page.getByRole("dialog", {name: "Обзор недели"});
+  await expect(modal).toContainText("6 Всего занятий");
+  await expect(modal).toContainText("1 Без занятий");
+  await expect(modal.getByRole("button", {name: "10 октября, занятий: 0"})).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+  await open.click();
+  await modal.getByRole("button", {name: "7 октября, занятий: 1"}).click();
+  await expect(modal).toBeHidden();
+  await expect(page.locator("#personal-day-2026-10-07")).toBeFocused();
+  await expect(page.locator("#personal-day-2026-10-07")).toBeInViewport();
+  await page.getByRole("button", {name: "Заметки", exact: true}).click();
+  await expect(page.getByRole("heading", { name: "Ваши заметки" })).toBeInViewport();
+});

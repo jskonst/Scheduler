@@ -9,7 +9,6 @@ import { Header } from "../../widgets/header/Header";
 import { ConnectorSection } from "./sections/connector/ConnectorSection";
 import { HeroSection } from "./sections/hero/HeroSection";
 import { StatisticsSection } from "./sections/statistics/StatisticsSection";
-import { StatusSection } from "./sections/status/StatusSection";
 import { TechnologiesSection } from "./sections/technologies/TechnologiesSection";
 import { UniversitiesSection } from "./sections/universities/UniversitiesSection";
 import { WorkflowSection } from "./sections/workflow/WorkflowSection";
@@ -27,17 +26,17 @@ export function HomePage() {
 
   return (
     <div className={styles["public-site"]} ref={reveal}>
-      <Header botURL={botURL} />
+      <Header projectURL={projectURL} />
       <main>
-        <HeroSection botURL={botURL} projectURL={projectURL} />
-        <WorkflowSection />
+        <HeroSection botURL={botURL} />
+        <StatisticsSection info={info} loading={loading} />
+        <WorkflowSection botURL={botURL} universities={info?.university_names ?? []} />
         <PersonalFeatureSection botURL={botURL} />
         <UniversitiesSection
           botURL={botURL}
+          sources={info?.sources ?? []}
           universities={info?.university_names ?? []}
         />
-        <StatusSection sources={info?.sources ?? []} />
-        <StatisticsSection info={info} loading={loading} />
         <ConnectorSection projectURL={projectURL} />
         <TechnologiesSection />
         <CallToActionSection botURL={botURL} users={info?.users} />

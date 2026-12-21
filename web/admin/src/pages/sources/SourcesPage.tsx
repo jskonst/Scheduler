@@ -394,7 +394,7 @@ export function SourcesPage({
         </button>
       </nav>
 
-      <section className={classNames(styles["source-list"], layoutStyles["card-surface"])}>
+      <section className={styles["source-list"]}>
         {!visibleSources.length && (
           <EmptyBlock
             title={
@@ -427,13 +427,13 @@ export function SourcesPage({
               : "—";
           return (
             <article
-              className={classNames(styles["source-row"], source.is_enabled ? undefined : stateStyles["is-disabled"], source.running ? stateStyles["is-running"] : undefined, archived ? stateStyles["is-archived"] : undefined)}
+              className={classNames(styles["source-row"], layoutStyles["card-surface"], source.is_enabled ? undefined : stateStyles["is-disabled"], source.running ? stateStyles["is-running"] : undefined, archived ? stateStyles["is-archived"] : undefined)}
               key={source.id}
             >
               <div className={styles["source-identity"]}>
                 <SourceGlyph name={source.university_name} />
                 <div>
-                  <h3>{source.university_name}</h3>
+                  <div className={styles.identityTitle}><h3>{source.university_name}</h3> {!archived && <StatusPill health={source.health} />}</div>
                   <p>{source.university_full_name}</p>
                   {source.insecure_transport && (
                     <span className={styles["source-transport-warning"]}>
@@ -504,7 +504,6 @@ export function SourcesPage({
                   </>
                 ) : (
                   <>
-                    <StatusPill health={source.health} />
                     {externalConnector ? (
                       <>
                         <div className={styles["source-external-control"]}>

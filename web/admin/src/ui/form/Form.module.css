@@ -4,18 +4,20 @@
   min-height: 36px;
   padding: 0 30px 0 10px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 10px;
   background: var(--surface);
   color: var(--ink);
   font-size: 12px;
 }
 
 .segmented-control {
+  flex-wrap: wrap;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   padding: 3px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 10px;
   background: var(--paper-deep);
 }
 
@@ -26,11 +28,11 @@
   gap: 6px;
   padding: 0 12px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 10px;
   background: transparent;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 540;
 }
 
 .segmented-control button.sharedIsActive {
@@ -58,7 +60,7 @@
 .form-grid label > span {
   color: var(--ink);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 540;
 }
 
 .form-grid input {
@@ -66,7 +68,7 @@
   min-height: 43px;
   padding: 0 11px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 10px;
   outline: 0;
   background: var(--surface-muted);
   color: var(--ink);
@@ -92,7 +94,7 @@
 .field > span {
   color: var(--muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 540;
 }
 
 .field input,
@@ -101,7 +103,7 @@
   min-height: 41px;
   padding: 0 10px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 10px;
   outline: 0;
   background: var(--surface-muted);
   color: var(--ink);
@@ -159,4 +161,18 @@
 .field textarea:focus-visible {
   border-color: var(--olive);
   box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+@media (max-width: 440px) {
+  .segmented-control button {
+    flex: auto;
+    justify-content: center;
+    padding-inline: 5px;
+    min-height: 40px;
+    font-size: 12px;
+  }
+  .select-control {
+    min-width: 0;
+    max-width: 100%;
+  }
 }

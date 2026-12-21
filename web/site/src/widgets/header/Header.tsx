@@ -2,39 +2,58 @@ import { classNames } from "../../../../shared/classNames";
 import styles from "./Header.module.css";
 import sectionStyles from "../../shared/ui/section/Section.module.css";
 import statusStyles from "../../shared/ui/status/Status.module.css";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Github, Menu, X } from "lucide-react";
 import { ProjectMark } from "../../shared/ui/project-mark/ProjectMark";
 
 const navigation = [
   { id: "about", label: "О проекте" },
   { id: "how-it-works", label: "Как работает" },
+  { id: "personal", label: "Личные правки" },
   { id: "universities", label: "Вузы" },
   { id: "connectors", label: "Разработчикам" },
-  { id: "status", label: "Статус" },
 ];
 
 interface HeaderProps {
-  botURL: string;
+  projectURL: string;
 }
 
-export function Header({ botURL }: HeaderProps) {
+export function Header({ projectURL }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const links = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [activeSection, setActiveSection] = useState("about");
+  useLayoutEffect(() => {
+    const group = links.current;
+    if (!group) return;
+    const place = () => {
+      const current = group.querySelector<HTMLElement>("[aria-current]");
+      if (!current) return;
+      group.style.setProperty("--current-x", current.offsetLeft + "px");
+      group.style.setProperty("--current-width", current.offsetWidth + "px");
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(group);
+    return () => observer.disconnect();
+  }, [activeSection]);
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     const visible = new Map<string, Element>();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) visible.set(entry.target.id, entry.target);
-        else visible.delete(entry.target.id);
-      });
-      const closest = [...visible.values()].sort((a, b) =>
-        Math.abs(a.getBoundingClientRect().top - 80) - Math.abs(b.getBoundingClientRect().top - 80),
-      )[0];
-      if (closest) setActiveSection(closest.id);
-    }, { rootMargin: "-76px 0px -55% 0px", threshold: 0 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.set(entry.target.id, entry.target);
+          else visible.delete(entry.target.id);
+        });
+        const closest = [...visible.values()].sort(
+          (a, b) =>
+            Math.abs(a.getBoundingClientRect().top - 80) - Math.abs(b.getBoundingClientRect().top - 80),
+        )[0];
+        if (closest) setActiveSection(closest.id);
+      },
+      { rootMargin: "-76px 0px -55% 0px", threshold: 0 },
+    );
     navigation.forEach(({ id }) => {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
@@ -65,6 +84,11 @@ export function Header({ botURL }: HeaderProps) {
     <header className={styles["public-header"]}>
       <div className={classNames(sectionStyles["public-container"], styles["public-header-inner"])}>
         <ProjectMark />
+        {import.meta.env.MODE === "demo" && (
+          <span className={styles.demo} title="Данные для демонстрации">
+            Демо
+          </span>
+        )}
         <button
           ref={toggle}
           aria-controls="public-navigation"
@@ -85,24 +109,25 @@ export function Header({ botURL }: HeaderProps) {
             className={menuOpen ? statusStyles["is-open"] : undefined}
             aria-label="Навигация"
           >
-            {navigation.map(({ id, label }) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                aria-current={activeSection === id ? "location" : undefined}
-                onClick={closeMenu}
-              >
-                {label}
-              </a>
-            ))}
+            <div className={styles.links} ref={links}>
+              {navigation.map(({ id, label }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={activeSection === id ? "location" : undefined}
+                  onClick={closeMenu}
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
             <a
               className={styles["public-header-cta"]}
-              href={botURL}
+              href={projectURL}
               target="_blank"
               rel="noreferrer"
             >
-              Открыть бота
-              <ArrowUpRight size={16} />
+              <Github size={17} /> GitHub
             </a>
           </nav>
         </div>

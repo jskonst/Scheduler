@@ -8,7 +8,7 @@ import parserRunsStyles from "./ParserRuns.module.css";
 import stateStyles from "../../ui/state/State.module.css";
 import themeSwitchStyles from "../../ui/theme-switch/ThemeSwitch.module.css";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { List, Terminal } from "lucide-react";
+import { ChevronDown, List, RefreshCw, Search, SlidersHorizontal, Terminal } from "lucide-react";
 import { api } from "../../shared/api";
 import { EmptyBlock, ErrorBlock, LoadingBlock, SectionTitle } from "../../ui";
 import { useRemote } from "../../shared/hooks";
@@ -44,10 +44,7 @@ function timeRange(minutes: string) {
 }
 
 export function ServiceLogs() {
-  const [view, setView] = useViewState<"list" | "console">(
-    "ServiceLogs:view",
-    "list",
-  );
+  const [view, setView] = useViewState<"list" | "console">("ServiceLogs:view", "list");
   const [filters, setFilters] = useViewState("ServiceLogs:filters", {
     component: "",
     module: "",
@@ -56,14 +53,16 @@ export function ServiceLogs() {
     q: "",
     period: "60",
   });
+  const [showFilters, setShowFilters] = useViewState("ServiceLogs:showFilters", true);
   const [search, setSearch] = useState(filters.q);
   const [range, setRange] = useState(() => timeRange(filters.period));
   const [cursors, setCursors] = useState<string[]>([""]);
   const [automatic, setAutomatic] = useState(false);
   const [page, setPage] = useState<ServiceLogPage | null>(null);
-  const [catalog, setCatalog] = useState<
-    Pick<ServiceLogPage, "components" | "modules">
-  >({ components: [], modules: [] });
+  const [catalog, setCatalog] = useState<Pick<ServiceLogPage, "components" | "modules">>({
+    components: [],
+    modules: [],
+  });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const sequence = useRef(0);
@@ -89,23 +88,11 @@ export function ServiceLogs() {
       }
     } catch (caught) {
       if (sequence.current === current)
-        setError(
-          caught instanceof Error
-            ? caught.message
-            : "Не удалось загрузить журнал",
-        );
+        setError(caught instanceof Error ? caught.message : "Не удалось загрузить журнал");
     } finally {
       if (sequence.current === current) setLoading(false);
     }
-  }, [
-    filters.component,
-    filters.module,
-    filters.source,
-    filters.level,
-    filters.q,
-    range,
-    cursor,
-  ]);
+  }, [filters.component, filters.module, filters.source, filters.level, filters.q, range, cursor]);
 
   useEffect(() => {
     const activeSequence = sequence;
@@ -160,37 +147,52 @@ export function ServiceLogs() {
 
   return (
     <section
-      className={classNames(layoutStyles["card-surface"], tableStyles["table-card"], styles["service-logs"])}
+      className={classNames(
+        layoutStyles["card-surface"],
+        tableStyles["table-card"],
+        styles["service-logs"],
+      )}
       aria-label="Журналы компонентов"
     >
-      <SectionTitle
-        title="Журналы компонентов"
-        action={
-          <button className={buttonStyles["text-button"]} disabled={loading} onClick={refresh}>
-            Обновить журнал
-          </button>
-        }
-      />
-      <div className={parserRunsStyles["log-view-control"]} role="group" aria-label="Вид журнала">
-        <span className={view === "list" ? stateStyles["is-active"] : undefined}>Список</span>
+      <div className={styles.logHeading}>
+        <SectionTitle
+          title="Журналы компонентов"
+          action={
+            <button className={buttonStyles["text-button"]} disabled={loading} onClick={refresh}>
+              <RefreshCw size={15} /> Обновить журнал
+            </button>
+          }
+        />
         <button
-          type="button"
-          className={themeSwitchStyles["theme-switch"]}
-          role="switch"
-          aria-label="Консольный вид логов"
-          aria-checked={view === "console"}
-          onClick={() => {
-            if (view === "list" && !filters.component) selectStream("bot");
-            setView(view === "list" ? "console" : "list");
-          }}
+          className={styles.toggleFilters}
+          aria-expanded={showFilters}
+          aria-controls="log-filters"
+          onClick={() => setShowFilters(!showFilters)}
         >
-          <span className={themeSwitchStyles["theme-switch-track"]} aria-hidden="true">
-            <List size={14} />
-            <Terminal size={14} />
-            <span className={themeSwitchStyles["theme-switch-thumb"]} />
-          </span>
+          <SlidersHorizontal size={15} /> Фильтры
+          <ChevronDown size={14} />
         </button>
-        <span className={view === "console" ? stateStyles["is-active"] : undefined}>Консоли</span>
+        <div className={parserRunsStyles["log-view-control"]} role="group" aria-label="Вид журнала">
+          <span className={view === "list" ? stateStyles["is-active"] : undefined}>Список</span>
+          <button
+            type="button"
+            className={themeSwitchStyles["theme-switch"]}
+            role="switch"
+            aria-label="Консольный вид логов"
+            aria-checked={view === "console"}
+            onClick={() => {
+              if (view === "list" && !filters.component) selectStream("bot");
+              setView(view === "list" ? "console" : "list");
+            }}
+          >
+            <span className={themeSwitchStyles["theme-switch-track"]} aria-hidden="true">
+              <List size={14} />
+              <Terminal size={14} />
+              <span className={themeSwitchStyles["theme-switch-thumb"]} />
+            </span>
+          </button>
+          <span className={view === "console" ? stateStyles["is-active"] : undefined}>Консоли</span>
+        </div>
       </div>
       {view === "console" && (
         <LogTabs
@@ -202,6 +204,8 @@ export function ServiceLogs() {
         />
       )}
       <form
+        id="log-filters"
+        hidden={!showFilters}
         className={styles["service-log-filters"]}
         onSubmit={(event) => {
           event.preventDefault();
@@ -223,9 +227,7 @@ export function ServiceLogs() {
                 </option>
               ))}
               {filters.component &&
-                !catalog.components.some(
-                  (item) => item.name === filters.component,
-                ) && (
+                !catalog.components.some((item) => item.name === filters.component) && (
                   <option value={filters.component}>
                     {labels[filters.component] ?? filters.component}
                   </option>
@@ -241,16 +243,13 @@ export function ServiceLogs() {
             onChange={(event) => change("module", event.target.value)}
           >
             <option value="">Все модули</option>
-            {[
-              ...new Set([
-                ...catalog.modules,
-                ...(filters.module ? [filters.module] : []),
-              ]),
-            ].map((module) => (
-              <option key={module} value={module}>
-                {labels[module] ?? module}
-              </option>
-            ))}
+            {[...new Set([...catalog.modules, ...(filters.module ? [filters.module] : [])])].map(
+              (module) => (
+                <option key={module} value={module}>
+                  {labels[module] ?? module}
+                </option>
+              ),
+            )}
           </select>
         </label>
         <label>
@@ -289,7 +288,7 @@ export function ServiceLogs() {
             ))}
           </select>
         </label>
-        <label>
+        <label className={styles.period}>
           Период
           <select
             aria-label="Период"
@@ -316,16 +315,17 @@ export function ServiceLogs() {
             maxLength={300}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Например: permission denied"
+            placeholder="Например, timeout"
           />
         </label>
-        <button className={classNames(buttonStyles["button"], buttonStyles["button-primary"])} type="submit">
-          Найти
+        <button
+          className={classNames(buttonStyles["button"], buttonStyles["button-primary"])}
+          type="submit"
+        >
+          <Search size={16} /> Найти
         </button>
       </form>
-      {sources.error && (
-        <ErrorBlock message={sources.error} retry={sources.reload} />
-      )}
+      {sources.error && <ErrorBlock message={sources.error} retry={sources.reload} />}
       <div className={styles["service-log-toolbar"]}>
         <label>
           <input
@@ -344,20 +344,13 @@ export function ServiceLogs() {
         </span>
       </div>
       <p className={styles["service-log-hint"]}>
-        Часовой пояс: {Intl.DateTimeFormat().resolvedOptions().timeZone}. Сбор
-        начинается после подключения журналов. История хранится до 7 дней с
-        ограничением объёма.
+        Часовой пояс: {Intl.DateTimeFormat().resolvedOptions().timeZone}. Сбор начинается после
+        подключения журналов. История хранится до 7 дней с ограничением объёма.
       </p>
       {error && <ErrorBlock message={error} retry={load} />}
-      {error && page && (
-        <p role="status">Ниже показаны данные последней успешной загрузки.</p>
-      )}
+      {error && page && <p role="status">Ниже показаны данные последней успешной загрузки.</p>}
       {page?.warnings.map((warning, index) => (
-        <p
-          className={styles["service-log-warning"]}
-          role="status"
-          key={`${index}:${warning}`}
-        >
+        <p className={styles["service-log-warning"]} role="status" key={`${index}:${warning}`}>
           {warning}
         </p>
       ))}
@@ -374,10 +367,7 @@ export function ServiceLogs() {
               >
                 <LogConsole
                   entries={page.entries}
-                  label={
-                    labels[filters.component] ??
-                    (filters.component || "Все потоки")
-                  }
+                  label={labels[filters.component] ?? (filters.component || "Все потоки")}
                 />
               </div>
             ) : page.entries.length === 0 ? (
@@ -391,16 +381,23 @@ export function ServiceLogs() {
               />
             ) : (
               <div className={styles["service-log-entries"]}>
+                <div className={styles.columns} aria-hidden="true">
+                  <span>Время</span>
+                  <span>Уровень</span>
+                  <span>Компонент / модуль</span>
+                  <span>Сообщение</span>
+                </div>
                 {page.entries.map((entry) => (
                   <details
-                    className={classNames(styles["service-log-entry"], styles[`service-log-${entry.level.toLowerCase()}`])}
+                    className={classNames(
+                      styles["service-log-entry"],
+                      styles[`service-log-${entry.level.toLowerCase()}`],
+                    )}
                     key={entry.id}
                   >
                     <summary>
                       <span className={styles["service-log-meta"]}>
-                        <time dateTime={entry.time}>
-                          {formatDateTime(entry.time)}
-                        </time>
+                        <time dateTime={entry.time}>{formatDateTime(entry.time)}</time>
                         <strong>{entry.level}</strong>
                         <span>
                           {labels[entry.component] ?? entry.component}
@@ -409,21 +406,17 @@ export function ServiceLogs() {
                             : ""}
                         </span>
                       </span>
-                      <span className={styles["service-log-message"]}>
-                        {entry.message}
-                      </span>
+                      <span className={styles["service-log-message"]}>{entry.message}</span>
+                      <ChevronDown size={16} aria-hidden="true" />
                     </summary>
                     {entry.source && (
                       <p>
                         Источник:{" "}
-                        {sources.data?.find(
-                          (source) => source.id === entry.source,
-                        )?.university_name ?? entry.source}
+                        {sources.data?.find((source) => source.id === entry.source)?.university_name ??
+                          entry.source}
                       </p>
                     )}
-                    <pre aria-label="Поля записи">
-                      {JSON.stringify(entry.fields, null, 2)}
-                    </pre>
+                    <pre aria-label="Поля записи">{JSON.stringify(entry.fields, null, 2)}</pre>
                   </details>
                 ))}
               </div>

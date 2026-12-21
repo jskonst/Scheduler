@@ -45,18 +45,23 @@
 
 .week-board {
   display: grid;
-  grid-template-columns: repeat(7, minmax(190px, 1fr));
+  grid-template-columns: repeat(7, minmax(174px, 1fr));
   gap: 9px;
   width: 100%;
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-inline: contain;
   padding-bottom: 8px;
   scrollbar-color: var(--line-strong) transparent;
 }
 
 .day-column {
   min-height: 590px;
+  min-width: 0;
+  scroll-snap-align: start;
+  overflow-wrap: anywhere;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -113,7 +118,8 @@
   display: grid;
   gap: 8px;
   align-content: start;
-  padding: 9px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 8px;
 }
 
 .day-empty {
@@ -296,7 +302,7 @@
 
 @media (max-width: 580px) {
   .week-board {
-    grid-template-columns: repeat(7, 210px);
+    grid-template-columns: repeat(7, min(86%, 310px));
   }
   .schedule-week-heading {
     align-items: start;
@@ -306,7 +312,11 @@
   .schedule-week-heading p {
     line-height: 1.35;
   }
+  .day-add, .board-lesson-head button {
+    width: 40px;
+    height: 40px;
+  }
   .day-column {
-    min-height: 500px;
+    min-height: 320px;
   }
 }

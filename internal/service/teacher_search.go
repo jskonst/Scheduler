@@ -17,6 +17,9 @@ func (s *ScheduleService) FindTeachers(
 	universityID string,
 	query string,
 ) ([]string, error) {
+	if ok, err := s.Scope.Allows(ctx, universityID); err != nil || !ok {
+		return nil, err
+	}
 	stored, err := s.lessonRepo.GetTeacherNames(ctx, universityID)
 	if err != nil {
 		return nil, err

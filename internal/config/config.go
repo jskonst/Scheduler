@@ -12,6 +12,9 @@ import (
 )
 
 type Config struct {
+	MaxBotToken              string         `mapstructure:"MAX_BOT_TOKEN"`
+	MaxWebhookSecret         string         `mapstructure:"MAX_WEBHOOK_SECRET"`
+	MaxCACertPEM             string         `mapstructure:"MAX_CA_CERT_PEM"`
 	DeploymentEnvironment    string         `mapstructure:"DEPLOYMENT_ENV"`
 	BotToken                 string         `mapstructure:"BOT_TOKEN"`
 	BotUsername              string         `mapstructure:"BOT_USERNAME"`
@@ -133,6 +136,9 @@ func initConfig(requireBotToken bool) (*Config, error) {
 		"WORKER_HEALTH_PORT",
 		"PROJECT_URL",
 		"BOT_PUBLIC_URL",
+		"MAX_BOT_TOKEN",
+		"MAX_WEBHOOK_SECRET",
+		"MAX_CA_CERT_PEM",
 		"DATABASE_HOST",
 		"DATABASE_PORT",
 		"DATABASE_USER",

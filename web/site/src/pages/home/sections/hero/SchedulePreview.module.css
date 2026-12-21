@@ -1,0 +1,349 @@
+.public-hero-product {
+  justify-self: center;
+  width: min(100%, 474px);
+  border-radius: 32px;
+  overflow: clip;
+  padding: 22px 24px 12px;
+  border: 1px solid #e6d7ff40;
+  background: linear-gradient(145deg, #302c3c 0%, #1b1829 45%, #151421 88%);
+  box-shadow:
+    inset 0 1px #ffffff12,
+    0 35px 70px -12px #070514a6,
+    0 0 0 7px #dfcfff08;
+  animation: unfold 0.72s var(--ease-out) backwards;
+}
+.public-hero-product[data-surface-light]::before {
+  inset: 0 auto auto 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--surface-light), transparent);
+  transform: translate3d(calc(var(--light-x, 0px) - 50%), calc(var(--light-y, 0px) - 50%), 0);
+}
+.public-hero-product :where(.roles, .lessons, .date) button,
+.public-hero-product > button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  position: relative;
+  background: #0c0b13a1;
+  border-radius: 30px;
+  box-shadow: 0 1px #ffffff0f;
+}
+.roles::before {
+  content: "";
+  position: absolute;
+  inset: 4px 50% 4px 4px;
+  border-radius: 26px;
+  background: #eeebfc;
+  box-shadow:
+    0 2px 6px #0003,
+    inset 0 0 0 1px #ffffff14;
+  transition: transform 0.42s var(--ease-out);
+}
+.roles[data-teaching="true"]::before {
+  transform: translateX(100%) translateX(4px);
+}
+.roles button {
+  z-index: 1;
+  min-height: 39px;
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--muted);
+}
+.roles button[aria-pressed="true"] {
+  color: #181522;
+}
+.roles button[aria-pressed="false"]:hover {
+  color: white;
+}
+.date,
+.reminder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.date {
+  margin: 23px 0 7px;
+}
+.date > div {
+  margin-right: auto;
+  display: grid;
+  animation: appear 0.38s var(--ease-out);
+}
+.date strong {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.date span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.date button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #ffffff20;
+  background: #ffffff04;
+}
+.date button:hover {
+  background: #ffffff12;
+}
+.lessons article {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: 68px minmax(0, 1fr) 28px;
+  align-items: center;
+  padding-block: 14px;
+  --tint: #bea2ff;
+  animation: appear 0.48s var(--ease-out) backwards;
+}
+.lessons article + article {
+  border-top: 1px solid var(--line);
+}
+.lessons article:nth-child(2) {
+  --tint: #6ee2b6;
+  animation-delay: 55ms;
+}
+.lessons article:nth-child(3) {
+  --tint: #ffc286;
+  animation-delay: 110ms;
+}
+.lessons article > div {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 3px;
+  position: relative;
+}
+.lessons article > div + div {
+  padding-left: 18px;
+}
+.lessons article > div + div::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--tint);
+}
+.lessons div > span {
+  font-size: 12px;
+  color: var(--tint);
+  font-weight: 510;
+}
+.lessons h3 {
+  font-size: 17px;
+  font-weight: 545;
+  line-height: 1.35;
+}
+.lessons small,
+.reminder {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.lessons small span,
+.lessons h3 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.lessons small svg {
+  flex: none;
+}
+.lessons article .edit {
+  position: absolute;
+  inset: 3px -8px;
+  padding-right: 12px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  color: var(--muted);
+  border-radius: 15px;
+  z-index: 1;
+  transform: none;
+}
+.lessons article .edit:is(:hover, :focus-visible) {
+  background: #ffffff0d;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+.edit svg {
+  transition:
+    transform 0.36s var(--ease-out),
+    color 0.25s;
+}
+.edit:hover svg {
+  transform: rotate(-12deg) translate(2px, -2px);
+  color: white;
+}
+.lessons article[data-edited="true"] .edit {
+  color: var(--positive);
+}
+.lessons article[data-edited="true"] small {
+  color: var(--positive);
+  animation: confirm 0.52s var(--ease-out);
+}
+.lessons article[data-cancelled="true"] h3 {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.lessons article[data-cancelled="true"] {
+  --tint: #ffb799;
+}
+@keyframes confirm {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+.lessons time {
+  font-size: 17px;
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+}
+.public-hero-product .reminder {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  height: 56px;
+  width: 100%;
+  gap: 9px;
+  color: #d6d4e4;
+}
+.reminder svg {
+  color: var(--accent);
+}
+.reminder i {
+  margin-left: auto;
+  width: 36px;
+  border-radius: 20px;
+  background: #565363;
+  padding: 3px;
+  transition: background 0.3s;
+}
+.reminder i::before {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 15px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.32s var(--ease-out);
+}
+.reminder[aria-checked="true"] i {
+  background: #9561ef;
+}
+.reminder[aria-checked="true"] i::before {
+  transform: translateX(15px);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: perspective(350px) rotateX(-19deg) translateX(14px);
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@media (max-width: 1050px) {
+  .public-hero-product {
+    padding: 16px 18px 8px;
+    border-radius: 22px;
+  }
+  .lessons article {
+    grid-template-columns: 58px minmax(0, 1fr) 26px;
+  }
+  .lessons h3 {
+    font-size: 15px;
+  }
+  .lessons article > div + div {
+    padding-left: 14px;
+  }
+}
+@media (max-width: 410px) {
+  .public-hero-product {
+    padding-inline: 13px;
+  }
+  .roles button {
+    font-size: 12px;
+  }
+  .date {
+    margin-top: 16px;
+    gap: 5px;
+  }
+  .date strong {
+    font-size: 18px;
+  }
+  .date span,
+  .lessons small {
+    font-size: 11px;
+  }
+  .lessons article {
+    padding-block: 11px;
+    grid-template-columns: 49px minmax(0, 1fr) 23px;
+  }
+  .lessons time {
+    font-size: 14px;
+  }
+  .lessons h3 {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .lessons h3 {
+    font-size: 13px;
+  }
+  .date span {
+    font-size: 10px;
+  }
+}
+
+.reminder[aria-checked="true"] svg {
+  transform-origin: 50% 14%;
+  animation: chime 0.63s var(--ease-out);
+}
+@keyframes chime {
+  18%,
+  58% {
+    transform: rotate(18deg);
+  }
+  36%,
+  76% {
+    transform: rotate(-14deg);
+  }
+}
+@media (max-width: 760px) {
+  .date button {
+    width: 40px;
+    height: 40px;
+  }
+  .roles button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 360px) {
+  .lessons article > div + div {
+    padding-left: 9px;
+  }
+  .lessons h3 {
+    font-size: 12px;
+  }
+  .date button {
+    width: 34px;
+  }
+}

@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useEffect, useLayoutEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
@@ -80,7 +81,11 @@ export function useTheme(): ThemeController {
   }, [theme]);
 
   function setPreference(next: ThemePreference) {
-    setStoredPreference(next);
+    if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.startViewTransition(() => flushSync(() => setStoredPreference(next)));
+    } else {
+      setStoredPreference(next);
+    }
     try {
       if (next === "system") window.localStorage.removeItem(storageKey);
       else window.localStorage.setItem(storageKey, next);

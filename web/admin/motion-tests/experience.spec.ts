@@ -120,6 +120,22 @@ test("site content remains accessible without intersection observers", async ({ 
   await expect(page.locator("[data-reveal]:not([data-revealed='true'])")).toHaveCount(0);
 });
 
+test("pointer motion leaves the full hero background static", async ({ page }) => {
+  await page.setViewportSize({ width: 2296, height: 1080 });
+  await mockSite(page);
+  await page.goto("http://127.0.0.1:15174");
+  const waves = page.locator("#about [aria-hidden=true] > svg").first();
+  await expect(waves).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
+  const position = () => waves.evaluate((svg) => getComputedStyle(svg).transform);
+  const initial = await position();
+  await page.mouse.move(260, 300);
+  await page.mouse.move(1900, 460, { steps: 10 });
+  await expect(waves).not.toHaveAttribute("style");
+  expect(await position()).toBe(initial);
+  expect(await waves.evaluate((svg) => svg.getAnimations().length)).toBe(0);
+});
+
 test("surface lighting follows the pointer and stops when motion is disabled", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await mockSite(page);
@@ -178,4 +194,106 @@ test("desktop sidebar remains reachable in a short window", async ({ page }) => 
   expect(box.y + box.height).toBeLessThanOrEqual(600);
   await sidebar.getByRole("button", { name: "Обзор", exact: true }).focus();
   await expect(sidebar.getByRole("button", { name: "Обзор", exact: true })).toBeInViewport();
+});
+
+
+test("schedule demo, onboarding and developer options stay interactive on mobile", async ({ page }) => {
+  await page.setViewportSize({width: 390, height: 900});
+  await mockSite(page);
+  await page.goto("http://127.0.0.1:15174");
+  await page.getByRole("button", {name: "Следующий день"}).click();
+  await expect(page.getByText("Вторник", {exact: true})).toBeVisible();
+  const daily = page.getByRole("switch", {name: /Каждый день/});
+  await daily.click();
+  await expect(daily).not.toBeChecked();
+  const chat = page.locator("#how-it-works");
+  for (const option of ["Преподаватель", "ИГХТУ", "Павлова Елена Андреевна", "07:00"]) {
+    await chat.getByRole("button", {name: "Выбрать вариант " + option}).click();
+  }
+  await expect(chat.getByText(/Готово! Буду отправлять/)).toBeVisible();
+  await chat.getByRole("button", {name: "Изменить ответ ИГХТУ"}).click();
+  await expect(chat.getByText("Выберите ваш вуз")).toBeVisible();
+  await chat.getByRole("button", {name: "Начать пример заново"}).click();
+  await expect(chat.getByText(/Вы учитесь/)).toBeVisible();
+  await page.getByRole("button", {name:"Отмена", exact:true}).click();
+  await expect(page.getByText("Отменено", {exact:true})).toBeVisible();
+  await page.getByRole("button", {name: "Свой сервер"}).click();
+  await expect(page.getByRole("link", {name:"Python SDK"})).toHaveAttribute("href", /sdk\/python$/);
+});
+
+test("quick navigation supports the keyboard and respects access", async ({ page }) => {
+  await mockAdmin(page);
+  await page.goto("/#/overview");
+  await expect(page.getByRole("button", {name:"Быстрый переход"})).toBeVisible();
+  await page.keyboard.press("Control+k");
+  const search = page.getByRole("combobox", {name: "Поиск раздела"});
+  await expect(search).toBeFocused();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", {name: "Быстрый переход"}).click();
+  await search.fill("рассылки");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#\/broadcasts$/);
+  await expect(search).toBeHidden();
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: {
+    id:"123", name:"observer", role:"read_only", auth_method:"telegram", csrf_token:"test",
+  }}}));
+  await page.goto("/#/overview");
+  await page.reload();
+  await page.getByRole("button", {name: "Быстрый переход"}).click();
+  await expect(page.getByRole("option", {name: /Пользователи/})).toHaveCount(0);
+  await expect(page.getByRole("option", {name: /Рассылки/})).toHaveCount(0);
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("option", {selected:true})).toContainText("Расписание");
+  await page.keyboard.press("Escape");
+  await expect(search).toBeHidden();
+});
+
+
+for (const width of [360, 1366]) {
+  test(`editable schedule preview is local and reversible at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 840 });
+    if (width === 360) await page.emulateMedia({ reducedMotion: "reduce" });
+    await mockSite(page);
+    await page.goto("http://127.0.0.1:15174");
+    const trigger = page.getByRole("button", { name: "Изменить занятие «Высшая математика»" });
+    const dialog = page.getByRole("dialog");
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    if (width === 360) expect(await dialog.evaluate(el => el.getAnimations({subtree:true}).length)).toBe(0);
+    await dialog.getByLabel("Аудитория").fill("Т-222");
+    await dialog.getByRole("button", { name: "Применить" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    const example = page.locator("#about");
+    await expect(example).toContainText("Т-222");
+    await example.getByRole("button", { name: "Преподаватель" }).click();
+    await expect(example).not.toContainText("Т-222");
+    await example.getByRole("button", { name: "Студент" }).click();
+    await trigger.click();
+    await expect(dialog.getByLabel("Аудитория")).toHaveValue("Т-222");
+    await dialog.getByRole("switch").click();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(example).not.toContainText("Отменено для вас");
+    await trigger.click();
+    await dialog.getByRole("button", { name: "Сбросить" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(example).not.toContainText("Т-222");
+  });
+}
+
+test("compact sidebar and chart switch remain usable", async ({page}) => {
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await mockAdmin(page);
+  await page.goto("/#/overview");
+  await page.getByRole("button", {name: "Свернуть меню"}).click();
+  const nav = page.getByRole("navigation", { name: "Основная навигация" });
+  await expect.poll(async () => (await nav.boundingBox())!.width).toBeLessThan(80);
+  const chart = page.getByRole("group", { name: "Вид графика" });
+  await chart.getByRole("button", {name: "Линия"}).click();
+  await expect(chart.getByRole("button", {name: "Линия"})).toHaveAttribute("aria-pressed", "true");
+  await nav.getByRole("button", { name: "Рассылки" }).click();
+  await expect(page).toHaveURL(/#\/broadcasts$/);
+  await page.getByRole("button", {name: "Развернуть меню"}).click();
+  await expect.poll(async () => (await nav.boundingBox())!.width).toBeGreaterThan(150);
 });

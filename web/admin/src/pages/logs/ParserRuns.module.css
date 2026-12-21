@@ -68,6 +68,8 @@
 .filter-row {
   display: flex;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
   gap: 7px;
   color: var(--muted);
 }
@@ -79,7 +81,7 @@
 
 .logs-table .sharedTableRow > div:first-child {
   display: grid;
-  grid-template-columns: 8px 1fr;
+  grid-template-columns: 8px minmax(0, 1fr);
   gap: 9px;
   align-items: center;
 }
@@ -112,13 +114,40 @@
   font-size: 13px;
 }
 
+@media (max-width: 700px) {
+  .filter-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(144px, 100%), 1fr));
+    width: 100%;
+  }
+  .filter-row > svg {
+    display: none;
+  }
+  .filter-row select {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 9px;
+  }
+}
+
 @media (max-width: 580px) {
+  .logs-table .sharedTableRow > div:first-child::before {
+    grid-column: 1 / -1;
+  }
+  .logs-table .sharedTableRow > div:first-child {
+    row-gap: 0;
+  }
+  .logs-table .sharedTableRow > div:last-child {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
   .log-summary {
     grid-template-columns: 1fr;
   }
   .logs-table .sharedTableRow {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     min-height: 0;
     padding: 13px;

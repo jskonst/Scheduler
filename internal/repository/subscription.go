@@ -245,7 +245,10 @@ func lockUser(ctx context.Context, tx *sqlx.Tx, userID string) error {
 func lockActiveGroup(ctx context.Context, tx *sqlx.Tx, groupID string) error {
 	var id string
 	if err := tx.GetContext(ctx, &id, `
-		SELECT scheduler_lock_active_group($1)`, groupID); errors.Is(err, sql.ErrNoRows) {
+		SELECT scheduler_lock_active_group($1) WHERE EXISTS (
+			SELECT 1 FROM groups g JOIN messenger_catalog mc ON mc.university_id=g.university_id
+			WHERE g.id=$1 AND mc.channel='telegram'
+		)`, groupID); errors.Is(err, sql.ErrNoRows) {
 		return sql.ErrNoRows
 	} else if err != nil {
 		return fmt.Errorf("lock active group %s: %w", groupID, err)
@@ -259,7 +262,9 @@ func (r *SubscriptionRepository) GetGroupSubscriptions(ctx context.Context, user
 		SELECT s.id, s.user_id, g.id AS group_id, g.name AS group_name,
 			g.university_id, u.name AS university_name,
 			COALESCE(users.default_group_id = g.id, FALSE) AS is_default,
-			(g.is_active AND u.is_active) AS is_active,
+			(g.is_active AND u.is_active AND EXISTS (
+				SELECT 1 FROM messenger_catalog mc WHERE mc.channel='telegram' AND mc.university_id=g.university_id
+			)) AS is_active,
 			s.schedule_view_format, s.subgroup,
 			s.created_at, s.updated_at
 		FROM subscriptions s

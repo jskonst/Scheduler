@@ -19,11 +19,20 @@ body:has(.personal-app),
 }
 
 .personal-app {
-  --personal-safe-top: max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px), var(--tg-content-safe-area-inset-top, 0px));
-  --personal-safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px), var(--tg-content-safe-area-inset-bottom, 0px));
-  max-width: 1000px;
+  --personal-safe-top: max(
+    env(safe-area-inset-top, 0px),
+    var(--tg-safe-area-inset-top, 0px),
+    var(--tg-content-safe-area-inset-top, 0px)
+  );
+  --personal-safe-bottom: max(
+    env(safe-area-inset-bottom, 0px),
+    var(--tg-safe-area-inset-bottom, 0px),
+    var(--tg-content-safe-area-inset-bottom, 0px)
+  );
+  max-width: 1120px;
   margin: 0 auto;
-  padding: max(24px, var(--personal-safe-top)) max(24px, env(safe-area-inset-right, 0px)) max(48px, var(--personal-safe-bottom)) max(24px, env(safe-area-inset-left, 0px));
+  padding: max(24px, var(--personal-safe-top)) max(24px, env(safe-area-inset-right, 0px))
+    max(48px, var(--personal-safe-bottom)) max(24px, env(safe-area-inset-left, 0px));
 }
 
 .personal-app .sharedButton {
@@ -31,52 +40,50 @@ body:has(.personal-app),
   touch-action: manipulation;
 }
 
-.personal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid var(--line);
-}
-
+.personal-header,
 .personal-brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--ink);
-  text-decoration: none;
 }
-
-.personal-brand > span:last-child {
+.personal-header {
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.personal-brand :is(button, a) {
   display: grid;
-  gap: 2px;
+  place-items: center;
+  background: var(--ink);
+  color: var(--surface);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition:
+    background 0.22s,
+    transform 0.32s var(--ease-out);
 }
-
-.personal-brand strong {
-  font-size: 16px;
-  font-weight: 600;
+.personal-brand :is(button, a):hover {
+  background: var(--olive-dark);
+  color: var(--on-accent);
+  transform: translateX(-2px);
 }
-
 .personal-brand small {
   color: var(--muted);
   font-size: 12px;
+  display: block;
 }
-
-.personal-brand-mark {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  background: var(--olive-soft);
-  color: var(--olive-dark);
-  border: 1px solid var(--accent-border);
+.personal-brand h1,
+.personal-brand strong {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 22px);
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  line-height: 1.2;
 }
-
 .personal-workspace,
-.personal-welcome {
+.personal-welcome .personal-welcome {
   animation: ui-rise-in var(--motion-panel) var(--ease-out);
 }
 
@@ -84,8 +91,7 @@ body:has(.personal-app),
   padding: 64px 0;
 }
 
-.personal-welcome h1,
-.personal-intro h1 {
+.personal-welcome h1 {
   font-size: clamp(28px, 4vw, 38px);
   font-weight: 500;
   line-height: 1.2;
@@ -93,19 +99,27 @@ body:has(.personal-app),
   margin-bottom: 12px;
 }
 
-.personal-welcome p,
-.personal-intro p {
+.personal-welcome p {
   color: var(--muted);
   max-width: 620px;
   line-height: 1.65;
 }
 
-.personal-intro {
-  margin: 28px 0 24px;
+.personal-destinations > :first-child {
+  background: linear-gradient(120deg, #5530b3, #8554ef);
+  color: white;
 }
-
-.personal-intro > .sharedButton {
-  margin-bottom: 16px;
+.personal-destinations > :first-child :is(span, .personal-destination-arrow) {
+  color: #f2ecff;
+}
+.personal-destinations > * {
+  transition:
+    transform 0.36s var(--ease-out),
+    box-shadow 0.36s;
+  animation: ui-rise-in 0.48s var(--ease-out) backwards;
+}
+.personal-destinations > :last-child {
+  animation-delay: 0.08s;
 }
 
 .personal-destinations {
@@ -198,11 +212,12 @@ body:has(.personal-app),
 
 @media (max-width: 620px) {
   .personal-app {
-    padding: max(16px, var(--personal-safe-top)) max(12px, env(safe-area-inset-right, 0px)) max(36px, var(--personal-safe-bottom)) max(12px, env(safe-area-inset-left, 0px));
+    padding: max(16px, var(--personal-safe-top)) max(12px, env(safe-area-inset-right, 0px))
+      max(36px, var(--personal-safe-bottom)) max(12px, env(safe-area-inset-left, 0px));
   }
   .personal-header {
-    gap: 8px;
-    padding-bottom: 16px;
+    gap: 6px;
+    margin-bottom: 14px;
   }
   .personal-header .sharedThemeControlCaption,
   .personal-header .sharedThemeDeviceButton {
@@ -212,25 +227,7 @@ body:has(.personal-app),
     min-height: 44px;
   }
   .personal-brand {
-    gap: 8px;
-  }
-  .personal-brand strong {
-    font-size: 14px;
-  }
-  .personal-brand small {
-    font-size: 10px;
-  }
-  .personal-brand-mark {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-  }
-  .personal-intro {
-    margin: 24px 2px 20px;
-  }
-  .personal-intro p {
-    font-size: 13px;
-    margin-bottom: 0;
+    gap: 9px;
   }
   .personal-destinations {
     grid-template-columns: 1fr;
@@ -255,36 +252,90 @@ body:has(.personal-app),
 }
 
 .personal-tabs {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 6px;
-  padding: 6px;
-  margin-bottom: 24px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(460px, 48%);
+  padding: 5px;
   background: var(--surface);
+  box-shadow: 0 2px 6px var(--shadow-soft);
+  border-radius: 30px;
 }
-
+.personal-tabs::before {
+  content: "";
+  position: absolute;
+  inset: 5px auto 5px 5px;
+  width: calc((100% - 10px) / 3);
+  z-index: -1;
+  background: var(--ink);
+  border-radius: inherit;
+  transition: transform 0.46s cubic-bezier(0.22, 1.22, 0.38, 1);
+}
+.personal-tabs[data-section="notes"]::before {
+  transform: translateX(100%);
+}
+.personal-tabs[data-section="notifications"]::before {
+  transform: translateX(200%);
+}
 .personal-tabs button {
-  min-height: 48px;
+  min-height: 44px;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
+  gap: 7px;
+  padding: 4px;
   border: 0;
-  border-radius: 11px;
+  border-radius: inherit;
   background: transparent;
   color: var(--muted);
-  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  transition: background var(--motion-fast),color var(--motion-fast);
+  transition: color 0.25s;
 }
-
 .personal-tabs button[aria-current] {
-  color: var(--olive-dark);
-  background: var(--olive-soft);
-  box-shadow: inset 0 0 0 1px var(--accent-border);
+  color: var(--surface);
+}
+.personal-tabs button[aria-current] svg {
+  animation: pick 0.52s var(--ease-out);
+}
+@keyframes pick {
+  0% {
+    transform: scale(0.8);
+  }
+  45% {
+    transform: translateY(-2px) scale(1.17) rotate(-12deg);
+  }
+}
+@media (max-width: 930px) {
+  .personal-app {
+    --dock: calc(90px + var(--personal-safe-bottom));
+    padding-bottom: var(--dock);
+  }
+  .personal-tabs {
+    position: fixed;
+    bottom: calc(10px + var(--personal-safe-bottom));
+    inset-inline: 0;
+    margin-inline: auto;
+    z-index: 9;
+    width: min(460px, calc(100% - 24px));
+    box-shadow:
+      0 6px 26px var(--shadow-raised),
+      inset 0 0 0 1px var(--line);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(18px);
+    border-radius: 24px;
+  }
+  .personal-tabs button {
+    min-height: 52px;
+  }
+  .personal-tabs::before {
+    border-radius: 19px;
+  }
+  .personal-app :is(button, input, select, textarea) {
+    scroll-margin-bottom: var(--dock);
+  }
 }
 
 .personal-app .sharedPersonalCheck {

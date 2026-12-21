@@ -26,7 +26,8 @@ func (r *UserRepository) SetTeacher(ctx context.Context, userID, universityID, n
 	}
 	defer tx.Rollback()
 	var active bool
-	if err = tx.GetContext(ctx, &active, `SELECT is_active FROM universities WHERE id=$1`, universityID); err != nil {
+	if err = tx.GetContext(ctx, &active, `SELECT is_active FROM universities WHERE id=$1
+		AND EXISTS (SELECT 1 FROM messenger_catalog WHERE channel='telegram' AND university_id=$1)`, universityID); err != nil {
 		return err
 	}
 	if !active {
@@ -50,7 +51,10 @@ func (r *UserRepository) SetTeacher(ctx context.Context, userID, universityID, n
 
 func (r *UserRepository) SetRole(ctx context.Context, userID string, role domain.UserRole) error {
 	result, err := r.db.ExecContext(ctx, `UPDATE users SET role=$2,updated_at=NOW() WHERE id=$1
-		AND (($2='student' AND default_group_id IS NOT NULL) OR ($2='teacher' AND teacher_id IS NOT NULL))`, userID, role)
+		AND EXISTS (SELECT 1 FROM messenger_catalog mc WHERE mc.channel='telegram' AND (
+			($2='student' AND mc.university_id=(SELECT university_id FROM groups WHERE id=users.default_group_id))
+			OR ($2='teacher' AND mc.university_id=(SELECT university_id FROM teachers WHERE id=users.teacher_id))
+		))`, userID, role)
 	if err != nil {
 		return err
 	}

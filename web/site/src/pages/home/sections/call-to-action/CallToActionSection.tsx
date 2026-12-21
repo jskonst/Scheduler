@@ -11,19 +11,19 @@ interface CallToActionSectionProps {
   users?: number;
 }
 
-export function CallToActionSection({
-  botURL,
-  users,
-}: CallToActionSectionProps) {
+export function CallToActionSection({ botURL, users }: CallToActionSectionProps) {
   return (
     <section className={styles["public-final-cta"]}>
-      <div className={classNames(sectionStyles["public-container"], styles["public-final-card"])} data-reveal>
+      <div
+        className={classNames(sectionStyles["public-container"], styles["public-final-card"])}
+        data-reveal
+      >
         <div>
-          <span className={sectionStyles["public-kicker"]}>Начните с вашего вуза</span>
-          <h2>Пусть расписание будет под рукой.</h2>
+          <span className={sectionStyles["public-kicker"]}>Scheduler в Telegram</span>
+          <h2>Расписание всегда под рукой</h2>
           <p>
-            Выберите роль и найдите свою группу или ФИО. Следующие пары,
-            личные правки и напоминания — всё в Telegram.
+            Выберите роль и найдите свою группу или ФИО. Следующие пары, личные правки и напоминания —
+            всё в Telegram.
           </p>
         </div>
         <div className={styles["public-final-actions"]}>
@@ -39,8 +39,7 @@ export function CallToActionSection({
           </a>
           <span>
             <Users size={17} />
-            Уже используют:{" "}
-            {users === undefined ? "считаем…" : formatNumber.format(users)}
+            Уже используют: {users === undefined ? "считаем…" : formatNumber.format(users)}
           </span>
         </div>
       </div>

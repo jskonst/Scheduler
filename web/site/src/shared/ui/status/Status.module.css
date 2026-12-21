@@ -1,9 +1,15 @@
-.is-stale {}
-
-.is-disabled {}
-
-.is-error {}
-
-.is-open {}
-
-.is-loading {}
+.is-stale {
+  --status: #f6c184;
+}
+.is-disabled {
+  --status: var(--muted);
+}
+.is-error {
+  --status: #ff9186;
+}
+.is-current {
+  --status: var(--positive);
+}
+.is-open {
+  visibility: visible;
+}

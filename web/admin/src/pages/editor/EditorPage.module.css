@@ -330,3 +330,27 @@
 }
 
 .editor-group-search-wide {}
+
+
+.institutions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr));
+  gap: 14px;
+}
+.institutions button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+.institutions button:is(:hover,[aria-pressed=true]) { border-color: var(--hover-border); box-shadow: 0 6px 18px var(--shadow-soft); }
+.institutions button > svg { color: var(--olive); transition: transform .32s var(--ease-out); }
+.institutions button:hover > svg { transform: translate(2px,-2px); }
+.institutions button > span { grid-column: 1/-1; color: var(--muted); font-size: 13px; }
+.institutions button strong { font-size: 16px; font-weight: 580; }

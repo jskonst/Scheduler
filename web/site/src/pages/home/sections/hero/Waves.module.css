@@ -1,0 +1,32 @@
+.background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 32% 45% at 92% 38%, #8747ff70, transparent),
+    radial-gradient(ellipse 25% 35% at 58% 56%, #9256fd52, transparent),
+    radial-gradient(ellipse 60% 95% at 75% 48%, #301a55 0%, #171121 58%, transparent 85%);
+  contain: paint;
+}
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--paper), transparent 14% 84%, var(--paper));
+}
+.background svg {
+  position: absolute;
+  inset: -6% -3%;
+  width: 106%;
+  height: 112%;
+}
+@media (max-width: 850px) {
+  .background {
+    top: 28%;
+  }
+  .background svg {
+    inset: 0 -12% 0 -75%;
+    width: 187%;
+  }
+}

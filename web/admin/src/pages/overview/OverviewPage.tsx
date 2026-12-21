@@ -1,16 +1,18 @@
-import runStatusStyles from "../../ui/run-status/RunStatus.module.css";
 import { formatDateTime, formatDuration, number, relativeTime } from "../../shared/lib/format";
 import { classNames } from "../../../../shared/classNames";
 import layoutStyles from "../../ui/layout/Layout.module.css";
 import styles from "./OverviewPage.module.css";
 import buttonStyles from "../../ui/button/Button.module.css";
 import progressStyles from "../../ui/progress/Progress.module.css";
-import stateStyles from "../../ui/state/State.module.css";
-import { useEffect } from "react";
+import { ActivityChart } from "./ActivityChart";
+import { useEffect, useState } from "react";
 import {
+  ArrowUpRight,
   BookOpenCheck,
   CalendarClock,
   ChevronRight,
+  ChevronDown,
+  Search,
   CircleGauge,
   PencilLine,
   RefreshCw,
@@ -35,6 +37,7 @@ export function OverviewPage({
   onNavigate: (view: ViewName) => void;
   onParserRuns: () => void;
 }) {
+  const [query, setQuery] = useState("");
   const { data, loading, error, reload } = useRemote(() => api.dashboard(), []);
 
   useEffect(() => {
@@ -46,29 +49,73 @@ export function OverviewPage({
   if (error && !data) return <ErrorBlock message={error} retry={reload} />;
   if (!data) return null;
 
-  const maxRecords = Math.max(1, ...data.trend.map((point) => point.records));
+  const recent = data.recent_logs.filter((log) =>
+    log.university_name.toLocaleLowerCase("ru").includes(query.trim().toLocaleLowerCase("ru")),
+  );
   const operations = data.operations;
-  const sourceSignature = operations.sources_stale + operations.sources_error + operations.sources_quarantined > 0
-    ? JSON.stringify([
-      operations.sources_stale, operations.sources_error, operations.sources_quarantined,
-      data.sources
-        .filter((source) => ["stale", "error", "quarantined", "empty"].includes(source.health))
-        .map((source) => [source.id, source.health, source.last_error, source.quarantined_count])
-        .sort((a, b) => String(a[0]).localeCompare(String(b[0]))),
-    ])
-    : null;
+  const sourceSignature =
+    operations.sources_stale + operations.sources_error + operations.sources_quarantined > 0
+      ? JSON.stringify([
+          operations.sources_stale,
+          operations.sources_error,
+          operations.sources_quarantined,
+          data.sources
+            .filter((source) => ["stale", "error", "quarantined", "empty"].includes(source.health))
+            .map((source) => [source.id, source.health, source.last_error, source.quarantined_count])
+            .sort((a, b) => String(a[0]).localeCompare(String(b[0]))),
+        ])
+      : null;
   const pending = operations.pending_notifications + operations.pending_outbox;
   const failed = operations.failed_notifications + operations.failed_outbox;
-  const deliverySignature = pending + failed > 0
-    ? JSON.stringify([operations.failed_notifications, operations.failed_outbox, operations.failed_service_updates ?? 0])
-    : null;
+  const deliverySignature =
+    pending + failed > 0
+      ? JSON.stringify([
+          operations.failed_notifications,
+          operations.failed_outbox,
+          operations.failed_service_updates ?? 0,
+        ])
+      : null;
   const daily = operations.daily_worker;
-  const dailyStale = Boolean(daily?.last_finished_at &&
-    Date.parse(operations.checked_at) - Date.parse(daily.last_finished_at) > 180_000);
-  const dailySignature = !daily ? null : JSON.stringify([
-    daily.last_error, daily.last_failures > 0, Boolean(daily.last_finished_at), dailyStale,
-  ]);
-  const dailyHealthy = Boolean(daily?.last_finished_at && !daily.last_error && !daily.last_failures && !dailyStale);
+  const dailyStale = Boolean(
+    daily?.last_finished_at &&
+      Date.parse(operations.checked_at) - Date.parse(daily.last_finished_at) > 180_000,
+  );
+  const dailySignature = !daily
+    ? null
+    : JSON.stringify([
+        daily.last_error,
+        daily.last_failures > 0,
+        Boolean(daily.last_finished_at),
+        dailyStale,
+      ]);
+  const dailyHealthy = Boolean(
+    daily?.last_finished_at && !daily.last_error && !daily.last_failures && !dailyStale,
+  );
+
+  const universityCount = new Intl.PluralRules("ru-RU").select(data.stats.universities);
+  const universityLabel =
+    universityCount === "one"
+      ? "университет"
+      : universityCount === "few"
+        ? "университета"
+        : "университетов";
+  const dailyNotice = (
+    <DismissibleNotice
+      id="overview-daily"
+      title="Ежедневная отправка расписания"
+      signature={dailySignature}
+      tone={dailyHealthy ? "neutral" : "warning"}
+      icon={CalendarClock}
+    >
+      <span>
+        {daily?.last_finished_at
+          ? `Последняя проверка: ${new Date(daily.last_finished_at).toLocaleString("ru-RU")}. Обработано: ${daily.last_processed}.`
+          : "Проверка ещё не выполнялась."}
+        {dailyStale && " Проверка давно не выполнялась."}
+        {daily?.last_error && ` Ошибка: ${daily.last_error}`}
+      </span>
+    </DismissibleNotice>
+  );
 
   return (
     <div className={classNames(layoutStyles["page-stack"], styles["overview-page"])}>
@@ -76,8 +123,14 @@ export function OverviewPage({
         <div>
           <h2>Сводка на сегодня</h2>
           <p>
-            Последние полученные данные сервиса. Проверка обновлений — каждые 15
-            секунд.
+            <time>
+              {new Intl.DateTimeFormat("ru-RU", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+              }).format(new Date())}
+            </time>
+            <span>Автообновление каждые 15 с</span>
           </p>
         </div>
         <div className={layoutStyles["intro-actions"]}>
@@ -87,7 +140,8 @@ export function OverviewPage({
             aria-busy={loading}
             onClick={() => void reload()}
           >
-            <RefreshCw size={16} className={loading ? progressStyles["refresh-spinning"] : undefined} /> Обновить
+            <RefreshCw size={16} className={loading ? progressStyles["refresh-spinning"] : undefined} />{" "}
+            Обновить
           </button>
           <button
             className={classNames(buttonStyles["button"], buttonStyles["button-primary"])}
@@ -114,8 +168,8 @@ export function OverviewPage({
         }
       >
         <span>
-          Устарели: {operations.sources_stale}. Ошибки: {operations.sources_error}.
-          На проверке: {operations.sources_quarantined}.
+          Устарели: {operations.sources_stale}. Ошибки: {operations.sources_error}. На проверке:{" "}
+          {operations.sources_quarantined}.
         </span>
       </DismissibleNotice>
       <DismissibleNotice
@@ -139,59 +193,57 @@ export function OverviewPage({
           {operations.pending_service_updates_prompts ?? 0}.
         </span>
       </DismissibleNotice>
-      <DismissibleNotice
-        id="overview-daily"
-        title="Ежедневная отправка расписания"
-        signature={dailySignature}
-        tone={dailyHealthy ? "neutral" : "warning"}
-        icon={CalendarClock}
-      >
-        <span>
-          {daily?.last_finished_at
-            ? `Последняя проверка: ${new Date(daily.last_finished_at).toLocaleString("ru-RU")}. Обработано: ${daily.last_processed}.`
-            : "Проверка ещё не выполнялась."}
-          {dailyStale && " Проверка давно не выполнялась."}
-          {daily?.last_error && ` Ошибка: ${daily.last_error}`}
-        </span>
-      </DismissibleNotice>
+      {!dailyHealthy && dailyNotice}
 
-      <section className={styles["metric-strip"]}>
-        <Metric
-          icon={BookOpenCheck}
-          value={number.format(data.stats.lessons)}
-          label="занятий в расписании"
-          note={`${number.format(data.stats.groups)} групп`}
-          destination="Расписание"
-          onOpen={() => onNavigate("data")}
-        />
-        <Metric
-          icon={UsersRound}
-          value={number.format(data.stats.users)}
-          label="пользователей бота"
-          note={`${number.format(data.stats.subscriptions)} подписок`}
-          destination="Пользователи"
-          onOpen={canViewUsers ? () => onNavigate("users") : undefined}
-        />
-        <Metric
-          icon={CircleGauge}
-          value={`${data.stats.success_rate}%`}
-          label="успешных запусков"
-          note="за 7 дней"
-          destination="Запуски парсеров"
-          onOpen={onParserRuns}
-        />
-        <Metric
-          icon={CalendarClock}
-          value={String(data.stats.universities)}
-          label="университета"
-          note="активные источники"
-          destination="Источники"
-          onOpen={canOperate ? () => onNavigate("sources") : undefined}
-        />
-      </section>
+      <div className={styles.highlights}>
+        <section className={styles["metric-strip"]}>
+          <Metric
+            icon={BookOpenCheck}
+            value={number.format(data.stats.lessons)}
+            label="занятий в расписании"
+            note={`Групп · ${number.format(data.stats.groups)}`}
+            destination="Расписание"
+            onOpen={() => onNavigate("data")}
+          />
+          <Metric
+            icon={UsersRound}
+            value={number.format(data.stats.users)}
+            label="пользователей бота"
+            note={`Подписок · ${number.format(data.stats.subscriptions)}`}
+            destination="Пользователи"
+            onOpen={canViewUsers ? () => onNavigate("users") : undefined}
+          />
+          <Metric
+            icon={CircleGauge}
+            value={`${data.stats.success_rate}%`}
+            label="успешных запусков"
+            note="За 7 дней"
+            destination="Запуски парсеров"
+            onOpen={onParserRuns}
+          />
+          <Metric
+            icon={CalendarClock}
+            value={String(data.stats.universities)}
+            label="Вузы"
+            description={universityLabel}
+            note="Источники расписаний"
+            destination="Источники"
+            onOpen={canOperate ? () => onNavigate("sources") : undefined}
+          />
+        </section>
 
+        <ActivityChart trend={data.trend} onOpen={onParserRuns} />
+      </div>
       <section className={styles["overview-main-grid"]}>
-        <article className={classNames(layoutStyles["card-surface"], classNames(styles["source-overview-card"], canOperate ? styles["overview-navigable"] : undefined))}>
+        <article
+          className={classNames(
+            layoutStyles["card-surface"],
+            classNames(
+              styles["source-overview-card"],
+              canOperate ? styles["overview-navigable"] : undefined,
+            ),
+          )}
+        >
           {canOperate && (
             <button
               type="button"
@@ -203,12 +255,17 @@ export function OverviewPage({
           <SectionTitle
             title="Источники"
             action={
-              canOperate && <span className={styles["overview-card-hint"]} aria-hidden="true">
-                Настроить <ChevronRight size={15} />
-              </span>
+              canOperate && (
+                <span className={styles["overview-card-hint"]} aria-hidden="true">
+                  Настроить <ChevronRight size={15} />
+                </span>
+              )
             }
           />
           <div className={styles["source-overview-list"]}>
+            {!data.sources.length && (
+              <EmptyBlock title="Источников пока нет" text="Здесь появятся подключённые вузы." />
+            )}
             {data.sources.map((source) => (
               <article key={source.id}>
                 <SourceGlyph name={source.university_name} />
@@ -221,9 +278,7 @@ export function OverviewPage({
                   </span>
                   <span>
                     Публикация:{" "}
-                    {source.last_published_at
-                      ? relativeTime(source.last_published_at)
-                      : "ещё не было"}
+                    {source.last_published_at ? relativeTime(source.last_published_at) : "ещё не было"}
                   </span>
                 </div>
                 <div className={styles["source-overview-counts"]}>
@@ -235,102 +290,64 @@ export function OverviewPage({
             ))}
           </div>
         </article>
-
-        <article className={classNames(layoutStyles["card-surface"], styles["activity-card"], styles["overview-navigable"])}>
-          <button
-            type="button"
-            className={styles["overview-card-link"]}
-            aria-label="Получено записей — открыть запуски парсеров"
-            onClick={onParserRuns}
-          />
+        <section className={classNames(styles["recent-section"], layoutStyles["card-surface"])}>
           <SectionTitle
-            eyebrow="7 дней"
-            title="Получено записей"
-            action={<span className={styles["overview-card-hint"]} aria-hidden="true"><ChevronRight size={18} /></span>}
-          />
-          <div
-            className={styles["bar-chart"]}
-            aria-label="Количество полученных записей по дням"
-          >
-            {data.trend.map((point) => {
-              const height = Math.max(
-                5,
-                Math.round((point.records / maxRecords) * 100),
-              );
-              const label = new Intl.DateTimeFormat("ru-RU", {
-                weekday: "short",
-              }).format(new Date(point.date));
-              return (
-                <div
-                  className={styles["bar-column"]}
-                  key={point.date}
-                  title={`${number.format(point.records)} записей`}
-                >
-                  <strong>
-                    {point.records ? number.format(point.records) : ""}
-                  </strong>
-                  <div className={styles["bar-track"]}>
-                    <i
-                      className={point.failed ? stateStyles["has-error"] : undefined}
-                      style={{ height: `${height}%` }}
-                    />
-                  </div>
-                  <span>{label}</span>
-                </div>
-              );
-            })}
-          </div>
-        </article>
-      </section>
-
-      <section className={classNames(styles["recent-section"], layoutStyles["card-surface"])}>
-        <SectionTitle
-          title="Последние запуски"
-          action={
-            <button className={buttonStyles["text-button"]} onClick={onParserRuns}>
-              Вся история <ChevronRight size={15} />
-            </button>
-          }
-        />
-        {data.recent_logs.length === 0 ? (
-          <EmptyBlock
-            title="Запусков пока нет"
-            text="История появится после первого обновления."
-          />
-        ) : (
-          <div className={runStatusStyles["run-feed"]}>
-            {data.recent_logs.map((log) => (
-              <article key={log.id}>
-                <div className={classNames(runStatusStyles["run-marker"], styles[`marker-${log.status}`])}>
-                  <span />
-                </div>
-                <div className={runStatusStyles["run-main"]}>
-                  <strong>{log.university_name}</strong>
-                  <span>{formatDateTime(log.started_at)}</span>
-                </div>
-                <div className={runStatusStyles["run-records"]}>
-                  <strong>{number.format(log.records_fetched)}</strong>
-                  <span>записей</span>
-                </div>
-                <div className={runStatusStyles["run-duration"]}>
-                  <strong>{formatDuration(log.duration_ms)}</strong>
-                  <StatusPill
-                    health={
-                      log.status === "failed"
-                        ? "failed"
-                        : log.status === "quarantined"
-                          ? "quarantined"
-                          : log.status === "running"
-                            ? "running"
-                            : "success"
-                    }
+            title="Последние запуски"
+            action={
+              <div className={styles.historyTools}>
+                <label>
+                  <Search size={15} aria-hidden="true" />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    aria-label="Поиск по последним запускам"
+                    placeholder="Поиск по вузу"
                   />
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
+                </label>
+                <button className={buttonStyles["text-button"]} onClick={onParserRuns}>
+                  Вся история <ChevronRight size={15} />
+                </button>
+              </div>
+            }
+          />
+          {data.recent_logs.length === 0 ? (
+            <EmptyBlock title="Запусков пока нет" text="История появится после первого обновления." />
+          ) : (
+            <div className={styles.history}>
+              <div className={styles.columns} aria-hidden="true">
+                <span>Источник</span>
+                <span>Начало</span>
+                <span>Записей</span>
+                <span>Статус</span>
+              </div>
+              {recent.length === 0 && <p>В последних запусках такого вуза нет.</p>}
+              {recent.map((log) => (
+                <details key={log.id}>
+                  <summary>
+                    <strong>{log.university_name}</strong>
+                    <span>{formatDateTime(log.started_at)}</span>
+                    <span>{number.format(log.records_fetched)}</span>
+                    <StatusPill health={log.status} />
+                    <ChevronDown size={16} aria-hidden="true" />
+                  </summary>
+                  <div className={styles.detail}>
+                    <span>
+                      Длительность <strong>{formatDuration(log.duration_ms)}</strong>
+                    </span>
+                    <span>
+                      Завершение{" "}
+                      <strong>{log.finished_at ? formatDateTime(log.finished_at) : "—"}</strong>
+                    </span>
+                    {log.error_message && <p>{log.error_message}</p>}
+                  </div>
+                </details>
+              ))}
+            </div>
+          )}
+        </section>
       </section>
+      {dailyHealthy && dailyNotice}
     </div>
   );
 }
@@ -339,6 +356,7 @@ function Metric({
   icon: Icon,
   value,
   label,
+  description = label,
   note,
   destination,
   onOpen,
@@ -346,6 +364,7 @@ function Metric({
   icon: typeof BookOpenCheck;
   value: string;
   label: string;
+  description?: string;
   note: string;
   destination: string;
   onOpen?: () => void;
@@ -357,18 +376,36 @@ function Metric({
           <button
             type="button"
             className={styles["overview-card-link"]}
-            aria-label={`${value} ${label} — открыть раздел «${destination}»`}
+            aria-label={`${value} ${description} — открыть раздел «${destination}»`}
             onClick={onOpen}
           />
-          <ChevronRight className={styles["metric-link-arrow"]} size={16} aria-hidden="true" />
+          <ArrowUpRight className={styles["metric-link-arrow"]} size={16} aria-hidden="true" />
         </>
+      )}
+      {destination === "Расписание" && (
+        <svg
+          aria-hidden="true"
+          className={styles.contour}
+          viewBox="0 0 220 140"
+          preserveAspectRatio="none"
+        >
+          {Array.from({ length: 16 }, (_, i) => (
+            <path
+              key={i}
+              pathLength={1}
+              d={`M${40 + i * 12} 153 C 140 94 174 ${161 - i * 9} 238 ${12 + i * 7}`}
+            />
+          ))}
+        </svg>
       )}
       <span className={styles["metric-icon"]}>
         <Icon size={19} />
       </span>
+      <span className={styles.label}>{label}</span>
       <div>
-        <strong key={value} className={styles["metric-value"]}>{value}</strong>
-        <span>{label}</span>
+        <strong key={value} className={styles["metric-value"]}>
+          {value}
+        </strong>
       </div>
       <em>{note}</em>
     </article>

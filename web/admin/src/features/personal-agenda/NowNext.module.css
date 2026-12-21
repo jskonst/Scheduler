@@ -1,93 +1,144 @@
-@value personal-eyebrow as sharedPersonalEyebrow from "../personal-shared/PersonalUI.module.css";
-
 .personal-now {
-  padding: clamp(20px,4vw,32px);
-  margin-top: 20px;
-  border: 1px solid var(--accent-border);
-  border-radius: 20px;
-  background: linear-gradient(130deg,var(--olive-soft),var(--surface));
-  animation: ui-rise-in var(--motion-panel) var(--ease-out);
-}
-
-.personal-now-heading {
-  display: flex;
+  background: linear-gradient(113deg, #4c27aa, #7140db 68%, #8951e8);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  padding: clamp(18px, 2.4vw, 26px);
+  display: grid;
+  align-content: center;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 16px 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  border-radius: 22px;
+  overflow-wrap: anywhere;
 }
-
-.personal-now-heading small {
-  color: var(--muted);
-  font-size: 11px;
+.contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  fill: none;
+  stroke: #f5ecff36;
+  stroke-width: 0.8;
 }
-
-.personal-now .sharedPersonalEyebrow {
+.contours path {
+  stroke-dasharray: 1;
+  animation: trace 1.18s var(--ease-out) backwards;
+}
+.contours path:nth-child(even) {
+  animation-duration: 1.58s;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.personal-now-heading,
+.personal-now-heading span,
+.personal-next,
+.personal-next span {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
-.personal-now h2 {
-  font-size: clamp(23px,5vw,31px);
-  line-height: 1.25;
-  margin: 20px 0 8px;
-  overflow-wrap: anywhere;
-}
-
-.personal-now p {
-  line-height: 1.6;
-}
-
-.personal-next {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  margin-top: 22px;
-  padding: 18px 0;
-  border-top: 1px solid var(--accent-border);
-}
-
-.personal-next>div {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.personal-next small {
-  color: var(--muted);
-}
-
-.personal-next span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.personal-now-footer {
-  color: var(--muted);
+.personal-now-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
   font-size: 13px;
+  font-weight: 500;
+  color: #f1eaff;
 }
-
+.personal-now-heading small {
+  font-size: 11px;
+}
+.personal-now-heading,
+.personal-now > p {
+  grid-column: 1 / -1;
+}
+.personal-now h2 {
+  margin: 0;
+  text-wrap: balance;
+  font-size: clamp(21px, 2.15vw, 28px);
+  font-weight: 550;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+.personal-now p {
+  color: #f5f0ff;
+  font-size: 13px;
+  margin: 0;
+}
+.personal-now button {
+  color: white;
+}
+.focus p {
+  margin-top: 6px;
+}
+.focus:only-child,
+.focus:not(:has(~ .personal-next)) {
+  grid-column: 1 / -1;
+}
+.personal-next {
+  padding: 14px;
+  background: #210f5f4a;
+  border: 1px solid #fff3;
+  backdrop-filter: blur(7px);
+  border-radius: 15px;
+  gap: 12px;
+  animation: enter 0.56s 0.1s var(--ease-out) backwards;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+.personal-next > svg {
+  flex: none;
+}
+.personal-next > div {
+  display: grid;
+  gap: 3px;
+}
+.personal-next strong {
+  font-weight: 550;
+  line-height: 1.32;
+}
+.personal-next span,
+.personal-next small {
+  color: #eee8ff;
+  font-size: 12px;
+}
 .personal-transfer {
-  background: var(--olive-soft);
-  padding: 12px;
-  border-radius: 9px;
+  font-weight: 600;
 }
-
-@media (max-width: 620px) {
-  .personal-now-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
+.personal-now-footer {
+  border-top: 1px solid #ffffff3b;
+  padding-top: 10px;
+}
+@media (max-width: 700px) {
+  .personal-now {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
   .personal-now h2 {
-    margin-top: 14px;
+    font-size: 20px;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .personal-now {
-    animation: none;
+  .personal-next {
+    padding: 10px 12px;
+  }
+  .personal-next > div {
+    flex: 1;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .personal-next strong {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .personal-next span {
+    justify-self: end;
   }
 }

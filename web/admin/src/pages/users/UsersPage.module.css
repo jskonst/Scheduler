@@ -1,263 +1,220 @@
 @value is-admin as sharedIsAdmin, is-blocked as sharedIsBlocked from "../../ui/state/State.module.css";
-
 @value button as sharedButton from "../../ui/button/Button.module.css";
 
+.users-page .help {
+  margin-top: 6px;
+  max-width: 590px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.help summary {
+  cursor: pointer;
+  color: var(--olive-dark);
+}
+.help[open] summary {
+  margin-bottom: 6px;
+}
+.limit {
+  color: var(--muted);
+  font-size: 13px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 14px;
+}
+.filters button {
+  min-height: 38px;
+  padding: 0 14px;
+  color: var(--muted);
+  font-weight: 500;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+}
+.filters button:hover {
+  color: var(--olive-dark);
+}
+.filters button[aria-pressed="true"] {
+  border-color: var(--accent-border);
+  color: var(--olive-dark);
+  background: var(--olive-soft);
+}
 .user-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
 }
-
 .user-card {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 15px;
+  grid-template-columns: 42px minmax(0, 1fr) minmax(260px, 29%);
+  gap: 15px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface-muted);
+  box-shadow: 0 2px 6px var(--shadow-soft);
+  animation: enter 0.35s var(--ease-out) backwards;
+  transition: border-color 0.2s;
 }
-
+.user-card:nth-child(2) {
+  animation-delay: 50ms;
+}
+.user-card:nth-child(n + 3) {
+  animation-delay: 90ms;
+}
+.user-card:focus-within {
+  border-color: var(--hover-border);
+}
 .user-avatar {
-  position: relative;
   display: grid;
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid var(--line-strong);
+  background: var(--paper-deep);
   border-radius: 50%;
-  background: var(--surface);
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 800;
+  font-weight: 580;
+  font-size: 17px;
 }
-
 .user-avatar.sharedIsAdmin {
-  border-color: var(--accent-border, #aeb5a0);
   background: var(--olive-soft);
   color: var(--olive-dark);
 }
-
-.user-avatar i {
-  display: none;
-}
-
-.user-copy {
-  min-width: 0;
-}
-
-.user-copy > div:first-child {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.user-copy h3 {
-  overflow: hidden;
-  margin: 0;
-  color: var(--ink);
-  font-size: 12px;
-  text-overflow: ellipsis;
-}
-
-.admin-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 6px;
-  border-radius: 5px;
-  background: var(--olive-soft);
-  color: var(--olive-dark);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.user-copy p {
-  margin: 4px 0 8px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.user-copy > div:last-child {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.user-copy > div:last-child span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.user-card .sharedButton {
-  min-height: 35px;
-  padding: 0 10px;
-  font-size: 12px;
-}
-
+.user-copy > div:first-child,
+.admin-label,
 .role-select {
   display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 0 9px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--olive-dark);
-}
-
-.role-select select {
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 12px;
-}
-
-.user-actions {
-  display: grid;
-  gap: 16px;
-  min-width: 0;
-}
-
-.user-restrictions {
-  display: grid;
   gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
 }
-
-.user-restrictions .sharedButton {
-  white-space: normal;
-  min-height: 40px;
+.user-copy h3 {
   margin: 0;
+  font-size: 16px;
+  font-weight: 580;
+  overflow-wrap: anywhere;
 }
-
+.admin-label {
+  color: var(--olive-dark);
+  background: var(--olive-soft);
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  gap: 4px;
+}
+.user-copy p {
+  font-size: 12px;
+  margin: 3px 0 0;
+  color: var(--muted);
+}
+.user-details {
+  display: grid;
+  gap: 14px 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0 0;
+}
+.user-details dt,
 .restriction-status {
   font-size: 12px;
   color: var(--muted);
 }
-
-.restriction-status.sharedIsBlocked {
-  color: var(--red);
-  font-weight: 600;
+.user-details dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 490;
+  overflow-wrap: anywhere;
 }
-
-.users-page .user-card {
-  grid-template-columns: 42px minmax(0, 1fr);
-  align-items: start;
-}
-
 .user-actions {
-  grid-column: 1 / -1;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
 }
-
-.user-actions .role-select select {
+.role-select {
+  gap: 6px;
+  border-radius: 10px;
+  height: 42px;
+  padding-inline: 12px;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.role-select select {
+  flex: 1;
+  background: var(--surface-muted);
+  color: var(--ink);
+  border: none;
+  font-size: 13px;
   min-width: 0;
-  width: 100%;
+  height: 100%;
 }
-
 .user-restrictions {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  align-items: end;
 }
-
 .user-restrictions > :nth-child(2) {
   grid-row: 2;
 }
-
-.user-restrictions > :nth-child(3) {
-  grid-row: 1;
-  grid-column: 2;
-}
-
-@media (max-width: 420px) {
-  .user-restrictions {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .user-restrictions > :nth-child(n) {
-    grid-row: auto;
-    grid-column: auto;
-  }
-}
-
 .user-restrictions .sharedButton {
+  padding: 6px 8px;
+  min-height: 48px;
   font-size: 12px;
-  min-height: 44px;
 }
-
-.user-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 24px;
-  margin: 16px 0 4px;
+.restriction-status.sharedIsBlocked {
+  color: var(--red);
+  font-weight: 520;
 }
-
-.user-details > div {
-  min-width: 0;
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
 }
-
-.user-details dt {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 3px;
-}
-
-.user-details dd {
-  color: var(--ink);
-  font-size: 13px;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 560px) {
+@media (max-width: 1240px) {
   .user-details {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-.user-copy p,
-.user-copy > div:last-child span {
-  font-size: 12px;
-}
-
-.user-copy h3 {
-  font-size: 13px;
-}
-
-.admin-label {
-  font-size: 12px;
-  letter-spacing: 0.03em;
-}
-
-@media (max-width: 820px) {
-  .user-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 1070px) {
+  .user-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+  .user-actions {
+    grid-column: 1/-1;
+    border: 0;
+    padding: 0;
   }
 }
-
 @media (max-width: 580px) {
   .user-card {
-    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 15px;
   }
-  .user-card .sharedButton {
-    grid-column: 1 / -1;
+  .user-copy {
+    display: contents;
   }
-}
-
-.user-card {
-  box-shadow: none;
-}
-
-.user-card {
-  border-radius: var(--radius);
-  box-shadow: 0 2px 6px var(--shadow-soft);
-}
-
-.user-card {
-  box-shadow: 0 3px 12px var(--shadow-soft), inset 0 1px 0 color-mix(in srgb, var(--surface) 80%, var(--ink) 20%);
+  .user-avatar {
+    grid-row: 1/3;
+  }
+  .user-copy p {
+    margin-top: -9px;
+  }
+  .user-details {
+    grid-column: 1/-1;
+    margin: 4px 0;
+    gap: 12px;
+  }
+  .user-restrictions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .user-restrictions .sharedButton {
+    padding-inline: 2px;
+    font-size: 11px;
+  }
 }

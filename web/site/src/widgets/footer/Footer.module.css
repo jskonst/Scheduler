@@ -1,55 +1,29 @@
 .public-footer {
-  padding: 34px 0;
   border-top: 1px solid var(--line);
-  background: var(--surface);
 }
-
 .public-footer > div {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  padding-block: 34px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 36px;
+  gap: 22px;
 }
-
 .public-footer p {
-  font-size: 13px;
-  max-width: 290px;
+  max-width: 360px;
+  font-size: 14px;
 }
-
 .public-footer > div > div {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
-  font-size: 13px;
 }
-
+.public-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
 .public-footer a:hover {
   color: var(--accent);
-}
-
-@media (max-width: 1020px) {
-  .public-footer > div {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  .public-footer > div > div {
-    grid-column: 1/-1;
-  }
-}
-
-@media (max-width: 760px) {
-  .public-footer > div {
-    grid-template-columns: 1fr;
-  }
-  .public-footer p {
-    max-width: none;
-  }
-}
-
-.public-footer {
-  background: transparent;
-  padding-block: 32px;
-}
-
-.public-footer > div > div {
-  flex-wrap: wrap;
 }

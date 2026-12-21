@@ -1,0 +1,104 @@
+.trigger,
+.panel button {
+  min-height: 44px;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.trigger {
+  color: var(--olive-dark);
+  padding: 0;
+}
+dialog.panel[open] {
+  --room: calc(
+    var(--app-viewport-height, 100dvh) - var(--personal-safe-top) - var(--personal-safe-bottom) - 32px
+  );
+  width: min(460px, calc(100vw - 24px));
+  border-radius: 24px;
+  max-height: var(--room);
+  height: fit-content;
+  margin-top: max(12px, calc((var(--room) - 444px) / 2));
+  overflow: auto;
+  border-bottom: 1px solid var(--line);
+}
+.content {
+  padding: 20px;
+}
+.heading,
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.heading button {
+  width: 44px;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.content p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 10px 0;
+}
+.summary {
+  margin-top: 20px;
+}
+.summary div {
+  flex: 1;
+  padding: 12px;
+  background: var(--olive-soft);
+  color: var(--olive-dark);
+  border-radius: 15px;
+  font-size: 12px;
+}
+.summary div:last-child {
+  background: var(--positive-soft);
+  color: var(--positive);
+}
+.summary strong {
+  font-size: 24px;
+  display: block;
+}
+.chart {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 20px 0;
+}
+.chart button {
+  flex-direction: column;
+  text-transform: capitalize;
+  padding: 0;
+}
+.chart span {
+  height: min(26vh, 132px);
+  width: 68%;
+  display: flex;
+  align-items: end;
+  background: var(--paper);
+  border-radius: 8px;
+}
+.chart i {
+  width: 100%;
+  background: var(--olive);
+  border-radius: inherit;
+  transform-origin: bottom;
+  animation: grow 0.54s var(--ease-out) backwards;
+  transition: background 0.2s;
+}
+.chart button:hover i {
+  background: var(--ink);
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}

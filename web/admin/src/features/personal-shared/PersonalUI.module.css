@@ -1,8 +1,8 @@
 @value button as sharedButton, text-button as sharedTextButton from "../../ui/button/Button.module.css";
 
 .personal-dialog[open] {
-  border-radius: 14px;
-  animation: ui-dialog-in var(--motion-panel) var(--ease-out);
+  border-radius: 22px;
+  animation: ui-dialog-in 0.4s var(--ease-out);
 }
 
 .personal-dialog::backdrop {
@@ -33,7 +33,7 @@
   min-width: 0;
   min-height: 44px;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--surface);
   color: var(--ink);
   padding: 10px 12px;
@@ -77,7 +77,9 @@
   position: fixed;
   inset: calc(var(--app-viewport-top, 0px) + var(--personal-safe-top, 0px)) 0 auto;
   width: min(600px, calc(100% - 32px));
-  max-height: calc(var(--app-viewport-height, 100dvh) - var(--personal-safe-top, 0px) - var(--dialog-gap) * 2);
+  max-height: calc(
+    var(--app-viewport-height, 100dvh) - var(--personal-safe-top, 0px) - var(--dialog-gap) * 2
+  );
   margin: var(--dialog-gap) auto 0;
   padding: 0;
   overflow: hidden;
@@ -90,13 +92,15 @@
 
 .personal-dialog::backdrop {
   background: var(--backdrop);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(8px);
 }
 
 .personal-dialog form {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  max-height: calc(var(--app-viewport-height, 100dvh) - var(--personal-safe-top, 0px) - var(--dialog-gap) * 2 - 2px);
+  max-height: calc(
+    var(--app-viewport-height, 100dvh) - var(--personal-safe-top, 0px) - var(--dialog-gap) * 2 - 2px
+  );
 }
 
 .personal-dialog header {
@@ -118,6 +122,7 @@
 
 .personal-dialog header .sharedButton {
   width: 44px;
+  border-radius: 50%;
   flex-shrink: 0;
   padding: 0;
 }
@@ -207,7 +212,7 @@
   }
   .personal-dialog[open] {
     border-radius: 18px 18px 0 0;
-    animation: personal-sheet-in var(--motion-panel) var(--ease-out);
+    animation: personal-sheet-in 0.44s cubic-bezier(0.16, 0.88, 0.26, 1);
   }
   .personal-dialog form {
     height: 100%;
@@ -241,8 +246,18 @@
 
 .personal-form-grid {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr));
+  align-items: end;
   gap: 14px;
+}
+
+.personal-form-grid > label:only-child {
+  grid-column: 1 / -1;
+}
+
+.personal-form-grid :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .personal-dialog .personal-check {
@@ -266,10 +281,48 @@
 @keyframes personal-sheet-in {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(36%) scale(0.97);
   }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+.personal-dialog[open] form > :is(header, footer) {
+  animation: ui-rise-in 0.42s 0.06s var(--ease-out) backwards;
+}
+.personal-dialog[open] form > footer {
+  animation-delay: 0.13s;
+}
+.personal-dialog[open] form > header {
+  background: var(--surface-muted);
+}
+html:has(.personal-dialog[open]) {
+  overflow: hidden;
+}
+
+.personal-dialog footer button {
+  border-radius: 26px;
+}
+.personal-dialog[open] form > header small {
+  color: var(--olive-dark);
+  font-weight: 500;
+}
+.personal-dialog[open] fieldset:disabled {
+  opacity: 0.6;
+}
+.personal-dialog[open] fieldset {
+  transition: opacity 0.24s;
+}
+.personal-dialog[open] input[type="checkbox"]:checked {
+  animation: tick 0.29s var(--ease-out);
+}
+@keyframes tick {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.12);
   }
 }

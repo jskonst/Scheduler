@@ -1,18 +1,18 @@
 :root {
-  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
   color-scheme: dark;
-  color: var(--ink);
-  background: var(--paper);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  font-size: 16px;
-  line-height: 1.55;
-  --paper: #0b1211;
-  --surface: #16221f;
-  --ink: #edf6f0;
-  --muted: #acbfb4;
-  --line: #ffffff20;
-  --accent: #a6edbb;
-  --accent-soft: #213d30;
-  --on-accent: #11281b;
+  font:
+    400 16px/1.5 "Golos Text Variable",
+    "Segoe UI",
+    sans-serif;
+  color: #faf9ff;
+  --paper: #0c0c11;
+  --surface: #15151d;
+  --muted: #afafbf;
+  --line: #ffffff1a;
+  --accent: #c1a8ff;
+  --on-accent: #1b112e;
+  --surface-light: #b7a0ff20;
+  --positive: #80dfbc;
+  --curve: 22px;
+  -webkit-font-smoothing: antialiased;
 }

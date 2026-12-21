@@ -1,0 +1,201 @@
+html:has(.editor[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.editor {
+  position: fixed;
+  inset: 0;
+  width: min(460px, calc(100vw - 28px));
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  overscroll-behavior: contain;
+  color: #faf9ff;
+  background: linear-gradient(145deg, #292536, #16151e 62%);
+  border: 1px solid #fff3;
+  box-shadow:
+    inset 0 1px #ffffff18,
+    0 22px 110px #000b;
+  border-radius: 26px;
+  padding: 0;
+}
+.editor::backdrop {
+  background: #070610ac;
+  backdrop-filter: blur(12px);
+  animation: veil 0.36s var(--ease-out);
+}
+.editor[data-leaving]::backdrop {
+  animation: veil 0.25s ease-in reverse forwards;
+}
+.editor form {
+  padding: clamp(18px, 4vw, 28px);
+}
+.editor header,
+.editor p,
+.editor button,
+.editor footer,
+.editor label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor header {
+  justify-content: space-between;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+}
+.editor button {
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  font-size: 14px;
+  min-height: 44px;
+  border-radius: 16px;
+  font-weight: 500;
+  padding: 0 12px;
+}
+.editor header button {
+  width: 44px;
+  border-radius: 50%;
+  background: #ffffff10;
+}
+.editor h2 {
+  font-size: clamp(23px, 5vw, 30px);
+  margin-block: 12px 8px;
+}
+.editor p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.editor fieldset {
+  display: grid;
+  gap: 17px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  margin: 24px 0 10px;
+  transition: opacity 0.32s;
+}
+.editor fieldset:disabled {
+  opacity: 0.46;
+}
+.editor label {
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.editor label svg,
+.editor .cancel svg {
+  color: var(--accent);
+}
+.editor input {
+  flex: 1 1 100%;
+  min-width: 0;
+  border: 1px solid #ffffff24;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #0909108c;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+.editor input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.editor .cancel {
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0;
+  margin: 6px 0 14px;
+  text-align: left;
+}
+.cancel i {
+  margin-left: auto;
+  min-width: 40px;
+  padding: 3px;
+  border-radius: 22px;
+  background: #4a465a;
+  transition: background 0.3s;
+}
+.cancel i::before {
+  content: "";
+  display: block;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  background: white;
+  transition: transform 0.35s cubic-bezier(0.2, 1.3, 0.3, 1);
+}
+.cancel[aria-checked="true"] i {
+  background: #9060ea;
+}
+.cancel[aria-checked="true"] i::before {
+  transform: translateX(16px);
+}
+.editor footer {
+  margin-top: 20px;
+}
+.editor footer button {
+  flex: 1;
+  background: #ffffff0f;
+  min-height: 48px;
+}
+.editor footer button[type="submit"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.editor button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.editor button:enabled:hover {
+  filter: brightness(1.15);
+}
+.editor[open] form > * {
+  animation: reveal 0.44s 0.06s var(--ease-out) backwards;
+}
+.editor[open] form > fieldset {
+  animation-delay: 0.11s;
+}
+.editor[open] form > footer {
+  animation-delay: 0.16s;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(12px);
+  }
+}
+@media (max-width: 520px) {
+  html:has(.editor[open]) {
+    scrollbar-gutter: auto;
+  }
+  .editor {
+    width: 100%;
+    margin-bottom: 0;
+    border-radius: 24px 24px 0 0;
+  }
+  .editor form {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .editor footer button {
+    padding: 0 6px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editor::backdrop {
+    animation: none !important;
+  }
+}

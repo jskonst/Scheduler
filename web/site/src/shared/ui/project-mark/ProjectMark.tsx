@@ -9,7 +9,6 @@ export function ProjectMark() {
       </span>
       <span>
         <strong>Scheduler</strong>
-        <small>расписание вузов</small>
       </span>
     </a>
   );

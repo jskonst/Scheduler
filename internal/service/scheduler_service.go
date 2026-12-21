@@ -10,10 +10,12 @@ import (
 
 	"github.com/J0es1ick/Scheduler/internal/domain"
 	"github.com/J0es1ick/Scheduler/internal/helpers"
+	"github.com/J0es1ick/Scheduler/internal/messenger"
 	"github.com/J0es1ick/Scheduler/internal/repository"
 )
 
 type ScheduleService struct {
+	Scope        messenger.Scope
 	personalRepo *repository.PersonalScheduleRepository
 	lessonRepo   *repository.LessonRepository
 	semesterRepo *repository.SemesterRepository
@@ -36,6 +38,9 @@ func (s *ScheduleService) GetScheduleForGroup(ctx context.Context, groupID strin
 	if group == nil {
 		return nil, fmt.Errorf("group not found")
 	}
+	if ok, err := s.Scope.Allows(ctx, group.UniversityID); err != nil || !ok {
+		return nil, err
+	}
 	lessons, err := s.lessonRepo.GetLessonsByGroupID(ctx, groupID)
 	if err != nil {
 		return nil, err
@@ -51,6 +56,9 @@ func (s *ScheduleService) GetScheduleForGroupRange(ctx context.Context, groupID 
 	if group == nil {
 		return nil, fmt.Errorf("group not found")
 	}
+	if ok, err := s.Scope.Allows(ctx, group.UniversityID); err != nil || !ok {
+		return nil, err
+	}
 	lessons, err := s.lessonRepo.GetLessonsByGroupID(ctx, groupID)
 	if err != nil {
 		return nil, err
@@ -59,6 +67,9 @@ func (s *ScheduleService) GetScheduleForGroupRange(ctx context.Context, groupID 
 }
 
 func (s *ScheduleService) GetScheduleForTeacher(ctx context.Context, universityID, teacherName string, date time.Time) ([]domain.Lesson, error) {
+	if ok, err := s.Scope.Allows(ctx, universityID); err != nil || !ok {
+		return nil, err
+	}
 	lessons, err := s.lessonRepo.GetLessonsByTeacher(ctx, universityID, teacherName)
 	if err != nil {
 		return nil, err
@@ -67,6 +78,9 @@ func (s *ScheduleService) GetScheduleForTeacher(ctx context.Context, universityI
 }
 
 func (s *ScheduleService) GetScheduleForTeacherRange(ctx context.Context, universityID, teacherName string, from, to time.Time) (map[time.Time][]domain.Lesson, error) {
+	if ok, err := s.Scope.Allows(ctx, universityID); err != nil || !ok {
+		return nil, err
+	}
 	lessons, err := s.lessonRepo.GetLessonsByTeacher(ctx, universityID, teacherName)
 	if err != nil {
 		return nil, err
@@ -75,6 +89,9 @@ func (s *ScheduleService) GetScheduleForTeacherRange(ctx context.Context, univer
 }
 
 func (s *ScheduleService) GetScheduleForRoom(ctx context.Context, universityID, room string, date time.Time) ([]domain.Lesson, error) {
+	if ok, err := s.Scope.Allows(ctx, universityID); err != nil || !ok {
+		return nil, err
+	}
 	lessons, err := s.lessonRepo.GetLessonsByRoom(ctx, universityID, room)
 	if err != nil {
 		return nil, err
@@ -83,6 +100,9 @@ func (s *ScheduleService) GetScheduleForRoom(ctx context.Context, universityID, 
 }
 
 func (s *ScheduleService) GetScheduleForRoomRange(ctx context.Context, universityID, room string, from, to time.Time) (map[time.Time][]domain.Lesson, error) {
+	if ok, err := s.Scope.Allows(ctx, universityID); err != nil || !ok {
+		return nil, err
+	}
 	lessons, err := s.lessonRepo.GetLessonsByRoom(ctx, universityID, room)
 	if err != nil {
 		return nil, err
@@ -219,6 +239,15 @@ func (s *ScheduleService) ReplaceGroupLessons(ctx context.Context, groupID strin
 }
 
 func (s *ScheduleService) GetAllLessonsForGroup(ctx context.Context, groupID string) ([]domain.Lesson, error) {
+	if s.Scope.Channel != "" {
+		group, err := s.groupRepo.GetGroupByID(ctx, groupID)
+		if err != nil || group == nil {
+			return nil, err
+		}
+		if ok, err := s.Scope.Allows(ctx, group.UniversityID); err != nil || !ok {
+			return nil, err
+		}
+	}
 	return s.lessonRepo.GetLessonsByGroupID(ctx, groupID)
 }
 
@@ -226,6 +255,9 @@ func (s *ScheduleService) GetAllLessonsForUniversity(
 	ctx context.Context,
 	universityID string,
 ) ([]domain.Lesson, error) {
+	if ok, err := s.Scope.Allows(ctx, universityID); err != nil || !ok {
+		return nil, err
+	}
 	return s.lessonRepo.GetLessonsByUniversityID(ctx, universityID)
 }
 

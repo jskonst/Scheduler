@@ -1,97 +1,55 @@
 .public-container {
-  width: min(1160px, calc(100% - 64px));
+  width: min(1216px, 87%);
   margin-inline: auto;
 }
-
 .public-section {
-  padding: 72px 0;
-  border-top: 1px solid var(--line);
+  padding-block: clamp(52px, 6vw, 92px);
 }
-
-.public-kicker {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  letter-spacing: 0.035em;
-  margin-bottom: 18px;
-}
-
 .public-section-heading {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 60px;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 6%;
   align-items: end;
-  margin-bottom: 36px;
+  margin-bottom: clamp(24px, 4vw, 48px);
 }
-
-.public-section h2 {
-  font-size: clamp(28px, 3vw, 38px);
-  letter-spacing: -0.03em;
+.public-section-heading p {
+  max-width: 470px;
+  font-size: clamp(16px, 1.3vw, 19px);
 }
-
-.public-section-heading > p {
-  max-width: 460px;
-  font-size: 15px;
+.public-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--accent);
+  margin-bottom: 20px;
 }
-
+.public-kicker::before {
+  content: "";
+  height: 1px;
+  width: 28px;
+  background: currentColor;
+}
 .public-empty-state {
-  padding: 20px 0;
+  padding: 18px 0;
 }
-
-@media (max-width: 1020px) {
+@media (max-width: 1100px) {
   .public-container {
-    width: calc(100% - 48px);
-  }
-  .public-section {
-    padding: 54px 0;
-  }
-  .public-section-heading {
-    gap: 35px;
+    width: 92%;
   }
 }
-
 @media (max-width: 760px) {
-  .public-container {
-    width: calc(100% - 36px);
-  }
   .public-section-heading {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
+  }
+  .public-container {
+    width: calc(100% - 40px);
   }
 }
-
-.public-section {
-  padding-block: 92px;
-  border: 0;
-}
-
-.public-section h2 {
-  font-size: clamp(32px, 3.6vw, 48px);
-  line-height: 1.14;
-  letter-spacing: -0.045em;
-}
-
-.public-kicker {
-  color: var(--accent);
-  letter-spacing: 0.09em;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-@media (max-width: 1020px) {
-  .public-section {
-    padding-block: 64px;
-  }
-}
-
-@media (max-width: 760px) {
-  .public-section {
-    padding-block: 48px;
-  }
-}
-
-@media (max-width: 400px) {
-  .public-section h2 {
-    font-size: 30px;
+@media (max-width: 359px) {
+  .public-container {
+    width: calc(100% - 28px);
   }
 }

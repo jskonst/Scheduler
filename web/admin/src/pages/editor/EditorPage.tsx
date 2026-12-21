@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { classNames } from "../../../../shared/classNames";
 import layoutStyles from "../../ui/layout/Layout.module.css";
 import styles from "./EditorPage.module.css";
@@ -5,6 +6,7 @@ import stateStyles from "../../ui/state/State.module.css";
 import buttonStyles from "../../ui/button/Button.module.css";
 import dialogStyles from "../../ui/dialog/Dialog.module.css";
 import {
+  ArrowUpRight,
   CalendarPlus,
   Download,
   History,
@@ -15,7 +17,7 @@ import {
 } from "lucide-react";
 import {
   DialogPortal,
-  EmptyBlock,
+  SourceGlyph,
   ErrorBlock,
   LoadingBlock,
   SearchField,
@@ -33,6 +35,7 @@ export function EditorPage({
   notify: (text: string, tone?: ToastMessage["tone"]) => void;
 }) {
   const editor = useScheduleEditor(notify);
+  const search = useRef<HTMLInputElement>(null);
   const {
     university,
     groupQuery,
@@ -105,6 +108,7 @@ export function EditorPage({
               <input
                 value={groupQuery}
                 onFocus={() => editor.setGroupSearchOpen(true)}
+                ref={search}
                 id="editor-group-search"
                 onKeyDown={(event) => {
                   if (event.key === "Escape") editor.setGroupSearchOpen(false);
@@ -185,10 +189,21 @@ export function EditorPage({
       </section>
 
       {!selectedGroupID ? (
-        <EmptyBlock
-          title="Группа не выбрана"
-          text="Найдите группу в поле выше."
-        />
+        <section className={styles.institutions} aria-label="Быстрый выбор вуза">
+          {universities.error ? <ErrorBlock message={universities.error} retry={universities.reload} /> :
+            universities.data?.map(item => (
+              <button key={item.id} aria-pressed={item.id === university}
+                onClick={() => {
+                  editor.changeUniversity(item.id);
+                  search.current?.focus();
+                }}>
+                <SourceGlyph name={item.name} />
+                <strong>{item.name}</strong>
+                <ArrowUpRight size={17} />
+                <span>{item.full_name}</span>
+              </button>
+            ))}
+        </section>
       ) : schedule.loading && !schedule.data ? (
         <LoadingBlock rows={6} />
       ) : schedule.error ? (

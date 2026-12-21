@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --configLoader runner",
+    "demo": "vite --configLoader runner --mode demo --host 127.0.0.1 --port 15183 --strictPort",
     "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build --configLoader runner",
     "preview": "vite preview --configLoader runner",
     "lint": "eslint . --max-warnings=0",
@@ -12,6 +13,7 @@
     "test:motion": "playwright test --config playwright.motion.config.ts"
   },
   "dependencies": {
+    "@fontsource-variable/golos-text": "^5.3.1",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@tiptap/pm": "^3.31.4",
     "@tiptap/react": "^3.31.4",

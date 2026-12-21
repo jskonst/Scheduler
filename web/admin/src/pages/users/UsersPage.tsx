@@ -2,14 +2,13 @@ import { formatDateTime } from "../../shared/lib/format";
 import { classNames } from "../../../../shared/classNames";
 import layoutStyles from "../../ui/layout/Layout.module.css";
 import styles from "./UsersPage.module.css";
-import tableStyles from "../../ui/table/Table.module.css";
 import stateStyles from "../../ui/state/State.module.css";
 import buttonStyles from "../../ui/button/Button.module.css";
 import { useViewState } from "../../shared/hooks/useViewState";
 import { useState } from "react";
 import { Shield } from "lucide-react";
 import { api } from "../../shared/api";
-import { EmptyBlock, ErrorBlock, LoadingBlock, SearchField, SectionTitle, type ToastMessage } from "../../ui";
+import { EmptyBlock, ErrorBlock, LoadingBlock, SearchField, type ToastMessage } from "../../ui";
 import { useDebounced, useRemote } from "../../shared/hooks";
 import type { AdminIdentity, AdminRole, UserRestrictions } from "../../shared/model";
 
@@ -41,6 +40,11 @@ export function UsersPage({
     });
   const debounced = useDebounced(query);
   const users = useRemote(() => api.users(debounced), [debounced]);
+
+  const [filter, setFilter] = useState("all");
+  const visibleUsers = users.data?.filter(item =>
+    filter === "all" || (filter === "admin" ? item.is_admin : (item.role ?? "student") === filter),
+  );
 
   const changeRole = async (id: string, role: AdminRole) => {
     markBusy(id, true);
@@ -98,12 +102,11 @@ export function UsersPage({
       <div className={classNames(layoutStyles["page-intro"], layoutStyles["compact-intro"])}>
         <div>
           <h2>Пользователи и права</h2>
-          <p>
-            Роль администратора разрешает вход только через подтверждённую
-            учётную запись Telegram. Ограничения применяются сразу. Блокировка
-            бота отключает ответы и уведомления, запрет обращений — только
-            горячую линию.
-          </p>
+          <p>Права доступа и ограничения применяются сразу.</p>
+          <details className={styles.help}>
+            <summary>Как работают ограничения</summary>
+            Для входа в админку нужна подтверждённая учётная запись Telegram. Блокировка бота отключает ответы и уведомления. Запрет обращений закрывает только горячую линию.
+          </details>
         </div>
         <SearchField
           value={query}
@@ -111,20 +114,24 @@ export function UsersPage({
           placeholder="ID или username"
         />
       </div>
-      <section className={classNames(layoutStyles["card-surface"], tableStyles["table-card"])}>
-        <SectionTitle title="Пользователи" />
+      <section aria-label="Пользователи">
+        <div className={styles.filters} role="group" aria-label="Фильтр пользователей">
+          {Object.entries({all: "Все", student: "Студенты", teacher: "Преподаватели", admin: "Администраторы"}).map(([id, title]) =>
+            <button type="button" key={id} aria-pressed={id === filter} onClick={() => setFilter(id)}>{title}</button>)}
+        </div>
+        {users.data?.length === 200 && <p className={styles.limit}>Фильтр применяется к первым 200 результатам. Уточните ID или имя пользователя, чтобы сузить поиск.</p>}
         {users.loading && !users.data ? (
           <LoadingBlock rows={6} />
         ) : users.error ? (
           <ErrorBlock message={users.error} retry={users.reload} />
-        ) : !users.data?.length ? (
+        ) : !visibleUsers?.length ? (
           <EmptyBlock
             title="Пользователей нет"
-            text="Они появятся после первого запуска бота."
+            text={query || filter !== "all" ? "Измените запрос или выберите другой фильтр." : "Они появятся после первого запуска бота."}
           />
         ) : (
           <div className={styles["user-grid"]}>
-            {users.data.map((item) => (
+            {visibleUsers.map((item) => (
               <article
                 className={styles["user-card"]}
                 key={item.id}
@@ -134,7 +141,6 @@ export function UsersPage({
                   className={classNames(styles["user-avatar"], item.is_admin ? stateStyles["is-admin"] : undefined)}
                 >
                   {(item.username || item.id).slice(0, 1).toUpperCase()}
-                  <i />
                 </div>
                 <div className={styles["user-copy"]}>
                   <div>
@@ -177,7 +183,7 @@ export function UsersPage({
                       <dt>Ежедневное расписание</dt>
                       <dd>
                         {item.daily_enabled
-                          ? `${item.daily_time} · ${item.schedule_timezone}`
+                          ? [item.daily_time, item.schedule_timezone].filter(Boolean).join(" · ")
                           : "Выключено"}
                       </dd>
                     </div>

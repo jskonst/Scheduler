@@ -8,6 +8,7 @@ import { clearViewState, presetViewState } from "../shared/hooks/useViewState";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { APIError, api } from "../shared/api";
 import { LoadingBlock, Toasts, type ToastMessage } from "../ui";
+import { SettingsPage } from "../pages/settings/SettingsPage";
 import { AuditPage } from "../pages/audit/AuditPage";
 import { DataPage } from "../pages/data/DataPage";
 import { ConnectorsPage } from "../pages/connectors/ConnectorsPage";
@@ -32,6 +33,7 @@ const knownViews: ViewName[] = [
   "data",
   "support",
   "users",
+  "settings",
   "audit",
   "broadcasts",
 ];
@@ -247,6 +249,8 @@ export default function App() {
         return user ? <UsersPage user={user} notify={notify} /> : null;
       case "broadcasts":
         return <Suspense fallback={<LoadingBlock rows={4} />}><BroadcastsPage notify={notify} /></Suspense>;
+      case "settings":
+        return <SettingsPage owner={user?.role === "owner"} />;
       case "audit":
         return <AuditPage />;
       default:
@@ -279,6 +283,7 @@ export default function App() {
   return (
     <>
       <AppLayout
+        key={user.id}
         themeControl={<ThemeSwitch {...theme} />}
         user={user}
         view={view}

@@ -243,8 +243,9 @@ func (s *Store) OperationalHealth(ctx context.Context) (*OperationalHealth, erro
 			pg_total_relation_size('parser_snapshots'::regclass) AS snapshot_payload_bytes,
 			COALESCE((
 				SELECT EXTRACT(EPOCH FROM (clock_timestamp()-MIN(created_at)))::bigint
-				FROM notification_queue_eligibility
-				WHERE claimable
+				FROM notification_queue_eligibility q
+				JOIN telegram_delivery_scope sc ON sc.queue_type=q.queue_type AND sc.id=q.id
+				WHERE q.claimable
 			), 0) AS oldest_pending_seconds,
 			(SELECT MAX(finished_at) FROM parse_logs WHERE status='success') AS last_successful_parse_at`,
 	); err != nil {

@@ -61,6 +61,7 @@ export function ParserRuns() {
             <div className={styles["filter-row"]}>
               <Filter size={16} />
               <select
+                aria-label="Источник запусков"
                 value={source}
                 onChange={(event) => setSource(event.target.value)}
               >
@@ -72,6 +73,7 @@ export function ParserRuns() {
                 ))}
               </select>
               <select
+                aria-label="Статус запуска"
                 value={status}
                 onChange={(event) => setStatus(event.target.value)}
               >

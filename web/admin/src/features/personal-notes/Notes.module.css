@@ -22,12 +22,19 @@
 }
 
 .personal-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 395px), 1fr));
+  gap: 14px;
   animation: ui-rise-in var(--motion-panel) var(--ease-out);
 }
 
 .personal-note-card {
   padding: 24px;
-  margin: 18px 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px var(--shadow-soft);
+  animation: ui-rise-in 0.42s var(--ease-out) backwards;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
@@ -40,7 +47,7 @@
 }
 
 .personal-note-card.sharedIsCompleted {
-  opacity: .75;
+  opacity: 0.75;
 }
 
 .personal-note-card small {
@@ -56,7 +63,7 @@
 }
 
 .personal-note-dialog {
-  width: min(560px,calc(100vw - 24px));
+  width: min(560px, calc(100vw - 24px));
   padding: 24px;
 }
 
@@ -120,4 +127,81 @@
 
 .personal-note-editor-heading > button {
   flex-shrink: 0;
+}
+
+.personal-notes > :not(article) {
+  grid-column: 1 / -1;
+  margin-block: 0;
+}
+.personal-notes > p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.personal-note-card:nth-of-type(even) {
+  animation-delay: 0.07s;
+}
+.personal-note-card .personal-note-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.personal-note-actions button[aria-label^="Удалить"] {
+  margin-left: auto;
+  padding: 0;
+  width: 44px;
+  color: var(--red);
+}
+.personal-note-editor-heading > strong {
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.03em;
+}
+.personal-note-card .personal-note-editor-heading button {
+  background: var(--positive-soft);
+  border: none;
+  color: var(--positive);
+  font-size: 12px;
+  border-radius: 24px;
+}
+.sharedPersonalDialog.personal-note-dialog[open] {
+  overflow-y: auto;
+  padding: 20px;
+  height: auto;
+  max-height: calc(var(--app-viewport-height, 100dvh) - var(--personal-safe-top) - 24px);
+  border-radius: 22px;
+}
+.sharedPersonalDialog.personal-note-dialog form {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  max-height: none;
+}
+.personal-note-dialog .personal-note-actions {
+  position: sticky;
+  bottom: -20px;
+  padding: 12px 0 max(16px, var(--personal-safe-bottom));
+  background: var(--surface);
+}
+@media (max-width: 460px) {
+  .personal-note-actions button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .personal-note-card .personal-note-editor-heading button {
+    padding-inline: 10px;
+  }
+}
+
+.personal-note-dialog .personal-note-actions button {
+  flex: 1;
+}
+.personal-note-dialog .personal-note-editor-heading button {
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+.personal-note-dialog .personal-note-editor-heading + p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
 }

@@ -35,6 +35,11 @@ func (r *DailyRepository) EnqueueDue(ctx context.Context, now time.Time, limit i
 		CASE WHEN u.role='teacher' THEN COALESCE(u.teacher_id,'') ELSE '' END AS teacher_id,
 		scheduler_profile_timezone(u) AS timezone,to_char(u.daily_time,'HH24:MI') AS clock,u.daily_day_offset,u.daily_weekdays,u.notifications_paused_until
 		FROM users u WHERE u.daily_enabled AND NOT u.bot_blocked AND u.daily_next_at<=$1
+		AND EXISTS (
+			SELECT 1 FROM schedule_profile_recipients p
+			JOIN messenger_catalog mc ON mc.channel='telegram' AND mc.university_id=p.university_id
+			WHERE p.user_id=u.id
+		)
 		ORDER BY u.daily_next_at,u.id FOR UPDATE OF u SKIP LOCKED LIMIT $2`, now, limit)
 	if err != nil {
 		return 0, err

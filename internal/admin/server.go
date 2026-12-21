@@ -22,6 +22,7 @@ import (
 	"github.com/J0es1ick/Scheduler/internal/adminui"
 	"github.com/J0es1ick/Scheduler/internal/buildinfo"
 	"github.com/J0es1ick/Scheduler/internal/domain"
+	"github.com/J0es1ick/Scheduler/internal/maxbot"
 	"github.com/J0es1ick/Scheduler/internal/repository"
 	"github.com/J0es1ick/Scheduler/internal/service"
 	managed "github.com/J0es1ick/Scheduler/parser/v1"
@@ -34,6 +35,7 @@ const (
 )
 
 type ServerOptions struct {
+	MaxBot            *maxbot.Bot
 	BotUsername       string
 	ServiceLogs       serviceLogReader
 	MetricsToken      string
@@ -44,6 +46,7 @@ type ServerOptions struct {
 }
 
 type Server struct {
+	maxBot           *maxbot.Bot
 	botUsername      string
 	personalAuth     *AuthManager
 	personalSchedule *service.ScheduleService
@@ -87,6 +90,7 @@ func NewServer(store *Store, auth *AuthManager, parser *service.ParserService, o
 	}
 	server := &Server{
 		botUsername:     strings.TrimPrefix(strings.TrimSpace(opts.BotUsername), "@"),
+		maxBot:          opts.MaxBot,
 		serviceLogs:     opts.ServiceLogs,
 		store:           store,
 		auth:            auth,
@@ -110,6 +114,9 @@ func NewServer(store *Store, auth *AuthManager, parser *service.ParserService, o
 	}
 
 	mux := http.NewServeMux()
+	if opts.MaxBot != nil {
+		mux.Handle("POST "+maxbot.WebhookPath, opts.MaxBot)
+	}
 	if store != nil && store.db != nil {
 		server.personalAuth = NewAuthManager(auth.botToken, "", false, auth.cookieSecure)
 		server.personalAuth.sessionCookie = "scheduler_personal_session"
@@ -176,6 +183,9 @@ func NewServer(store *Store, auth *AuthManager, parser *service.ParserService, o
 	server.protected(mux, "PATCH /api/users/{id}/restrictions", server.handleUserRestrictions)
 	server.protected(mux, "GET /api/audit", server.handleAudit)
 	server.protected(mux, "GET /api/broadcasts", server.handleBroadcastList)
+	server.protected(mux, "GET /api/messengers", server.handleMessengers)
+	server.protected(mux, "PUT /api/messengers/{channel}", server.handleSaveMessenger)
+	server.protected(mux, "POST /api/messengers/max/webhook", server.handleMaxWebhook)
 	server.protected(mux, "POST /api/broadcasts", server.handleBroadcastCreate)
 	server.protected(mux, "POST /api/broadcasts/audience", server.handleBroadcastAudience)
 	server.protected(mux, "GET /api/broadcasts/{id}", server.handleBroadcastGet)
@@ -250,7 +260,7 @@ func (s *Server) protected(mux *http.ServeMux, pattern string, handler http.Hand
 }
 
 func roleForPattern(pattern string) string {
-	if strings.Contains(pattern, " /api/broadcasts") {
+	if strings.Contains(pattern, " /api/broadcasts") || strings.Contains(pattern, " /api/messengers") {
 		return "owner"
 	}
 	if pattern == "POST /api/auth/logout" {

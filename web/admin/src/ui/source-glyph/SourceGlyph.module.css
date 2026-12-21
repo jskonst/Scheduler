@@ -1,42 +1,32 @@
 @value is-small as sharedIsSmall from "../state/State.module.css";
-
 .source-glyph {
-  position: relative;
   display: grid;
   place-items: center;
+  flex: none;
   width: 42px;
   height: 42px;
-  flex: 0 0 auto;
-  border: 1px solid var(--accent-border, #bdc2b3);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--olive-soft);
   color: var(--olive-dark);
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 700;
 }
-
-.source-glyph i {
-  position: absolute;
-  right: 5px;
-  bottom: 5px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--olive);
+.source-glyph[data-university="ИГЭУ"] {
+  color: var(--warning-ink);
+  background: var(--warning-surface);
 }
-
+.source-glyph[data-university="ИГХТУ"] {
+  color: var(--positive);
+  background: var(--positive-soft);
+}
 .source-glyph.sharedIsSmall {
   width: 32px;
   height: 32px;
-  border-radius: 6px;
-  font-size: 12px;
+  border-radius: 9px;
 }
-
-.source-glyph {
-  border-radius: 5px;
+.source-glyph svg {
+  transition: transform 0.42s var(--ease-out);
 }
-
-.source-glyph {
-  border-radius: 12px;
+@media (prefers-reduced-motion: no-preference) {
+  .source-glyph:hover svg {
+    transform: rotate(12deg) scale(1.08);
+  }
 }

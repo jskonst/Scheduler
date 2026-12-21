@@ -17,6 +17,7 @@ import (
 	"github.com/J0es1ick/Scheduler/internal/config"
 	"github.com/J0es1ick/Scheduler/internal/database"
 	"github.com/J0es1ick/Scheduler/internal/logging"
+	"github.com/J0es1ick/Scheduler/internal/messenger"
 	"github.com/J0es1ick/Scheduler/internal/miniapp"
 	"github.com/J0es1ick/Scheduler/internal/repository"
 	operationsrepo "github.com/J0es1ick/Scheduler/internal/repository/operations"
@@ -122,6 +123,10 @@ func main() {
 	chatProfileService := profileservice.NewChatProfileService(chatProfileRepo)
 	groupService := catalogservice.NewGroupService(groupRepo)
 	universityService := catalogservice.NewUniversityService(universityRepo)
+	scope := messenger.Scope{DB: db.DB, Channel: messenger.Telegram}
+	universityService.Scope = scope
+	groupService.Scope = scope
+	scheduleService.Scope = scope
 	// --- Telegram ---
 	stateCleanupDone := stateManager.StartCleanup(ctx, time.Minute)
 	handler := handlers.NewHandler(
@@ -132,6 +137,7 @@ func main() {
 	handlerTracker := botpkg.NewHandlerTracker()
 	bot.Use(
 		botpkg.RecoverPanics(),
+		requireTelegram(ctx, scope),
 		botpkg.EnforceUserRestrictions(ctx, userRepo, stateManager),
 		handlerTracker.Middleware(),
 		botpkg.SerializeBySender(cfg.BotMaxPendingPerSender),
@@ -191,7 +197,7 @@ func main() {
 			Limiter:         telegramLimiter,
 		})
 	notificationDone := notificationWorker.Start(ctx, workerMonitor)
-	go keepAdminMenusConfigured(ctx, bot, userRepo, cfg.Admin.PublicURL, telegramLimiter)
+	go keepAdminMenusConfigured(ctx, bot, userRepo, cfg.Admin.PublicURL, telegramLimiter, scope)
 
 	// --- Бот ---
 	health.SetPolling(true)
@@ -256,6 +262,7 @@ func keepAdminMenusConfigured(
 	users *repository.UserRepository,
 	publicURL string,
 	limiter *telegramlimit.Limiter,
+	scope messenger.Scope,
 ) {
 	const syncInterval = 30 * time.Second
 	if _, err := miniapp.EditorURL(publicURL); err != nil {
@@ -264,13 +271,15 @@ func keepAdminMenusConfigured(
 	}
 	firstSync := true
 	for {
-		configured := configureAdminMenus(ctx, bot, users, publicURL, limiter)
-		if configured {
+		enabled, err := scope.Enabled(ctx)
+		if err != nil {
+			slog.Warn("Telegram menu settings unavailable")
+		} else if enabled && configureAdminMenus(ctx, bot, users, publicURL, limiter) {
 			if firstSync {
 				slog.Info("Mini App menu configured for administrators")
 				firstSync = false
 			}
-		} else {
+		} else if enabled {
 			slog.Warn("Telegram API is unavailable; Mini App menu configuration will be retried")
 		}
 		select {
@@ -380,6 +389,20 @@ func telegramErrorHandler(limiter *telegramlimit.Limiter, guards ...tgbotapi.Mid
 		}
 		if guardErr := handler(ctx); guardErr != nil {
 			slog.Error("telegram error response suppressed", "err", guardErr)
+		}
+	}
+}
+
+func requireTelegram(parent context.Context, scope messenger.Scope) tgbotapi.MiddlewareFunc {
+	return func(next tgbotapi.HandlerFunc) tgbotapi.HandlerFunc {
+		return func(current tgbotapi.Context) error {
+			ctx, cancel := context.WithTimeout(parent, 3*time.Second)
+			enabled, err := scope.Enabled(ctx)
+			cancel()
+			if err != nil || !enabled {
+				return err
+			}
+			return next(current)
 		}
 	}
 }

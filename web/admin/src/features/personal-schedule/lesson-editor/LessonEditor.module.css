@@ -14,14 +14,17 @@
   gap: 12px;
 }
 
-.sharedPersonalDialog .personal-cancel-check {
+.personal-dialog-body .personal-cancel-check {
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 14px;
+  transition:
+    background 0.28s,
+    border-color 0.28s;
   background: var(--surface-muted);
 }
 
-.personal-cancel-check:has(:checked) {
+.personal-dialog-body .personal-cancel-check:has(:checked) {
   border-color: var(--accent-border);
   background: var(--olive-soft);
 }

@@ -1,0 +1,269 @@
+.activity {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 1.55vw, 26px);
+  min-height: 306px;
+  --plot: color-mix(in srgb, var(--olive) 78%, var(--chosen-accent, #a571ff));
+}
+.heading,
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.toggle {
+  background: var(--paper);
+  border-radius: 24px;
+  padding: 3px;
+  gap: 2px;
+}
+.toggle button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  transition:
+    background 0.24s,
+    color 0.24s;
+}
+.toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.link {
+  gap: 8px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 580;
+  letter-spacing: -0.025em;
+}
+.link svg {
+  color: var(--olive);
+  transition: transform 0.24s var(--ease-out);
+}
+.link:hover svg {
+  transform: translate(2px, -2px);
+}
+.link:hover {
+  color: var(--olive-dark);
+}
+.summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-top: 6px;
+  min-height: 41px;
+}
+.summary strong {
+  font-size: 26px;
+  font-weight: 590;
+  letter-spacing: -0.04em;
+}
+.summary span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.plot {
+  position: relative;
+  flex: 1;
+  min-height: 135px;
+  max-height: 300px;
+  margin-right: 16px;
+  margin-block: 22px 33px;
+  margin-left: 65px;
+  color: var(--plot);
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.grid {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed var(--line);
+}
+.grid span {
+  position: absolute;
+  right: calc(100% + 13px);
+  transform: translateY(-53%);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.line {
+  animation: draw 1s 0.1s var(--ease-out) backwards;
+}
+.area {
+  animation: fade 0.68s 0.3s backwards;
+}
+.day {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: min(42px, 16%);
+  padding: 0;
+  border: none;
+  background: transparent;
+  transform: translateX(-50%);
+}
+.day[data-active="true"] {
+  background: linear-gradient(90deg, transparent 48%, var(--accent-border) 49% 51%, transparent 52%);
+}
+.day i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--surface);
+  border-radius: 50%;
+  border: 2px solid var(--plot);
+  animation: fade 0.35s 0.45s backwards;
+  transition:
+    box-shadow 0.22s,
+    background-color 0.22s;
+}
+.day[data-error="true"] i {
+  border-color: var(--red);
+}
+.day[data-active="true"] i {
+  background: var(--plot);
+  box-shadow: 0 0 0 5px var(--focus-ring);
+}
+.day span {
+  position: absolute;
+  top: calc(100% + 12px);
+  transform: translateX(-50%);
+  text-transform: capitalize;
+  color: var(--muted);
+  font-size: 12px;
+}
+.day[data-active="true"] span {
+  color: var(--olive);
+  font-weight: 600;
+}
+@keyframes draw {
+  from {
+    clip-path: inset(-8px 100% -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 470px) {
+  .summary {
+    display: grid;
+    height: 60px;
+  }
+  .plot {
+    margin-left: 55px;
+    margin-right: 10px;
+  }
+  .grid span {
+    font-size: 10px;
+  }
+}
+
+.plot[data-bars="true"] {
+  margin-left: 52px;
+  margin-right: 0;
+}
+.plot[data-bars="true"] .day[data-active="true"] {
+  background: transparent;
+}
+.day b {
+  position: absolute;
+  width: 64%;
+  max-width: 56px;
+  inset: auto 0 0;
+  margin: auto;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(165deg, var(--plot), color-mix(in srgb, var(--plot) 76%, var(--ink)));
+  transform-origin: bottom;
+  animation: grow 0.64s cubic-bezier(0.17, 0.95, 0.29, 1.04) backwards;
+  transition:
+    filter 0.2s,
+    box-shadow 0.22s;
+}
+.day[data-error="true"] b {
+  background: repeating-linear-gradient(130deg, transparent 0 4px, #ffffff40 4px 5px), var(--plot);
+}
+.day[data-active="true"] b {
+  background-color: var(--ink);
+  background-image: none;
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+.plot:has(.day[data-active="true"]) .day:not([data-active="true"]) b {
+  filter: saturate(0.72) opacity(0.72);
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@media (max-width: 480px) {
+  .toggle button {
+    width: 32px;
+  }
+  .link {
+    gap: 3px;
+  }
+  .day b {
+    border-radius: 4px;
+  }
+}
+
+.summary .legend {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.legend::before {
+  content: "";
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+}
+.legend[data-bars="true"]::before {
+  height: 12px;
+  width: 12px;
+  border-radius: 3px;
+  border: 0;
+  background: repeating-linear-gradient(130deg, transparent 0 3px, #ffffff8a 3px 4px), var(--plot);
+}
+@media (max-width: 470px) {
+  .summary {
+    grid-template-columns: auto 1fr;
+    align-content: center;
+  }
+  .summary strong {
+    grid-column: 1 / -1;
+  }
+  .summary > span:first-of-type:last-child {
+    grid-column: 1 / -1;
+  }
+}

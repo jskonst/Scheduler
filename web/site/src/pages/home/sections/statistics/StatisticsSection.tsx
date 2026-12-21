@@ -1,3 +1,4 @@
+import { BookOpen, GraduationCap, Landmark, Users } from "lucide-react";
 import { classNames } from "../../../../../../shared/classNames";
 import styles from "./StatisticsSection.module.css";
 import sectionStyles from "../../../../shared/ui/section/Section.module.css";
@@ -11,30 +12,23 @@ interface StatisticsSectionProps {
 
 export function StatisticsSection({ info, loading }: StatisticsSectionProps) {
   return (
-    <section className={styles["public-stats"]} aria-label="Статистика проекта">
-      <div className={classNames(sectionStyles["public-container"], styles["public-stats-inner"])} data-reveal>
-        <div className={styles["public-stats-title"]}>
-          <span>
-            {!loading && !info ? "Статистика недоступна" : "Показатели сервиса"}
-          </span>
-          <p>
-            {!loading && !info
-              ? "Не удалось получить данные. Повторите загрузку позже; бот доступен по ссылке."
-              : "Показатели обновляются вместе с данными проекта."}
-          </p>
-        </div>
-        <Metric
-          value={info?.universities}
-          label="подключённых вуза"
-          loading={loading}
-        />
-        <Metric value={info?.users} label="пользователей" loading={loading} />
-        <Metric value={info?.groups} label="учебных групп" loading={loading} />
-        <Metric
-          value={info?.lessons}
-          label="занятий в базе"
-          loading={loading}
-        />
+    <section className={styles.stats} aria-label="Статистика проекта">
+      <div className={classNames(sectionStyles["public-container"], styles.metrics)} data-reveal>
+        {!loading && !info ? (
+          <p>Статистика временно недоступна.</p>
+        ) : (
+          <>
+            <Metric
+              icon={Landmark}
+              value={info?.universities}
+              label="Подключено вузов"
+              loading={loading}
+            />
+            <Metric icon={Users} value={info?.users} label="Пользователей" loading={loading} />
+            <Metric icon={GraduationCap} value={info?.groups} label="Учебных групп" loading={loading} />
+            <Metric icon={BookOpen} value={info?.lessons} label="Занятий в базе" loading={loading} />
+          </>
+        )}
       </div>
     </section>
   );

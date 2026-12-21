@@ -1,30 +1,48 @@
-.public-metric {
-  border-left: 1px solid var(--line);
-  padding-left: 24px;
-  display: grid;
+.metric {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.3vw, 24px);
 }
-
-.public-metric strong {
-  font-size: 30px;
-  line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: -0.03em;
+.metric + .metric {
+  border-left: 1px solid var(--line);
+}
+.metric svg {
+  color: var(--accent);
+  transition: transform 0.42s var(--ease-out);
+}
+.metric:hover svg {
+  transform: translateY(-4px);
+}
+.metric strong,
+.metric span {
+  display: block;
+}
+.metric strong {
+  font-size: clamp(28px, 2.4vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  font-weight: 570;
   font-variant-numeric: tabular-nums;
 }
-
-.public-metric span {
-  color: var(--muted);
-  font-size: 12px;
+.metric span {
   margin-top: 5px;
+  font-size: 14px;
+  color: var(--muted);
 }
-
-@media (max-width: 1020px) {
-  .public-metric {
-    padding-left: 16px;
+@media (max-width: 760px) {
+  .metric:nth-child(3) {
+    border: none;
   }
 }
-
-.public-metric strong {
-  font-size: clamp(30px, 3.2vw, 42px);
-  color: var(--accent);
+@media (max-width: 480px) {
+  .metric svg {
+    display: none;
+  }
+  .metric {
+    text-align: center;
+  }
+  .metric span {
+    font-size: 12px;
+  }
 }

@@ -34,8 +34,9 @@ func (r *MetricsRepository) Get(ctx context.Context) (*domain.ServiceMetrics, er
 			(SELECT missing_default_subscriptions+orphan_group_subscriptions FROM subscription_integrity) AS subscription_integrity_issues,
 			COALESCE((
 				SELECT EXTRACT(EPOCH FROM clock_timestamp()-MIN(created_at))::bigint
-				FROM notification_queue_eligibility
-				WHERE claimable
+				FROM notification_queue_eligibility q
+				JOIN telegram_delivery_scope sc ON sc.queue_type=q.queue_type AND sc.id=q.id
+				WHERE q.claimable
 			),0) AS oldest_pending_seconds,
 			(SELECT COUNT(*)::int FROM universities WHERE is_active) AS universities,
 			(SELECT COUNT(*)::int FROM groups WHERE is_active) AS groups,

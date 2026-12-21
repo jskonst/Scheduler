@@ -17,7 +17,7 @@
 .personal-settings-summary,
 .personal-preview {
   padding: 24px;
-  margin: 18px 0;
+  margin: 0;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
@@ -36,7 +36,8 @@
 
 .personal-settings fieldset {
   padding: 22px;
-  margin: 24px 0;
+  margin: 0 0 14px;
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 14px;
   display: grid;
@@ -51,7 +52,7 @@
 
 .personal-weekdays {
   display: grid;
-  grid-template-columns: repeat(7,minmax(0,1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -59,7 +60,11 @@
   min-height: 44px;
   padding: 6px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 22px;
+  transition:
+    background 0.26s,
+    color 0.22s,
+    transform 0.22s;
   color: var(--ink);
   background: var(--paper);
   font: inherit;
@@ -68,7 +73,7 @@
 
 .personal-save-bar {
   position: sticky;
-  bottom: max(8px,var(--personal-safe-bottom));
+  bottom: var(--dock, max(8px, var(--personal-safe-bottom)));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -95,7 +100,7 @@
 
 .personal-preview li {
   display: grid;
-  grid-template-columns: 150px minmax(0,1fr);
+  grid-template-columns: 150px minmax(0, 1fr);
   gap: 14px;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
@@ -122,4 +127,99 @@
   .personal-settings {
     animation: none;
   }
+}
+
+.personal-settings {
+  display: grid;
+  gap: 16px;
+}
+.personal-settings h2 {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  font-weight: 550;
+  margin: 0 0 16px;
+}
+.personal-settings h2 svg {
+  color: var(--olive);
+}
+.personal-settings-summary li::marker {
+  color: var(--olive);
+}
+.personal-weekdays button:active {
+  transform: scale(0.93);
+}
+.personal-settings fieldset > label:has(> input[type="checkbox"]) {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.personal-settings fieldset > label input[type="checkbox"] {
+  appearance: none;
+  box-sizing: border-box;
+  width: 42px;
+  margin: 0;
+  min-height: 25px;
+  border-radius: 30px;
+  padding: 3px;
+  flex-basis: 42px;
+  background: var(--line-strong);
+  border: none;
+  cursor: pointer;
+  transition: background 0.24s;
+}
+.personal-settings fieldset > label input[type="checkbox"]::before {
+  content: "";
+  display: block;
+  width: 19px;
+  height: 19px;
+  background: var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px var(--shadow-raised);
+  transition: transform 0.36s cubic-bezier(0.22, 1.24, 0.42, 1);
+}
+.personal-settings fieldset > label input[type="checkbox"]:checked {
+  background: var(--olive);
+}
+.personal-settings fieldset > label input[type="checkbox"]:checked::before {
+  transform: translateX(17px);
+}
+@media (min-width: 860px) {
+  .personal-settings {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .personal-settings form {
+    grid-row: 1 / 3;
+    grid-column: 1;
+  }
+  .personal-settings-summary,
+  .personal-preview {
+    grid-column: 2;
+  }
+  .personal-preview li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+@media (max-width: 620px) {
+  .personal-weekdays {
+    gap: 2px;
+  }
+  .personal-weekdays button {
+    padding: 2px;
+    font-size: 12px;
+  }
+}
+
+.personal-save-bar:has(button:disabled):not(:has(span)) {
+  position: static;
+}
+.personal-save-bar button {
+  flex: 1;
+}
+.personal-save-bar:has(button:enabled) {
+  animation: ui-rise-in 0.28s var(--ease-out);
 }

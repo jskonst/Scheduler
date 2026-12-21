@@ -77,6 +77,7 @@ func ApplyRuntimeGrants(
 	botRead := "universities, groups, semesters, data_sources, parse_logs, parser_snapshots, parser_diagnostics, lesson_source_identities, group_source_identity_mappings, group_identity_conflicts, publication_reconciliation_queue, connector_ingestion_runs, lesson_overrides, connector_clients, admin_audit_logs"
 	grants := map[string][]string{
 		botRole: {
+			"SELECT ON messenger_settings, messenger_universities, messenger_catalog, telegram_delivery_scope",
 			"SELECT ON " + readOnly,
 			"SELECT ON " + botRead,
 			"SELECT, UPDATE, DELETE ON broadcasts",
@@ -93,6 +94,9 @@ func ApplyRuntimeGrants(
 			"SELECT (token_hash, admin_id, name, auth_method, admin_role, expires_at, created_at, last_seen_at) ON admin_sessions",
 		},
 		adminRole: {
+			"SELECT, UPDATE ON messenger_settings",
+			"SELECT ON messenger_catalog, telegram_delivery_scope",
+			"SELECT, INSERT, UPDATE, DELETE ON messenger_universities, max_profiles, max_inbox",
 			"SELECT, INSERT, UPDATE, DELETE ON " + parserTables,
 			"SELECT ON " + readOnly,
 			"SELECT, INSERT, UPDATE, DELETE ON lesson_overrides, connector_clients, connector_request_nonces, admin_sessions, privacy_deletion_requests",

@@ -2,138 +2,45 @@ import { classNames } from "../../../../../../shared/classNames";
 import styles from "./HeroSection.module.css";
 import sectionStyles from "../../../../shared/ui/section/Section.module.css";
 import linkStyles from "../../../../shared/ui/link/Link.module.css";
-import { useState } from "react";
-import { ArrowUpRight, Bell, Check, Github } from "lucide-react";
+import { ArrowDown, GraduationCap } from "lucide-react";
+import { SchedulePreview } from "./SchedulePreview";
+import { Waves } from "./Waves";
 
-export function HeroSection({
-  botURL,
-  projectURL,
-}: {
-  botURL: string;
-  projectURL: string;
-}) {
-  const [role, setRole] = useState<"student" | "teacher">("student");
+export function HeroSection({ botURL }: { botURL: string }) {
   return (
-    <section className={styles["public-hero"]} id="about">
-      <div className={classNames(sectionStyles["public-container"], styles["public-hero-grid"])}>
-        <div className={styles["public-hero-copy"]}>
-          <p className={sectionStyles["public-kicker"]}>Расписание вузов в Telegram</p>
+    <section className={styles.hero} id="about">
+      <Waves />
+      <div className={classNames(sectionStyles["public-container"], styles.grid)}>
+        <div className={styles.copy}>
+          <div className={styles.audience}>
+            <GraduationCap size={19} /> Для студентов и преподавателей
+          </div>
           <h1>
-            Знайте, какие
+            Расписание
             <br />
-            пары <span>сегодня.</span>
+            <span>в Telegram</span>
           </h1>
-          <p className={styles["public-lead"]}>
-            Для студентов — расписание группы. Для преподавателей — свои
-            занятия. С изменениями, напоминаниями и утренним сообщением в
-            удобное время.
+          <p>
+            Получайте план на день, узнавайте о переносах пар и меняйте расписание для себя прямо в боте.
           </p>
-          <div className={styles["public-actions"]}>
+          <div className={styles.actions}>
             <a
               className={linkStyles["public-primary-button"]}
               href={botURL}
               target="_blank"
               rel="noreferrer"
             >
-              Открыть Scheduler <ArrowUpRight size={19} />
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M2 10.8 20.6 3c1.3-.5 2 .12 1.7 1.7l-3.1 15.1c-.2 1.2-1 1.5-2.1.8l-5.8-4.3c-.8-.6-.9-1.1-.1-1.9l6.6-6.3c.4-.4.1-.7-.35-.4L8 13.6c-.7.4-1.2.5-2 .2l-4-1.3c-1.2-.4-1.2-1.2 0-1.7Z" />
+              </svg>
+              Открыть бота
             </a>
-            <a
-              className={linkStyles["public-secondary-button"]}
-              href={projectURL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Github size={18} /> Код проекта
+            <a className={linkStyles["public-secondary-button"]} href="#how-it-works">
+              Как это работает <ArrowDown size={17} />
             </a>
           </div>
-          <p className={styles["public-hero-note"]}>
-            <Check size={15} /> Вы выбираете, какие сообщения получать
-          </p>
         </div>
-        <div className={styles["public-product-stage"]}>
-          <div className={styles["public-stage-label"]}>
-            <span>На каждый день</span>
-            <span>В одном сообщении</span>
-          </div>
-          <div className={styles["public-hero-product"]} aria-label="Пример расписания" data-surface-light>
-            <div className={styles["public-product-heading"]}>
-              <span>Внутри бота</span>
-              <small>Пример</small>
-            </div>
-            <div
-              className={styles["public-example-tabs"]}
-              data-role={role}
-              role="group"
-              aria-label="Пример для роли"
-            >
-              <button
-                type="button"
-                aria-pressed={role === "student"}
-                onClick={() => setRole("student")}
-              >
-                Студент
-              </button>
-              <button
-                type="button"
-                aria-pressed={role === "teacher"}
-                onClick={() => setRole("teacher")}
-              >
-                Преподаватель
-              </button>
-            </div>
-            <div className={styles["public-example-content"]} aria-live="polite">
-              <div key={role} className={styles["public-role-content"]}>
-                <div className={styles["public-product-date"]}>
-                  <strong>Понедельник</strong>
-                  <span>
-                    {role === "student" ? "Группа ИВТ-21" : "Павлова Елена Андреевна"}
-                  </span>
-                </div>
-                <div className={styles["public-example-lessons"]}>
-                  {[
-                    {
-                      time: "09:50",
-                      end: "11:20",
-                      title: "Информационные технологии",
-                      type: "Лекция",
-                      room: "А-206",
-                      teacher: "Павлова Е.А.",
-                      group: "ИВТ-21, ИВТ-22",
-                    },
-                    {
-                      time: "12:10",
-                      end: "13:40",
-                      title: role === "student" ? "Иностранный язык" : "Базы данных",
-                      type: "Практика",
-                      room: "К-401",
-                      teacher: "Смирнов А.В.",
-                      group: "ИВТ-31",
-                    },
-                  ].map((lesson) => (
-                    <article className={styles["public-lesson"]} key={lesson.time}>
-                      <div className={styles["public-lesson-time"]}>
-                        <time>{lesson.time}</time>
-                        <small>{lesson.end}</small>
-                      </div>
-                      <div>
-                        <span>{lesson.type}</span>
-                        <h3>{lesson.title}</h3>
-                        <p>Ауд. {lesson.room}</p>
-                        <small>
-                          {role === "student" ? lesson.teacher : lesson.group}
-                        </small>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className={styles["public-product-footer"]}>
-              <Bell size={16} />
-              <span>Каждый день в 07:00 — если захотите</span>
-            </div>
-          </div>
-        </div>
+        <SchedulePreview />
       </div>
     </section>
   );

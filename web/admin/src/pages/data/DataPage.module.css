@@ -40,6 +40,10 @@
   font-weight: 700;
 }
 
+.groups-table {
+  container-type: inline-size;
+}
+
 .groups-table .sharedTableHead,
 .groups-table .sharedTableRow {
   grid-template-columns: minmax(185px, 1.25fr)
@@ -62,7 +66,8 @@
 
 .groups-table .sharedTableRow strong,
 .groups-table .sharedTableRow span {
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .group-directory-row.sharedIsInactive {
@@ -199,7 +204,8 @@
 
 .lesson-time i {
   position: absolute;
-  right: -4px;
+  right: 0;
+  transform: translateX(40%);
   width: 7px;
   height: 7px;
   border: 1px solid var(--surface);
@@ -284,10 +290,34 @@
   }
 }
 
+@container (max-width: 1040px) {
+  .groups-table .sharedTableHead { display:none; }
+  .groups-table .sharedTableRow {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:start;
+    gap:14px;
+  }
+  .groups-table .sharedTableRow > div:first-child {
+    display:grid;
+    grid-template-columns:32px minmax(0,1fr);
+  }
+  .groups-table .sharedTableRow > div:first-child::before {grid-column:1/-1}
+  .groups-table .sharedTableRow > div::before {
+    content:attr(data-label);
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    flex-basis:100%;
+  }
+  .groups-table .group-row-actions .sharedButton {min-height:38px;}
+}
+@container (max-width: 700px) {
+  .groups-table .sharedTableRow {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width: 580px) {
   .groups-table .sharedTableRow {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     min-height: 0;
     padding: 13px;
