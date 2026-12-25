@@ -348,6 +348,7 @@ jobs:
           BACKUP_IMAGE: ghcr.io/${{ github.repository_owner }}/scheduler-backup
           BACKUP_DIGEST: ${{ needs.image.outputs.backup_digest }}
           AI_DIGEST: ${{ needs.image.outputs.ai_digest }}
+          AI_IMAGE: ghcr.io/${{ github.repository_owner }}/scheduler-ai
         run: |
           case "$APP_DIGEST" in
             sha256:*) ;;
@@ -360,7 +361,7 @@ jobs:
           ssh_opts=(-i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20)
           remote_home=$(ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" 'printf %s "$HOME"')
           ssh "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" bash -s -- \
-            "$remote_home" "$APP_IMAGE" "$APP_DIGEST" "$BACKUP_IMAGE" "$BACKUP_DIGEST" "ghcr.io/${{ github.repository_owner }}/scheduler-ai" "$AI_DIGEST" <<'EOF'
+            "$remote_home" "$APP_IMAGE" "$APP_DIGEST" "$BACKUP_IMAGE" "$BACKUP_DIGEST" "$AI_IMAGE" "$AI_DIGEST" <<'EOF'
           set -eu
           remote_home=$1
           app_image=$2
