@@ -74,6 +74,13 @@ if [ -f "$root/docker-compose.proxy.yml" ]; then
   fi
 fi
 
+# Scheduler AI is opt-in on this VM: enabled only when .env.production sets
+# SCHEDULER_AI_ENABLED=true (and provides SCHEDULER_AI_MODELS_DIR and
+# DATABASE_AI_PASSWORD). AI compose files are loaded before the proxy override.
+if [ -f "$root/docker-compose.ai.yml" ] && grep -Eq '^SCHEDULER_AI_ENABLED=true[[:space:]]*$' .env.production; then
+  set -- -f "$root/docker-compose.ai.yml" -f "$root/docker-compose.ai.production.yml" "$@"
+fi
+
 if [ -f .env.images ]; then
   exec docker compose \
     --env-file .env.production \
