@@ -381,12 +381,12 @@ jobs:
           chmod 600 .env.images
           ./deploy/vm/scripts/compose.sh config --quiet
           ./deploy/vm/scripts/compose.sh pull
-          ./deploy/vm/scripts/compose.sh run --rm --no-deps preflight
+          ./deploy/vm/scripts/compose.sh run --rm --no-deps -T preflight </dev/null
           if grep -Eq '^SCHEDULER_AI_ENABLED=true[[:space:]]*$' .env.production; then
             ./deploy/vm/scripts/compose.sh up -d bot parser-worker privacy-worker admin site scheduler-ai scheduler-ai-worker
           else
             ./deploy/vm/scripts/compose.sh up -d bot parser-worker privacy-worker admin site
           fi
-          ./deploy/vm/scripts/compose.sh run --rm --no-deps preflight --database
+          ./deploy/vm/scripts/compose.sh run --rm --no-deps -T preflight --database </dev/null
           ./deploy/vm/scripts/compose.sh ps
           EOF
