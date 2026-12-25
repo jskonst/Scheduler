@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/J0es1ick/Scheduler/internal/assistant"
 	"github.com/J0es1ick/Scheduler/internal/messenger"
 	"github.com/jmoiron/sqlx"
 )
@@ -22,6 +23,7 @@ import (
 const WebhookPath = "/api/max/webhook"
 
 type Bot struct {
+	Assistant                        assistant.Parser
 	scope                            messenger.Scope
 	client                           *http.Client
 	endpoint, token, secret, webhook string
@@ -82,6 +84,10 @@ func (b *Bot) post(ctx context.Context, path string, value any) (int, error) {
 	}
 	defer res.Body.Close()
 	if res.StatusCode != http.StatusOK {
+		var failure struct{ Code string }
+		if json.NewDecoder(io.LimitReader(res.Body, 4096)).Decode(&failure) == nil && failure.Code == "attachment.not.ready" {
+			return res.StatusCode, errProcessing
+		}
 		return res.StatusCode, fmt.Errorf("MAX returned status %d", res.StatusCode)
 	}
 	var result struct {

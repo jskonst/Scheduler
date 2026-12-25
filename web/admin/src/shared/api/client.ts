@@ -457,6 +457,11 @@ export const api = {
       )
     ).items;
   },
+  deleteSupportRequest: (id: string, status: SupportRequestView["status"]) =>
+    request<{ deleted: boolean }>(
+      `/api/support-requests/${encodeURIComponent(id)}?status=${status}`,
+      { method: "DELETE" },
+    ),
   resolveSupportRequest: (
     id: string,
     status: "approved" | "rejected",

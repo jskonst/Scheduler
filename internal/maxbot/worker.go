@@ -8,9 +8,12 @@ import (
 	"fmt"
 	"log/slog"
 	"time"
+
+	"github.com/J0es1ick/Scheduler/internal/assistant"
 )
 
 func (b *Bot) Run(ctx context.Context) {
+	go b.deliver(ctx)
 	ticker := time.NewTicker(550 * time.Millisecond)
 	defer ticker.Stop()
 	cleanup := time.NewTicker(time.Hour)
@@ -20,7 +23,7 @@ func (b *Bot) Run(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case <-cleanup.C:
-			if _, err := b.scope.DB.ExecContext(ctx, "DELETE FROM max_inbox WHERE created_at<NOW()-interval '48 hours'"); err != nil {
+			if _, err := b.scope.DB.ExecContext(ctx, "DELETE FROM max_inbox WHERE created_at<NOW()-interval '48 hours'; DELETE FROM scheduler_access WHERE expires_at<=now()"); err != nil {
 				slog.Warn("MAX cleanup failed")
 			}
 		case <-ticker.C:
@@ -77,7 +80,7 @@ func (b *Bot) process(ctx context.Context) error {
 				return err
 			}
 		}
-		response, err = b.reply(ctx, &state, input)
+		response, err = b.interact(ctx, id, user, &state, input)
 		if err != nil {
 			return err
 		}
@@ -90,7 +93,14 @@ func (b *Bot) process(ctx context.Context) error {
 	if err != nil || !valid {
 		return err
 	}
-	status, sendErr := b.post(ctx, fmt.Sprintf("/messages?user_id=%d", user), map[string]string{"text": response})
+	var status int
+	var sendErr error
+	for _, part := range assistant.Parts(response) {
+		status, sendErr = b.post(ctx, fmt.Sprintf("/messages?user_id=%d", user), map[string]string{"text": part})
+		if sendErr != nil {
+			break
+		}
+	}
 	if sendErr != nil {
 		slog.Warn("MAX delivery failed", "status", status, "attempt", attempts)
 		if attempts < 6 && (status == 0 || status == 429 || status >= 500) {

@@ -95,7 +95,7 @@ func (r *GroupRepository) GetGroupByName(ctx context.Context, universityID strin
 		manually_disabled, created_at, updated_at
 		FROM groups
 		WHERE university_id = $1
-		  AND REPLACE(LOWER(REGEXP_REPLACE(BTRIM(name), '[[:space:]]+', ' ', 'g')), 'ё', 'е') = $2
+		  AND TRANSLATE(LOWER(REGEXP_REPLACE(BTRIM(name), '[[:space:]]+', ' ', 'g')), 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯё', 'абвгдеежзийклмнопрстуфхцчшщъыьэюяе') = $2
 		  AND is_active = TRUE
 		  AND EXISTS (SELECT 1 FROM universities u WHERE u.id=groups.university_id AND u.is_active)`
 	err := r.db.GetContext(ctx, &group, query, universityID, searchtext.Normalize(name))
@@ -142,7 +142,7 @@ func (r *GroupRepository) FindActiveByName(
 	if name == "" {
 		return []domain.Group{}, nil
 	}
-	where := `STRPOS(REPLACE(LOWER(REGEXP_REPLACE(BTRIM(name), '[[:space:]]+', ' ', 'g')), 'ё', 'е'), $1)>0 AND is_active=TRUE
+	where := `STRPOS(TRANSLATE(LOWER(REGEXP_REPLACE(BTRIM(name), '[[:space:]]+', ' ', 'g')), 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯё', 'абвгдеежзийклмнопрстуфхцчшщъыьэюяе'), $1)>0 AND is_active=TRUE
 		AND EXISTS (SELECT 1 FROM universities u WHERE u.id=groups.university_id AND u.is_active)`
 	args := []any{name}
 	if universityID != "" {

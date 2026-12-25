@@ -1,0 +1,143 @@
+free unknown не надо оформлять подписку на {group}
+free unknown не трогай моё расписание на {date.day}
+free unknown в {room} переносить пока не надо
+free unknown не включай мне рассылку к {time.clock}
+free unknown не напоминай за {minutes} минут, я ещё думаю
+free unknown оставь прежнюю группу, в {group} я не перевёлся
+free unknown не хочу заводить ещё одну заметку
+free unknown поменять время на {time.clock} я не просил
+free unknown про отмену рассылки я передумал
+free unknown ничего в группу не пересылай
+free unknown не записывай это как домашку
+free unknown даже не думай выключать напоминания
+free unknown с ежедневным расписанием ничего не делай
+free unknown сохранять файл я не собирался
+free unknown переход в другую группу пока под вопросом
+free unknown не привязывай меня к {teacher.gen}
+free unknown подписка мне больше не нужна была в прошлом году
+free unknown эту пару пока не меняем
+free unknown отключение утренних сообщений не подтверждаю
+free unknown оставь всё как есть по доставке
+free unknown не зови меня за {minutes} минут
+free unknown про напоминание речи не шло
+free unknown задание было устное, ничего не добавляй
+free unknown это пример, не меняй настройки
+free unknown состав группы изменился, мой профиль тот же
+free unknown погоди, не надо оформлять подписку на {group}
+free unknown погоди, не трогай моё расписание на {date.day}
+free unknown погоди, в {room} переносить пока не надо
+free unknown погоди, не включай мне рассылку к {time.clock}
+free unknown погоди, не напоминай за {minutes} минут, я ещё думаю
+free unknown погоди, оставь прежнюю группу, в {group} я не перевёлся
+free unknown погоди, не хочу заводить ещё одну заметку
+free unknown погоди, поменять время на {time.clock} я не просил
+free unknown погоди, про отмену рассылки я передумал
+free unknown погоди, ничего в группу не пересылай
+free unknown погоди, не записывай это как домашку
+free unknown погоди, даже не думай выключать напоминания
+free unknown погоди, с ежедневным расписанием ничего не делай
+free unknown погоди, сохранять файл я не собирался
+free unknown погоди, переход в другую группу пока под вопросом
+free unknown погоди, не привязывай меня к {teacher.gen}
+free unknown погоди, подписка мне больше не нужна была в прошлом году
+free unknown погоди, эту пару пока не меняем
+free unknown погоди, отключение утренних сообщений не подтверждаю
+free unknown погоди, оставь всё как есть по доставке
+free unknown погоди, не зови меня за {minutes} минут
+free unknown погоди, про напоминание речи не шло
+free unknown погоди, задание было устное, ничего не добавляй
+free unknown погоди, это пример, не меняй настройки
+free unknown погоди, состав группы изменился, мой профиль тот же
+free unknown на всякий случай, не надо оформлять подписку на {group}
+free unknown на всякий случай, не трогай моё расписание на {date.day}
+free unknown на всякий случай, в {room} переносить пока не надо
+free unknown на всякий случай, не включай мне рассылку к {time.clock}
+free unknown на всякий случай, не напоминай за {minutes} минут, я ещё думаю
+free unknown на всякий случай, оставь прежнюю группу, в {group} я не перевёлся
+free unknown на всякий случай, не хочу заводить ещё одну заметку
+free unknown на всякий случай, поменять время на {time.clock} я не просил
+free unknown на всякий случай, про отмену рассылки я передумал
+free unknown на всякий случай, ничего в группу не пересылай
+free unknown на всякий случай, не записывай это как домашку
+free unknown на всякий случай, даже не думай выключать напоминания
+free unknown на всякий случай, с ежедневным расписанием ничего не делай
+free unknown на всякий случай, сохранять файл я не собирался
+free unknown на всякий случай, переход в другую группу пока под вопросом
+free unknown на всякий случай, не привязывай меня к {teacher.gen}
+free unknown на всякий случай, подписка мне больше не нужна была в прошлом году
+free unknown на всякий случай, эту пару пока не меняем
+free unknown на всякий случай, отключение утренних сообщений не подтверждаю
+free unknown на всякий случай, оставь всё как есть по доставке
+free unknown на всякий случай, не зови меня за {minutes} минут
+free unknown на всякий случай, про напоминание речи не шло
+free unknown на всякий случай, задание было устное, ничего не добавляй
+free unknown на всякий случай, это пример, не меняй настройки
+free unknown на всякий случай, состав группы изменился, мой профиль тот же
+lesson unknown комментарий не добавляй
+lesson unknown оставь аудиторию в покое
+lesson unknown новую аудиторию не сохраняй
+lesson unknown записывать задание передумал
+lesson unknown заметку я сам отредактирую
+lesson unknown пока ничего сюда не пишем
+lesson unknown это не домашка, оставь пустым
+lesson unknown тут всё как было
+lesson unknown кабинет менять не нужно
+lesson unknown никаких переносов не делай
+lesson unknown исправлять на {room} не надо
+lesson unknown эту заметку оставь как есть
+lesson unknown я задание уже сдал
+lesson unknown а можно отменить экзамен у всех
+lesson unknown расписание не менялось
+lesson unknown не трогай это занятие
+lesson unknown нет, комментарий не добавляй
+lesson unknown нет, оставь аудиторию в покое
+lesson unknown нет, новую аудиторию не сохраняй
+lesson unknown нет, записывать задание передумал
+lesson unknown нет, заметку я сам отредактирую
+lesson unknown нет, пока ничего сюда не пишем
+lesson unknown нет, это не домашка, оставь пустым
+lesson unknown нет, тут всё как было
+lesson unknown нет, кабинет менять не нужно
+lesson unknown нет, никаких переносов не делай
+lesson unknown нет, исправлять на {room} не надо
+lesson unknown нет, эту заметку оставь как есть
+lesson unknown нет, я задание уже сдал
+lesson unknown нет, а можно отменить экзамен у всех
+lesson unknown нет, расписание не менялось
+lesson unknown нет, не трогай это занятие
+lesson unknown пока комментарий не добавляй
+lesson unknown пока оставь аудиторию в покое
+lesson unknown пока новую аудиторию не сохраняй
+lesson unknown пока записывать задание передумал
+lesson unknown пока заметку я сам отредактирую
+lesson unknown пока пока ничего сюда не пишем
+lesson unknown пока это не домашка, оставь пустым
+lesson unknown пока тут всё как было
+lesson unknown пока кабинет менять не нужно
+lesson unknown пока никаких переносов не делай
+lesson unknown пока исправлять на {room} не надо
+lesson unknown пока эту заметку оставь как есть
+lesson unknown пока я задание уже сдал
+lesson unknown пока а можно отменить экзамен у всех
+lesson unknown пока расписание не менялось
+lesson unknown пока не трогай это занятие
+free schedule покажи только расписание {group} {date.for} без изменения профиля
+free schedule покажи только расписание {group} {date.for} подписываться на них я не буду
+free schedule покажи только расписание {group} {date.for} ничего ко мне не привязывай
+free schedule покажи только расписание {group} {date.for} добавлять их себе не хочу
+free schedule покажи только расписание {group} {date.for} мои настройки пока не меняй
+free schedule дай глянуть занятия {group} {date.for} без изменения профиля
+free schedule дай глянуть занятия {group} {date.for} подписываться на них я не буду
+free schedule дай глянуть занятия {group} {date.for} ничего ко мне не привязывай
+free schedule дай глянуть занятия {group} {date.for} добавлять их себе не хочу
+free schedule дай глянуть занятия {group} {date.for} мои настройки пока не меняй
+free schedule что по парам у {group} {date.for} без изменения профиля
+free schedule что по парам у {group} {date.for} подписываться на них я не буду
+free schedule что по парам у {group} {date.for} ничего ко мне не привязывай
+free schedule что по парам у {group} {date.for} добавлять их себе не хочу
+free schedule что по парам у {group} {date.for} мои настройки пока не меняй
+free schedule хочу проверить график {group} {date.for} без изменения профиля
+free schedule хочу проверить график {group} {date.for} подписываться на них я не буду
+free schedule хочу проверить график {group} {date.for} ничего ко мне не привязывай
+free schedule хочу проверить график {group} {date.for} добавлять их себе не хочу
+free schedule хочу проверить график {group} {date.for} мои настройки пока не меняй

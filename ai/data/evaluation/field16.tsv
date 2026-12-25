@@ -1,0 +1,90 @@
+outside	free unknown в столовой ещё дают комплексные обеды?
+outside	free unknown можно ли забрать зачётку после последней пары
+outside	free unknown для пропуска в корпус нужна фотка?
+outside	free unknown когда откроют запись на пересдачу
+outside	free unknown училка сказала что отметит всех кто задержался
+outside	free unknown я уже отправил домашку через электронный кабинет
+outside	free unknown отчёт написал, осталось распечатать графики
+outside	free unknown скинь адрес общаги первокурсников
+outside	free unknown стипуха до праздников придёт или после
+outside	free unknown сколько человек может сидеть в одной аудитории
+negation	free unknown с рассылкой по утрам пока ничего делать не надо
+negation	free unknown основную группу мне не трогай пожалуйста
+negation	free unknown не нужно за {minutes:32} минуты до пары писать
+negation	lesson unknown не вписывай в задание {note:принести циркуль}, я его уже взял
+negation	free unknown рассылку на {time:07:18} я не заказывал
+negation	free unknown если поменяю группу то правки потеряются?
+negation	free unknown не надо меня пока регистрировать в боте
+negation	lesson unknown номер аудитории менять передумала
+negation	free schedule.day только посмотреть что у {group:ЭП-81} {date:в пятницу}, не подписывай
+negation	free schedule.day свою группу не меняем, дай пары {group:6/458} {date:на среду}
+note	lesson note прикрепи к этой паре домашнее — {note:придумать четыре примера с причастиями}
+note	free note напиши к {subject:психологии} на дом {note:найти статью по конфликтам}
+note	free note хочу оставить у {subject:инженерной графики} пометку {note:взять тубус и ватман}
+note	lesson note впиши сюда что надо {note:собрать схему по фото из чата}
+note	lesson note моё дз на след раз — {note:читать до конца седьмой главы}
+note	free note к {subject:электротехнике} запиши себе {note:снять показания и построить график}
+note	lesson note зафиксируй в домашнем задании {note:сделать 5а и 8б на странице 91}
+note	lesson note в заметку тут впиши {note:отдать ключ старосте после лабы}
+note	free note запиши дз по {subject:экологии} — {note:подготовиться к защите проекта}
+note	lesson note сюда в примечания добавь {note:до четверга согласовать тему}
+note	free note добавь к {subject:немецкому} задание {note:разобрать письмо про поездку}
+note	lesson note можешь пометить на дом {note:начертить вид детали сверху}?
+teacher	free teacher у каких групп {date:завтра} занятия у {teacher:Киселёвой Т. М.}
+teacher	free teacher во сколько можно застать {teacher:Ермакова} на парах {date:в среду}?
+teacher	free teacher глянь по фамилии {teacher:Селиванов} пары {date:на четверг}
+teacher	free teacher {teacher:Горюнова Ольга Андреевна} в {university:ИГЭУ} когда ведёт
+teacher	free teacher дай распсиание препода {teacher:Титова} {date:на послезавтра}
+teacher	free teacher у {teacher:Вячеслава Игоревича} {date:сегодня} пары есть?
+teacher	free teacher отыщи расписание {teacher:Сухаревой} из {university:ИВГПУ}
+teacher	free teacher куда {date:в пятницу} приходит вести лекции {teacher:Громов И С}?
+day	free schedule.day чё за движ по парам {date:на среду} у {group:АС-69}
+day	free schedule.day мне б узнать что стоит в сетке {date:на завтра}
+day	free schedule.day кинь распиание {group:2/472} {date:на пт} пж
+day	free schedule.day так блин какие всё же пары {date:сегодня}
+first	free schedule.first {date:в пятницу} {group:4/839} к какому часу подваливать на учёбу
+first	free schedule.first подскажи с чего учебный день у нас стартует {date:завтра}?
+last	free schedule.last после какого занятия будем свободны {date:во вторник}
+last	free schedule.last {date:сегодня} из универа когда выхожу после пар
+count	free schedule.count у {group:РН-87} сколько всего занятий набежит {date:в среду}?
+count	free schedule.count посчитай плиз пары {date:на завтра} у меня
+gaps	free schedule.gaps глянь {date:на пятницу} сколько времени между парами свободного
+gaps	free schedule.gaps {date:в четверг} у {group:6/857} без окон учёба?
+lunch	free schedule.lunch успею {date:завтра} в перерыве за {minutes:27} минут перекусить?
+lunch	free schedule.lunch между занятиями {date:в среду} когда можно выскочить на обед
+span	free schedule.span от начала первой и до конца последней {date:завтра} сколько в вузе торчать?
+span	free schedule.span со скольки и до скольки {date:в пятницу} идут пары у {group:ИД-68}
+current	free next_lesson.current щас по расписанию у {group:СВ-98} что идёт за предмет
+current	free next_lesson.current что за пара у нас в эту самую минуту?
+next	free next_lesson.next куда потом идти на следующую пару блин
+next	free next_lesson.next глянь какая дальше по счёту пара у {group:1/876}
+register	setup register я с {university:ИГХТУ}, учусь в {group:5/763}
+register	setup register {role:препод} из {university:ИВГПУ}, звать {teacher:Рыбакова Лидия Львовна}
+register	free register зарегай меня как {role:студента} из группы {group:МП-98}
+register	setup register работаю в {university:ИГЭУ}, я {role:преподаватель} {teacher:Вдовин Г. Т.}
+change_group	free change_group сделай для меня основной теперь {group:ТП-96}
+change_group	free change_group перевяжи мой профиль на группу {group:5/897}
+daily_on	free daily_on ежедневно к {time:06:57} хочу получать план пар
+daily_on	free daily_on давай в {time:08:13} каждое утро кидай моё расписание
+daily_off	free daily_off можешь убрать утреннюю доставку расписания?
+daily_off	free daily_off ну всё больше не присылай ежедневный план учёбы
+export	free export выведи пары у {group:БВ-95} {date:на завтра} в {format:PDF} файл
+export	free export {date:на эту неделю} в виде {format:картинки} скинь расписание
+reminder	free reminder хочу пинг за {minutes:23} минуты перед занятиями
+reminder	free reminder напомни мне плиз за {minutes:43} минуты до первой лекции
+lesson_room	lesson lesson_room кабинет на этой паре исправь на {room:В-719}
+lesson_room	lesson lesson_room впиши тут другую аудиторию — {room:458а}
+lesson_room	free lesson_room {date:в среду} на {subject:философии} поменяй кабинет на {room:Г-306}
+lesson_room	free lesson_room у {subject:механики} {date:завтра} поставь ауд {room:513б}
+combined	lesson lesson_room кабинет сделай {room:324а}, | note а на дом впиши {note:дописать доказательство}
+combined	lesson lesson_room давай сюда аудиторию {room:Ж-174} | note и в заметки {note:забрать форму у тренера}
+combined	lesson lesson_room теперь номер {room:707}, | note ещё запиши дз {note:сдать работу по топологии}
+combined	free schedule что у {group:1/328} {date:в среду} | export и скинь это в {format:PDF}
+combined	free schedule покажи мне пары {date:на четверг}, | export заодно отправь {format:картинкой}
+combined	free schedule глянь сетку {group:ЭГ-57} {date:на завтра} | export и сделай файл {format:ICS}
+combined	free daily_on присылай каждое утро в {time:07:08} | reminder и предупреди за {minutes:12} минут до учёбы
+combined	free daily_off больше не надо ежедневных сводок, | reminder только напоминай за {minutes:17} минут
+combined	free change_group перепиши меня на {group:4/836} | daily_on и кидай расписание каждый день в {time:06:38}
+combined	free change_group поставь основной {group:СФ-61}, | reminder а сигнал за {minutes:38} минут до пар
+combined	free change_group сделай главной группу {group:3/672} | daily_off и отключи ежедневные сообщения
+combined	setup register я {role:студент} из {university:ИГХТУ} группы {group:2/634} | daily_on и хочу получать план утром в {time:07:24}

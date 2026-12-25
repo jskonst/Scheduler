@@ -1,0 +1,298 @@
+lesson lesson_room {scope} будет {room}
+lesson lesson_room {scope} будет {room} теперь
+lesson lesson_room {scope} будет {room}, измени
+lesson lesson_room {scope} поменяй на {room}
+lesson lesson_room {scope} поменяй на {room} теперь
+lesson lesson_room {scope} поменяй на {room}, измени
+lesson lesson_room {scope} поставь {room}
+lesson lesson_room {scope} поставь {room} теперь
+lesson lesson_room {scope} поставь {room}, измени
+lesson lesson_room {scope} у нас {room}
+lesson lesson_room {scope} у нас {room} теперь
+lesson lesson_room {scope} у нас {room}, измени
+lesson lesson_room {scope} здесь кабинет {room}
+lesson lesson_room {scope} здесь кабинет {room} теперь
+lesson lesson_room {scope} здесь кабинет {room}, измени
+lesson lesson_room замени на {room} только {scope:на этот раз}
+lesson lesson_room тут меняем на {room} только {scope:на этот раз}
+lesson lesson_room тут меняем на {room} {scope}
+lesson lesson_room помещение теперь {room} только {scope:на этот раз}
+lesson lesson_room помещение теперь {room} {scope}
+lesson lesson_room здесь пусть будет {room} только {scope:на этот раз}
+lesson lesson_room здесь пусть будет {room} {scope}
+lesson lesson_room переходим в {room} только {scope:на этот раз}
+lesson lesson_room переходим в {room} {scope}
+free lesson_room {subject} будет в ауд. {room}, | note а в комментарии впиши {note}
+free lesson_room {subject} будет в ауд. {room}, | note добавь к ней примечание {note.task}
+free lesson_room {subject} будет в ауд. {room}, | note в дз запиши {note.task}
+free lesson_room {subject} будет в ауд. {room}, | note в комментариях оставь {note.task}
+free lesson_room {subject} будет в ауд. {room}, | note а в задание внеси {note}
+free lesson_room {subject} будет в ауд. {room}, | note заодно прикрепи к паре текст {note.task}
+free lesson_room перемести {subject.acc} в ауд. {room}, | note а в комментарии впиши {note.task}
+free lesson_room перемести {subject.acc} в ауд. {room}, | note добавь к ней примечание {note.task}
+free lesson_room перемести {subject.acc} в ауд. {room}, | note в дз запиши {note}
+free lesson_room перемести {subject.acc} в ауд. {room}, | note в комментариях оставь {note.task}
+free lesson_room перемести {subject.acc} в ауд. {room}, | note а в задание внеси {note.task}
+free lesson_room перемести {subject.acc} в ауд. {room}, | note заодно прикрепи к паре текст {note.task}
+free lesson_room {date.day} {subject} в {room}, | note а в комментарии впиши {note}
+free lesson_room {date.day} {subject} в {room}, | note добавь к ней примечание {note.task}
+free lesson_room {date.day} {subject} в {room}, | note в дз запиши {note.task}
+free lesson_room {date.day} {subject} в {room}, | note в комментариях оставь {note.task}
+free lesson_room {date.day} {subject} в {room}, | note а в задание внеси {note}
+free lesson_room {date.day} {subject} в {room}, | note заодно прикрепи к паре текст {note.task}
+free lesson_room для {subject.gen} поставь {room}, | note а в комментарии впиши {note.task}
+free lesson_room для {subject.gen} поставь {room}, | note добавь к ней примечание {note.task}
+free lesson_room для {subject.gen} поставь {room}, | note в дз запиши {note}
+free lesson_room для {subject.gen} поставь {room}, | note в комментариях оставь {note.task}
+free lesson_room для {subject.gen} поставь {room}, | note а в задание внеси {note.task}
+free lesson_room для {subject.gen} поставь {room}, | note заодно прикрепи к паре текст {note.task}
+free lesson_room перенеси {subject.acc} в {room} {date.for}, | note а в комментарии впиши {note}
+free lesson_room перенеси {subject.acc} в {room} {date.for}, | note добавь к ней примечание {note.task}
+free lesson_room перенеси {subject.acc} в {room} {date.for}, | note в дз запиши {note.task}
+free lesson_room перенеси {subject.acc} в {room} {date.for}, | note в комментариях оставь {note.task}
+free lesson_room перенеси {subject.acc} в {room} {date.for}, | note а в задание внеси {note}
+free lesson_room перенеси {subject.acc} в {room} {date.for}, | note заодно прикрепи к паре текст {note.task}
+free lesson_room поставь {subject.acc} в {room} {date.for}, | note а в комментарии впиши {note.task}
+free lesson_room поставь {subject.acc} в {room} {date.for}, | note добавь к ней примечание {note.task}
+free lesson_room поставь {subject.acc} в {room} {date.for}, | note в дз запиши {note}
+free lesson_room поставь {subject.acc} в {room} {date.for}, | note в комментариях оставь {note.task}
+free lesson_room поставь {subject.acc} в {room} {date.for}, | note а в задание внеси {note.task}
+free lesson_room поставь {subject.acc} в {room} {date.for}, | note заодно прикрепи к паре текст {note.task}
+lesson lesson_room поправь кабинет на {room}, | note в комментарий добавь {note}
+lesson lesson_room поправь кабинет на {room}, | note а в примечании оставь {note.task}
+lesson lesson_room поправь кабинет на {room}, | note и в дз занеси {note.task}
+lesson lesson_room поправь кабинет на {room}, | note отметь к паре {note.task}
+lesson lesson_room поправь кабинет на {room}, | note ещё внеси в заметки {note}
+lesson lesson_room это занятие теперь в {room}, | note в комментарий добавь {note.task}
+lesson lesson_room это занятие теперь в {room}, | note а в примечании оставь {note.task}
+lesson lesson_room это занятие теперь в {room}, | note и в дз занеси {note.task}
+lesson lesson_room это занятие теперь в {room}, | note отметь к паре {note}
+lesson lesson_room это занятие теперь в {room}, | note ещё внеси в заметки {note.task}
+lesson lesson_room исправь тут на {room}, | note в комментарий добавь {note.task}
+lesson lesson_room исправь тут на {room}, | note а в примечании оставь {note.task}
+lesson lesson_room исправь тут на {room}, | note и в дз занеси {note}
+lesson lesson_room исправь тут на {room}, | note отметь к паре {note.task}
+lesson lesson_room исправь тут на {room}, | note ещё внеси в заметки {note.task}
+lesson lesson_room тут кабинет {room}, | note в комментарий добавь {note.task}
+lesson lesson_room тут кабинет {room}, | note а в примечании оставь {note}
+lesson lesson_room тут кабинет {room}, | note и в дз занеси {note.task}
+lesson lesson_room тут кабинет {room}, | note отметь к паре {note.task}
+lesson lesson_room тут кабинет {room}, | note ещё внеси в заметки {note.task}
+lesson lesson_room переходим в {room}, | note в комментарий добавь {note}
+lesson lesson_room переходим в {room}, | note а в примечании оставь {note.task}
+lesson lesson_room переходим в {room}, | note и в дз занеси {note.task}
+lesson lesson_room переходим в {room}, | note отметь к паре {note.task}
+lesson lesson_room переходим в {room}, | note ещё внеси в заметки {note}
+free note к {subject.dat} отметь {note.task}
+free note к {subject.dat} новая заметка {note.task}
+free note к {subject.dat} запиши плиз {note.task}
+free note к {subject.dat} внеси комментарий {note}
+free note к {subject.dat} прицепи заметочку {note.task}
+free note к {subject.dat} оставь пометку {note.task}
+free note к {subject.dat} пометка, {note.task}
+free note к {subject.dat} добавь примечание {note}
+free note в задания по {subject.dat} отметь {note.task}
+free note в задания по {subject.dat} новая заметка {note.task}
+free note в задания по {subject.dat} запиши плиз {note.task}
+free note в задания по {subject.dat} внеси комментарий {note}
+free note в задания по {subject.dat} прицепи заметочку {note.task}
+free note в задания по {subject.dat} оставь пометку {note.task}
+free note в задания по {subject.dat} пометка, {note.task}
+free note в задания по {subject.dat} добавь примечание {note}
+free note в домашнее к {subject.dat} впиши {note.task}
+free note в домашнее к {subject.dat} отметь {note.task}
+free note в домашнее к {subject.dat} добавь задание {note.task}
+free note в домашнее к {subject.dat} новая заметка {note}
+free note в домашнее к {subject.dat} запиши плиз {note.task}
+free note в домашнее к {subject.dat} внеси комментарий {note.task}
+free note в домашнее к {subject.dat} прицепи заметочку {note.task}
+free note в домашнее к {subject.dat} оставь пометку {note}
+free note в домашнее к {subject.dat} пометка, {note.task}
+free note в домашнее к {subject.dat} добавь примечание {note.task}
+free note для {subject.gen} отметь {note.task}
+free note для {subject.gen} новая заметка {note}
+free note для {subject.gen} запиши плиз {note.task}
+free note для {subject.gen} внеси комментарий {note.task}
+free note для {subject.gen} прицепи заметочку {note.task}
+free note для {subject.gen} оставь пометку {note}
+free note для {subject.gen} пометка, {note.task}
+free note для {subject.gen} добавь примечание {note.task}
+free note домашку по {subject.dat} впиши {note.task}
+free note домашку по {subject.dat} отметь {note}
+free note домашку по {subject.dat} добавь задание {note.task}
+free note домашку по {subject.dat} новая заметка {note.task}
+free note домашку по {subject.dat} запиши плиз {note.task}
+free note домашку по {subject.dat} внеси комментарий {note}
+free note домашку по {subject.dat} прицепи заметочку {note.task}
+free note домашку по {subject.dat} оставь пометку {note.task}
+free note домашку по {subject.dat} пометка, {note.task}
+free note домашку по {subject.dat} добавь примечание {note}
+free note в задания к {subject.dat} отметь {note.task}
+free note в задания к {subject.dat} добавь задание {note.task}
+free note в задания к {subject.dat} новая заметка {note.task}
+free note в задания к {subject.dat} запиши плиз {note}
+free note в задания к {subject.dat} внеси комментарий {note.task}
+free note в задания к {subject.dat} прицепи заметочку {note.task}
+free note в задания к {subject.dat} оставь пометку {note.task}
+free note в задания к {subject.dat} пометка, {note}
+free note в задания к {subject.dat} добавь примечание {note.task}
+free note домашнее по {subject.dat} впиши {note.task}
+free note домашнее по {subject.dat} отметь {note.task}
+free note домашнее по {subject.dat} добавь задание {note}
+free note домашнее по {subject.dat} новая заметка {note.task}
+free note домашнее по {subject.dat} запиши плиз {note.task}
+free note домашнее по {subject.dat} внеси комментарий {note.task}
+free note домашнее по {subject.dat} прицепи заметочку {note}
+free note домашнее по {subject.dat} оставь пометку {note.task}
+free note домашнее по {subject.dat} пометка, {note.task}
+free note домашнее по {subject.dat} добавь примечание {note.task}
+free note к предмету {subject} впиши {note}
+free note к предмету {subject} отметь {note.task}
+free note к предмету {subject} добавь задание {note.task}
+free note к предмету {subject} новая заметка {note.task}
+free note к предмету {subject} запиши плиз {note}
+free note к предмету {subject} внеси комментарий {note.task}
+free note к предмету {subject} прицепи заметочку {note.task}
+free note к предмету {subject} оставь пометку {note.task}
+free note к предмету {subject} пометка, {note}
+free note к предмету {subject} добавь примечание {note.task}
+lesson note можно записать сюда {note.task}?
+lesson note можно прикрепить на дом {note.task}?
+lesson note можно добавить в примечания {note}?
+lesson note можно дописать в дз {note.task}?
+lesson note можно сохранить в комментариях {note.task}?
+lesson note можно оставить здесь {note.task}?
+lesson note можно вписать в задание {note}?
+lesson note хочу записать сюда {note.task}?
+lesson note хочу прикрепить на дом {note.task}?
+lesson note хочу добавить в примечания {note.task}?
+lesson note хочу дописать в дз {note}?
+lesson note хочу сохранить в комментариях {note.task}?
+lesson note хочу оставить здесь {note.task}?
+lesson note хочу вписать в задание {note.task}?
+lesson note ты можешь записать сюда {note}?
+lesson note ты можешь прикрепить на дом {note.task}?
+lesson note ты можешь добавить в примечания {note.task}?
+lesson note ты можешь дописать в дз {note.task}?
+lesson note ты можешь сохранить в комментариях {note}?
+lesson note ты можешь оставить здесь {note.task}?
+lesson note ты можешь вписать в задание {note.task}?
+lesson note можешь ещё записать сюда {note.task}?
+lesson note можешь ещё прикрепить на дом {note}?
+lesson note можешь ещё добавить в примечания {note.task}?
+lesson note можешь ещё дописать в дз {note.task}?
+lesson note можешь ещё сохранить в комментариях {note.task}?
+lesson note можешь ещё оставить здесь {note}?
+lesson note можешь ещё вписать в задание {note.task}?
+lesson note прошу записать сюда {note.task}?
+lesson note прошу прикрепить на дом {note.task}?
+lesson note прошу добавить в примечания {note}?
+lesson note прошу дописать в дз {note.task}?
+lesson note прошу сохранить в комментариях {note.task}?
+lesson note прошу оставить здесь {note.task}?
+lesson note прошу вписать в задание {note}?
+lesson note прикрепи в примечаниях пары {note.task}
+lesson note прикрепи к этой практике {note.task}
+lesson note прикрепи к этому занятию текст {note.task}
+lesson note прикрепи под этой лекцией {note}
+lesson note прикрепи сюда задание на следующий раз — {note.task}
+lesson note прикрепи к этой лекции комментарий {note.task}
+lesson note прикрепи к паре в поле заметок {note.task}
+lesson note прикрепи в задания {note}
+lesson note прикрепи к занятию примечание {note.task}
+lesson note прикрепи на дом по этой паре {note.task}
+lesson note пометь в примечаниях пары {note.task}
+lesson note пометь к этой практике {note}
+lesson note пометь к этому занятию текст {note.task}
+lesson note пометь под этой лекцией {note.task}
+lesson note пометь сюда задание на следующий раз — {note.task}
+lesson note пометь к этой лекции комментарий {note}
+lesson note пометь к паре в поле заметок {note.task}
+lesson note пометь в задания {note.task}
+lesson note пометь к занятию примечание {note.task}
+lesson note пометь на дом по этой паре {note}
+lesson note надо добавить в примечаниях пары {note.task}
+lesson note надо добавить к этой практике {note.task}
+lesson note надо добавить к этому занятию текст {note.task}
+lesson note надо добавить под этой лекцией {note}
+lesson note надо добавить сюда задание на следующий раз — {note.task}
+lesson note надо добавить к этой лекции комментарий {note.task}
+lesson note надо добавить к паре в поле заметок {note.task}
+lesson note надо добавить в задания {note}
+lesson note надо добавить к занятию примечание {note.task}
+lesson note надо добавить на дом по этой паре {note.task}
+lesson note запиши в примечаниях пары {note.task}
+lesson note запиши к этой практике {note}
+lesson note запиши к этому занятию текст {note.task}
+lesson note запиши под этой лекцией {note.task}
+lesson note запиши сюда задание на следующий раз — {note.task}
+lesson note запиши к этой лекции комментарий {note}
+lesson note запиши к паре в поле заметок {note.task}
+lesson note запиши в задания {note.task}
+lesson note запиши к занятию примечание {note.task}
+lesson note запиши на дом по этой паре {note}
+lesson note нужно приписать в примечаниях пары {note.task}
+lesson note нужно приписать к этой практике {note.task}
+lesson note нужно приписать к этому занятию текст {note.task}
+lesson note нужно приписать под этой лекцией {note}
+lesson note нужно приписать сюда задание на следующий раз — {note.task}
+lesson note нужно приписать к этой лекции комментарий {note.task}
+lesson note нужно приписать к паре в поле заметок {note.task}
+lesson note нужно приписать в задания {note}
+lesson note нужно приписать к занятию примечание {note.task}
+lesson note нужно приписать на дом по этой паре {note.task}
+lesson note допиши в примечаниях пары {note.task}
+lesson note допиши к этой практике {note}
+lesson note допиши к этому занятию текст {note.task}
+lesson note допиши под этой лекцией {note.task}
+lesson note допиши сюда задание на следующий раз — {note.task}
+lesson note допиши к этой лекции комментарий {note}
+lesson note допиши к паре в поле заметок {note.task}
+lesson note допиши в задания {note.task}
+lesson note допиши к занятию примечание {note.task}
+lesson note допиши на дом по этой паре {note}
+lesson note хочу внести в примечаниях пары {note.task}
+lesson note хочу внести к этой практике {note.task}
+lesson note хочу внести к этому занятию текст {note.task}
+lesson note хочу внести под этой лекцией {note}
+lesson note хочу внести сюда задание на следующий раз — {note.task}
+lesson note хочу внести к этой лекции комментарий {note.task}
+lesson note хочу внести к паре в поле заметок {note.task}
+lesson note хочу внести в задания {note}
+lesson note хочу внести к занятию примечание {note.task}
+lesson note хочу внести на дом по этой паре {note.task}
+lesson note отметь пожалуйста в примечаниях пары {note.task}
+lesson note отметь пожалуйста к этой практике {note}
+lesson note отметь пожалуйста к этому занятию текст {note.task}
+lesson note отметь пожалуйста под этой лекцией {note.task}
+lesson note отметь пожалуйста сюда задание на следующий раз — {note.task}
+lesson note отметь пожалуйста к этой лекции комментарий {note}
+lesson note отметь пожалуйста к паре в поле заметок {note.task}
+lesson note отметь пожалуйста в задания {note.task}
+lesson note отметь пожалуйста к занятию примечание {note.task}
+lesson note отметь пожалуйста на дом по этой паре {note}
+free note я хочу оставить у {subject.gen} заметку {note.task}
+free note я хочу вписать к {subject.dat} на дом {note.task}
+free note я хочу прикрепить к {subject.dat} текст {note.task}
+free note я хочу добавить задание по {subject.dat} {note}
+free note я хочу пометить на {subject.acc} {note.task}
+free note мне надо оставить у {subject.gen} заметку {note.task}
+free note мне надо вписать к {subject.dat} на дом {note.task}
+free note мне надо прикрепить к {subject.dat} текст {note}
+free note мне надо добавить задание по {subject.dat} {note.task}
+free note мне надо пометить на {subject.acc} {note.task}
+free note прошу оставить у {subject.gen} заметку {note.task}
+free note прошу вписать к {subject.dat} на дом {note}
+free note прошу прикрепить к {subject.dat} текст {note.task}
+free note прошу добавить задание по {subject.dat} {note.task}
+free note прошу пометить на {subject.acc} {note.task}
+free note можешь оставить у {subject.gen} заметку {note}
+free note можешь вписать к {subject.dat} на дом {note.task}
+free note можешь прикрепить к {subject.dat} текст {note.task}
+free note можешь добавить задание по {subject.dat} {note.task}
+free note можешь пометить на {subject.acc} {note}
+free note не забудь оставить у {subject.gen} заметку {note.task}
+free note не забудь вписать к {subject.dat} на дом {note.task}
+free note не забудь прикрепить к {subject.dat} текст {note.task}
+free note не забудь добавить задание по {subject.dat} {note}
+free note не забудь пометить на {subject.acc} {note.task}

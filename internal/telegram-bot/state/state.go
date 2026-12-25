@@ -2,6 +2,7 @@ package state
 
 import (
 	"context"
+	"slices"
 	"sync"
 	"time"
 
@@ -84,6 +85,7 @@ func (m *Manager) Get(userID int64) *dto.UserState {
 		return nil
 	}
 	stateCopy := item.state
+	stateCopy.LastDay.Trail = slices.Clone(item.state.LastDay.Trail)
 	return &stateCopy
 }
 
@@ -94,8 +96,10 @@ func (m *Manager) Set(userID int64, state *dto.UserState) {
 		delete(m.userStates, userID)
 		return
 	}
+	stateCopy := *state
+	stateCopy.LastDay.Trail = slices.Clone(state.LastDay.Trail)
 	m.userStates[userID] = entry{
-		state:     *state,
+		state:     stateCopy,
 		expiresAt: m.now().Add(m.ttl),
 	}
 }

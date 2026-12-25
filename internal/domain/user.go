@@ -45,6 +45,11 @@ type PersonalAppSession struct {
 }
 
 type UserDataExport struct {
+	SchedulerID      string                  `json:"scheduler_id"`
+	TrainingConsent  bool                    `json:"training_consent"`
+	MaxID            string                  `json:"max_id,omitempty"`
+	MaxDaily         string                  `json:"max_daily,omitempty"`
+	MaxReminder      int                     `json:"max_reminder,omitempty"`
 	Notes            []PersonalNote          `json:"personal_notes"`
 	PersonalSessions []PersonalAppSession    `json:"personal_sessions"`
 	PersonalChanges  []PersonalOverride      `json:"personal_schedule_changes"`

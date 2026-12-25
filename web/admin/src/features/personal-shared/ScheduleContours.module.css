@@ -1,0 +1,23 @@
+.contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  fill: none;
+  stroke: #f5ecff36;
+  stroke-width: 0.8;
+}
+.contours path {
+  stroke-dasharray: 1;
+  animation: trace 1.18s var(--ease-out) backwards;
+}
+.contours path:nth-child(even) {
+  animation-duration: 1.58s;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

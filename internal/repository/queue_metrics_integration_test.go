@@ -13,6 +13,34 @@ import (
 	"github.com/jmoiron/sqlx"
 )
 
+func TestDeliveryFailureTimeTracksCurrentErrors(t *testing.T) {
+	db, ctx := openOperationalIntegrationDB(t)
+	store := admin.NewStore(db)
+	db.MustExec(`INSERT INTO users(id) VALUES ('recipient')`)
+	db.MustExec(`
+		INSERT INTO bot_outbox(id, user_id, kind, body, status, updated_at) VALUES
+			('old', 'recipient', 'support_resolution', 'First', 'failed', '2026-08-03 10:00:00+00'),
+			('new', 'recipient', 'support_resolution', 'Second', 'pending', '2026-08-03 11:00:00+00')`)
+	check := func(hour int) {
+		t.Helper()
+		health, err := store.OperationalHealth(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if health.FailedOutbox != 1 || health.LastDeliveryFailureAt == nil || health.LastDeliveryFailureAt.UTC().Hour() != hour {
+			t.Fatalf("unexpected failure count or time: %d %v", health.FailedOutbox, health.LastDeliveryFailureAt)
+		}
+	}
+	check(10)
+	db.MustExec(`UPDATE bot_outbox SET status=CASE WHEN id='new' THEN 'failed' ELSE 'cancelled' END`)
+	check(11)
+	db.MustExec(`UPDATE bot_outbox SET status='cancelled'`)
+	health, err := store.OperationalHealth(ctx)
+	if err != nil || health.FailedOutbox != 0 || health.LastDeliveryFailureAt != nil {
+		t.Fatalf("expected no remaining failures: %+v %v", health, err)
+	}
+}
+
 func TestOldestPendingMetricCountsOnlyDeliverableMessages(t *testing.T) {
 	db, ctx := openOperationalIntegrationDB(t)
 	suffix := uuid.NewString()

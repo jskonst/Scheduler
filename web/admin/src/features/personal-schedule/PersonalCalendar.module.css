@@ -692,6 +692,7 @@
     grid-column: 1 / -1;
     grid-template-columns: 1fr 1fr;
   }
+  .personal-lesson-actions button:first-child {grid-column:1 / -1}
   .personal-lesson-actions .personal-edit {
     grid-column: auto;
     width: 100%;

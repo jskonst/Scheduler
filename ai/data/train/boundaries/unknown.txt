@@ -1,0 +1,336 @@
+free unknown не меняй группу на {group}
+free unknown оставь группу как есть
+free unknown не надо менять мою группу
+free unknown не переводи на {group}
+free unknown не ставь {group} основной
+free unknown передумал менять группу на {group}
+free unknown не присылай в {time}
+free unknown не включай расписание в {time}
+free unknown не отключай ежедневку
+free unknown не выключай отправку
+free unknown как изменить мою группу?
+free unknown как настроить отправку?
+free unknown не меняй аудиторию на {room}
+free unknown не надо записывать {note}
+free unknown не записывай {note}
+free unknown не напомнишь как дела
+free unknown эти задачи сделаю потом
+free unknown буду делать домашку
+free unknown решаю примеры
+free unknown дома буду после пар
+free unknown решу сам
+free unknown надо закончить задачи
+free unknown {note}
+free unknown спасибо
+free unknown привет
+free unknown погода {date}
+free unknown где столовая?
+free unknown хочу пиццу
+free unknown отмени
+free unknown нет
+free unknown как дела
+free unknown доброе утро
+free unknown понятно
+free unknown {minutes}
+free unknown расскажи историю
+free unknown здравствуйте
+free unknown у меня всё хорошо
+free unknown как изменить время?
+free unknown как поставить напоминание за {minutes} минут?
+free unknown можно узнать как настроить уведомления
+free unknown не напоминай за {minutes} минут
+free unknown как изменить основную группу на {group}?
+free unknown что значит основная группа?
+free unknown если я попрошу сменить группу, что будет?
+free unknown не переключай на {group}
+free unknown не переводи меня на {group}
+free unknown я не просил поменять группу
+free unknown просто спросил не меняй ничего
+free unknown не добавляй заметку
+free unknown нет не надо
+free unknown отмена
+free unknown совсем не про расписание
+free unknown досидел до вечера
+free unknown отменять ничего не надо
+free unknown ни в коем случае не включай
+free unknown поел и спать
+free unknown не выключай ничего
+free unknown обойдусь без изменений
+free unknown напишу позже
+free unknown пойду в универ
+free unknown я пока подумаю
+free unknown я не хочу менять группу
+free unknown только не надо менять основную на {group}
+free unknown не хочу делать {group} главной
+free unknown не нужно переходить на {group}
+free unknown на {group} не переключай пожалуйста
+free unknown не надо новую основную
+free unknown не перепривязывай меня к {group}
+free unknown не делай группу {group} основной
+free unknown {group} не нужна как основная
+free unknown передумала, оставь старую группу
+free unknown давай не будем менять основное расписание
+free unknown не делай ничего с подпиской
+free unknown отмена смены группы на {group}
+free unknown ничего в профиле не меняй
+free unknown я не просил переводить меня
+free unknown стоп, {group} мне не подходит
+free unknown не хочу делать это расписание главным
+free unknown отмени смену основной группы
+free unknown не надо сохранять профиль
+free unknown я останусь со своей группой
+free unknown не трогай мои подписки
+free unknown пока оставь всё как есть
+free unknown не надо ничего вносить
+free unknown оставь старую группу
+free unknown стоп, отмена
+free unknown передумал, давай назад
+free unknown я просто смотрю
+free unknown не надо привязывать
+free unknown не сохраняй то что написал
+free unknown я ошибся, не надо
+free unknown пока не нужно ничего настраивать
+free unknown оставь всё по-старому
+free unknown включать не надо
+free unknown не надо менять время на {time.clock}
+free unknown ежедневную отправку не выключай
+free unknown я не просил отключать расписание
+free unknown не надо отменять ежедневку
+free unknown не надо выключать утренние сообщения
+free unknown не переставай слать мне пары
+free unknown не отключайте автоматическое расписание
+free unknown оставь авторассылку как была
+free unknown не переводи ежедневку на {time}
+free unknown пока не включай автодоставку
+free unknown время рассылки не меняем
+free unknown не надо включать отправку в {time}
+free unknown отправку пар не трогай
+free unknown не надо напоминания ставить
+free unknown не ставь это на {minutes} минут
+free unknown не переноси пару в {room}
+free unknown не меняй у меня кабинет по {subject.dat}
+free unknown по {subject.dat} ничего не надо править
+free unknown пока не исправляй, не уверен в номере
+free unknown не заменяй аудиторию, оставь текущую
+free unknown ничего на эту пару не записывай
+free unknown не сохраняй пока домашку
+free unknown не нужно добавлять заметку {note}
+free unknown не пиши {note} в дз
+free unknown передумал добавлять задание
+free unknown домашку я уже сделал
+free unknown сейчас напишу курсовую
+free unknown уже купил тетрадь
+free unknown у меня не получается решить задачу
+free unknown я напишу конспект позже
+free unknown задание оказалось сложным
+free unknown сделаю домашку вечером
+free unknown надо выучить лекцию
+free unknown я забыл как решать уравнения
+free unknown объясни как это работает
+free unknown как можно поменять основную группу?
+free unknown а можно выбрать несколько групп?
+free unknown мне нужно узнать как поменять группу
+free unknown где я могу выбрать другую основную
+free unknown объясни как работают подписки
+free unknown можно ли вообще сменить вуз потом
+free unknown что произойдёт если я переведусь на {group}?
+free unknown а если я в другой группе?
+free unknown если поменяю расписание, что с подписками?
+free unknown а напоминания как устроены
+free unknown что значит ежедневная отправка
+free unknown как узнать подключена ли рассылка?
+free unknown как мне включить отправку по утрам?
+free unknown что такое ежедневка
+free unknown где искать кнопки напоминаний
+free unknown что делать чтобы рассылку отключить
+free unknown у меня уже включена ежедневная рассылка?
+free unknown почему ты не прислал сегодня пары
+free unknown как редактируется аудитория
+free unknown где поменять кабинет на личном расписании
+free unknown как добавлять домашку?
+free unknown подскажи, как записать задание
+free unknown а что если отключить напоминания
+free unknown кто видит мои личные правки
+free unknown как к вам подключить вуз?
+free unknown нужна помощь по боту
+free unknown покажи меню
+free unknown какие у тебя команды
+free unknown вы умеете отправлять уведомления?
+free unknown почему время неверное?
+free unknown работает ли бот сейчас
+free unknown не работает бот
+free unknown привет, как настроение?
+free unknown здравствуй
+free unknown добрый вечер!
+free unknown ну ладно
+free unknown спасибо, разобрался
+free unknown всё ясно
+free unknown ок спасибо
+free unknown понял, благодарю
+free unknown ну спасибо большое тебе
+free unknown отлично
+free unknown ясно понятно
+free unknown ты тут
+free unknown ничего
+free unknown мне надо поесть
+free unknown который час?
+free unknown шутку расскажи
+free unknown расскажи анекдот
+free unknown анекдот
+free unknown помоги придумать тему
+free unknown сделай за меня домашку по математике
+free unknown кто придумал расписание
+free unknown где ближайшая остановка
+free unknown как доехать до главного корпуса
+free unknown посоветуй хороший телефон
+free unknown можешь заказать еду?
+free unknown какая будет погода?
+free unknown хочу спать
+free unknown как сдать зачёт без подготовки
+free unknown а где взять справку
+free unknown почему мне не поставили зачёт
+free unknown когда каникулы
+free unknown сколько стоит обучение
+free unknown мне не нравится моя группа
+free unknown зачем столько пар
+free unknown нет никакого желания учиться
+free unknown как выбрать специальность
+free unknown а ты кто вообще
+free unknown переведи текст на английский
+free unknown напиши программу на питоне
+free unknown сгенерируй фотку
+free unknown напомни купить хлеб вечером
+free unknown поставь будильник
+free unknown запиши меня к врачу
+free unknown вызови такси
+free unknown как скачать приложение
+free unknown включи музыку
+free unknown удали все сообщения
+free unknown кто староста
+free unknown а когда будет стипендия
+free unknown кто у вас главный
+free unknown написать в поддержку
+free unknown хочу пожаловаться
+free unknown у меня проблема с ботом
+free unknown покажи код
+free unknown расскажи историю про студента
+free unknown просто тестирую
+free unknown ну и что
+free unknown приветики
+free unknown ты можешь ответить?
+setup unknown я не помню группу
+setup unknown не знаю что выбрать
+setup unknown назад к выбору
+setup unknown не хочу регистрироваться
+setup unknown сначала объясни что делать
+setup unknown я не преподаватель
+setup unknown отмена
+setup unknown нет моего вуза
+lesson unknown не надо ничего менять
+lesson unknown не хочу переносить
+lesson unknown оставь этот кабинет как есть
+lesson unknown не записывай это
+lesson unknown не трогай старое задание
+lesson unknown спасибо
+lesson unknown нет, всё правильно
+lesson unknown а как поменять?
+lesson unknown отмени правку
+lesson unknown это не моя пара
+lesson unknown всё, понял
+lesson unknown сообщить об ошибке
+free unknown если попросить напоминание за {minutes} минут, это сработает?
+free unknown напоминания не трогай
+free unknown не надо добавлять напоминание за {minutes} мин
+free unknown расписание пусть продолжает приходить, ничего не меняй
+free unknown привязку к {group} не меняй
+free unknown поставить {group} основной пока не решился
+free unknown а если я укажу группу {group}?
+free unknown ежедневную рассылку оставь как есть
+free unknown а отменить доставку расписания вообще можно?
+free unknown как перестать получать ежедневку?
+free unknown расскажи как выключить автоматическую рассылку
+free unknown если отключу уведомления, пары будут приходить?
+free unknown где меняется время отправки расписания
+free unknown зачем мне рассылка пар
+free unknown как отменяется ежедневное расписание
+free unknown можно ли самому включить напоминания
+free unknown в какое время у меня рассылка?
+free unknown хочу только узнать как поменять группу
+free unknown узнать бы что значит сменить привязку
+free unknown почему ты не напоминаешь о занятиях?
+free unknown что будет если включить уведомления за {minutes} минут
+free unknown не записывай {note} в домашку
+free unknown а можно переименовать заметку?
+free unknown нельзя ставить аудиторию {room}
+free unknown в кабинете {room} ничего не меняй
+free unknown пока оставь аудиторию как была
+free unknown обновлять кабинет на {room} пока не стоит
+free unknown про кабинет {room} забудь, перенос отменили
+free unknown не хочу перенос в {room}
+free unknown исправлять номер аудитории не нужно
+free unknown не нужно настраивать уведомления за {minutes} минут
+free unknown за {minutes} минут предупреждение не ставь
+free unknown нужно ли подключать напоминания за {minutes} минут?
+free unknown доставку в {time} настраивать не требуется
+free unknown я не подтверждаю переход на {group}
+free unknown не выбирай {group}
+free unknown {group} просто пример
+free unknown мне не надо становиться преподавателем
+free unknown я не говорил делать {group} главной
+free unknown план на день пока не отключай
+free unknown отключать рассылку не нужно
+free unknown откажусь от смены группы
+free unknown перевод в {group} не нужен
+free unknown подписку на {group} не оформляй
+free unknown сохранять кабинет {room} не надо
+free unknown пока не делай никаких правок
+free unknown проверяю связь
+free unknown эй ты где
+free unknown добрый день, есть кто-нибудь?
+free unknown на связи?
+free unknown йо
+free unknown спасибо за помощь
+free unknown что ты знаешь про меня
+free unknown как у тебя с математикой
+free unknown ты робот или человек
+free unknown что нового расскажешь
+free unknown ты меня слышишь
+free unknown что происходит
+free unknown о чём с тобой говорить
+free unknown подскажи как найти общежитие
+free unknown запиши номер телефона
+free unknown что сейчас в кино
+free unknown кто выиграл вчера
+free unknown скажи время в Лондоне
+free unknown посоветуй сериал
+free unknown как приготовить суп
+free unknown порекомендуй мне книгу
+free unknown что такое интеграл
+free unknown научи решать уравнения
+free unknown объясни тему по информатике
+free unknown какой вкус у банана
+free unknown сколько лет нашей планете
+free unknown включи свет
+free unknown давай сыграем
+free unknown какая температура на улице
+free unknown сколько мне осталось до сессии
+free unknown расписание автобусов до центра
+free unknown сделай картинку на рабочий стол
+free unknown почему небо синее
+free unknown зачем вообще ходить на лекции
+free unknown что мне делать дальше по жизни
+free unknown у вас есть сайт
+free unknown я случайно нажал
+free unknown всё сдал
+free unknown пары сегодня сложные были
+free unknown да я всё знаю
+free unknown забыл про домашнее задание
+free unknown как связаться с админом?
+free unknown спасибо, я всё нашёл
+free unknown бывай
+lesson unknown нет, я ничего не хочу добавлять
+lesson unknown а можно просто оставить как было
+lesson unknown домашку писать не надо
+lesson unknown этот кабинет пока оставь
+lesson unknown добавлять задание я передумал
+lesson unknown сохранять ничего не надо

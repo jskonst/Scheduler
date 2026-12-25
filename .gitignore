@@ -12,6 +12,13 @@ deploy/vm/certs/
 .gocache-*/
 .cache/
 .runtime/
+*.npz
+*.npy
+/ai/artifacts/
+/ai/checkpoints/
+/ai/**/training.json
+/ai/**/report.json
+/ai/**/*.log
 __pycache__/
 *.py[cod]
 *.egg-info/

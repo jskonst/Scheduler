@@ -152,6 +152,7 @@ for (const width of [320, 1440]) {
     await expect(notices).toHaveCount(3);
     await expect(page.getByRole("region", { name: "Ежедневная отправка расписания" })).toHaveClass(/notice-neutral/);
     for (const close of await page.getByRole("button", { name: /^Скрыть уведомление/ }).all()) {
+      await close.click({ trial: true });
       const box = await close.boundingBox();
       expect(box!.width).toBeGreaterThanOrEqual(44);
       expect(box!.height).toBeGreaterThanOrEqual(44);
@@ -216,6 +217,52 @@ test("overview notices return for changed problems and after recovery", async ({
   await expect(daily).toContainText("Проверка давно не выполнялась.");
   await delivery.getByRole("button", { name: "Открыть диагностику" }).click();
   await expect(page).toHaveURL(/#\/logs$/);
+  await expect(page.getByRole("tab", { name: "Доставка" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("region", { name: "Диагностика доставки" })).toContainText("С ошибкой: 17");
+});
+
+test("overview dismissals survive a new session and only apply to the same operator and issue", async ({ page }) => {
+  await mockOverviewNavigation(page);
+  let operator = admin.id;
+  const session = () => ({ user: { ...admin, auth_method: "access_key", id: operator } });
+  await page.route("**/api/auth/me", (route) => json(route, session()));
+  await page.route("**/api/auth/logout", (route) => json(route, {}));
+  await page.route("**/api/auth/access-key", (route) => json(route, session()));
+  const data = overviewNotices();
+  let lastFailure = "2026-08-03T11:59:00Z";
+  await page.route("**/api/dashboard", (route) => json(route, {
+    ...data,
+    operations: { ...data.operations, last_delivery_failure_at: lastFailure },
+  }));
+  await page.goto("/#/overview");
+  const notices = page.getByRole("button", { name: /^Скрыть уведомление/ });
+  await expect(notices).toHaveCount(3);
+  for (const name of ["Проблемы источников", "Доставка сообщений", "Ежедневная отправка расписания"]) {
+    await page.getByRole("button", { name: `Скрыть уведомление «${name}»` }).click();
+  }
+  await page.getByTitle("Выйти", { exact: true }).click();
+  await page.getByLabel("Ключ доступа").fill("release-key");
+  await page.getByRole("button", { name: "Войти" }).click();
+  await expect(page.locator('[class*="_metric-strip_"]')).toBeVisible();
+  await expect(notices).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('[class*="_metric-strip_"]')).toBeVisible();
+  await expect(notices).toHaveCount(0);
+  operator = "43";
+  await page.reload();
+  await expect(notices).toHaveCount(3);
+  operator = admin.id;
+  lastFailure = "2026-08-03T12:00:00Z";
+  await page.reload();
+  await expect(page.getByRole("region", { name: "Доставка сообщений" })).toBeVisible();
+  await expect(notices).toHaveCount(1);
+  data.operations.failed_outbox = 0;
+  await refreshOverview(page);
+  await expect(notices).toHaveCount(0);
+  data.operations.failed_outbox = 16;
+  lastFailure = "2026-08-03T11:59:00Z";
+  await page.reload();
+  await expect(page.getByRole("region", { name: "Доставка сообщений" })).toBeVisible();
 });
 
 test("dismissed refresh errors stay hidden during retries and return after recovery", async ({ page }) => {

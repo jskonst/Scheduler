@@ -1,0 +1,143 @@
+free note запиши домашку по {subject}: {note}
+free note по {subject} запиши {note}
+free note добавить задание по {subject} {note}
+free note запиши к паре {subject} задание {note}
+free note запомни домашнее задание: {note}
+free note добавь к {subject} заметку {note}
+free note {date} {subject}, домашка {note}
+free note внеси в заметки {note}
+free note запиши мне задание {note}
+free note задание по {subject}: {note}
+free note сохрани в заметки {note}
+free note нужно записать задание {note}
+free note запиши домашнее задание: {note}
+free note внеси в домашку по {subject}: {note}
+free note добавь домашнее задание по {subject} — {note}
+free note заметка на {subject}: {note}
+free note запиши задание к {subject} {note}
+free note домашка {subject}: {note}
+free note по {subject} домашнее задание: {note}
+free note добавь к паре {subject} домашку: {note}
+free note запиши домашнее задание по {subject} {note}
+free note добавь к {date:завтрашней} паре заметку {note}
+free note по {subject} нужно записать в домашку {note}
+lesson note запиши {note}
+lesson note на дом {note}
+lesson note запиши сюда {note}
+lesson note добавь заметку {note}
+lesson note домашка: {note}
+lesson note отметь задание {note}
+lesson note давай добавим домашнее задание {note}
+lesson note добавь к этой паре {note}
+lesson note в заметки к ней {note}
+lesson note запиши домашку {note}
+lesson note запиши в задание: {note}
+lesson note запиши дз — {note}
+lesson note добавь к ней задание {note}
+lesson note запиши для этой пары {note}
+lesson note домашнее задание {note}
+lesson note добавь ещё заметку {note}
+free note зафиксируй по {subject}: {note}
+free note запиши по {subject} задание {note}
+free note мне нужно к {subject} записать {note}
+free note запиши домашку: {note}
+free note запиши мне в домашние задания {note}
+free note по {subject.dat} задали {note}
+free note внеси по {subject.dat} домашнее задание: {note}
+free note добавь задание по {subject.dat} — {note}
+free note создай заметку к {subject.dat}: {note}
+free note для {subject.gen} надо записать {note}
+free note к паре по {subject.dat} запиши {note}
+free note задали по {subject.dat} {note}
+free note по {subject.dat} в заметки {note}
+free note сохрани в домашке по {subject.dat} {note}
+free note добавить в дз по {subject.dat}: {note}
+free note отметь задание для {subject.gen} {note}
+free note запиши к {subject.dat}, что нужно {note}
+free note {date.day} по {subject.dat} надо записать {note}
+free note пометь у меня в расписании по {subject.dat}: {note}
+free note хочу добавить заметку к {subject.dat} — {note}
+free note у меня дз по {subject.dat} {note}
+free note добавь пожалуйста задание, {note}
+free note домашнее по {subject.dat}: {note}
+free note запиши за мной по {subject.dat} {note}
+free note запомни что задали по {subject.dat} — {note}
+free note запиши дз {note}
+free note домашка для {subject.gen} {note}
+free note заметка по {subject.dat} — {note}
+free note в задания к {subject.dat} добавь {note}
+free note запиши {note}
+free note внеси в дз {note}
+free note поставь заметку на {subject.acc}: {note}
+free note новое задание по {subject.dat} {note}
+free note добавь пометку к {subject.dat}: {note}
+free note мне задали по {subject.dat} {note}
+free note в список домашних заданий добавь {note}
+free note запиши на дом по {subject.dat} {note}
+free note хочу запомнить дз, {note}
+free note надо добавить в план по {subject.dat} {note}
+free note к уроку по {subject.dat} запомни {note}
+free note по {subject.dat} запиши задание на дом — {note}
+free note напиши в домашке: {note}
+free note по {subject.dat} нужно сохранить {note}
+free note дополни заметки по {subject.dat} {note}
+free note запиши для себя в расписание по {subject.dat} {note}
+free note оставь заметку на паре по {subject.dat} {note}
+free note внеси к {subject.dat} задание {note}
+free note сделай запись о домашке {note}
+free note запиши {date.for} по {subject.dat} {note}
+free note поставь дз по {subject.dat} {note}
+free note мне нужно добавить домашку {note}
+free note добавь заданное по {subject.dat} {note}
+free note в программе по {subject.dat} оставь заметку {note}
+free note запиши по предмету {subject} задание {note}
+free note добавь к уроку {subject}: {note}
+free note на {subject.acc} задали {note}
+free note укажи в дз {note}
+free note создай запись по {subject.dat} {note}
+free note новая заметка к {subject.dat} {note}
+free note запиши к предмету {subject} на дом {note}
+free note напиши в заметках к {subject.dat} {note}
+free note домашка: {note}
+free note по {subject.dat} домашка {note}
+lesson note добавь сюда в дз {note}
+lesson note оставь комментарий {note}
+lesson note в этой паре домашнее задание {note}
+lesson note создай для неё заметку {note}
+lesson note сохрани, что задали {note}
+lesson note новая задача {note}
+lesson note вот что надо записать: {note}
+lesson note к ней нужно записать {note}
+lesson note запиши задание с этой пары {note}
+lesson note отметь у меня домашку {note}
+lesson note здесь в дз поставь {note}
+lesson note добавь в заметки к занятию {note}
+lesson note впиши в домашнее {note}
+lesson note напиши что задали {note}
+lesson note добавь в задание текст {note}
+lesson note добавь в заметки {note}
+lesson note запиши на следующую пару {note}
+lesson note тут задание {note}
+lesson note для неё в домашку запиши {note}
+lesson note привяжи заметку {note}
+lesson note надо ещё задать на дом {note}
+lesson note домашнее запиши пожалуйста {note}
+lesson note дз на эту пару {note}
+lesson note пометь что на дом {note}
+lesson note запомни домашку с этого занятия {note}
+lesson note занеси к этой паре {note}
+lesson note сделай пометку что {note}
+lesson note пометь в задании {note}
+lesson note новое дз к этой паре {note}
+lesson note добавь заметку сюда {note}
+lesson note к этой лекции впиши {note}
+lesson note запиши, пожалуйста, {note}
+lesson note оставь на память {note}
+lesson note текст домашнего задания {note}
+lesson note сохрани домашнее: {note}
+lesson note дополни домашку {note}
+lesson note вот сюда в заметку {note}
+lesson note задали на дом {note}
+lesson note запиши в домашние задания {note}
+lesson note к этому занятию есть домашка {note}
+lesson note добавь вот это задание {note}

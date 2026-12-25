@@ -83,50 +83,7 @@ func (h *Handler) HandleSearchResult(c tgbotapi.Context, state *dto.UserState) e
 
 	switch state.SearchType {
 	case dto.SearchTypeGroup:
-		universities, err := h.UniversityService.GetAll(ctx)
-		if err != nil {
-			return c.Send("Не удалось загрузить вузы.", keyboards.CancelButton(state.FlowNonce))
-		}
-		university, query, err := resolveGroupInput(state.SearchQuery, state.UniversityID, false, universities)
-		if err != nil {
-			return c.Send(err.Error(), keyboards.CancelButton(state.FlowNonce))
-		}
-		var group *domain.Group
-		variants := groupQueryVariants(query)
-		for _, variant := range variants {
-			group, err = h.GroupService.GetGroupByName(ctx, university.ID, variant)
-			if err != nil {
-				return c.Send("Не удалось выполнить поиск.", keyboards.CancelButton(state.FlowNonce))
-			}
-			if group != nil {
-				break
-			}
-		}
-		if group == nil {
-			groups, searchErr := h.GroupService.FindActiveByName(ctx, university.ID, variants[len(variants)-1])
-			if searchErr != nil {
-				return c.Send("Не удалось выполнить поиск. Попробуйте позже.", keyboards.CancelButton(state.FlowNonce))
-			}
-			return c.Send(qualifiedGroupSuggestionsText(university.Name, groups), keyboards.CancelButton(state.FlowNonce))
-		}
-		target := &scheduleTarget{
-			UserID:  fmt.Sprint(c.Sender().ID),
-			GroupID: group.ID, GroupName: group.Name, UniversityID: university.ID, University: university.Name,
-			ViewFormat: domain.ScheduleViewVisual, Public: true,
-		}
-		subscriptions, err := h.SubscriptionService.GetGroupSubscriptions(ctx, fmt.Sprint(c.Sender().ID))
-		if err != nil {
-			return c.Send("Не удалось загрузить настройки расписания.", keyboards.CancelButton(state.FlowNonce))
-		}
-		for _, subscription := range subscriptions {
-			if state.Role != domain.RoleTeacher && subscription.GroupID == group.ID {
-				target.ViewFormat, target.Subgroup, target.Public = subscription.ScheduleViewFormat, subscription.Subgroup, false
-				break
-			}
-		}
-		state.Step = "done"
-		h.StateManager.Set(c.Sender().ID, state)
-		return h.sendTargetWeek(ctx, c, target, h.targetNow(ctx, target), 7)
+		return h.showGroupSearch(ctx, c, state, state.SearchQuery, nil)
 
 	case dto.SearchTypeTeacher:
 		origin := state.TeacherSearchOrigin

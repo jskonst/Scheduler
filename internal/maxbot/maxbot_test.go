@@ -168,6 +168,10 @@ func TestMaxDialogAndChannelIsolation(t *testing.T) {
 	}
 	replies := make(chan string, 10)
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/uploads" {
+			w.WriteHeader(415)
+			return
+		}
 		if r.RequestURI != "/messages?user_id=42" || r.Header.Get("Authorization") != "testvalue" {
 			t.Error("wrong request")
 		}
@@ -182,7 +186,7 @@ func TestMaxDialogAndChannelIsolation(t *testing.T) {
 	b.endpoint = server.URL
 	for i, test := range []struct{ input, expected string }{
 		{"/start", "beta"}, {"1", "роль"}, {"1", "группы"}, {"ABC-1", "ABC-1"}, {"1", "Лекция"}, {"/tomorrow", "Семёнов"},
-		{"/change", "beta"}, {"1", "роль"}, {"2", "фамилию"}, {"семенов", "Семёнов"}, {"1", "ABC-1"}, {"/reset", "удалён"},
+		{"/change", "beta"}, {"1", "роль"}, {"2", "фамилию"}, {"семенов", "Семёнов"}, {"1", "ABC-1"}, {"/reset", "Аккаунт Scheduler"},
 	} {
 		payload := fmt.Sprintf(`{"update_type":"message_created","message":{"sender":{"user_id":42},"recipient":{"chat_type":"dialog"},"body":{"mid":"m%d","text":"%s"}}}`, i, test.input)
 		if i == 0 {
@@ -212,15 +216,42 @@ func TestMaxDialogAndChannelIsolation(t *testing.T) {
 		}
 	}
 	var count int
-	if err = db.Get(&count, "SELECT COUNT(*) FROM max_profiles"); err != nil || count != 0 {
+	if err = db.Get(&count, "SELECT COUNT(*) FROM max_profiles"); err != nil || count != 1 {
 		t.Fatal(count, err)
 	}
 	if err = db.Get(&count, "SELECT COUNT(*) FROM users WHERE id='42' AND teacher_id IS NULL AND default_group_id IS NULL"); err != nil || count != 1 {
 		t.Fatal(count, err)
 	}
+	msg, err := b.interact(ctx, "export", 42, &profile{Stage: "ready"}, "Расписание на неделю CSV")
+	if err != nil || !strings.Contains(msg, "#account=") {
+		t.Fatalf("file fallback %q %v", msg, err)
+	}
+	loc, err := time.LoadLocation("Europe/Moscow")
+	if err != nil {
+		t.Fatal(err)
+	}
+	tomorrow := time.Now().In(loc).AddDate(0, 0, 1)
+	now := time.Date(tomorrow.Year(), tomorrow.Month(), tomorrow.Day(), 7, 56, 0, 0, loc)
+	db.MustExec("UPDATE max_delivery_settings SET daily_time='07:00',reminder_minutes=5 WHERE max_id=42")
+	for range 2 {
+		if err = b.tick(ctx, now); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if len(replies) != 2 {
+		t.Fatalf("daily + reminder, got %d", len(replies))
+	}
+	for range 2 {
+		if text := <-replies; !strings.Contains(text, "Лекция") || !strings.Contains(text, "ABC-1") {
+			t.Fatal(text)
+		}
+	}
 	item.Enabled = false
 	if _, err = messenger.Save(ctx, db, item); err != nil {
 		t.Fatal(err)
+	}
+	if err = b.tick(ctx, now.AddDate(0, 0, 1)); err != nil || len(replies) != 0 {
+		t.Fatal("disabled deliveries", err)
 	}
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest("POST", WebhookPath, strings.NewReader(`{"update_type":"bot_started","timestamp":124,"user":{"user_id":42}}`))

@@ -78,3 +78,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+.conflict {
+  border: 1px solid currentColor;
+  padding: 1rem;
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+.conflict button {
+  margin: 0.25rem 0.5rem 0.25rem 0;
+  white-space: normal;
+}

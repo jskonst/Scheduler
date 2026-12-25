@@ -25,20 +25,20 @@ func (r *PersonalScheduleRepository) Freshness(ctx context.Context, universityID
 }
 
 func (r *PersonalScheduleRepository) Targets(ctx context.Context, userID string) ([]domain.PersonalTarget, error) {
-	return r.targets(ctx, userID, false)
+	return r.ChannelTargets(ctx, userID, false, "telegram")
 }
 func (r *PersonalScheduleRepository) NotificationTargets(ctx context.Context, userID string) ([]domain.PersonalTarget, error) {
-	return r.targets(ctx, userID, true)
+	return r.ChannelTargets(ctx, userID, true, "telegram")
 }
-func (r *PersonalScheduleRepository) targets(ctx context.Context, userID string, includeInactive bool) ([]domain.PersonalTarget, error) {
+func (r *PersonalScheduleRepository) ChannelTargets(ctx context.Context, userID string, includeInactive bool, channel string) ([]domain.PersonalTarget, error) {
 	result := []domain.PersonalTarget{}
 	err := r.db.SelectContext(ctx, &result, `SELECT g.id,u.role,g.name,g.university_id,un.name AS university_name,un.timezone,s.subgroup,COALESCE(g.id=u.default_group_id,FALSE) AS is_primary
  FROM users u JOIN subscriptions s ON s.user_id=u.id AND s.object_type='group'
  JOIN groups g ON g.id=s.object_id JOIN universities un ON un.id=g.university_id
- WHERE u.id=$1 AND EXISTS(SELECT 1 FROM messenger_catalog mc WHERE mc.channel='telegram' AND mc.university_id=un.id) AND u.role='student' AND ($2 OR g.is_active OR EXISTS(SELECT 1 FROM personal_schedule_overrides o WHERE o.user_id=u.id AND o.role='student' AND o.target_id=g.id AND o.needs_review)) AND ($2 OR un.is_active)
+ WHERE u.id=$1 AND EXISTS(SELECT 1 FROM messenger_catalog mc WHERE mc.channel=$3 AND mc.university_id=un.id) AND u.role='student' AND ($2 OR g.is_active OR EXISTS(SELECT 1 FROM personal_schedule_overrides o WHERE o.user_id=u.id AND o.role='student' AND o.target_id=g.id AND o.needs_review)) AND ($2 OR un.is_active)
  UNION ALL SELECT t.id,u.role,t.name,t.university_id,un.name,un.timezone,0,TRUE
  FROM users u JOIN teachers t ON t.id=u.teacher_id JOIN universities un ON un.id=t.university_id
- WHERE u.id=$1 AND EXISTS(SELECT 1 FROM messenger_catalog mc WHERE mc.channel='telegram' AND mc.university_id=un.id) AND u.role='teacher' AND ($2 OR un.is_active) ORDER BY is_primary DESC,name,id`, userID, includeInactive)
+ WHERE u.id=$1 AND EXISTS(SELECT 1 FROM messenger_catalog mc WHERE mc.channel=$3 AND mc.university_id=un.id) AND u.role='teacher' AND ($2 OR un.is_active) ORDER BY is_primary DESC,name,id`, userID, includeInactive, channel)
 	return result, err
 }
 
@@ -54,6 +54,14 @@ func (r *PersonalScheduleRepository) Save(ctx context.Context, item domain.Perso
 		return nil, err
 	}
 	defer tx.Rollback()
+	result, err := SaveChangeTx(ctx, tx, item, expected, publication...)
+	if err != nil {
+		return nil, err
+	}
+	return result, tx.Commit()
+}
+func SaveChangeTx(ctx context.Context, tx *sqlx.Tx, item domain.PersonalOverride, expected int64, publication ...string) (*domain.PersonalOverride, error) {
+	var err error
 	if len(publication) > 0 {
 		if err = checkPersonalPublication(ctx, tx, item.UniversityID, publication[0]); err != nil {
 			return nil, err
@@ -90,7 +98,7 @@ func (r *PersonalScheduleRepository) Save(ctx context.Context, item domain.Perso
 	if err != nil {
 		return nil, err
 	}
-	return &item, tx.Commit()
+	return &item, nil
 }
 
 func lockPersonalOwner(ctx context.Context, tx *sqlx.Tx, userID string, role domain.UserRole, targetID string) error {

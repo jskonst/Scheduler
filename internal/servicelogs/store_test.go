@@ -51,7 +51,10 @@ func TestSyslogScopeAndSecretRedactionBeforeStorage(t *testing.T) {
 		t.Fatalf("diagnostic context missing: %+v", entry)
 	}
 	body, _ := json.Marshal(entry)
-	for _, secret := range []string{"secret-pw", "opaque-token", "dbpass", "other-pw", "abcdefghijklmnopqrstuvwxyz", `:42`} {
+	if entry.Fields["user_id"] != "<redacted>" {
+		t.Fatal("user_id was not redacted before storage")
+	}
+	for _, secret := range []string{"secret-pw", "opaque-token", "dbpass", "other-pw", "abcdefghijklmnopqrstuvwxyz"} {
 		if strings.Contains(string(body), secret) {
 			t.Fatalf("secret persisted: %s", body)
 		}

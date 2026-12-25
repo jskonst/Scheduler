@@ -14,6 +14,13 @@ import (
 	"github.com/J0es1ick/Scheduler/internal/repository"
 )
 
+func (s *ScheduleService) DisciplineNames(ctx context.Context, universityID string) ([]string, error) {
+	if ok, err := s.Scope.Allows(ctx, universityID); err != nil || !ok {
+		return nil, err
+	}
+	return s.lessonRepo.GetDisciplineNames(ctx, universityID)
+}
+
 type ScheduleService struct {
 	Scope        messenger.Scope
 	personalRepo *repository.PersonalScheduleRepository

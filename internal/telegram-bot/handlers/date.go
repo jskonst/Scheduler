@@ -7,6 +7,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/J0es1ick/Scheduler/internal/assistant"
+	"github.com/J0es1ick/Scheduler/internal/helpers"
 	"github.com/J0es1ick/Scheduler/internal/telegram-bot/dto"
 	"github.com/J0es1ick/Scheduler/internal/telegram-bot/keyboards"
 	tele "gopkg.in/telebot.v3"
@@ -161,14 +163,20 @@ func (h *Handler) sendTargetDate(
 	target *scheduleTarget,
 	date time.Time,
 ) error {
+	return h.sendTargetDateWithHistory(ctx, c, target, date, assistant.DayMemory{})
+}
+
+func (h *Handler) sendTargetDateWithHistory(ctx context.Context, c tele.Context, target *scheduleTarget, date time.Time, memory assistant.DayMemory) error {
 	days, err := h.getScheduleForTarget(ctx, target, date, date)
 	if err != nil {
 		return sendScheduleLoadError(c, err)
 	}
 	if len(days) == 0 || len(days[0].Lessons) == 0 {
-		return h.sendEmptyTargetDate(ctx, c, target, date)
+		err = h.sendEmptyTargetDate(ctx, c, target, date)
+	} else {
+		err = h.sendSingleDayForTarget(ctx, c, days[0], target)
 	}
-	if err := h.sendSingleDayForTarget(ctx, c, days[0], target); err != nil {
+	if err != nil {
 		slog.Error(
 			"send schedule for selected date failed",
 			"group_id", target.GroupID,
@@ -177,6 +185,7 @@ func (h *Handler) sendTargetDate(
 		)
 		return err
 	}
+	h.rememberAnswer(c, target, assistant.Answer{Date: date}, assistant.Question{}, memory)
 	return nil
 }
 
@@ -199,16 +208,7 @@ func parseScheduleDate(value string, location *time.Location) (time.Time, error)
 	case "завтра":
 		return dateAtLocation(now.AddDate(0, 0, 1), location), nil
 	}
-	for _, layout := range []string{"02.01.2006", "2006-01-02", "02.01.06"} {
-		date, err := time.ParseInLocation(layout, value, location)
-		if err == nil {
-			if date.Year() < 2000 || date.Year() > 2100 {
-				return time.Time{}, fmt.Errorf("year is out of range")
-			}
-			return dateAtLocation(date, location), nil
-		}
-	}
-	return time.Time{}, fmt.Errorf("unsupported date %q", value)
+	return helpers.ParseCalendarDate(value, location)
 }
 
 func dateAtLocation(value time.Time, location *time.Location) time.Time {

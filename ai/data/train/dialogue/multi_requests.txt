@@ -1,0 +1,209 @@
+free lesson_room {date.day} {subject} будет в {room}, | note ещё впиши в дз {note}
+free lesson_room {date.day} {subject} будет в {room}, | note а к ней запиши задание {note}
+free lesson_room {date.day} {subject} будет в {room}, | note заодно добавь на дом {note}
+free lesson_room {date.day} {subject} будет в {room}, | note и пометку оставь {note}
+free lesson_room {date.day} {subject} будет в {room}, | note и запиши в домашнее {note}
+free lesson_room {date.day} {subject} будет в {room}, | note плюс в заметку {note}
+free lesson_room {date.day} {subject} будет в {room}, | note дз такое {note}
+free lesson_room {date.day} {subject} будет в {room}, | note сохрани ещё задание {note}
+free lesson_room {date.day} {subject} будет в {room}, | note а на дом запиши {note}
+free lesson_room {date.day} {subject} будет в {room}, | note в задания внеси {note}
+free lesson_room {date.day} {subject} будет в {room}, | note добавь к занятию {note}
+free lesson_room {date.day} {subject} будет в {room}, | note и запомни дз {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note ещё впиши в дз {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note а к ней запиши задание {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note заодно добавь на дом {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note и пометку оставь {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note и запиши в домашнее {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note плюс в заметку {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note дз такое {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note сохрани ещё задание {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note а на дом запиши {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note в задания внеси {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note добавь к занятию {note}
+free lesson_room для {subject.gen} выстави ауд {room}, | note и запомни дз {note}
+free lesson_room перенеси {subject.acc} в {room}, | note ещё впиши в дз {note}
+free lesson_room перенеси {subject.acc} в {room}, | note а к ней запиши задание {note}
+free lesson_room перенеси {subject.acc} в {room}, | note заодно добавь на дом {note}
+free lesson_room перенеси {subject.acc} в {room}, | note и пометку оставь {note}
+free lesson_room перенеси {subject.acc} в {room}, | note и запиши в домашнее {note}
+free lesson_room перенеси {subject.acc} в {room}, | note плюс в заметку {note}
+free lesson_room перенеси {subject.acc} в {room}, | note дз такое {note}
+free lesson_room перенеси {subject.acc} в {room}, | note сохрани ещё задание {note}
+free lesson_room перенеси {subject.acc} в {room}, | note а на дом запиши {note}
+free lesson_room перенеси {subject.acc} в {room}, | note в задания внеси {note}
+free lesson_room перенеси {subject.acc} в {room}, | note добавь к занятию {note}
+free lesson_room перенеси {subject.acc} в {room}, | note и запомни дз {note}
+free lesson_room {subject} в {room}, | note ещё впиши в дз {note}
+free lesson_room {subject} в {room}, | note а к ней запиши задание {note}
+free lesson_room {subject} в {room}, | note заодно добавь на дом {note}
+free lesson_room {subject} в {room}, | note и пометку оставь {note}
+free lesson_room {subject} в {room}, | note и запиши в домашнее {note}
+free lesson_room {subject} в {room}, | note плюс в заметку {note}
+free lesson_room {subject} в {room}, | note дз такое {note}
+free lesson_room {subject} в {room}, | note сохрани ещё задание {note}
+free lesson_room {subject} в {room}, | note а на дом запиши {note}
+free lesson_room {subject} в {room}, | note в задания внеси {note}
+free lesson_room {subject} в {room}, | note добавь к занятию {note}
+free lesson_room {subject} в {room}, | note и запомни дз {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note ещё впиши в дз {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note а к ней запиши задание {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note заодно добавь на дом {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note и пометку оставь {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note и запиши в домашнее {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note плюс в заметку {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note дз такое {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note сохрани ещё задание {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note а на дом запиши {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note в задания внеси {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note добавь к занятию {note}
+free lesson_room пометь {subject.acc} в каб {room}, | note и запомни дз {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note ещё впиши в дз {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note а к ней запиши задание {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note заодно добавь на дом {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note и пометку оставь {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note и запиши в домашнее {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note плюс в заметку {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note дз такое {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note сохрани ещё задание {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note а на дом запиши {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note в задания внеси {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note добавь к занятию {note}
+free lesson_room на {subject.acc} укажи аудиторию {room}, | note и запомни дз {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note ещё впиши в дз {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note а к ней запиши задание {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note заодно добавь на дом {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note и пометку оставь {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note и запиши в домашнее {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note плюс в заметку {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note дз такое {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note сохрани ещё задание {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note а на дом запиши {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note в задания внеси {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note добавь к занятию {note}
+free lesson_room {date.day} по {subject.dat} теперь {room}, | note и запомни дз {note}
+free daily_on включи ежедневку в {time.clock} | reminder и ставь напоминалку за {minutes} минут
+free daily_on включи ежедневку в {time.clock} | reminder и напоминай перед парами за {minutes} минут
+free daily_on включи ежедневку в {time.clock} | reminder и подавай сигнал за {minutes} мин
+free daily_on включи ежедневку в {time.clock} | reminder а до каждой пары напомни за {minutes} минут
+free daily_on включи ежедневку в {time.clock} | reminder ещё предупреди за {minutes} мин
+free daily_on включи ежедневку в {time.clock} | reminder плюс пингуй за {minutes} минут до начала
+free daily_on включи ежедневку в {time.clock} | reminder и за {minutes} минут перед парой дай знать
+free daily_on с утра в {time.clock} кидай список пар | reminder и ставь напоминалку за {minutes} минут
+free daily_on с утра в {time.clock} кидай список пар | reminder и напоминай перед парами за {minutes} минут
+free daily_on с утра в {time.clock} кидай список пар | reminder и подавай сигнал за {minutes} мин
+free daily_on с утра в {time.clock} кидай список пар | reminder а до каждой пары напомни за {minutes} минут
+free daily_on с утра в {time.clock} кидай список пар | reminder ещё предупреди за {minutes} мин
+free daily_on с утра в {time.clock} кидай список пар | reminder плюс пингуй за {minutes} минут до начала
+free daily_on с утра в {time.clock} кидай список пар | reminder и за {minutes} минут перед парой дай знать
+free daily_on отправляй расписание каждый день в {time.clock} | reminder и ставь напоминалку за {minutes} минут
+free daily_on отправляй расписание каждый день в {time.clock} | reminder и напоминай перед парами за {minutes} минут
+free daily_on отправляй расписание каждый день в {time.clock} | reminder и подавай сигнал за {minutes} мин
+free daily_on отправляй расписание каждый день в {time.clock} | reminder а до каждой пары напомни за {minutes} минут
+free daily_on отправляй расписание каждый день в {time.clock} | reminder ещё предупреди за {minutes} мин
+free daily_on отправляй расписание каждый день в {time.clock} | reminder плюс пингуй за {minutes} минут до начала
+free daily_on отправляй расписание каждый день в {time.clock} | reminder и за {minutes} минут перед парой дай знать
+free daily_on смени ежедневную отправку на {time.clock} | reminder и ставь напоминалку за {minutes} минут
+free daily_on смени ежедневную отправку на {time.clock} | reminder и напоминай перед парами за {minutes} минут
+free daily_on смени ежедневную отправку на {time.clock} | reminder и подавай сигнал за {minutes} мин
+free daily_on смени ежедневную отправку на {time.clock} | reminder а до каждой пары напомни за {minutes} минут
+free daily_on смени ежедневную отправку на {time.clock} | reminder ещё предупреди за {minutes} мин
+free daily_on смени ежедневную отправку на {time.clock} | reminder плюс пингуй за {minutes} минут до начала
+free daily_on смени ежедневную отправку на {time.clock} | reminder и за {minutes} минут перед парой дай знать
+free daily_on ежедневный план хочу в {time.clock} | reminder и ставь напоминалку за {minutes} минут
+free daily_on ежедневный план хочу в {time.clock} | reminder и напоминай перед парами за {minutes} минут
+free daily_on ежедневный план хочу в {time.clock} | reminder и подавай сигнал за {minutes} мин
+free daily_on ежедневный план хочу в {time.clock} | reminder а до каждой пары напомни за {minutes} минут
+free daily_on ежедневный план хочу в {time.clock} | reminder ещё предупреди за {minutes} мин
+free daily_on ежедневный план хочу в {time.clock} | reminder плюс пингуй за {minutes} минут до начала
+free daily_on ежедневный план хочу в {time.clock} | reminder и за {minutes} минут перед парой дай знать
+free daily_on расписание присылай к {time.clock} | reminder и ставь напоминалку за {minutes} минут
+free daily_on расписание присылай к {time.clock} | reminder и напоминай перед парами за {minutes} минут
+free daily_on расписание присылай к {time.clock} | reminder и подавай сигнал за {minutes} мин
+free daily_on расписание присылай к {time.clock} | reminder а до каждой пары напомни за {minutes} минут
+free daily_on расписание присылай к {time.clock} | reminder ещё предупреди за {minutes} мин
+free daily_on расписание присылай к {time.clock} | reminder плюс пингуй за {minutes} минут до начала
+free daily_on расписание присылай к {time.clock} | reminder и за {minutes} минут перед парой дай знать
+free daily_on утром в {time.clock} скидывай пары | reminder и ставь напоминалку за {minutes} минут
+free daily_on утром в {time.clock} скидывай пары | reminder и напоминай перед парами за {minutes} минут
+free daily_on утром в {time.clock} скидывай пары | reminder и подавай сигнал за {minutes} мин
+free daily_on утром в {time.clock} скидывай пары | reminder а до каждой пары напомни за {minutes} минут
+free daily_on утром в {time.clock} скидывай пары | reminder ещё предупреди за {minutes} мин
+free daily_on утром в {time.clock} скидывай пары | reminder плюс пингуй за {minutes} минут до начала
+free daily_on утром в {time.clock} скидывай пары | reminder и за {minutes} минут перед парой дай знать
+free daily_off отмени доставку по утрам | reminder а вот за {minutes} мин до пары напомни
+free daily_off отмени доставку по утрам | reminder но перед парой напоминай за {minutes} минут
+free daily_off отмени доставку по утрам | reminder лучше пингуй меня за {minutes} мин
+free daily_off отмени доставку по утрам | reminder и сделай уведомления за {minutes} минут
+free daily_off выключи ежедневные сообщения | reminder а вот за {minutes} мин до пары напомни
+free daily_off выключи ежедневные сообщения | reminder но перед парой напоминай за {minutes} минут
+free daily_off выключи ежедневные сообщения | reminder лучше пингуй меня за {minutes} мин
+free daily_off выключи ежедневные сообщения | reminder и сделай уведомления за {minutes} минут
+free daily_off не присылай больше пары каждый день | reminder а вот за {minutes} мин до пары напомни
+free daily_off не присылай больше пары каждый день | reminder но перед парой напоминай за {minutes} минут
+free daily_off не присылай больше пары каждый день | reminder лучше пингуй меня за {minutes} мин
+free daily_off не присылай больше пары каждый день | reminder и сделай уведомления за {minutes} минут
+free daily_off убери утреннюю рассылку | reminder а вот за {minutes} мин до пары напомни
+free daily_off убери утреннюю рассылку | reminder но перед парой напоминай за {minutes} минут
+free daily_off убери утреннюю рассылку | reminder лучше пингуй меня за {minutes} мин
+free daily_off убери утреннюю рассылку | reminder и сделай уведомления за {minutes} минут
+free daily_off хватит слать мне ежедневный план | reminder а вот за {minutes} мин до пары напомни
+free daily_off хватит слать мне ежедневный план | reminder но перед парой напоминай за {minutes} минут
+free daily_off хватит слать мне ежедневный план | reminder лучше пингуй меня за {minutes} мин
+free daily_off хватит слать мне ежедневный план | reminder и сделай уведомления за {minutes} минут
+free schedule разверни мне график {group} {date.for} | export и дублируй в {format.file}
+free schedule разверни мне график {group} {date.for} | export и пришли мне копию в {format.file}
+free schedule разверни мне график {group} {date.for} | export а ещё отправь как {format:файл}
+free schedule разверни мне график {group} {date.for} | export плюс скинь {format:картинкой}
+free schedule разверни мне график {group} {date.for} | export и я бы скачал это в {format.file}
+free schedule разверни мне график {group} {date.for} | export заодно выгрузи это в {format.file}
+free schedule открой расписание {date.for} | export и дублируй в {format.file}
+free schedule открой расписание {date.for} | export и пришли мне копию в {format.file}
+free schedule открой расписание {date.for} | export а ещё отправь как {format:файл}
+free schedule открой расписание {date.for} | export плюс скинь {format:картинкой}
+free schedule открой расписание {date.for} | export и я бы скачал это в {format.file}
+free schedule открой расписание {date.for} | export заодно выгрузи это в {format.file}
+free schedule покажи список занятий {group} | export и дублируй в {format.file}
+free schedule покажи список занятий {group} | export и пришли мне копию в {format.file}
+free schedule покажи список занятий {group} | export а ещё отправь как {format:файл}
+free schedule покажи список занятий {group} | export плюс скинь {format:картинкой}
+free schedule покажи список занятий {group} | export и я бы скачал это в {format.file}
+free schedule покажи список занятий {group} | export заодно выгрузи это в {format.file}
+free schedule хочу знать пары {date.day} | export и дублируй в {format.file}
+free schedule хочу знать пары {date.day} | export и пришли мне копию в {format.file}
+free schedule хочу знать пары {date.day} | export а ещё отправь как {format:файл}
+free schedule хочу знать пары {date.day} | export плюс скинь {format:картинкой}
+free schedule хочу знать пары {date.day} | export и я бы скачал это в {format.file}
+free schedule хочу знать пары {date.day} | export заодно выгрузи это в {format.file}
+free schedule дай сетку {date.for} | export и дублируй в {format.file}
+free schedule дай сетку {date.for} | export и пришли мне копию в {format.file}
+free schedule дай сетку {date.for} | export а ещё отправь как {format:файл}
+free schedule дай сетку {date.for} | export плюс скинь {format:картинкой}
+free schedule дай сетку {date.for} | export и я бы скачал это в {format.file}
+free schedule дай сетку {date.for} | export заодно выгрузи это в {format.file}
+free schedule покажи мне пары группы {group} {date.for} | export и дублируй в {format.file}
+free schedule покажи мне пары группы {group} {date.for} | export и пришли мне копию в {format.file}
+free schedule покажи мне пары группы {group} {date.for} | export а ещё отправь как {format:файл}
+free schedule покажи мне пары группы {group} {date.for} | export плюс скинь {format:картинкой}
+free schedule покажи мне пары группы {group} {date.for} | export и я бы скачал это в {format.file}
+free schedule покажи мне пары группы {group} {date.for} | export заодно выгрузи это в {format.file}
+free change_group основной поставь {group} | daily_on и с утра в {time.clock} шли занятия
+free change_group основной поставь {group} | daily_on а рассылку настрой на {time.clock}
+free change_group основной поставь {group} | daily_on плюс включи доставку в {time.clock}
+free change_group основной поставь {group} | daily_on и в {time} хочу получать график
+free change_group перекинь меня в {group} | daily_on и с утра в {time.clock} шли занятия
+free change_group перекинь меня в {group} | daily_on а рассылку настрой на {time.clock}
+free change_group перекинь меня в {group} | daily_on плюс включи доставку в {time.clock}
+free change_group перекинь меня в {group} | daily_on и в {time} хочу получать график
+free change_group хочу сменить профиль на группу {group} | daily_on и с утра в {time.clock} шли занятия
+free change_group хочу сменить профиль на группу {group} | daily_on а рассылку настрой на {time.clock}
+free change_group хочу сменить профиль на группу {group} | daily_on плюс включи доставку в {time.clock}
+free change_group хочу сменить профиль на группу {group} | daily_on и в {time} хочу получать график
+free change_group я теперь из {group}, смени привязку | daily_on и с утра в {time.clock} шли занятия
+free change_group я теперь из {group}, смени привязку | daily_on а рассылку настрой на {time.clock}
+free change_group я теперь из {group}, смени привязку | daily_on плюс включи доставку в {time.clock}
+free change_group я теперь из {group}, смени привязку | daily_on и в {time} хочу получать график
+free change_group сделай главной группу {group} | daily_on и с утра в {time.clock} шли занятия
+free change_group сделай главной группу {group} | daily_on а рассылку настрой на {time.clock}
+free change_group сделай главной группу {group} | daily_on плюс включи доставку в {time.clock}
+free change_group сделай главной группу {group} | daily_on и в {time} хочу получать график

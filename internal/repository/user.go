@@ -112,7 +112,7 @@ func (r *UserRepository) GetUsersPendingMenuSync(
 	if err := r.db.SelectContext(ctx, &users, `
 		SELECT id, COALESCE(username, '') AS username, is_admin
 		FROM users
-		WHERE NOT bot_blocked AND ($1 = '' OR id > $1)
+		WHERE NOT bot_blocked AND id NOT LIKE 'max:%' AND ($1 = '' OR id > $1)
 		  AND telegram_menu_fingerprint IS DISTINCT FROM
 		      CASE WHEN is_admin THEN $3 ELSE $4 END
 		ORDER BY id
@@ -332,6 +332,9 @@ func (r *UserRepository) ExportUserData(ctx context.Context, id string) (*domain
 		AuditRecords:     []domain.PersonalAuditRecord{},
 		AdminSessions:    []domain.PersonalAdminSession{},
 		References:       []domain.PersonalDataReference{},
+	}
+	if err = r.db.QueryRowContext(ctx, `SELECT a.id::text,training_consent,coalesce(a.max_id::text,''),coalesce(to_char(d.daily_time,'HH24:MI'),''),coalesce(d.reminder_minutes,0) FROM scheduler_accounts a LEFT JOIN max_delivery_settings d ON d.max_id=a.max_id WHERE a.owner_id=$1`, id).Scan(&result.SchedulerID, &result.TrainingConsent, &result.MaxID, &result.MaxDaily, &result.MaxReminder); err != nil {
+		return nil, err
 	}
 	result.Notes, err = NewPersonalScheduleRepository(r.db).Notes(ctx, id)
 	if err != nil {

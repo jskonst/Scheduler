@@ -242,6 +242,21 @@ const lists = {
 };
 
 export function dataFor(path, query) {
+  if (path === "ai/overview") {
+    return {
+      configured: false,
+      rights: { stats: true, dictionary: true, examples: true },
+      settings: [{ enabled: false, threshold: 100, interval_days: 7 }],
+      admins: [{ id: "73", name: "@demo_moderator", examples: true, dictionary: false, stats: true }],
+      runs: [{
+        id: "demo", status: "failed", reason: "manual", created_at: minutesAgo(25),
+        version: "db2f38e371", invalidated: false, active: false,
+        metrics: { simple: 617 / 765, combined: 49 / 63, top3: 1, critical: 0 },
+      }],
+      examples: [{ id: "example", phrase: "сколько сегодня пар", reason: "uncertain" }],
+      dictionary: [{ alias: "матан", value: "Математический анализ", kind: "subject" }],
+    };
+  }
   if (path.startsWith("personal/")) return personalData(path, query, identity);
   const now = minutesAgo(0);
   switch (path) {

@@ -1,0 +1,131 @@
+free export дай расписание на день в формате {format.file}
+free export пожалуйста, дай расписание на день в формате {format.file}
+free export скачай все занятия у {group} в {format.file}
+free export сейчас скачай все занятия у {group} в {format.file}
+free export пришли {format:файлом} расписание {date.for}
+free export слушай, пришли {format:файлом} расписание {date.for}
+free export выгрузи полное расписание {date.for} в {format.file}
+free export можешь выгрузи полное расписание {date.for} в {format.file}
+free export скинь файл с парами у {group}
+free export мне нужно, скинь файл с парами у {group}
+free export сделай выгрузку всех занятий {date.for}
+free export бот, сделай выгрузку всех занятий {date.for}
+free export хочу {format:картинку} с парами у {group}
+free export прошу, хочу {format:картинку} с парами у {group}
+free export вышли расписание занятий {format}
+free export пожалуйста, вышли расписание занятий {format}
+free export выгрузи как {format.file} мой учебный день
+free export сейчас выгрузи как {format.file} мой учебный день
+free export подготовь файл {format.file} для группы {group}
+free export слушай, подготовь файл {format.file} для группы {group}
+free export мне всю неделю в {format.file} выгрузи
+free export можешь мне всю неделю в {format.file} выгрузи
+free export в формате {format.file} пришли мне пары
+free export мне нужно, в формате {format.file} пришли мне пары
+free export выгрузка расписания {group} {date.for} в {format.file}
+free export бот, выгрузка расписания {group} {date.for} в {format.file}
+free export а можно все пары {format:картинкой}
+free export прошу, а можно все пары {format:картинкой}
+free export дай мне {format:картинку} с расписанием {date.for}
+free export пожалуйста, дай мне {format:картинку} с расписанием {date.for}
+free export покажи пары {format:картинкой} {date.for}
+free export сейчас покажи пары {format:картинкой} {date.for}
+free export расписание файлом в {format.file} {date.for}
+free export слушай, расписание файлом в {format.file} {date.for}
+free export сформируй расписание в {format.file}
+free export можешь сформируй расписание в {format.file}
+free export выведи {format:картинкой} мой график {date.for}
+free export мне нужно, выведи {format:картинкой} мой график {date.for}
+free export расписание в {format.file} сохрани мне
+free export бот, расписание в {format.file} сохрани мне
+free export скинь {format:файлом} все занятия {date.for}
+free export прошу, скинь {format:файлом} все занятия {date.for}
+free export хочу все пары у {group} в {format.file}
+free export пожалуйста, хочу все пары у {group} в {format.file}
+free export сохрани {date.for} расписание в {format.file}
+free export сейчас сохрани {date.for} расписание в {format.file}
+free export мне нужно перенести занятия в календарь, сделай {format.file}
+free export слушай, мне нужно перенести занятия в календарь, сделай {format.file}
+free export вышли {format:картинкой} график {group}
+free export можешь вышли {format:картинкой} график {group}
+free export выгрузи расписание как {format.file} на телефон
+free export мне нужно, выгрузи расписание как {format.file} на телефон
+free change_group назначь основной группой {group}
+free change_group пожалуйста, назначь основной группой {group}
+free change_group выбери мне по умолчанию {group}
+free change_group сейчас выбери мне по умолчанию {group}
+free change_group я перевёлся в {group}, смени группу
+free change_group слушай, я перевёлся в {group}, смени группу
+free change_group вместо текущей сделай основной {group}
+free change_group можешь вместо текущей сделай основной {group}
+free change_group вместо старой хочу {group} по умолчанию
+free change_group мне нужно, вместо старой хочу {group} по умолчанию
+free change_group закрепи за мной группу {group}
+free change_group бот, закрепи за мной группу {group}
+free change_group сохрани {group} как мою группу
+free change_group прошу, сохрани {group} как мою группу
+free change_group привяжи моё расписание к {group}
+free change_group пожалуйста, привяжи моё расписание к {group}
+free change_group сделай новую группу {group} главной
+free change_group сейчас сделай новую группу {group} главной
+free change_group поставь себе в настройках {group} как основную
+free change_group слушай, поставь себе в настройках {group} как основную
+free change_group поменяй группу в профиле на {group}
+free change_group можешь поменяй группу в профиле на {group}
+free change_group у меня теперь {group}, меняй главную
+free change_group мне нужно, у меня теперь {group}, меняй главную
+free change_group мне нужна другая основная, {group}
+free change_group бот, мне нужна другая основная, {group}
+free change_group надо перепривязать меня к {group}
+free change_group прошу, надо перепривязать меня к {group}
+free change_group замени группу на {group}, я перевелся
+free change_group пожалуйста, замени группу на {group}, я перевелся
+free reminder предупреждай меня за {minutes} минут до каждой пары
+free reminder пожалуйста, предупреждай меня за {minutes} минут до каждой пары
+free reminder сделай напоминание за {minutes} минут до начала первого занятия
+free reminder сейчас сделай напоминание за {minutes} минут до начала первого занятия
+free reminder за {minutes} минут напиши что начинается пара
+free reminder слушай, за {minutes} минут напиши что начинается пара
+free reminder мне бы за {minutes} мин знать о начале занятия
+free reminder можешь мне бы за {minutes} мин знать о начале занятия
+free reminder напомни о начале следующей пары за {minutes} минут
+free reminder мне нужно, напомни о начале следующей пары за {minutes} минут
+free reminder пингани за {minutes} минут до первой пары
+free reminder бот, пингани за {minutes} минут до первой пары
+free reminder напоминание за {minutes} мин до занятия настрой
+free reminder прошу, напоминание за {minutes} мин до занятия настрой
+free reminder поставь уведомление за {minutes} минут до начала пары
+free reminder пожалуйста, поставь уведомление за {minutes} минут до начала пары
+free reminder сообщи за {minutes} минут до старта занятий
+free reminder сейчас сообщи за {minutes} минут до старта занятий
+free reminder напомни примерно за {minutes} минут до начала пар
+free reminder слушай, напомни примерно за {minutes} минут до начала пар
+free reminder хочу уведомление за {minutes} минут до занятий
+free reminder можешь хочу уведомление за {minutes} минут до занятий
+free teacher какая следующая пара у преподавателя {teacher}
+free teacher пожалуйста, какая следующая пара у преподавателя {teacher}
+free teacher когда у {teacher.gen} начало занятий {date.day}
+free teacher сейчас когда у {teacher.gen} начало занятий {date.day}
+free teacher какие перерывы у {teacher.gen} {date.day}
+free teacher слушай, какие перерывы у {teacher.gen} {date.day}
+free teacher какой предмет ведёт {teacher} сейчас
+free teacher можешь какой предмет ведёт {teacher} сейчас
+free teacher последняя пара у {teacher.gen} {date.day} во сколько
+free teacher мне нужно, последняя пара у {teacher.gen} {date.day} во сколько
+free teacher сколько у {teacher.gen} занятий {date.day}
+free teacher бот, сколько у {teacher.gen} занятий {date.day}
+free teacher что сейчас у преподавателя {teacher}
+free teacher прошу, что сейчас у преподавателя {teacher}
+free teacher какие группы идут к {teacher.gen} {date.day}
+free teacher пожалуйста, какие группы идут к {teacher.gen} {date.day}
+free teacher пары преподавателя {teacher} {date.for} целиком
+free teacher сейчас пары преподавателя {teacher} {date.for} целиком
+free teacher где преподаёт {teacher} в данный момент
+free teacher слушай, где преподаёт {teacher} в данный момент
+free teacher покажи на какой паре {teacher} {date.day}
+free teacher можешь покажи на какой паре {teacher} {date.day}
+free teacher во сколько идёт домой преподаватель {teacher} {date.day}
+free teacher мне нужно, во сколько идёт домой преподаватель {teacher} {date.day}
+free teacher покажи расписание преподавателя {teacher} {date.for}
+free teacher бот, покажи расписание преподавателя {teacher} {date.for}
+free teacher прошу, где найти преподавателя {teacher} {date.day}

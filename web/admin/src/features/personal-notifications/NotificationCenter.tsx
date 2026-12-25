@@ -1,8 +1,9 @@
+import { useRefresh } from "../personal-ai/Chat";
 import { classNames } from "../../../../shared/classNames";
 import styles from "./NotificationCenter.module.css";
 import buttonStyles from "../../ui/button/Button.module.css";
 import personalUIStyles from "../personal-shared/PersonalUI.module.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bell, Check, Moon, Send } from "lucide-react";
 import { request, dateLabel } from "../personal-shared/api";
 
@@ -32,15 +33,18 @@ export function NotificationCenter() {
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
   const [retry, setRetry] = useState(0);
+  const editing = useRef(false);
+  useRefresh("notifications", setRetry);
+  useRefresh("schedule", setRetry);
   useEffect(() => {
     let active = true;
-    void request<Settings>("notifications").then((result) => { if (active) { setData(result); setDraft(result.preferences); setError(""); } }).catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : "Не удалось загрузить настройки"); });
+    void request<Settings>("notifications").then((result) => { if (active) { setData(result); if (!editing.current) setDraft(result.preferences); setError(""); } }).catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : "Не удалось загрузить настройки"); });
     return () => { active = false; };
   }, [retry]);
-  function update(fields: Partial<Preferences>) { setDraft((value) => value ? { ...value, ...fields } : value); setSaved(false); }
+  function update(fields: Partial<Preferences>) { editing.current = true; setDraft((value) => value ? { ...value, ...fields } : value); setSaved(false); }
   async function save() {
     setBusy(true); setError(""); setSaved(false);
-    try { const result = await request<Settings>("notifications", "PUT", draft); setData(result); setDraft(result.preferences); setSaved(true); }
+    try { const result = await request<Settings>("notifications", "PUT", draft); editing.current = false; setData(result); setDraft(result.preferences); setSaved(true); }
     catch (e) { setError(e instanceof Error ? e.message : "Не удалось сохранить"); }
     finally { setBusy(false); }
   }
@@ -77,8 +81,9 @@ export function NotificationCenter() {
         <p className={personalUIStyles["personal-note"]}>Пауза действует на изменения расписания, ежедневную отправку и напоминания. Ответы поддержки и важные сообщения сервиса могут приходить.</p>
       </fieldset>
       <fieldset disabled={busy}><legend>Новости</legend><label className={personalUIStyles["personal-check"]}><input type="checkbox" checked={draft.service_updates === true} onChange={(e) => update({ service_updates: e.target.checked })} />Получать новости об обновлениях Scheduler</label></fieldset>
-      {error && <p role="alert" className={personalUIStyles["personal-error"]}>{error} <button type="button" className={buttonStyles["text-button"]} onClick={() => setRetry((n) => n + 1)}>Загрузить сохранённые настройки</button></p>}
-      <div className={styles["personal-save-bar"]}><button type="submit" className={classNames(buttonStyles["button"], buttonStyles["button-primary"])} disabled={busy || !dirty || !draft.daily_weekdays}>{busy ? "Сохраняем…" : "Сохранить настройки"}</button>{saved && <span role="status"><Check size={16} /> Сохранено</span>}</div>
+      {error && <p role="alert" className={personalUIStyles["personal-error"]}>{error} <button type="button" className={buttonStyles["text-button"]} onClick={() => { editing.current = false; setRetry((n) => n + 1); }}>Загрузить сохранённые настройки</button></p>}
+      {p.version !== draft.version && <p role="alert">Настройки обновились. Сверьте черновик со сводкой выше. <button type="button" className={buttonStyles["text-button"]} onClick={() => { editing.current = false; setDraft(p); }}>Загрузить сохранённое</button> <button type="button" className={buttonStyles["text-button"]} onClick={() => setDraft({ ...draft, version: p.version })}>Оставить черновик</button></p>}
+      <div className={styles["personal-save-bar"]}><button type="submit" className={classNames(buttonStyles["button"], buttonStyles["button-primary"])} disabled={busy || !dirty || p.version !== draft.version || !draft.daily_weekdays}>{busy ? "Сохраняем…" : "Сохранить настройки"}</button>{saved && <span role="status"><Check size={16} /> Сохранено</span>}</div>
     </form>
     <section className={styles["personal-preview"]}><h2><Send size={20} /> Ближайшие сообщения</h2><p className={personalUIStyles["personal-note"]}>Предпросмотр на 7 дней по сохранённым настройкам. Время может измениться вместе с расписанием.</p>{dirty && <p>Сохраните изменения, чтобы обновить предпросмотр.</p>}{!data.preview.length ? <p>Плановых сообщений в ближайшие 7 дней нет.</p> : <ol>{data.preview.map((item, i) => <li key={`${item.at}:${i}`}><time>{new Intl.DateTimeFormat("ru-RU", { timeZone: data.timezone, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(item.at))}</time><span>{item.kind === "reminder" ? `Напоминание: ${item.label}` : `${item.label} · ${dateLabel(item.date)}`}</span></li>)}</ol>}</section>
   </section>;

@@ -22,6 +22,8 @@ func TestProductionConfigRejectsInsecureTransport(t *testing.T) {
 }
 
 func TestInitConfigReadsEnvironmentWithoutDotEnv(t *testing.T) {
+	t.Setenv("DEPLOYMENT_ENV", "test")
+	t.Setenv("SCHEDULER_AI_PORT", "8791")
 	t.Setenv("BOT_TOKEN", "test-token")
 	t.Setenv("BOT_USERNAME", "schedule_free_bot")
 	t.Setenv("BOT_TELEGRAM_API_URL", "http://telegram-mock:8080/")
@@ -43,6 +45,21 @@ func TestInitConfigReadsEnvironmentWithoutDotEnv(t *testing.T) {
 	cfg, err := InitConfig()
 	if err != nil {
 		t.Fatalf("init config from environment: %v", err)
+	}
+	if cfg.AssistantPort != 8791 {
+		t.Fatalf("assistant port %d", cfg.AssistantPort)
+	}
+	production := *cfg
+	production.DeploymentEnvironment = "production"
+	if production.validate(true) == nil {
+		t.Fatal("experimental assistant enabled in production")
+	}
+	for _, port := range []int{-1, 65536} {
+		invalid := *cfg
+		invalid.AssistantPort = port
+		if invalid.validate(true) == nil {
+			t.Fatal("invalid port", port)
+		}
 	}
 	if cfg.Database.Host != "postgres" || cfg.Database.Port != "5432" {
 		t.Fatalf("database address = %s:%s", cfg.Database.Host, cfg.Database.Port)

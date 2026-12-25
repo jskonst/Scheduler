@@ -1,0 +1,105 @@
+free teacher когда преподаёт {teacher}
+free teacher когда преподаёт {date.day} {teacher}
+free teacher когда преподаёт {teacher} {date.day}
+free teacher у кого ведёт пары {teacher}
+free teacher у кого ведёт пары {date.day} {teacher}
+free teacher у кого ведёт пары {teacher} {date.day}
+free teacher до скольки преподаёт {teacher}
+free teacher до скольки преподаёт {date.day} {teacher}
+free teacher посмотри когда закончит {teacher}
+free teacher посмотри когда закончит {date.day} {teacher}
+free teacher посмотри когда закончит {teacher} {date.day}
+free teacher где будет вести занятия {teacher}
+free teacher где будет вести занятия {date.day} {teacher}
+free teacher где будет вести занятия {teacher} {date.day}
+free teacher скажи во сколько начинает вести {teacher}
+free teacher скажи во сколько начинает вести {date.day} {teacher}
+free teacher скажи во сколько начинает вести {teacher} {date.day}
+free teacher {teacher} когда она свободна по расписанию
+free teacher {teacher} каким группам читает
+free teacher {teacher} кто у него на занятиях
+free teacher {teacher} куда идёт вести пару
+free teacher {teacher} какие занятия ведёт
+free teacher {teacher} какую пару ведёт первой
+free teacher {date.day} {teacher} когда она свободна по расписанию
+free teacher {date.day} {teacher} каким группам читает
+free teacher {date.day} {teacher} кто у него на занятиях
+free teacher {date.day} {teacher} куда идёт вести пару
+free teacher {date.day} {teacher} какие занятия ведёт
+free teacher {date.day} {teacher} какую пару ведёт первой
+free teacher поищи по фамилии {teacher} занятия {date.for}
+free teacher поищи по фамилии {teacher} пары {date.day}
+free teacher поищи по фамилии {teacher} где ведёт
+free teacher поищи по фамилии {teacher} его нагрузку
+free teacher поищи по фамилии {teacher} когда у него пары
+free teacher найди по имени {teacher} занятия {date.for}
+free teacher найди по имени {teacher} пары {date.day}
+free teacher найди по имени {teacher} где ведёт
+free teacher найди по имени {teacher} его нагрузку
+free teacher найди по имени {teacher} когда у него пары
+free teacher преподаватель с фамилией {teacher} занятия {date.for}
+free teacher преподаватель с фамилией {teacher} пары {date.day}
+free teacher преподаватель с фамилией {teacher} где ведёт
+free teacher преподаватель с фамилией {teacher} его нагрузку
+free teacher преподаватель с фамилией {teacher} когда у него пары
+free teacher ищи в расписании препода {teacher} занятия {date.for}
+free teacher ищи в расписании препода {teacher} пары {date.day}
+free teacher ищи в расписании препода {teacher} где ведёт
+free teacher ищи в расписании препода {teacher} его нагрузку
+free teacher ищи в расписании препода {teacher} когда у него пары
+free register я {role.staff} надо войти, я {teacher}
+setup register я {role.staff} меня искать как {teacher}
+free register я {role.staff} подключите меня, {teacher}
+setup register я {role.staff} войти под именем {teacher}
+free register я {role.staff} запиши что я {teacher}
+setup register хочу зайти как {role.staff} надо войти, я {teacher}
+free register хочу зайти как {role.staff} меня искать как {teacher}
+setup register хочу зайти как {role.staff} подключите меня, {teacher}
+free register хочу зайти как {role.staff} войти под именем {teacher}
+setup register хочу зайти как {role.staff} запиши что я {teacher}
+free register {role.staff} в этом вузе надо войти, я {teacher}
+setup register {role.staff} в этом вузе меня искать как {teacher}
+free register {role.staff} в этом вузе подключите меня, {teacher}
+setup register {role.staff} в этом вузе войти под именем {teacher}
+free register {role.staff} в этом вузе запиши что я {teacher}
+setup register регистрируюсь как {role.staff} надо войти, я {teacher}
+free register регистрируюсь как {role.staff} меня искать как {teacher}
+setup register регистрируюсь как {role.staff} подключите меня, {teacher}
+free register регистрируюсь как {role.staff} войти под именем {teacher}
+setup register регистрируюсь как {role.staff} запиши что я {teacher}
+free change_group сделай-ка {group} моей асновной
+free change_group сделай-ка {group} моей главной группой
+free change_group сделай-ка {group} вместо моей текущей
+free change_group сделай-ка {group} основнои группой
+free change_group назначь плиз {group} моей асновной
+free change_group назначь плиз {group} моей главной группой
+free change_group назначь плиз {group} вместо моей текущей
+free change_group назначь плиз {group} основнои группой
+free change_group зделай {group} моей асновной
+free change_group зделай {group} моей главной группой
+free change_group зделай {group} вместо моей текущей
+free change_group зделай {group} основнои группой
+free change_group выбери {group} моей асновной
+free change_group выбери {group} моей главной группой
+free change_group выбери {group} вместо моей текущей
+free change_group выбери {group} основнои группой
+free change_group установи {group} моей асновной
+free change_group установи {group} моей главной группой
+free change_group установи {group} вместо моей текущей
+free change_group установи {group} основнои группой
+free change_group {group} поставь мне вместо старой группы
+free change_group {group} поставь мне в качестве главной
+free change_group {group} поставь мне как основную для меня
+free change_group {group} поставь мне вместо моей основной группы
+free change_group {group} давай вместо старой группы
+free change_group {group} давай в качестве главной
+free change_group {group} давай как основную для меня
+free change_group {group} давай вместо моей основной группы
+free change_group {group} хочу выбрать вместо старой группы
+free change_group {group} хочу выбрать в качестве главной
+free change_group {group} хочу выбрать как основную для меня
+free change_group {group} хочу выбрать вместо моей основной группы
+free change_group {group} запиши вместо старой группы
+free change_group {group} запиши в качестве главной
+free change_group {group} запиши как основную для меня
+free change_group {group} запиши вместо моей основной группы

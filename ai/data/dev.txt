@@ -1,0 +1,58 @@
+free schedule.day пары у {group:4/148} {date:завтра}
+free schedule.day какие {date:завтра} занятия у {group:ИВТ-52}?
+free schedule.day будет ли {subject:физика} {date:в четверг}?
+free schedule.day а что там {date:послезавтра}
+free schedule.count сколько пар у {group:4/147}
+free schedule.day я только посмотреть {group:1-ЭЭ-Б}
+free schedule.day открой мне расписание {date:на вторник}
+free schedule.last {date:завтра} до скольких пары
+free next_lesson.next когда начало следующей пары?
+lesson next_lesson.next а следующая пара когда
+lesson schedule а кто её ведёт?
+free teacher найди {teacher:Зимин А. П.}
+free teacher покажи расписание {teacher:Беляева}
+free teacher {teacher:Кедров} что ведет {date:сегодня}
+setup register учусь в группе {group:4/147}
+setup register я {role:препод} {teacher:Лунова Е. А.}
+free register я {role:студент} из {university:ИГХТУ} в группе {group:4/174}
+free register я {role:преподаватель}, {teacher:Поляков А.В.}
+free change_group смени мою группу на {group:ПМ-56}
+free change_group давай основной будет {group:4/148}
+free change_group переведи в {group:ТФ-55}
+free daily_on кидай пары каждый день в {time:07:25}
+free daily_on хочу расписание ежедневно в {time:семь утра}
+free daily_off прекрати присылать ежедневные сообщения
+free daily_off больше не присылай расписание по утрам
+free reminder предупреждай за {minutes:35} минут до пары
+free reminder напомни мне за {minutes:12} минут
+free export пришли расписание {date:на неделю} {format:картинкой}
+free export дай файл {format:ICS} для {group:4/147}
+free export выгрузи {date:на завтра} в {format:CSV}
+free lesson_room у нас {subject:матан} {date:завтра} в {room:305-й}
+lesson lesson_room поставь здесь {room:319} {scope:до конца семестра}
+lesson note запиши задание {note:решить номера 8–10}
+free note добавь домашку по {subject:физике}: {note:задача 42}
+free unknown не смей менять на {group:4/148}
+free unknown не меняй мне группу
+free unknown как включить напоминание?
+free unknown пойду пообедаю
+free unknown спасибо большое!
+free change_group поменяй основную на {group:4/148} | daily_on и присылай расписание в {time:07:50}
+free change_group выбери группу {group:МТ-12}, | daily_on отправляй в {time:семь утра}
+free lesson_room {date:завтра} {subject:матан} в {room:305-й}, | note добавь задание {note:задачи 5 и 6}
+lesson lesson_room поменяй аудиторию на {room:501} | note и добавь заметку {note:взять книгу}
+free daily_on присылай расписание в {time:8 утра} | reminder и предупреждай за {minutes:25} минут
+free schedule.first как рано начинаем занятия {date:в субботу}?
+free schedule.first ко скольки у {group:ЗТ-77} первая пара?
+free schedule.last скажи во сколько мы {date:завтра} освободимся с занятий
+free schedule.span подскажи начало и конец пар {date:на вторник}
+free schedule.span во сколько {date:завтра} первая и последняя пары у {group:ЗР-68}
+free schedule.gaps покажи большой перерыв {date:в понедельник}
+free schedule.gaps когда у группы {group:АТ-26} будут окна {date:завтра}
+free schedule.count посчитай пары {group:РУ-11} {date:на пятницу}
+free schedule.lunch в какой перерыв успею поесть {date:завтра}?
+free schedule.lunch {date:в среду} выделю на обед {minutes:25} минут?
+free next_lesson.current в каком кабинете прямо сейчас пара?
+free next_lesson.current сколько минут осталось до конца текущего занятия
+free unknown не отключай отправку, оставь её как есть
+free unknown что вкусного в меню столовой сегодня

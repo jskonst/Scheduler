@@ -1,0 +1,100 @@
+free daily_on присылай каждый день в {time}
+free daily_on включи ежедневную отправку в {time}
+free daily_on включи мне рассылку расписания на {time}
+free daily_on скидывай расписание в {time} ежедневно
+free daily_on хочу получать расписание в {time}
+free daily_on присылай расписание в {time}
+free daily_on отправляй пары в {time}
+free daily_on каждый день в {time} жду расписание
+free daily_on шли расписание каждое утро в {time}
+free daily_on давай ежедневку в {time}
+free daily_on поставь ежедневную рассылку на {time}
+free daily_on пускай расписание приходит в {time}
+free daily_on хочу план на день в {time}
+free daily_on измени время рассылки на {time}
+free daily_on перенеси отправку на {time}
+free daily_on включи расписание по утрам
+free daily_on ежедневно расписание на {time} поставь
+free daily_on отправляй мне утром пары в {time}
+free daily_on можно слать занятия в {time.clock} ежедневно?
+free daily_on включить доставку расписания на {time.clock}
+free daily_on настрой ежедневку к {time}
+free daily_on каждый день в {time.clock} нужно расписание
+free daily_on кинь мне пары ежедневно в {time}
+free daily_on ежедневную рассылку хочу на {time}
+free daily_on поменяй время рассылки на {time.clock}
+free daily_on план занятий мне каждое утро в {time}
+free daily_on запланируй отправку на {time.clock} каждый день
+free daily_on утренние сообщения верни к {time.clock}
+free daily_on оповещай меня о расписании в {time} каждый день
+free daily_on давай так, в {time} начинай присылать расписание
+free daily_on пусть в {time} приходит список пар
+free daily_on пришли план на день в {time.clock} и так каждый день
+free daily_on включи пожалуйста рассылку на {time.clock}
+free daily_on можешь ежедневно в {time} присылать мне занятия?
+free daily_on я хочу знать план на день в {time.clock}
+free daily_on в {time.clock} по утрам мне нужно расписание
+free daily_on слать расписание ежедневно в {time.clock}
+free daily_on каждое утро ровно в {time} хочу получать список занятий
+free daily_on буду получать расписание в {time.clock}, включай
+free daily_on сделай чтоб в {time.clock} показывало весь день
+free daily_on с утра к {time} присылай график
+free daily_on ежедневные пары поставь на {time}
+free daily_on мне надо чтобы занятия приходили в {time}
+free daily_on хочу автосообщение с расписанием к {time.clock}
+free daily_on поставь время получения расписания {time.clock}
+free daily_on отправляй пораньше, в {time.clock}
+free daily_on получать пары ежедневно в {time}
+free daily_on в {time.clock} жду список пар на день
+free daily_on перенеси ежедневную рассылку пар на {time}
+free daily_on поменяй на {time.clock} время ежедневного расписания
+free daily_on а можно расписание на каждый день в {time}?
+free daily_on утром сразу присылай в {time.clock}
+free daily_on пришли в {time} расписание, каждый день
+free daily_on присылай расписание автоматически в {time}
+free daily_on верни ежедневную отправку в {time.clock}
+free daily_on сдвинь время автодоставки на {time.clock}
+free daily_on каждый день мне должно приходить расписание в {time.clock}
+free daily_on поставь ежедневное уведомление в {time}
+free daily_on расписание высылать каждый день ровно в {time.clock}
+free daily_on хочу каждый день получать свои пары в {time}
+free daily_on сделай сводку по занятиям на {time.clock} ежедневно
+free daily_on включи расписание по утрам, {time.clock}
+free daily_on в {time} скидывай что у меня за день
+free daily_on мой план на день ежедневно в {time.clock}, пожалуйста
+free daily_on установи расписание в {time.clock} на каждый день
+free daily_on по утрам скидывай занятия, в {time}
+free daily_on ежедневно пиши в {time} какие пары
+free daily_on утреннюю отправку поставь на {time.clock}
+free daily_on время рассылки расписания поменяй на {time.clock}
+free daily_on намного удобнее получать в {time}, измени ежедневку
+free daily_on включи отправку каждый день, время {time.clock}
+free daily_on сделай так чтобы расписание приходило к {time}
+free daily_on включи утренний список пар к {time.clock}
+free daily_on в {time} автоматически присылай весь день
+free daily_on ежедневная доставка нужна в {time.clock}
+free daily_on автоотправку пар хочу к {time}
+free daily_on хочу чтоб ты в {time} утра скидывал пары
+free daily_on запускай ежедневку с {time.clock}
+free daily_on утренний дайджест каждый день в {time.clock}
+free daily_on рассылай мне пары ежедневно в {time.clock}
+free daily_on да, хочу получать в {time}
+free daily_on пусть ежедневка приходит в {time}
+free daily_on кидай каждый день мой график на сегодня в {time.clock}
+free daily_on ежедневная отправка — в {time.clock}, включить
+free daily_on настрой рассылку пар на {time.clock} утра
+free daily_on в {time} присылай что у меня на день запланировано
+free daily_on время ежедневки теперь {time.clock}
+free daily_on пожалуйста передвинь доставку расписания на {time.clock}
+free daily_on можно чтобы в {time} срабатывало расписание на день
+free daily_on утреннее расписание в {time.clock} мне подойдёт
+free daily_on давай снова будем получать занятия в {time.clock}
+free daily_on присылай план учебного дня в {time.clock} по утрам
+free daily_on автоматически каждое утро в {time} сообщай что у меня
+free daily_on включи отправку занятий по расписанию в {time.clock}
+free daily_on сделай авторассылку расписания в {time.clock}
+free daily_on начинай слать мне пары ежедневно в {time}
+free daily_on 📅 расписание каждый день к {time.clock}
+free daily_on ежедневное время смени на {time.clock}
+free daily_on каждый день в {time} показывай какие пары
+free daily_on установить время ежедневного получения пар на {time.clock}

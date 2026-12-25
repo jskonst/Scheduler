@@ -1,0 +1,39 @@
+.mark {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark use {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: unfold 500ms var(--ease-out) backwards;
+  }
+  .mark use:nth-child(2) {
+    transform-origin: left center;
+    animation-delay: 80ms;
+  }
+  .mark use:last-child {
+    animation-delay: 160ms;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: scaleX(0.3);
+    }
+  }
+  @media (hover: hover) {
+    .mark use {
+      transition: translate 350ms var(--ease-out);
+    }
+    :is(a, button):hover .mark use:first-child,
+    .mark:hover use:first-child {
+      translate: 5% -5%;
+    }
+    :is(a, button):hover .mark use:last-child,
+    .mark:hover use:last-child {
+      translate: -5% 5%;
+    }
+  }
+}

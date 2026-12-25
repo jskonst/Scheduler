@@ -1,0 +1,377 @@
+free schedule.first чем начинается учебный день у {group} {date.day}
+free schedule.first чем начинается день {date.day}
+free schedule.first чем начинается день для {group}
+free schedule.first какая пара открывает учебный день у {group} {date.day}
+free schedule.first какая пара открывает день {date.day}
+free schedule.first какая пара открывает день для {group}
+free schedule.first с какого предмета стартует учебный день у {group} {date.day}
+free schedule.first с какого предмета стартует день {date.day}
+free schedule.first с какого предмета стартует день для {group}
+free schedule.first каким занятием откроется учебный день у {group} {date.day}
+free schedule.first каким занятием откроется день {date.day}
+free schedule.first каким занятием откроется день для {group}
+free schedule.last какая будет заключительная у {group} {date.day}
+free schedule.last какая будет заключительная {date.day} по {subject.dat}
+free schedule.last какая будет заключительная {date.day} у группы {group}
+free schedule.last какая будет заключительная у нас {date.day}
+free schedule.last какая будет заключительная {date.day} по этому предмету
+free schedule.last какая пара замыкает день у {group} {date.day}
+free schedule.last какая пара замыкает день {date.day} по {subject.dat}
+free schedule.last какая пара замыкает день {date.day} у группы {group}
+free schedule.last какая пара замыкает день у нас {date.day}
+free schedule.last какая пара замыкает день {date.day} по этому предмету
+free schedule.last какая пара завершающая у {group} {date.day}
+free schedule.last какая пара завершающая {date.day} по {subject.dat}
+free schedule.last какая пара завершающая {date.day} у группы {group}
+free schedule.last какая пара завершающая у нас {date.day}
+free schedule.last какая пара завершающая {date.day} по этому предмету
+free schedule.last когда конец пар у {group} {date.day}
+free schedule.last когда конец пар {date.day} по {subject.dat}
+free schedule.last когда конец пар {date.day} у группы {group}
+free schedule.last когда конец пар у нас {date.day}
+free schedule.last когда конец пар {date.day} по этому предмету
+free schedule.last что на финише дня у {group} {date.day}
+free schedule.last что на финише дня {date.day} по {subject.dat}
+free schedule.last что на финише дня {date.day} у группы {group}
+free schedule.last что на финише дня у нас {date.day}
+free schedule.last что на финише дня {date.day} по этому предмету
+free schedule.last что будет последним из занятий у {group} {date.day}
+free schedule.last что будет последним из занятий {date.day} по {subject.dat}
+free schedule.last что будет последним из занятий {date.day} у группы {group}
+free schedule.last что будет последним из занятий у нас {date.day}
+free schedule.last что будет последним из занятий {date.day} по этому предмету
+free schedule.last когда отпустят с последней пары у {group} {date.day}
+free schedule.last когда отпустят с последней пары {date.day} по {subject.dat}
+free schedule.last когда отпустят с последней пары {date.day} у группы {group}
+free schedule.last когда отпустят с последней пары у нас {date.day}
+free schedule.last когда отпустят с последней пары {date.day} по этому предмету
+free schedule.last какая пара по этой дисциплине последняя?
+free schedule.last какая пара по этой дисциплине идёт в конце дня?
+free schedule.last какая пара по этой дисциплине закрывает день?
+free schedule.last какая пара {date.day} у {group} последняя?
+free schedule.last какая пара {date.day} у {group} идёт в конце дня?
+free schedule.last какая пара {date.day} у {group} закрывает день?
+free schedule.last какая пара по тому же предмету последняя?
+free schedule.last какая пара по тому же предмету идёт в конце дня?
+free schedule.last какая пара по тому же предмету закрывает день?
+free schedule.last какая пара {date.day} по {subject.dat} у {group} последняя?
+free schedule.last какая пара {date.day} по {subject.dat} у {group} идёт в конце дня?
+free schedule.last какая пара {date.day} по {subject.dat} у {group} закрывает день?
+free schedule.last какая по счёту пара по этой дисциплине последняя?
+free schedule.last какая по счёту пара по этой дисциплине идёт в конце дня?
+free schedule.last какая по счёту пара по этой дисциплине закрывает день?
+free schedule.last какая по счёту пара {date.day} у {group} последняя?
+free schedule.last какая по счёту пара {date.day} у {group} идёт в конце дня?
+free schedule.last какая по счёту пара {date.day} у {group} закрывает день?
+free schedule.last какая по счёту пара по тому же предмету последняя?
+free schedule.last какая по счёту пара по тому же предмету идёт в конце дня?
+free schedule.last какая по счёту пара по тому же предмету закрывает день?
+free schedule.last какая по счёту пара {date.day} по {subject.dat} у {group} последняя?
+free schedule.last какая по счёту пара {date.day} по {subject.dat} у {group} идёт в конце дня?
+free schedule.last какая по счёту пара {date.day} по {subject.dat} у {group} закрывает день?
+free schedule.span сколько времени для {group} длятся занятия от начала до конца
+free schedule.span сколько времени для {group} идёт весь день в институте
+free schedule.span сколько времени для {group} длится день от и до
+free schedule.span сколько времени для {group} от первой до последней пары
+free schedule.span сколько времени {date.day} длятся занятия от начала до конца
+free schedule.span сколько времени {date.day} идёт весь день в институте
+free schedule.span сколько времени {date.day} длится день от и до
+free schedule.span сколько времени {date.day} от первой до последней пары
+free schedule.span сколько времени у ребят из {group} длятся занятия от начала до конца
+free schedule.span сколько времени у ребят из {group} идёт весь день в институте
+free schedule.span сколько времени у ребят из {group} длится день от и до
+free schedule.span сколько времени у ребят из {group} от первой до последней пары
+free schedule.span сколько времени у нас {date.day} длятся занятия от начала до конца
+free schedule.span сколько времени у нас {date.day} идёт весь день в институте
+free schedule.span сколько времени у нас {date.day} длится день от и до
+free schedule.span сколько времени у нас {date.day} от первой до последней пары
+free schedule.span сколько часов для {group} длятся занятия от начала до конца
+free schedule.span сколько часов для {group} идёт весь день в институте
+free schedule.span сколько часов для {group} длится день от и до
+free schedule.span сколько часов для {group} от первой до последней пары
+free schedule.span сколько часов {date.day} длятся занятия от начала до конца
+free schedule.span сколько часов {date.day} идёт весь день в институте
+free schedule.span сколько часов {date.day} длится день от и до
+free schedule.span сколько часов {date.day} от первой до последней пары
+free schedule.span сколько часов у ребят из {group} длятся занятия от начала до конца
+free schedule.span сколько часов у ребят из {group} идёт весь день в институте
+free schedule.span сколько часов у ребят из {group} длится день от и до
+free schedule.span сколько часов у ребят из {group} от первой до последней пары
+free schedule.span сколько часов у нас {date.day} длятся занятия от начала до конца
+free schedule.span сколько часов у нас {date.day} идёт весь день в институте
+free schedule.span сколько часов у нас {date.day} длится день от и до
+free schedule.span сколько часов у нас {date.day} от первой до последней пары
+free schedule.span как долго для {group} длятся занятия от начала до конца
+free schedule.span как долго для {group} идёт весь день в институте
+free schedule.span как долго для {group} длится день от и до
+free schedule.span как долго для {group} от первой до последней пары
+free schedule.span как долго {date.day} длятся занятия от начала до конца
+free schedule.span как долго {date.day} идёт весь день в институте
+free schedule.span как долго {date.day} длится день от и до
+free schedule.span как долго {date.day} от первой до последней пары
+free schedule.span как долго у ребят из {group} длятся занятия от начала до конца
+free schedule.span как долго у ребят из {group} идёт весь день в институте
+free schedule.span как долго у ребят из {group} длится день от и до
+free schedule.span как долго у ребят из {group} от первой до последней пары
+free schedule.span как долго у нас {date.day} длятся занятия от начала до конца
+free schedule.span как долго у нас {date.day} идёт весь день в институте
+free schedule.span как долго у нас {date.day} длится день от и до
+free schedule.span как долго у нас {date.day} от первой до последней пары
+free schedule.span во сколько начало и конец занятий {group} {date.day}
+free schedule.span во сколько начало и конец занятий у {group}
+free schedule.span во сколько начало и конец занятий {date.day} у {group}
+free schedule.span во сколько начало и конец занятий {group} по {subject.dat}
+free schedule.span со скольких и до скольких пары {group} {date.day}
+free schedule.span со скольких и до скольких пары у {group}
+free schedule.span со скольких и до скольких пары {date.day} у {group}
+free schedule.span со скольких и до скольких пары {group} по {subject.dat}
+free schedule.span к скольки прийти и когда домой {group} {date.day}
+free schedule.span к скольки прийти и когда домой у {group}
+free schedule.span к скольки прийти и когда домой {date.day} у {group}
+free schedule.span к скольки прийти и когда домой {group} по {subject.dat}
+free schedule.span со скольки до скольки учатся {group} {date.day}
+free schedule.span со скольки до скольки учатся у {group}
+free schedule.span со скольки до скольки учатся {date.day} у {group}
+free schedule.span со скольки до скольки учатся {group} по {subject.dat}
+free schedule.span со скольки и до скольки учится группа {group} {date.day}
+free schedule.span со скольки и до скольки учится группа у {group}
+free schedule.span со скольки и до скольки учится группа {date.day} у {group}
+free schedule.span со скольки и до скольки учится группа {group} по {subject.dat}
+free schedule.count подсчитай сколько пар по {subject.dat} {date.day} для {group}
+free schedule.count подсчитай сколько пар по {subject.dat} {date.day}
+free schedule.count подсчитай сколько пар по {subject.dat} у {group}
+free schedule.count подсчитай сколько пар по {subject.dat} у нас, скажи пожалуйста
+free schedule.count подсчитай сколько пар по тому же предмету {date.day} для {group}
+free schedule.count подсчитай сколько пар по тому же предмету {date.day}
+free schedule.count подсчитай сколько пар по тому же предмету у {group}
+free schedule.count подсчитай сколько пар по тому же предмету у нас, скажи пожалуйста
+free schedule.count подсчитай сколько пар по этой дисциплине {date.day} для {group}
+free schedule.count подсчитай сколько пар по этой дисциплине {date.day}
+free schedule.count подсчитай сколько пар по этой дисциплине у {group}
+free schedule.count подсчитай сколько пар по этой дисциплине у нас, скажи пожалуйста
+free schedule.count какое количество занятий по {subject.dat} {date.day} для {group}
+free schedule.count какое количество занятий по {subject.dat} {date.day}
+free schedule.count какое количество занятий по {subject.dat} у {group}
+free schedule.count какое количество занятий по {subject.dat} у нас, скажи пожалуйста
+free schedule.count какое количество занятий по тому же предмету {date.day} для {group}
+free schedule.count какое количество занятий по тому же предмету {date.day}
+free schedule.count какое количество занятий по тому же предмету у {group}
+free schedule.count какое количество занятий по тому же предмету у нас, скажи пожалуйста
+free schedule.count какое количество занятий по этой дисциплине {date.day} для {group}
+free schedule.count какое количество занятий по этой дисциплине {date.day}
+free schedule.count какое количество занятий по этой дисциплине у {group}
+free schedule.count какое количество занятий по этой дисциплине у нас, скажи пожалуйста
+free schedule.count сколько всего будет занятий по {subject.dat} {date.day} для {group}
+free schedule.count сколько всего будет занятий по {subject.dat} {date.day}
+free schedule.count сколько всего будет занятий по {subject.dat} у {group}
+free schedule.count сколько всего будет занятий по {subject.dat} у нас, скажи пожалуйста
+free schedule.count сколько всего будет занятий по тому же предмету {date.day} для {group}
+free schedule.count сколько всего будет занятий по тому же предмету {date.day}
+free schedule.count сколько всего будет занятий по тому же предмету у {group}
+free schedule.count сколько всего будет занятий по тому же предмету у нас, скажи пожалуйста
+free schedule.count сколько всего будет занятий по этой дисциплине {date.day} для {group}
+free schedule.count сколько всего будет занятий по этой дисциплине {date.day}
+free schedule.count сколько всего будет занятий по этой дисциплине у {group}
+free schedule.count сколько всего будет занятий по этой дисциплине у нас, скажи пожалуйста
+free schedule.count посчитай число пар по {subject.dat} {date.day} для {group}
+free schedule.count посчитай число пар по {subject.dat} {date.day}
+free schedule.count посчитай число пар по {subject.dat} у {group}
+free schedule.count посчитай число пар по {subject.dat} у нас, скажи пожалуйста
+free schedule.count посчитай число пар по тому же предмету {date.day} для {group}
+free schedule.count посчитай число пар по тому же предмету {date.day}
+free schedule.count посчитай число пар по тому же предмету у {group}
+free schedule.count посчитай число пар по тому же предмету у нас, скажи пожалуйста
+free schedule.count посчитай число пар по этой дисциплине {date.day} для {group}
+free schedule.count посчитай число пар по этой дисциплине {date.day}
+free schedule.count посчитай число пар по этой дисциплине у {group}
+free schedule.count посчитай число пар по этой дисциплине у нас, скажи пожалуйста
+free schedule.count сколько лекций всего по {subject.dat} {date.day} для {group}
+free schedule.count сколько лекций всего по {subject.dat} {date.day}
+free schedule.count сколько лекций всего по {subject.dat} у {group}
+free schedule.count сколько лекций всего по {subject.dat} у нас, скажи пожалуйста
+free schedule.count сколько лекций всего по тому же предмету {date.day} для {group}
+free schedule.count сколько лекций всего по тому же предмету {date.day}
+free schedule.count сколько лекций всего по тому же предмету у {group}
+free schedule.count сколько лекций всего по тому же предмету у нас, скажи пожалуйста
+free schedule.count сколько лекций всего по этой дисциплине {date.day} для {group}
+free schedule.count сколько лекций всего по этой дисциплине {date.day}
+free schedule.count сколько лекций всего по этой дисциплине у {group}
+free schedule.count сколько лекций всего по этой дисциплине у нас, скажи пожалуйста
+free schedule.count для {group} сколько там пар по {subject.dat}, проверишь?
+free schedule.count для {group} сколько там пар по {subject.dat}, можешь подсказать?
+free schedule.count для {group} сколько там пар по {subject.dat}, не в курсе?
+free schedule.count для {group} сколько там пар по {subject.dat}, глянь пожалуйста
+free schedule.count для {group} сколько всего занятий назначено по {subject.dat}, проверишь?
+free schedule.count для {group} сколько всего занятий назначено по {subject.dat}, можешь подсказать?
+free schedule.count для {group} сколько всего занятий назначено по {subject.dat}, не в курсе?
+free schedule.count для {group} сколько всего занятий назначено по {subject.dat}, глянь пожалуйста
+free schedule.count для {group} сколько лекций осталось по {subject.dat}, проверишь?
+free schedule.count для {group} сколько лекций осталось по {subject.dat}, можешь подсказать?
+free schedule.count для {group} сколько лекций осталось по {subject.dat}, не в курсе?
+free schedule.count для {group} сколько лекций осталось по {subject.dat}, глянь пожалуйста
+free schedule.count у {group} {date.day} сколько там пар по {subject.dat}, проверишь?
+free schedule.count у {group} {date.day} сколько там пар по {subject.dat}, можешь подсказать?
+free schedule.count у {group} {date.day} сколько там пар по {subject.dat}, не в курсе?
+free schedule.count у {group} {date.day} сколько там пар по {subject.dat}, глянь пожалуйста
+free schedule.count у {group} {date.day} сколько всего занятий назначено по {subject.dat}, проверишь?
+free schedule.count у {group} {date.day} сколько всего занятий назначено по {subject.dat}, можешь подсказать?
+free schedule.count у {group} {date.day} сколько всего занятий назначено по {subject.dat}, не в курсе?
+free schedule.count у {group} {date.day} сколько всего занятий назначено по {subject.dat}, глянь пожалуйста
+free schedule.count у {group} {date.day} сколько лекций осталось по {subject.dat}, проверишь?
+free schedule.count у {group} {date.day} сколько лекций осталось по {subject.dat}, можешь подсказать?
+free schedule.count у {group} {date.day} сколько лекций осталось по {subject.dat}, не в курсе?
+free schedule.count у {group} {date.day} сколько лекций осталось по {subject.dat}, глянь пожалуйста
+free schedule.count {date.day} сколько там пар по {subject.dat}, проверишь?
+free schedule.count {date.day} сколько там пар по {subject.dat}, можешь подсказать?
+free schedule.count {date.day} сколько там пар по {subject.dat}, не в курсе?
+free schedule.count {date.day} сколько там пар по {subject.dat}, глянь пожалуйста
+free schedule.count {date.day} сколько всего занятий назначено по {subject.dat}, проверишь?
+free schedule.count {date.day} сколько всего занятий назначено по {subject.dat}, можешь подсказать?
+free schedule.count {date.day} сколько всего занятий назначено по {subject.dat}, не в курсе?
+free schedule.count {date.day} сколько всего занятий назначено по {subject.dat}, глянь пожалуйста
+free schedule.count {date.day} сколько лекций осталось по {subject.dat}, проверишь?
+free schedule.count {date.day} сколько лекций осталось по {subject.dat}, можешь подсказать?
+free schedule.count {date.day} сколько лекций осталось по {subject.dat}, не в курсе?
+free schedule.count {date.day} сколько лекций осталось по {subject.dat}, глянь пожалуйста
+free schedule.count кстати у нас сколько там пар по {subject.dat}, проверишь?
+free schedule.count кстати у нас сколько там пар по {subject.dat}, можешь подсказать?
+free schedule.count кстати у нас сколько там пар по {subject.dat}, не в курсе?
+free schedule.count кстати у нас сколько там пар по {subject.dat}, глянь пожалуйста
+free schedule.count кстати у нас сколько всего занятий назначено по {subject.dat}, проверишь?
+free schedule.count кстати у нас сколько всего занятий назначено по {subject.dat}, можешь подсказать?
+free schedule.count кстати у нас сколько всего занятий назначено по {subject.dat}, не в курсе?
+free schedule.count кстати у нас сколько всего занятий назначено по {subject.dat}, глянь пожалуйста
+free schedule.count кстати у нас сколько лекций осталось по {subject.dat}, проверишь?
+free schedule.count кстати у нас сколько лекций осталось по {subject.dat}, можешь подсказать?
+free schedule.count кстати у нас сколько лекций осталось по {subject.dat}, не в курсе?
+free schedule.count кстати у нас сколько лекций осталось по {subject.dat}, глянь пожалуйста
+free schedule.gaps есть окна в течение дня у {group}
+free schedule.gaps есть окна у ребят из {group} {date.day}
+free schedule.gaps есть окна на протяжении дня {date.day}
+free schedule.gaps есть окна у группы {group} в середине дня
+free schedule.gaps когда окна в течение дня у {group}
+free schedule.gaps когда окна у ребят из {group} {date.day}
+free schedule.gaps когда окна на протяжении дня {date.day}
+free schedule.gaps когда окна у группы {group} в середине дня
+free schedule.gaps много ли перерывов в течение дня у {group}
+free schedule.gaps много ли перерывов у ребят из {group} {date.day}
+free schedule.gaps много ли перерывов на протяжении дня {date.day}
+free schedule.gaps много ли перерывов у группы {group} в середине дня
+free schedule.gaps будут ли окна в течение дня у {group}
+free schedule.gaps будут ли окна у ребят из {group} {date.day}
+free schedule.gaps будут ли окна на протяжении дня {date.day}
+free schedule.gaps будут ли окна у группы {group} в середине дня
+free schedule.lunch на еду хватит {minutes} минут
+free schedule.lunch на еду хватит {minutes} мин
+free schedule.lunch на еду хотелось бы хотя бы {minutes} минут
+free schedule.lunch на еду хотелось бы хотя бы {minutes} мин
+free schedule.lunch на еду понадобится {minutes} минут
+free schedule.lunch на еду понадобится {minutes} мин
+free schedule.lunch на еду планирую потратить {minutes} минут
+free schedule.lunch на еду планирую потратить {minutes} мин
+free schedule.lunch перекусить хватит {minutes} минут
+free schedule.lunch перекусить хватит {minutes} мин
+free schedule.lunch перекусить хотелось бы хотя бы {minutes} минут
+free schedule.lunch перекусить хотелось бы хотя бы {minutes} мин
+free schedule.lunch перекусить понадобится {minutes} минут
+free schedule.lunch перекусить понадобится {minutes} мин
+free schedule.lunch перекусить планирую потратить {minutes} минут
+free schedule.lunch перекусить планирую потратить {minutes} мин
+free schedule.lunch на обед мне хватит {minutes} минут
+free schedule.lunch на обед мне хватит {minutes} мин
+free schedule.lunch на обед мне хотелось бы хотя бы {minutes} минут
+free schedule.lunch на обед мне хотелось бы хотя бы {minutes} мин
+free schedule.lunch на обед мне понадобится {minutes} минут
+free schedule.lunch на обед мне понадобится {minutes} мин
+free schedule.lunch на обед мне планирую потратить {minutes} минут
+free schedule.lunch на обед мне планирую потратить {minutes} мин
+free schedule.lunch на поход в столовку хватит {minutes} минут
+free schedule.lunch на поход в столовку хватит {minutes} мин
+free schedule.lunch на поход в столовку хотелось бы хотя бы {minutes} минут
+free schedule.lunch на поход в столовку хотелось бы хотя бы {minutes} мин
+free schedule.lunch на поход в столовку понадобится {minutes} минут
+free schedule.lunch на поход в столовку понадобится {minutes} мин
+free schedule.lunch на поход в столовку планирую потратить {minutes} минут
+free schedule.lunch на поход в столовку планирую потратить {minutes} мин
+free schedule.day вернёмся тогда к парам для {group} {date.day}
+free schedule.day вернёмся тогда к расписанию {group}
+free schedule.day вернёмся тогда к занятиям {date.day}
+free schedule.day вернёмся тогда к списку всех занятий {date.day}
+free schedule.day снова вернись к парам для {group} {date.day}
+free schedule.day снова вернись к расписанию {group}
+free schedule.day снова вернись к занятиям {date.day}
+free schedule.day снова вернись к списку всех занятий {date.day}
+free schedule.day а если перейти к парам для {group} {date.day}
+free schedule.day а если перейти к расписанию {group}
+free schedule.day а если перейти к занятиям {date.day}
+free schedule.day а если перейти к списку всех занятий {date.day}
+free schedule.day обратно к парам для {group} {date.day}
+free schedule.day обратно к расписанию {group}
+free schedule.day обратно к занятиям {date.day}
+free schedule.day обратно к списку всех занятий {date.day}
+free schedule.day всё-таки вернись к парам для {group} {date.day}
+free schedule.day всё-таки вернись к расписанию {group}
+free schedule.day всё-таки вернись к занятиям {date.day}
+free schedule.day всё-таки вернись к списку всех занятий {date.day}
+lesson schedule у какой аудитории собираемся на эту пару
+lesson schedule подскажи кто её ведёт
+lesson schedule кто у нас будет вести эту лекцию
+lesson schedule по счёту она какая
+lesson schedule мы где на этом занятии
+lesson schedule а какой номер у этой пары
+lesson schedule какой кабинет у этой пары
+lesson schedule у этой пары какая длительность
+lesson schedule сколько она ещё длится
+lesson schedule а какой это будет корпус
+lesson schedule это у кого будет
+lesson schedule это же в главном корпусе да
+lesson schedule а с кем у меня эта лекция
+free schedule завтра можно подольше поспать или сразу на пары
+free schedule занятия {date.day} с утра или на вторую
+free schedule {date.day} к первой надо в вуз
+free schedule мне к первой {date.day} или высплюсь
+free schedule а можно сначала про {group}
+free schedule я просто посмотреть расписание {group} без подписки
+free schedule не хочу менять мою группу, только гляну пары у {group}
+free schedule подписка не нужна просто покажи {group}
+free schedule не надо её делать основной покажи только {group}
+free schedule только посмотреть {group}, ничего не менять
+free schedule тогда лучше {date.day} у {group}
+free schedule а давай всё-таки {date.day}
+free schedule ну а если всё же {date.day}
+free schedule ещё разок для {group}
+free schedule а если мы возьмём {date.day}
+free schedule проверь попадаю ли я на {subject.acc} {date.day}
+free schedule будет ли шанс попасть на {subject.acc} {date.day}
+free next_lesson.current что у нас есть прямо сейчас по плану
+free next_lesson.current сейчас прямо какая пара идёт
+free next_lesson.current на чём мы сейчас сидим
+free next_lesson.current где сейчас должны быть по расписанию
+free next_lesson.current какая сейчас по времени идёт лекция
+free next_lesson.current кто сейчас у нас ведёт
+free next_lesson.current что сейчас ведут для {group}
+free next_lesson.current что сейчас читают {group}
+free next_lesson.current кто ведёт сейчас у {group}
+free next_lesson.current по плану сейчас что идёт
+free next_lesson.current ща у нас что по парам
+free next_lesson.current что за пара у нас в данную минуту
+free next_lesson.next следующая какая по плану
+free next_lesson.next что нас ждёт после этой пары
+free next_lesson.next к кому на следующую
+free next_lesson.next куда после этой пары идти
+free next_lesson.next после нынешней лекции что
+free next_lesson.next что будет у {group} на следующей паре
+free next_lesson.next у кого следующая пара у {group}
+free next_lesson.next сейчас кончится эта, что потом
+lesson schedule кто у нас будет вести это занятие
+lesson schedule у кого эта пара проходит
+lesson schedule какой предмет у меня на этой паре
+lesson schedule она точно в этом здании
+lesson schedule а сколько идёт это занятие
+lesson schedule мы в каком корпусе сидим
+lesson schedule тут кто преподаёт
+lesson schedule кто у нас её читает
+lesson schedule а по длительности сколько эта пара
+lesson schedule какая по счёту будет эта лекция
+lesson schedule кто там её вести будет
+lesson schedule а что за пара тут по расписанию

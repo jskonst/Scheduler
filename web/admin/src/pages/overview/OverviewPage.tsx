@@ -23,19 +23,20 @@ import { EmptyBlock, ErrorBlock, LoadingBlock, SectionTitle, SourceGlyph, Status
 import { useRemote } from "../../shared/hooks";
 import { DismissibleNotice } from "../../ui/notice/DismissibleNotice";
 import type { ViewName } from "../../app/layout/AppLayout";
+import type { LogTab } from "../logs/LogsPage";
 
 export function OverviewPage({
+  operatorId,
   onNavigate,
-  onParserRuns,
   canEdit = false,
   canOperate = false,
   canViewUsers = false,
 }: {
+  operatorId?: string;
   canEdit?: boolean;
   canOperate?: boolean;
   canViewUsers?: boolean;
-  onNavigate: (view: ViewName) => void;
-  onParserRuns: () => void;
+  onNavigate: (view: ViewName, tab?: LogTab) => void;
 }) {
   const [query, setQuery] = useState("");
   const { data, loading, error, reload } = useRemote(() => api.dashboard(), []);
@@ -49,6 +50,7 @@ export function OverviewPage({
   if (error && !data) return <ErrorBlock message={error} retry={reload} />;
   if (!data) return null;
 
+  const openParserRuns = () => onNavigate("logs", "parsers");
   const recent = data.recent_logs.filter((log) =>
     log.university_name.toLocaleLowerCase("ru").includes(query.trim().toLocaleLowerCase("ru")),
   );
@@ -73,6 +75,7 @@ export function OverviewPage({
           operations.failed_notifications,
           operations.failed_outbox,
           operations.failed_service_updates ?? 0,
+          operations.last_delivery_failure_at ?? null,
         ])
       : null;
   const daily = operations.daily_worker;
@@ -102,6 +105,7 @@ export function OverviewPage({
   const dailyNotice = (
     <DismissibleNotice
       id="overview-daily"
+      operatorId={operatorId}
       title="Ежедневная отправка расписания"
       signature={dailySignature}
       tone={dailyHealthy ? "neutral" : "warning"}
@@ -155,6 +159,7 @@ export function OverviewPage({
 
       <DismissibleNotice
         id="overview-sources"
+        operatorId={operatorId}
         title="Проблемы источников"
         signature={sourceSignature}
         action={
@@ -174,12 +179,13 @@ export function OverviewPage({
       </DismissibleNotice>
       <DismissibleNotice
         id="overview-delivery"
+        operatorId={operatorId}
         title="Доставка сообщений"
         signature={deliverySignature}
         action={
           <button
             className={classNames(buttonStyles["button"], buttonStyles["button-ghost"])}
-            onClick={() => onNavigate("logs")}
+            onClick={() => onNavigate("logs", "delivery")}
           >
             Открыть диагностику
           </button>
@@ -219,7 +225,7 @@ export function OverviewPage({
             label="успешных запусков"
             note="За 7 дней"
             destination="Запуски парсеров"
-            onOpen={onParserRuns}
+            onOpen={openParserRuns}
           />
           <Metric
             icon={CalendarClock}
@@ -232,7 +238,7 @@ export function OverviewPage({
           />
         </section>
 
-        <ActivityChart trend={data.trend} onOpen={onParserRuns} />
+        <ActivityChart trend={data.trend} onOpen={openParserRuns} />
       </div>
       <section className={styles["overview-main-grid"]}>
         <article
@@ -305,7 +311,7 @@ export function OverviewPage({
                     placeholder="Поиск по вузу"
                   />
                 </label>
-                <button className={buttonStyles["text-button"]} onClick={onParserRuns}>
+                <button className={buttonStyles["text-button"]} onClick={openParserRuns}>
                   Вся история <ChevronRight size={15} />
                 </button>
               </div>

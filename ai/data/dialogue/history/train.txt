@@ -1,0 +1,404 @@
+new count Сколько у {group} пар по расписанию {date}
+new count Как много занятий будет {date} у {group}?
+new count Сосчитай все пары {date}
+new count подскажи общее количество занятий у группы {group} {date}
+new count там много пар у {group} {date}?
+new count {date} пар будет сколько штук
+new count сколько раз за день придётся сидеть на занятиях {date}
+new count скажи пожалуйста число занятий {date}
+new count Интересует количество пар на день для {group}
+new day мне бы расписание {date} для группы {group}
+new day хочу посмотреть занятия {date}
+new day какой у {group} план на день {date}
+new day открывай все занятия у {group} {date}
+new day покажешь расписание {group} {date}
+new day что из пар запланировано {date} у {group}?
+new first Какая самая первая пара у {group} {date}?
+new first к скольки ехать на учебу {date}
+new first как рано нам нужно прийти {date}
+new first чем начинается учёба {date} у {group}
+new first {date} с какого занятия стартуем
+new first к какому часу приходить {date} в универ
+new first покажи начало занятий в группе {group} {date}
+new first первая по счёту пара {date} у {group}
+new first {date} что за предмет стоит первым у {group}
+new last до которого часа буду на учебе {date}
+new last какая пара заканчивает день у {group} {date}
+new last когда {date} у {group} можно ехать домой
+new last что стоит в самом конце {date}
+new last когда отучимся {date}
+new last на чём закончим {date} у {group}
+new last во сколько освободится группа {group} {date}
+new last скажи когда завершатся пары {date}
+new last что за пара последняя {date}
+new span Назови границы учебного дня {date} у {group}
+new span со скольки и до скольки {date} учимся в группе {group}
+new span во сколько приходим и во сколько уходим {date}
+new span когда начало учёбы и когда конец {date}
+new span время старта и окончания пар у группы {group} {date}
+new span со скольки по сколько лекции {date}
+new span {date} у {group} в какое время первая и последняя пары
+new span с какого до какого часа учеба {date} у {group}
+new current что сейчас у группы {group} за урок
+new current Какая пара сейчас в процессе у {group}
+new current на каком занятии сейчас сидят в {group}
+new current что сейчас должно идти у нас в универе
+new current на какую лекцию я сейчас опоздал
+new current я задержался, что сейчас идёт?
+new current сейчас в какой аудитории группа {group}
+new current кто у {group} сейчас читает лекцию
+new current на каком мы сейчас предмете
+new current что за пара уже началась
+new current по расписанию что сейчас идёт у группы {group}
+new current какая у нас в эту минуту лекция
+new current какая пара стоит у {group} в данный момент
+new current нужно понять какая пара идёт сейчас
+new current что у {group} должно быть сейчас
+new current где сейчас сидит {group}
+new current какой преподаватель в данный момент у нас ведёт
+new current у кого идёт занятие у {group} прям щас
+new current напомни а что сейчас проходит?
+new current какая пара у {group} уже идёт
+new current у нас пара уже идёт?
+new current какая лекция началась у {group}
+new current что за пара сейчас стоит по графику у {group}
+new current щас что по расписанию
+new next какая пара у нас идёт сразу после текущей
+new next подскажи кто проведёт следующую пару в {group}
+new next что потом за занятие
+new next в какую аудиторию идти дальше
+new next что будет после текущей пары у {group}
+new next скоро следующая у {group}?
+new next ближайшая пара в группе {group} у кого
+new next через сколько начнётся следующая лекция
+new next какая следующая по очереди у {group}
+new next куда идти на ближайшую пару
+new next кто у группы {group} следующий по расписанию
+new next где следующая и как скоро начнётся
+new gaps есть ли окно {date} у {group}
+new gaps покажи окошки у группы {group} {date}
+new gaps какие интервалы между занятиями {date}
+new gaps насколько большая будет перемена у {group} {date}
+new gaps {date} посмотри перерывы для группы {group}
+new gaps окна {date} в группе {group}
+new gaps какое свободное время у {group} между парами {date}?
+new gaps покажи все перемены на день {date}
+new gaps когда в расписании {group} есть просветы {date}
+new gaps какие разрывы между парами {date} у {group}
+new gaps как долго отдыхать между парами {date}
+new gaps продолжительность самого большого окна у {group} {date}
+new gaps перерывы в расписании группы {group} {date}
+new gaps покажи окна для группы {group} {date}
+new gaps {date} у {group} какие промежутки между парами?
+new gaps проверь все окна в группе {group} {date}
+new gaps есть ли {minutes} минут свободных {date}
+new lunch будет ли время дойти до столовки {date}
+new lunch когда у {group} {date} получается перекусить
+new lunch получится ли забежать поесть {date}
+new lunch в какое окно можно пообедать {date} у группы {group}
+new lunch сколько времени будет на обед {date}
+new lunch {date} у {group} выйдет пообедать в перерыве?
+new lunch когда сходить на обед в универе {date}
+new lunch в какое время можно успеть в столовую {date}
+new lunch есть ли перерыв чтобы поесть {date} у {group}
+new lunch {date} у меня будет {minutes} минут на обед
+new lunch успею ли пообедать за {minutes} минут {date}
+new lunch {date} расписание позволит нормально поесть?
+new lunch хочу забежать в кафе пообедать между парами
+new lunch есть время на перекус у группы {group} {date}
+new lunch когда можно взять еды между парами {date}
+new lunch где между парами пообедать {date}
+new lunch найди перерыв на еду {date} у {group}
+new lunch {date} нужен обед на {minutes} минут у {group}
+new lunch покажи перерыв для обеда у группы {group} {date}
+new lunch {date} обед у группы {group} в какое время
+new lunch хватит ли {date} окна на обед на {minutes} минут
+carry * а если взять {date}
+carry * а {date} скажи
+carry * допустим {date}
+carry * а как насчёт {date}
+carry * а если посмотреть {date}
+carry * а что если {date}
+carry * тогда давай {date}
+carry * аналогично {date}
+carry * {date} тоже проверь
+carry * а ещё глянь {date}
+carry * а {date} то же самое
+carry * теперь посмотри {date}
+carry * на другую дату, {date}
+carry * {date} вместо этого дня
+carry * а ещё на день позже, {date}
+carry * мне бы то же {date}
+carry * сравним с {date}
+carry * нет, лучше {date}
+carry * имел в виду {date}
+carry * нет, я про {date}
+carry * повтори {date}
+carry * давай для {group}
+carry * как это у {group}
+carry * теперь то же в группе {group}
+carry * проверь ещё у {group}
+carry * попробуй с {group}
+carry * а у группы {group} как?
+carry * если смотреть для {group}
+carry * вместо них возьми {group}
+carry * а у {group} {date}
+carry * такое же у {group} {date}
+carry * а {date} для группы {group}
+carry * повтори у {group} за тот же день
+carry * как насчёт группы {group}
+carry * нет, не у них а у {group}
+carry * а что для {group}
+carry * для ребят из {group} тоже глянь
+carry * а по группе {group}
+carry * мне нужна {group} на ту же дату
+carry * а давай {group} вместо этой группы
+carry * лучше {group}
+carry * и для группы {group} пожалуйста
+carry * проверь тот же день для {group}
+carry * {date} посмотри для {group}
+carry * а там {date}?
+carry * а у них тогда {date}
+carry * тоже самое {date} у них
+carry * то же самое ещё раз
+carry * продублируй для этой группы
+carry * и {date} пожалуйста
+carry * теперь на эту же дату для {group}
+carry * и теперь глянь для {group}
+own * а у меня в тот же день
+own * у нас то же самое покажи
+own * и у моей группы тоже
+own * а у нас что выходит
+own * а теперь моё
+own * вернись к моей группе
+own * а сделай так же для меня
+own * теперь посмотри только у меня
+own * покажи для нас
+own * сравни с моей группой
+own * вернись ко мне
+own * теперь для своей группы {date}
+own * посмотри у моей группы {date}
+own * а у нас {date}
+own * и для меня {date} тоже
+own * а у моей как
+own * то же но моя группа
+own * это у них, а у меня
+own * а что с моей группой
+own * в моей группе аналогично?
+own * теперь то же для моей
+detail * кто там ведет эту пару
+detail * какой у нее кабинет
+detail * где пройдёт занятие
+detail * а где это будет
+detail * в какой аудитории будет пара
+detail * на неё куда бежать
+detail * что за преподаватель у неё
+detail * а кто эту лекцию читает
+detail * кто её проводит
+detail * где это у них
+detail * а время конца именно этой пары
+detail * и когда она начинается
+detail * кто на ней ведёт
+detail * аудиторию уточни
+detail * нужен кабинет этой пары
+detail * кто будет преподавателем
+detail * а в каком кабинете
+detail * напомни где её проводят
+detail * подскажи преподавателя этой пары
+detail * у кого именно она
+detail * в какой аудитории они сидят
+detail * и где они сейчас
+detail * кто у них ведёт
+detail * а куда идти на эту пару
+detail * сколько она длится
+detail * кто её сейчас ведёт
+detail * до какого времени она
+detail * и где она стоит
+detail * в каком корпусе пара
+detail * а с кем она
+detail * а что за препод
+detail * номер кабинета скажи
+detail * у кого эта пара будет
+detail * напомни аудиторию
+detail * скажи ещё раз где конкретно
+duration * ну допустим {minutes} минут
+duration * а если надо {minutes} минут
+duration * а на {minutes} мин получится
+duration * мне нужно {minutes}
+duration * давай {minutes} мин
+duration * минут {minutes}
+duration * хватит хотя бы {minutes} минут?
+duration * потребуется {minutes} мин
+duration * хочу {minutes} минут
+duration * лучше {minutes} минут
+duration * нужно где-то {minutes} минут
+duration * может быть {minutes}
+duration * ну где-то {minutes}
+duration * а {minutes} минут есть?
+duration * поставь для расчёта {minutes} минут
+duration * {minutes} будет достаточно
+duration * я успеваю за {minutes} минут?
+duration * на {minutes} минуты хватит?
+duration * как насчёт {minutes} мин
+duration * а если {minutes}?
+duration * примерно {minutes}
+duration * попробуем {minutes} минут
+duration * на всё про всё {minutes} минут
+duration * ну {minutes} хватит
+duration * могу за {minutes} мин
+duration * {minutes} пожалуйста
+duration * {minutes} минут минимум
+duration * мне достаточно {minutes} минут
+duration * {minutes} точно хватит
+duration * я за {minutes} минут управлюсь
+follow first а когда там первая
+follow first утренняя пара какая
+follow first во сколько первая у них
+follow first начало скажи ещё
+follow first теперь самая ранняя пара
+follow first а на первую к какому времени
+follow first что за предмет идёт первым
+follow first чем у них начинается учёба
+follow first к скольки приходить в этот день
+follow first и что там первое
+follow first а начало занятий когда
+follow first расскажи о первой
+follow first тогда первую подробно
+follow first со скольки вообще учатся
+follow first а {date} первая во сколько
+follow last до скольки в этот день
+follow last какая последняя у них
+follow last а когда там конец
+follow last теперь самую позднюю
+follow last чем там всё заканчивается
+follow last и когда можно домой
+follow last какая в самом конце
+follow last до которого часа пары
+follow last что за пара в конце дня
+follow last теперь расскажи о последней
+follow last а во сколько конец занятий
+follow last когда они освобождаются
+follow last а завершающая пара?
+follow last сколько до конца учебного дня
+follow last к какому времени там закончат
+follow span а с какого по какой час
+follow span что по началу и концу
+follow span от первой до последней в какое время
+follow span время начала и завершения у них
+follow span со скольки до скольки в этот день
+follow span давай теперь во сколько начинают и заканчивают
+follow span скажи первую и последнюю
+follow span со скольки и до скольки у них пары
+follow span старт и финиш назови
+follow count и сколько пар у них
+follow count сколько занятий всего
+follow count давай теперь количество
+follow count посчитай их
+follow count а по количеству сколько
+follow count сколько там получается пар за день
+follow count а общее число пар скажи
+follow count много всего занятий?
+follow count сколько насчитал
+follow count а сколько их
+follow count хочу узнать сколько там пар
+follow count сколько штук
+follow count а {date} сколько занятий?
+follow day теперь весь день у них
+follow day покажи план за день целиком
+follow day а полностью расписание
+follow day все пары в этот день
+follow day всё вместе выведи
+follow day покажи полностью на эту дату
+follow day можно все занятия по порядку
+follow day хочу всё расписание увидеть
+follow day тогда целиком всё
+follow day пришли расписание полностью
+follow gaps а перерывы в этот день
+follow gaps а окна там есть?
+follow gaps покажи окошки у них
+follow gaps сколько отдыха между занятиями
+follow gaps а есть свободное время
+follow gaps а когда перемены
+follow gaps как долго перерыв между парами
+follow gaps сколько длится окно
+follow gaps теперь давай все перерывы
+follow gaps можно просто окна
+follow gaps а промежутки какие
+follow gaps интересуют окна
+follow gaps есть большие перерывы?
+follow gaps а самое длинное окно
+follow gaps ищу время между парами
+follow gaps и все окна на этот же день
+follow lunch а поесть успею?
+follow lunch а перерыв на еду будет
+follow lunch времени на обед хватит
+follow lunch как там насчёт перекуса
+follow lunch а в столовку успею сбегать
+follow lunch можно ли там пообедать
+follow lunch и когда поесть
+follow lunch хватит ли окна чтобы сходить за едой?
+follow lunch расскажи про время обеда
+follow lunch сколько тогда есть на обед
+follow lunch {minutes} минут на обед найдётся?
+follow lunch {minutes} минут на перекус хватит
+follow lunch а если обедать {minutes} минут
+follow lunch и успею перекусить за {minutes} мин
+follow current а сейчас какая там пара
+follow current а у них сейчас что идет
+follow current что в эту минуту
+follow current а чем сейчас заняты
+follow current кто ведёт прямо сейчас
+follow current сейчас какой предмет
+follow current что получается в данный момент
+follow current а какая сейчас пара должна быть
+follow current а в данный момент что за занятие
+follow current что сейчас по расписанию
+follow current теперь текущая пара
+follow current а у них какая лекция уже идёт
+follow current сейчас по какому предмету пара
+follow current а где у них щас занятие
+follow next а после этой что идёт
+follow next куда дальше идти
+follow next а какая следующая там
+follow next а потом что
+follow next скажи ближайшее занятие
+follow next а что после этой пары
+follow next а у них дальше что
+follow next а какая за ней
+follow next а после нынешней пары
+follow next какое занятие сразу после
+follow next а теперь следующую пару покажи
+follow next кто на следующей
+follow next а потом у них что будет
+follow next что за предмет дальше
+pass - а можно без напоминаний
+pass - напомни за {minutes} минут до занятий
+pass - замени аудиторию на 102
+pass - не меняй мои пары
+pass - переведи меня на {group}
+pass - добавь подписку на {group}
+pass - смени группу на {group}
+pass - не переводи меня в {group}
+pass - не надо менять аудиторию
+pass - а закажи доставку в столовую
+pass - что интересного расскажешь про преподавателя
+pass - сколько стоит обед в кафе
+pass - я хочу заказать обед
+pass - а подскажи цену проезда
+pass - добавь в заметки обед с ребятами
+pass - отключай автоотправку
+pass - отмени эти занятия
+pass - а как записаться на физру
+pass - хватит уже присылать напоминания
+pass - я передумал ничего не надо
+pass - перешли это кому нибудь
+pass - напишешь реферат за меня
+pass - когда следующий автобус
+pass - какое сейчас время
+pass - а можно погоду
+pass - это не то
+pass - ладно спасибо
+pass - всё понятно
+pass - отмена
+pass - нет
+pass - привет

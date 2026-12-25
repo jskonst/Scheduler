@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/J0es1ick/Scheduler/internal/domain"
+	"github.com/J0es1ick/Scheduler/internal/searchtext"
 	catalogservice "github.com/J0es1ick/Scheduler/internal/service/catalog"
 	"github.com/J0es1ick/Scheduler/internal/telegram-bot/keyboards"
 	"github.com/J0es1ick/Scheduler/internal/telegram-bot/state"
@@ -39,8 +40,8 @@ func TestQualifiedGroupInput(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if university.ID != test.university || !slices.Contains(groupQueryVariants(query), test.group) {
-				t.Fatalf("resolved %s %v, want %s %s", university.ID, groupQueryVariants(query), test.university, test.group)
+			if university.ID != test.university || !slices.Contains(searchtext.GroupQueryVariants(query), test.group) {
+				t.Fatalf("resolved %s %v, want %s %s", university.ID, searchtext.GroupQueryVariants(query), test.university, test.group)
 			}
 		})
 	}

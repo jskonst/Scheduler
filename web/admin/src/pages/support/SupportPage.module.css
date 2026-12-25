@@ -21,6 +21,8 @@
 }
 
 .support-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 19px;
 }
 
@@ -57,6 +59,19 @@
   margin: 3px 0 0;
   color: var(--ink);
   font-size: 15px;
+}
+
+.support-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.support-actions button:hover:not(:disabled) {
+  color: var(--on-danger);
+  background: var(--red);
+  border-color: var(--red);
 }
 
 .support-status {
@@ -190,9 +205,12 @@
     width: 36px;
     height: 36px;
   }
-  .support-status {
+  .support-actions {
     grid-column: 1 / -1;
-    justify-self: start;
+  }
+  .support-actions button {
+    width: 44px;
+    min-height: 44px;
   }
   .support-meta {
     align-items: start;

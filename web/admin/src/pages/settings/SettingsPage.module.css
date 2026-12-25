@@ -66,6 +66,7 @@
   opacity: 0.54;
   cursor: default;
 }
+.tabs { flex-wrap:wrap; max-width:100%; }
 .tabs,
 .mode {
   display: inline-flex;

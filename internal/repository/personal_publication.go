@@ -86,6 +86,9 @@ func (r *PersonalScheduleRepository) PublicationRevision(ctx context.Context, un
 }
 
 func checkPersonalPublication(ctx context.Context, tx *sqlx.Tx, universityID, expected string) error {
+	return CheckPersonalPublication(ctx, tx, universityID, expected)
+}
+func CheckPersonalPublication(ctx context.Context, tx *sqlx.Tx, universityID, expected string) error {
 	if err := lockUniversityPublication(ctx, tx, universityID); err != nil {
 		return err
 	}

@@ -18,6 +18,9 @@ export function LessonEditor({
   date,
   target,
   publication,
+  conflict,
+  latest,
+  onRebase,
   onClose,
   onSaved,
 }: {
@@ -25,6 +28,9 @@ export function LessonEditor({
   date: string;
   target: string;
   publication: string;
+  conflict?: boolean;
+  latest?: PersonalLesson;
+  onRebase?: () => void;
   onClose: () => void;
   onSaved: () => void;
 }) {
@@ -76,6 +82,7 @@ export function LessonEditor({
   }, [dirty]);
   async function save(event: FormEvent) {
     event.preventDefault();
+    if (conflict) return;
     setBusy(true);
     setError("");
     const patch: Patch = {};
@@ -143,6 +150,27 @@ export function LessonEditor({
           </button>
         </header>
         <div className={styles["personal-dialog-body"]}>
+          {conflict && (
+            <section className={styles.conflict} role="alert">
+              <strong>Расписание изменилось, пока вы редактировали занятие</strong>
+              {latest ? (
+                <>
+                  <p>Сохранено — {latest.lesson.Subject} · {latest.lesson.Teacher} · {latest.lesson.Room} · {latest.lesson.TimeStart}–{latest.lesson.TimeEnd}{latest.cancelled && " · отменено"}</p>
+                  <p>Ваш черновик — {form.Subject} · {form.Teacher} · {form.Room} · {form.TimeStart}–{form.TimeEnd}{cancelled && " · отменено"}</p>
+                  <button type="button" className={buttonStyles.button} onClick={() => {
+                    setForm(latest.lesson);
+                    setCancelled(latest.cancelled);
+                    setError("");
+                    onRebase?.();
+                  }}>Загрузить сохранённое</button>
+                  <button type="button" className={buttonStyles.button} onClick={() => {
+                    setError("");
+                    onRebase?.();
+                  }}>Продолжить с черновиком</button>
+                </>
+              ) : <p>Этого занятия больше нет в расписании. Скопируйте нужные данные и выберите другую пару.</p>}
+            </section>
+          )}
           <fieldset disabled={busy}>
             <label>
               Предмет
@@ -293,7 +321,7 @@ export function LessonEditor({
           <button
             className={classNames(buttonStyles["button"], buttonStyles["button-primary"])}
             type="submit"
-            disabled={busy || (scope === "selected" && !dates.length)}
+            disabled={busy || conflict || (scope === "selected" && !dates.length)}
           >
             {!busy && <Check size={18} aria-hidden="true" />}
             {busy ? "Сохранение…" : "Сохранить"}

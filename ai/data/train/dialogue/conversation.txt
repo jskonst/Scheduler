@@ -1,0 +1,211 @@
+free schedule а им {date.for}?
+free schedule ну а {date.day}?
+free schedule ещё вот {date.for}
+free schedule тоже самое {date.for}
+free schedule тот же запрос {date.for}
+free schedule то же самое теперь {date.for}
+free schedule а что у них {date.day}
+free schedule а {date.day} у них?
+free schedule и у них {date.for} покажи
+free schedule а у неё {date.day}?
+free schedule теперь по ним {date.for}
+free schedule а если {date.day}
+free schedule а как там дела {date.day}
+free schedule что насчёт пар {date.day}?
+free schedule давай тогда {date.for}
+free schedule тогда ещё {date.for}
+free schedule тут же {date.for}
+free schedule а {date.for} будет?
+free schedule а теперь давай {date.for}
+free schedule посмотри заодно {date.for}
+free schedule и ещё им {date.for}
+free schedule а как там {date.day}
+free schedule что там получается {date.day}?
+free schedule глянь у этих же {date.for}
+free schedule а если посмотреть {date.for}
+free schedule сделай так же {date.for}
+free schedule на тот же день ещё у {group}
+free schedule следом у {group}
+free schedule а у группы {group} в тот день
+free schedule сравнить хочу, покажи {group}
+free schedule покажи на ту же дату {group}
+free schedule теперь глянем {group}
+free schedule теперь из другой группы {group}
+free schedule если вместо них посмотреть {group}?
+free schedule а другая группа, {group}?
+free schedule для {group} тоже самое плиз
+free schedule а если у {group}
+free schedule а у нас?
+free schedule и у меня как?
+free schedule а у меня в тот же день?
+free schedule теперь моё пожалуйста
+free schedule и свою тоже
+free schedule покажи теперь меня
+free schedule вернись к моей группе
+free schedule верни моё расписание
+free schedule теперь для моей основной
+free schedule а у моей группы {date.day} что будет
+free schedule а если мою посмотреть?
+free schedule аналогично для моей
+free schedule моё {date.for} тоже скинь
+free schedule и давай мой день
+free schedule у меня {date.day} такое же?
+free schedule ладно верни мою
+free schedule назад к моим парам
+free schedule что у нас {date.day} тогда
+free schedule а можно опять мою группу
+free schedule для меня теперь
+free schedule а как у моей
+free schedule давай моих теперь
+free schedule я имел в виду {date.for}
+free schedule нет, мне нужно {date.for}
+free schedule ой нет, хотел {date.for}
+free schedule ошибся с датой, {date.for}
+free schedule ой, тогда лучше {date.for}
+free schedule а кто ведёт первую?
+free schedule сколько в этот день занятий
+free schedule покажи этот день полностью
+free schedule будет окно у них?
+free schedule а первая во сколько?
+free schedule а конец во сколько?
+free schedule у них со скольки?
+free schedule а у них сколько пар
+free schedule сколько у меня в итоге
+free schedule покажи время последней
+free schedule а что с окнами?
+free schedule а можно время первой
+free schedule во сколько они заканчивают?
+free schedule на эту дату сколько?
+free schedule а что в этот день последним?
+free schedule и до скольки сидеть?
+free schedule когда освобождаюсь тогда?
+free schedule а пара первая во сколько начнётся?
+free schedule расписание на этот же день
+free schedule а сколько их всего?
+free schedule а у них со второй?
+free schedule давай все занятия за тот день
+free schedule много там окон?
+free schedule а у кого занятия?
+free schedule для них {date.for}
+free schedule для них мне {date.for}
+free schedule для них {date.day} у {group}
+free schedule аналогично для {group}
+free schedule аналогично у них {date.day}
+free schedule аналогично по {group} {date.for}
+free schedule и ещё у {group}
+free schedule и ещё на этот день
+free schedule и ещё по моей группе
+free schedule а теперь {date.for}
+free schedule а теперь мне {date.for}
+free schedule а теперь {date.day} у {group}
+free schedule что там для {group}
+free schedule что там у них {date.day}
+free schedule что там по {group} {date.for}
+free schedule тогда глянь у {group}
+free schedule тогда глянь на этот день
+free schedule тогда глянь по моей группе
+free schedule так же {date.for}
+free schedule так же мне {date.for}
+free schedule так же {date.day} у {group}
+free schedule эту же группу для {group}
+free schedule эту же группу у них {date.day}
+free schedule эту же группу по {group} {date.for}
+free schedule теперь покажи у {group}
+free schedule теперь покажи на этот день
+free schedule теперь покажи по моей группе
+free schedule ну и {date.for}
+free schedule ну и мне {date.for}
+free schedule ну и {date.day} у {group}
+free schedule тогда что у нас для {group}
+free schedule тогда что у нас у них {date.day}
+free schedule тогда что у нас по {group} {date.for}
+free schedule ещё разок у {group}
+free schedule ещё разок на этот день
+free schedule ещё разок по моей группе
+lesson schedule а она с кем будет
+lesson schedule препод у неё кто?
+lesson schedule а где это проходит
+lesson schedule какая там аудитория
+lesson schedule напомни где будет эта лекция
+lesson schedule мне надо узнать адрес этой пары
+lesson schedule скажи кто её читает
+lesson schedule что это за пара
+lesson schedule кто у нас там препод
+lesson schedule а какая тут аудитория стоит
+lesson schedule а какой корпус у неё
+lesson schedule а кто там будет вести
+lesson schedule ведущий у неё кто
+lesson schedule что за предмет тут
+lesson schedule во сколько она закончится
+lesson schedule а со скольки и до скольки она?
+lesson schedule она идёт полтора часа?
+lesson schedule когда закончится именно эта
+lesson schedule а она для какой подгруппы
+lesson schedule кто у неё преподаватель по расписанию
+lesson schedule в какой аудитории эта лекция
+lesson schedule а в каком корпусе надо быть
+lesson schedule как долго идёт эта пара
+lesson schedule а во сколько начнётся она
+lesson schedule в какое время она будет?
+lesson schedule она будет очно?
+lesson schedule а какие группы будут на этой паре?
+lesson schedule длительность этой пары какая
+lesson schedule а по счёту она какая?
+lesson schedule а что за пара тут стоит?
+lesson schedule сколько времени отведено
+lesson schedule где проводится это занятие
+lesson schedule что тут за препод стоит
+lesson schedule а номер кабинета можно
+lesson schedule а фамилия преподавателя какая
+lesson schedule она у меня какая по счёту
+lesson schedule и куда на неё идти?
+lesson schedule а тут что за аудитория
+lesson schedule а здесь что за преподаватель
+lesson schedule в какое время эта пара
+lesson schedule что у неё за тип
+lesson schedule она отменена?
+lesson schedule а она точно состоится
+lesson schedule у нас с кем эта лаба
+lesson schedule в какой аудитории будет она
+lesson schedule а для кого эта пара
+lesson schedule напомни мне время этой пары
+lesson schedule где мне её искать
+lesson schedule тут со скольки?
+lesson schedule она где
+lesson schedule а эта где будет?
+lesson schedule а начало?
+lesson schedule а конец?
+lesson schedule а кто ведёт-то
+lesson next_lesson что идёт сразу за ней
+lesson next_lesson а следом что по занятиям
+lesson next_lesson и куда дальше
+lesson next_lesson после неё куда бежать
+lesson next_lesson потом у нас что
+lesson next_lesson а дальше у нас какая дисциплина
+lesson next_lesson а за ней куда
+lesson next_lesson и дальше на какую
+lesson next_lesson после этой куда надо идти?
+lesson next_lesson будет что-нибудь ещё после неё?
+lesson next_lesson за этой что в плане
+lesson next_lesson ну и потом на что
+lesson next_lesson следом какая идёт?
+lesson next_lesson за ней следующую глянь
+lesson next_lesson а после неё что запланировано
+lesson next_lesson после этого занятия какие планы
+lesson next_lesson какая следующая за ней пара у меня
+lesson next_lesson давай теперь следующую
+lesson next_lesson напомни что потом
+lesson next_lesson и куда идти потом
+lesson next_lesson потом где пара
+lesson next_lesson а дальше в каком кабинете
+lesson next_lesson после этой сразу другая?
+lesson next_lesson что за ней по расписанию
+lesson next_lesson а после этого у нас что будет
+lesson next_lesson покажи что за ней
+lesson next_lesson следующую после этой посмотри
+lesson next_lesson а какая там пара за этой
+lesson next_lesson дальше куда мне
+lesson next_lesson и что после этого занятия
+lesson next_lesson а следом в какой кабинет идём
+lesson next_lesson кого ждать на следующей
+lesson next_lesson после неё есть ещё одна?

@@ -1,0 +1,117 @@
+free lesson_room {date} {subject} в {room}
+free lesson_room {date} перенеси {subject} в {room}
+free lesson_room поменяй аудиторию на {room} у пары {subject} {date}
+free lesson_room {subject} {date} будет в {room}
+free lesson_room смени аудиторию у {subject} на {room}
+free lesson_room поставь {subject} в {room} {scope}
+free lesson_room {subject} в кабинете {room} {scope}
+free lesson_room исправь у меня кабинет на {room} для {subject}
+free lesson_room {date} у нас {subject} в {room}
+free lesson_room поменяй кабинет на {room}
+lesson lesson_room отметь аудиторию {room}
+lesson lesson_room будет в {room}
+lesson lesson_room замени на {room} {scope}
+lesson lesson_room смени аудиторию на {room}
+lesson lesson_room здесь {room} {scope}
+lesson lesson_room перенеси в {room}
+lesson lesson_room поставь кабинет {room}
+lesson lesson_room замени аудиторию на {room} {scope}
+free lesson_room перенеси семинар по {subject.dat} в {room}
+free lesson_room исправь аудиторию у {subject.gen} на {room} {date.day}
+free lesson_room поставь аудиторию {room} для {subject.gen} {scope}
+free lesson_room замени на кабинет {room} у {subject.gen}
+free lesson_room перенеси {subject.acc} в {room} {scope}
+free lesson_room для {subject.gen} кабинет {room} поставь
+free lesson_room вместо старого кабинета у {subject.gen} укажи {room}
+free lesson_room у нас вместо старого кабинета теперь {room} по {subject.dat}
+free lesson_room по {subject.dat} аудитория {room} {date.day}
+free lesson_room {date.day} {subject.acc} перенесли в {room}
+free lesson_room {date.day} поставь на паре по {subject.dat} кабинет {room}
+free lesson_room меняем аудиторию по {subject.dat} на {room}
+free lesson_room обнови аудиторию {subject.gen}, теперь {room}
+free lesson_room для меня переставь {subject.acc} в {room} {date.day}
+free lesson_room новое место проведения {subject.gen} — {room}
+free lesson_room установи для {subject.gen} аудиторию {room}
+free lesson_room {date.day} {subject} будет в кабинете {room}, поменяй пожалуйста
+free lesson_room {scope} {subject.acc} проводим в {room}
+free lesson_room на {subject.dat} {date.day} поменяй место на {room}
+free lesson_room кабинет у {subject.gen} теперь {room}
+free lesson_room {subject} теперь в {room}, запомни
+free lesson_room укажи что {date.day} {subject} в {room}
+free lesson_room {date.day} пара по {subject.dat} переехала в {room}
+free lesson_room поменяй у меня на {subject.dat} аудиторию на {room} {scope}
+free lesson_room теперь {subject} в аудитории {room} {scope}
+free lesson_room {subject} {date.day} в {room}, внеси изменения
+free lesson_room исправь место {subject.gen}, кабинет {room}
+free lesson_room замени аудиторию на паре по {subject.dat}, новая {room}
+free lesson_room переведи {subject.acc} в другой кабинет {room}
+free lesson_room пара по {subject.dat} {date.day} пройдёт в {room}
+free lesson_room {date.day} для занятия по {subject.dat} укажи {room}
+free lesson_room запиши что {subject} в {room}
+free lesson_room исправление по {subject.dat}, аудитория {room}
+free lesson_room {date.day} учимся в {room} на {subject.dat}
+free lesson_room поменяли кабинет по {subject.dat} на {room}
+free lesson_room запиши кабинет для {subject.gen}: {room}
+free lesson_room теперь по {subject.dat} идём в {room}
+free lesson_room {scope} для {subject.gen} укажи {room}
+free lesson_room {date.day} на {subject.dat} аудитория будет {room}
+free lesson_room внеси у меня правку, {subject} в {room}
+free lesson_room замени для {subject.gen} аудиторию {scope}, новая {room}
+free lesson_room у занятия по {subject.dat} должна стоять аудитория {room}
+free lesson_room поправь кабинет {date.day} для {subject.gen}, нужен {room}
+free lesson_room перенос {subject.gen} в {room} {date.day}
+free lesson_room сохрани для {subject.gen} аудиторию {room} {scope}
+free lesson_room в моём расписании поправь аудиторию на {room} для {subject.gen}
+free lesson_room у нас {date.day} для {subject.gen} поставили {room}
+lesson lesson_room новый кабинет {room}
+lesson lesson_room измени место занятия на {room}
+lesson lesson_room пусть теперь будет {room} {scope}
+lesson lesson_room не та аудитория, правильная {room}
+lesson lesson_room ставь сюда {room}
+lesson lesson_room хочу поменять аудиторию на {room}
+lesson lesson_room поправь кабинет на {room} {scope}
+lesson lesson_room тут нужно {room} {scope}
+lesson lesson_room кабинет {room}, исправь
+lesson lesson_room новая аудитория {room} {scope}
+lesson lesson_room поставь у этой пары аудиторию {room}
+lesson lesson_room кабинет теперь {room}
+lesson lesson_room перенеси эту пару в {room}
+lesson lesson_room эту в {room} {scope}
+lesson lesson_room у нас поменяли аудиторию, теперь {room}
+lesson lesson_room аудитория будет {room}, сохрани
+lesson lesson_room по этой паре обнови кабинет на {room}
+lesson lesson_room отредактируй место на {room} {scope}
+lesson lesson_room вместо этого кабинета поставь {room}
+lesson lesson_room здесь исправь номер аудитории на {room}
+lesson lesson_room поменяй для всех таких пар на {room}
+lesson lesson_room {scope} ставь {room}
+lesson lesson_room проставь {room} для этой лекции
+lesson lesson_room запомни новое место {room}
+lesson lesson_room эту пару надо перенести в аудиторию {room}
+lesson lesson_room укажи кабинет {room}, {scope}
+lesson lesson_room мы ушли в {room}
+lesson lesson_room правильная аудитория {room}
+lesson lesson_room теперь занятие будет в {room} {scope}
+lesson lesson_room перемести в ауд {room}
+lesson lesson_room смени у этой пары кабинет, будет {room}
+lesson lesson_room поправь здесь аудиторию, мы в {room}
+lesson lesson_room напиши тут {room} вместо того что стоит
+lesson lesson_room обнови место проведения — {room}
+lesson lesson_room переносим в {room} {scope}
+lesson lesson_room у меня изменился кабинет на {room}
+lesson lesson_room измени аудиторию, пж, на {room}
+lesson lesson_room внеси правку, кабинет {room}
+lesson lesson_room тут в {room} теперь, измени для меня
+lesson lesson_room поставь другую аудиторию {room} {scope}
+lesson lesson_room поменяй на {room}, но только у меня
+lesson lesson_room аудиторию поправь {scope} на {room}
+lesson lesson_room для этих занятий замени аудиторию на {room} {scope}
+lesson lesson_room переставь в {room}, пожалуйста
+lesson lesson_room нужен кабинет {room} вместо указанного
+lesson lesson_room тут должен быть {room}
+lesson lesson_room другой номер поставь, {room}
+lesson lesson_room вместо этого пишем {room} {scope}
+lesson lesson_room пиши ауд. {room}
+lesson lesson_room надо исправить, мы в {room}
+lesson lesson_room эта пройдёт в {room}
+lesson lesson_room обновить аудиторию на {room}

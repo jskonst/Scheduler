@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-	"unicode"
 
 	"github.com/J0es1ick/Scheduler/internal/domain"
 	"github.com/J0es1ick/Scheduler/internal/searchtext"
@@ -70,35 +69,6 @@ func resolveGroupInput(input, defaultUniversityID string, requireUniversity bool
 		}
 	}
 	return nil, "", fmt.Errorf("Не удалось определить вуз. %s", qualifiedGroupPrompt())
-}
-
-func groupQueryVariants(query string) []string {
-	query = searchtext.Normalize(query)
-	variants := []string{query}
-	parts := strings.FieldsFunc(query, func(r rune) bool {
-		return unicode.IsSpace(r) || r == '/' || r == '\\' || r == '-' || r == '–' || r == '—'
-	})
-	parts = slices.DeleteFunc(parts, func(part string) bool {
-		return slices.Contains([]string{"курс", "курса", "группа", "группы", "гр", "гр."}, part)
-	})
-	if len(parts) < 2 {
-		return variants
-	}
-	separators := []string{"-"}
-	if len(parts) == 2 && digitsOnly(parts[0]) && digitsOnly(parts[1]) {
-		separators = []string{"/", "-"}
-	}
-	for _, separator := range separators {
-		canonical := strings.Join(parts, separator)
-		if !slices.ContainsFunc(variants, func(variant string) bool { return strings.EqualFold(variant, canonical) }) {
-			variants = append(variants, canonical)
-		}
-	}
-	return variants
-}
-
-func digitsOnly(value string) bool {
-	return value != "" && strings.IndexFunc(value, func(r rune) bool { return r < '0' || r > '9' }) == -1
 }
 
 func groupInputBack(state *dto.UserState) *tele.ReplyMarkup {

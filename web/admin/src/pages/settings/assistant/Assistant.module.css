@@ -1,0 +1,88 @@
+.main,
+.main section,
+.main article {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+.main section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(16px, 3vw, 30px);
+}
+.main article {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  gap: 8px;
+}
+.main form,
+.row {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.row {
+  align-items: center;
+  justify-content: space-between;
+}
+.mapping {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mapping small {
+  color: var(--muted);
+}
+.main label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  font-size: 14px;
+}
+.main :is(input:not([type="checkbox"]), select, button) {
+  border: 1px solid var(--line-strong);
+  color: inherit;
+  background: var(--surface);
+  border-radius: 12px;
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 14px;
+}
+.main button,
+.main summary {
+  cursor: pointer;
+}
+.main button {
+  color: var(--olive-dark);
+  background: var(--olive-soft);
+}
+.main button:disabled {
+  opacity: 0.55;
+}
+.main pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 300px;
+  overflow: auto;
+  background: var(--paper-deep);
+  padding: 16px;
+  border-radius: 16px;
+}
+.main input[type="number"] {
+  width: 90px;
+}
+@media (max-width: 600px) {
+  .main form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .main label {
+    align-items: start;
+  }
+}

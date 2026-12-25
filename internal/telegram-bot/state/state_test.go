@@ -4,13 +4,16 @@ import (
 	"testing"
 	"time"
 
+	"github.com/J0es1ick/Scheduler/internal/assistant"
 	"github.com/J0es1ick/Scheduler/internal/telegram-bot/dto"
 )
 
 func TestManagerReturnsStateCopy(t *testing.T) {
 	manager := NewManager()
 	original := &dto.UserState{UniversityID: "isuct", Step: "awaiting_query"}
+	original.LastDay.Trail = []assistant.Topic{{Group: "4/148"}}
 	manager.Set(42, original)
+	original.LastDay.Trail[0].Group = "4/777"
 
 	original.Step = "mutated outside manager"
 	loaded := manager.Get(42)
@@ -18,6 +21,13 @@ func TestManagerReturnsStateCopy(t *testing.T) {
 		t.Fatalf("stored state was mutated through input pointer: %+v", loaded)
 	}
 
+	if loaded.LastDay.Trail[0].Group != "4/148" {
+		t.Fatal("shared input history")
+	}
+	loaded.LastDay.Trail[0].Group = "5/555"
+	if manager.Get(42).LastDay.Trail[0].Group != "4/148" {
+		t.Fatal("shared output history")
+	}
 	loaded.Step = "mutated returned copy"
 	if reloaded := manager.Get(42); reloaded == nil || reloaded.Step != "awaiting_query" {
 		t.Fatalf("stored state was mutated through returned pointer: %+v", reloaded)

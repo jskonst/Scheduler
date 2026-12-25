@@ -7,7 +7,7 @@
 @value personal-settings as sharedPersonalSettings from "../../features/personal-notifications/NotificationCenter.module.css";
 
 @media (min-width: 621px) {
-  html:has(.personal-app) {
+  html:has(.personal-app:not([data-choosing])) {
     scrollbar-gutter: stable;
   }
 }
@@ -35,6 +35,35 @@ body:has(.personal-app),
     max(48px, var(--personal-safe-bottom)) max(24px, env(safe-area-inset-left, 0px));
 }
 
+body:has(.personal-app[data-choosing]) {
+  padding-bottom: 0;
+}
+
+.personal-app[data-choosing] {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--app-viewport-height, 100dvh);
+  --gutter: clamp(16px, 3vw, 32px);
+  padding-left: max(
+    var(--gutter), env(safe-area-inset-left, 0px),
+    var(--tg-content-safe-area-inset-left, 0px), var(--tg-safe-area-inset-left, 0px)
+  );
+  padding-right: max(
+    var(--gutter), env(safe-area-inset-right, 0px),
+    var(--tg-content-safe-area-inset-right, 0px), var(--tg-safe-area-inset-right, 0px)
+  );
+  padding-bottom: max(16px, var(--personal-safe-bottom));
+}
+
+.personal-app[data-choosing] .personal-brand strong {
+  font-size: 21px;
+  letter-spacing: -0.05em;
+}
+
+.personal-app[data-choosing] .personal-header {
+  margin-bottom: 0;
+}
+
 .personal-app .sharedButton {
   min-height: 44px;
   touch-action: manipulation;
@@ -59,12 +88,16 @@ body:has(.personal-app),
   border-radius: 50%;
   width: 44px;
   height: 44px;
+  flex: none;
   cursor: pointer;
   transition:
     background 0.22s,
     transform 0.32s var(--ease-out);
 }
-.personal-brand :is(button, a):hover {
+.personal-brand a {
+  background: radial-gradient(#300e4c, #0b0615);
+}
+.personal-brand button:hover {
   background: var(--olive-dark);
   color: var(--on-accent);
   transform: translateX(-2px);
@@ -83,7 +116,7 @@ body:has(.personal-app),
   line-height: 1.2;
 }
 .personal-workspace,
-.personal-welcome .personal-welcome {
+.personal-welcome {
   animation: ui-rise-in var(--motion-panel) var(--ease-out);
 }
 
@@ -103,73 +136,6 @@ body:has(.personal-app),
   color: var(--muted);
   max-width: 620px;
   line-height: 1.65;
-}
-
-.personal-destinations > :first-child {
-  background: linear-gradient(120deg, #5530b3, #8554ef);
-  color: white;
-}
-.personal-destinations > :first-child :is(span, .personal-destination-arrow) {
-  color: #f2ecff;
-}
-.personal-destinations > * {
-  transition:
-    transform 0.36s var(--ease-out),
-    box-shadow 0.36s;
-  animation: ui-rise-in 0.48s var(--ease-out) backwards;
-}
-.personal-destinations > :last-child {
-  animation-delay: 0.08s;
-}
-
-.personal-destinations {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 32px;
-}
-
-.personal-destinations > * {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 12px;
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: 0 4px 18px var(--shadow-soft);
-  text-align: left;
-  text-decoration: none;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.personal-destinations > * > svg:first-child {
-  color: var(--olive-dark);
-  width: 44px;
-  height: 44px;
-  padding: 10px;
-  background: var(--olive-soft);
-  border-radius: 12px;
-}
-
-.personal-destinations strong {
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.personal-destinations span {
-  color: var(--muted);
-}
-
-.personal-destination-arrow {
-  position: absolute;
-  top: 26px;
-  right: 24px;
-  color: var(--muted);
-  transition: transform var(--motion-panel) var(--ease-out);
 }
 
 .personal-app label {
@@ -199,17 +165,6 @@ body:has(.personal-app),
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .personal-destinations > *:hover {
-    border-color: var(--accent-border);
-    box-shadow: 0 8px 24px var(--shadow-soft);
-    transform: translateY(-2px);
-  }
-  .personal-destinations > *:hover .personal-destination-arrow {
-    transform: translate(2px, -2px);
-  }
-}
-
 @media (max-width: 620px) {
   .personal-app {
     padding: max(16px, var(--personal-safe-top)) max(12px, env(safe-area-inset-right, 0px))
@@ -229,9 +184,6 @@ body:has(.personal-app),
   .personal-brand {
     gap: 9px;
   }
-  .personal-destinations {
-    grid-template-columns: 1fr;
-  }
   .personal-welcome {
     padding: 32px 0;
   }
@@ -244,10 +196,6 @@ body:has(.personal-app),
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-  .personal-destinations > *:hover,
-  .personal-destinations > *:hover .personal-destination-arrow {
-    transform: none;
   }
 }
 

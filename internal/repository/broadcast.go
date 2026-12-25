@@ -103,7 +103,7 @@ func NormalizeBroadcastUsernames(input string) ([]string, error) {
 func (r *BroadcastRepository) Audience(ctx context.Context, mode, input string) (BroadcastAudience, error) {
 	result := BroadcastAudience{Recipients: []domain.BroadcastRecipient{}}
 	if mode == domain.BroadcastAudienceSubscribers || mode == domain.BroadcastAudienceEveryone {
-		err := r.db.QueryRowContext(ctx, `SELECT COUNT(*),COUNT(*) FILTER(WHERE ($1='all_users' OR service_updates_consent IS TRUE) AND NOT bot_blocked) FROM users`, mode).Scan(&result.Total, &result.Eligible)
+		err := r.db.QueryRowContext(ctx, `SELECT COUNT(*),COUNT(*) FILTER(WHERE ($1='all_users' OR service_updates_consent IS TRUE) AND NOT bot_blocked) FROM users WHERE id NOT LIKE 'max:%'`, mode).Scan(&result.Total, &result.Eligible)
 		return result, err
 	}
 	if mode != domain.BroadcastAudienceSelected {
@@ -117,7 +117,7 @@ func (r *BroadcastRepository) Audience(ctx context.Context, mode, input string) 
 		matches := []domain.BroadcastRecipient{}
 		err = r.db.SelectContext(ctx, &matches, `SELECT id AS user_id,COALESCE(username,'') AS username,
 			CASE WHEN bot_blocked THEN 'blocked' WHEN service_updates_consent IS NOT TRUE THEN 'no_consent' ELSE 'ready' END AS status
-			FROM users WHERE lower(username)=$1 ORDER BY id`, name)
+			FROM users WHERE id NOT LIKE 'max:%' AND lower(username)=$1 ORDER BY id`, name)
 		if err != nil {
 			return result, err
 		}
@@ -289,13 +289,13 @@ func (r *BroadcastRepository) Send(ctx context.Context, id, key string, version 
 		return err
 	}
 	if b.AudienceMode == domain.BroadcastAudienceSubscribers || b.AudienceMode == domain.BroadcastAudienceEveryone {
-		if _, err = tx.ExecContext(ctx, `INSERT INTO broadcast_recipients(broadcast_id,user_id) SELECT $1,id FROM users WHERE ($2='all_users' OR service_updates_consent IS TRUE) AND NOT bot_blocked ON CONFLICT DO NOTHING`, id, b.AudienceMode); err != nil {
+		if _, err = tx.ExecContext(ctx, `INSERT INTO broadcast_recipients(broadcast_id,user_id) SELECT $1,id FROM users WHERE id NOT LIKE 'max:%' AND ($2='all_users' OR service_updates_consent IS TRUE) AND NOT bot_blocked ON CONFLICT DO NOTHING`, id, b.AudienceMode); err != nil {
 			return err
 		}
 	}
 	result, err := tx.ExecContext(ctx, `INSERT INTO bot_outbox(id,user_id,kind,body,broadcast_id)
 		SELECT 'broadcast:'||r.broadcast_id||':'||r.user_id,r.user_id,'service_update',$2,r.broadcast_id
-		FROM broadcast_recipients r JOIN users u ON u.id=r.user_id WHERE r.broadcast_id=$1 AND ($3='all_users' OR u.service_updates_consent IS TRUE) AND NOT u.bot_blocked
+		FROM broadcast_recipients r JOIN users u ON u.id=r.user_id WHERE r.broadcast_id=$1 AND u.id NOT LIKE 'max:%' AND ($3='all_users' OR u.service_updates_consent IS TRUE) AND NOT u.bot_blocked
 		ON CONFLICT DO NOTHING`, id, b.Body, b.AudienceMode)
 	if err != nil {
 		return err

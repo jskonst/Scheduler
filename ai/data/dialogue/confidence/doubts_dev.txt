@@ -1,0 +1,34 @@
+date я не определилась пока с днём, {date} либо {date.second}
+date может посмотреть {date} или лучше {date.second}
+date дату, кажется, я назвал не ту
+date не за это число нужно было
+group а если взять {group} либо группу {group.second}
+group {group} или на самом деле {group.second} мне надо
+group номер группы немного другой был
+group не тех ты выбрал, с группой напутано
+minutes хватит {minutes} или понадобится {minutes.second} минут?
+minutes минут так {minutes}, а может все {minutes.second}
+minutes по длительности я не так сказал
+minutes это не то количество минут
+kind про @ или лучше про ~ посмотри
+kind теперь хочу @ либо всё же ~
+kind неправильно выразился, речь о другом
+kind не про это хотел узнать
+same_date дата остаётся той же самой, {date}
+same_date на тот самый день, за {date}
+same_group по той же группе что и раньше, {group}
+same_group для этих же ребят из {group}
+same_minutes на столько же времени как тогда, {minutes} мин
+same_minutes предыдущая длительность в {minutes} минут
+outside отменить у меня пару {date} или {date.second}
+outside напоминание минут за {minutes} либо за {minutes.second} оформи
+outside хочу поменять подписку на {group} или {group.second}
+outside стоимость обеда интересует
+outside убери занятие из моего расписания
+outside как лучше добраться до универа
+pass в этот же день глянь для {group}
+pass в их же группе {date}
+pass что у меня там с расписанием
+pass а кто у них ведёт первую и последнюю
+pass хочу такой же результат но у другой группы {group}
+pass а у {group} можно поесть между лекциями

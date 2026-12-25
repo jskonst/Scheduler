@@ -1,0 +1,259 @@
+date {date} или {date.second}
+date на {date} или на {date.second}
+date то ли {date}, то ли {date.second}
+date а можно {date} либо {date.second}
+date {date} или всё же {date.second}?
+date проверь {date}, а может {date.second}
+date не помню {date} или {date.second}
+date мне надо {date} или {date.second}, не уверен когда
+date я запутался между {date} и {date.second}
+date там было {date} или {date.second}, что ли
+date дата либо {date}, либо {date.second}
+date посмотри на {date} или может на {date.second}
+date {date}, хотя не уверен, может и {date.second}
+date так, это {date} или всё-таки {date.second}
+date не знаю какой день, {date} или {date.second}
+date можно узнать за {date} либо за {date.second}
+date день не тот
+date я не про этот день
+date не в этот день надо было
+date дату я совсем не ту указал
+date с датой напутала
+date день назвал неверно
+date нет, нужна другая дата
+date это точно не {date}, а когда забыл
+date не {date}, другой день
+date ошиблась с числом
+date день недели другой имел в виду
+date перепутал на какой день надо
+date ты за другой день посмотрел
+date этот день не подходит
+date смотри дату я указал не ту
+date не то число имелось в виду
+date нужно поменять день поиска
+date с днём ошибка получилась
+group {group} или {group.second}
+group для группы {group} либо {group.second}
+group то ли у {group}, то ли у {group.second}
+group либо в {group}, либо в {group.second}, точно не скажу
+group вроде {group} или всё же {group.second}
+group надо глянуть в {group} или может {group.second}
+group две похожие группы {group} и {group.second}, не помню какая
+group мне для {group} или для {group.second} посмотри
+group я номер перепутал, {group} или {group.second}
+group у {group}, хотя возможно у {group.second}
+group может {group} а может {group.second}
+group как там у {group} либо у группы {group.second}
+group вопрос про группу {group} или группу {group.second}
+group повтори для {group} или {group.second} пожалуйста
+group номер кажется {group} или {group.second}, не уверен
+group номер написал неправильно
+group не в этой группе
+group ты смотрел не ту группу
+group ошибка в названии группы
+group я цифры перепутал в группе
+group номер группы неверный
+group имел в виду другую группу
+group другая группа нужна
+group с группой ошиблась
+group не в {group}, забыл какой номер
+group не эта группа нужна была
+group ты не тех ребят смотришь
+group в номере ошибся
+group я вообще не у этой группы хотел
+group у группы другой номер был
+group с номером группы не угадал
+group нет, номер на конце другой
+group надо в другой группе это проверить
+group та группа не подходит
+minutes {minutes} или {minutes.second} минут
+minutes минут {minutes} либо {minutes.second}
+minutes надо отвести {minutes} или {minutes.second} минут не уверен
+minutes то ли {minutes} минут то ли {minutes.second}
+minutes мне {minutes} мин или {minutes.second} мин
+minutes посчитай минут на {minutes} либо на {minutes.second}
+minutes сколько уйдёт не знаю, {minutes} или {minutes.second}
+minutes там {minutes} минут или может даже {minutes.second}
+minutes мне надо минут {minutes} или может {minutes.second}
+minutes не знаю {minutes} или {minutes.second} минут хватит
+minutes {minutes} минут, хотя может и {minutes.second} минут
+minutes пока не решил, на {minutes} или на {minutes.second} минут
+minutes {minutes}, нет, может {minutes.second} мин
+minutes возьми {minutes} либо {minutes.second} минут для расчета
+minutes не ту длительность взял
+minutes нет, мне нужно другое число минут
+minutes ошибся с длительностью
+minutes мне нужно по времени иначе
+minutes продолжительность не та
+minutes в минутах ошибка
+minutes с минутами ошибся
+minutes не столько времени надо на это
+minutes не {minutes} минут, а больше
+minutes минут не столько
+minutes я про другое время на перерыв
+minutes неправильно указана длительность
+minutes времени надо меньше
+minutes мне ещё больше минут нужно
+minutes не та продолжительность указана
+kind @ или ~
+kind то ли @ то ли ~
+kind может @, а может ~
+kind тогда покажи @ либо ~
+kind я не уверен, надо @ или ~
+kind хочу узнать или @ или ~
+kind давай @, хотя может лучше ~
+kind вопрос был про @ или про ~
+kind мне бы @ или всё-таки ~
+kind думаю что спросить, @ или ~
+kind про @ либо про ~ расскажи
+kind или @ или ~, сам не знаю
+kind забыл что хотел, вроде @ или ~
+kind не помню про @ или про ~ хотел спросить
+kind теперь не знаю что нужно, @ либо ~
+kind мне вообще не это нужно
+kind я не о том спрашивала
+kind ты не тот вопрос понял
+kind нет я совсем другое имел в виду
+kind не то я хотел узнать
+kind я перепутал вопрос
+kind об этом я не спрашивал
+kind я хотел другое посмотреть
+kind нет, вопрос не про это
+kind я другой вопрос задал про пары
+kind неправильно ты мой вопрос понял
+kind мне нужна другая информация по этому дню
+kind какой-то другой был вопрос
+same_date на тот же день, {date}
+same_date а в тот же день {date}
+same_date {date} как и раньше
+same_date за ту же дату, то есть {date}
+same_date время то же, день тот же {date}
+same_date и на эту же дату {date} глянь
+same_date на ту же дату что уже смотрели, {date}
+same_date в этот же день {date}
+same_date тот же самый день, {date}
+same_date оставим день без изменений, {date}
+same_date как в прошлый раз за {date}
+same_date оставь тот день, {date}
+same_date дата прежняя, {date}
+same_date за этот же день, за {date}
+same_date в тот день про который спрашивал, {date}
+same_date день не меняется, это {date}
+same_date на прежний день, {date} ещё раз посмотри
+same_group для той же группы {group}
+same_group в этой же группе {group}
+same_group там где до этого, у {group}
+same_group у тех же ребят, {group}
+same_group та же группа {group} пожалуйста
+same_group номер тот же, {group}
+same_group группа как раньше, {group}
+same_group группа не меняется, {group}
+same_group снова по этой группе {group}
+same_group у той же самой группы, {group}
+same_group повтори у той же {group}
+same_group оставь прежнюю группу {group}
+same_group в той же {group} посмотри
+same_group та группа про которую я говорил, {group}
+same_group в прежней группе, в {group}
+same_group по той же самой, по {group}
+same_minutes столько же минут, {minutes}
+same_minutes длительность как раньше, {minutes} минут
+same_minutes время такое же, на {minutes} минут
+same_minutes продолжительность оставь как была, {minutes} минут
+same_minutes тот же перерыв на {minutes} минут
+same_minutes столько же, то есть {minutes} минут
+same_minutes оставь как было, {minutes} мин
+same_minutes на прежние {minutes} минут
+same_minutes пусть столько же времени уйдёт, {minutes} минут
+same_minutes по времени как раньше, мне {minutes} мин
+same_minutes оставляем как есть, минут {minutes}
+same_minutes такое же количество минут {minutes}
+same_minutes минуты не меняй, {minutes}
+same_minutes длительность не меняется, {minutes} минут
+same_minutes снова столько же времени, {minutes} минут
+outside хочу перейти в {group} или {group.second}
+outside оформи мне подписку на {group} либо на {group.second}
+outside поменяй главную группу на {group}
+outside отмени пару в {group} или {group.second}
+outside ничего не меняй в моих группах
+outside я ещё не решил сменить группу или нет
+outside не удаляй занятие
+outside удалить из моего расписания последнюю лекцию
+outside отмени мне первую пару
+outside перенеси вторую пару на {date}
+outside убери занятие из расписания
+outside я хочу изменить свою подписку на {group}
+outside удали пару {date} или {date.second}
+outside перезапиши эту аудиторию на другую
+outside поставь мне напоминание за {minutes} или {minutes.second} минут
+outside разбуди минут за {minutes} или за {minutes.second}
+outside выключи напоминания насовсем
+outside включи рассылку на утро
+outside поменяй время уведомления
+outside измени настройки группы
+outside поменяй номер группы в моем профиле
+outside сделай эту группу основной
+outside сколько времени пешком до корпуса
+outside когда к врачу идти
+outside вопрос про стоимость оплаты за учебу
+outside какой ценник у обеда
+outside сколько стоит питание в универе
+outside во сколько обойдётся поесть
+outside сколько будет стоить перекус
+outside можешь вместо меня пойти на учебу
+outside мне прогулять или сходить
+outside отменить домашку
+outside погода {date} или {date.second} лучше
+outside посмотри транспорт на {date} или на {date.second}
+outside во сколько следующий автобус или троллейбус
+outside можно добавить заметку про обед
+outside сколько стоит проезд в трамвае
+outside это не та остановка
+outside я перепутал группы в соцсетях
+outside это другая дата рождения
+outside у меня неправильное время на телефоне
+outside забыл номер преподавателя
+outside смени время доставки расписания на {minutes} минут позже
+outside ты мне про деньги лучше расскажи
+outside какие пары можно прогулять
+outside у нас домашка есть или нет
+outside отправь друзьям расписание
+outside дай ссылку на беседу
+outside позвони в деканат
+outside это что анекдот
+pass на тот же день у {group}
+pass группа та же, только {date}
+pass дата та же но у группы {group}
+pass за ту же дату только группа {group}
+pass на эту же дату покажи @
+pass в этой же группе в другой день {date}
+pass ещё раз на этот же день посчитай пары
+pass давай оба, @ и ~
+pass а одновременно @ и ~
+pass во сколько первая и последняя
+pass на {date} и {date.second} расписание
+pass сравни у {group} и {group.second}
+pass за {date} на следующий день
+pass повтори запрос про первую пару
+pass сколько стоит обед в столовой
+pass не надо, вопрос закрыт
+pass спасибо, теперь всё понятно
+pass на какое число мы смотрели
+pass какой это день недели
+pass какая группа сейчас выбрана
+pass сколько минут на обед есть
+pass а посмотри ещё у {group}
+pass у нас или у них пары раньше начинаются
+pass что такое чётная и нечётная неделя
+pass от {minutes} до {minutes.second} минут
+pass окно не короче {minutes} минут
+pass у группы {group} есть обед в {date}
+pass теперь дату {date} хочу
+pass это всё за один день?
+pass группа та же а теперь количество занятий
+pass он ведет первую или сразу две
+pass ты всё правильно понял
+pass я не просил менять настройки
+pass неважно уже
+pass всё, спасибо большое
+pass и ещё про другое хочу спросить

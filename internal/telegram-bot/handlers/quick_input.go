@@ -1,8 +1,6 @@
 package handlers
 
 import (
-	"context"
-	"fmt"
 	"regexp"
 	"strconv"
 	"strings"
@@ -10,7 +8,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/J0es1ick/Scheduler/internal/assistant"
 	"github.com/J0es1ick/Scheduler/internal/domain"
+	"github.com/J0es1ick/Scheduler/internal/searchtext"
 	"github.com/J0es1ick/Scheduler/internal/telegram-bot/dto"
 	tele "gopkg.in/telebot.v3"
 )
@@ -36,7 +36,6 @@ var (
 	quickDatePattern    = regexp.MustCompile(`^\d{2}\.\d{2}\.(?:\d{2}|\d{4})$`)
 	quickOffsetPattern  = regexp.MustCompile(`^-?[0-7]$`)
 	quickIntegerPattern = regexp.MustCompile(`^-?\d+$`)
-	quickGroupPattern   = regexp.MustCompile(`^[\p{L}\p{N}/\\№_. –—-]+$`)
 	quickWeekdays       = map[string]int{
 		"понедельник": 1, "пн": 1,
 		"вторник": 2, "вт": 2,
@@ -83,9 +82,7 @@ func parseQuickInput(value string) quickInput {
 	if looksLikeTeacherQuery(value) {
 		return quickInput{kind: quickInputTeacher, value: value}
 	}
-	if len([]rune(value)) <= 80 && strings.IndexFunc(value, func(r rune) bool { return r >= '0' && r <= '9' }) >= 0 &&
-		strings.IndexFunc(value, func(r rune) bool { return unicode.IsLetter(r) || strings.ContainsRune("/\\-–— _.", r) }) >= 0 &&
-		quickGroupPattern.MatchString(value) {
+	if searchtext.LooksLikeGroup(value) {
 		return quickInput{kind: quickInputGroup, value: value}
 	}
 	return quickInput{}
@@ -122,13 +119,24 @@ func looksLikeTeacherQuery(value string) bool {
 	return letters >= 3 && cyrillic > 0
 }
 
-func (h *Handler) handleQuickTextInput(c tele.Context, input string) (bool, error) {
+func (h *Handler) handleQuickTextInput(c tele.Context, input string, previous *dto.UserState) (bool, error) {
 	request := parseQuickInput(input)
-	if request.kind == quickInputNone {
-		return false, nil
-	}
 	ctx, cancel := reqCtx()
 	defer cancel()
+	var parsed assistant.DayRequest
+	var followUp bool
+	var memory assistant.DayMemory
+	if previous != nil && h.Assistant != nil && h.AI == nil {
+		memory = previous.LastDay
+		parsed, followUp = memory.FollowUp(input, time.Now())
+	}
+	recognized := followUp
+	if h.AI == nil && !followUp && (request.kind == quickInputNone || request.kind == quickInputGroup || request.kind == quickInputTeacher && request.value == input) {
+		parsed, recognized = memory.Parse(ctx, h.Assistant, input, time.Now())
+	}
+	if !recognized && request.kind == quickInputNone {
+		return false, nil
+	}
 	state, err := h.readyState(ctx, c.Sender().ID)
 	if err != nil {
 		return true, c.Send("Не удалось загрузить профиль. Попробуйте позже.")
@@ -136,13 +144,35 @@ func (h *Handler) handleQuickTextInput(c tele.Context, input string) (bool, erro
 	if state == nil {
 		return true, c.Send("Сначала настройте расписание: /start")
 	}
-	if request.kind == quickInputGroup {
-		if state.Role == domain.RoleTeacher {
-			state.SearchType = dto.SearchTypeGroup
-			state.SearchQuery = request.value
-			return true, h.HandleSearchResult(c, state)
+	if previous != nil && (previous.UniversityID != state.UniversityID || previous.Role != state.Role ||
+		previous.GroupID != state.GroupID || previous.TeacherID != state.TeacherID) {
+		if followUp {
+			return true, c.Send(assistant.ClarifyDay)
 		}
-		return true, h.selectQuickPrimaryGroup(ctx, c, state, request.value)
+		memory = assistant.DayMemory{}
+	}
+	state.LastDay = memory
+	var day assistant.DayQuery
+	if recognized {
+		now := time.Now().In(h.universityLocation(ctx, state.UniversityID))
+		var ok bool
+		day, ok = parsed.Resolve(now, memory)
+		if !ok {
+			pending, prompt := memory.Clarify(day, now)
+			state.LastDay = pending
+			h.StateManager.Set(c.Sender().ID, state)
+			return true, c.Send(prompt)
+		}
+		memory = memory.Repaired(day, now)
+		state.LastDay = memory
+		if day.Group != "" {
+			request = quickInput{kind: quickInputGroup, value: day.Group}
+		} else {
+			request = quickInput{kind: quickInputOffset, value: strconv.Itoa(day.Offset)}
+		}
+	}
+	if request.kind == quickInputGroup {
+		return true, h.showGroupSearch(ctx, c, state, request.value, &day)
 	}
 	if request.kind == quickInputTeacher && state.Role == domain.RoleTeacher {
 		return true, h.beginTeacherSearch(ctx, c, state, request.value, "quick")
@@ -162,17 +192,21 @@ func (h *Handler) handleQuickTextInput(c tele.Context, input string) (bool, erro
 		if parseErr != nil {
 			return true, c.Send("Не удалось распознать дату. Пример: 08.01.2002")
 		}
-		return true, h.sendTargetDate(ctx, c, target, date)
+		return true, h.sendTargetDateWithHistory(ctx, c, target, date, memory)
 	case quickInputOffset:
 		offset, _ := strconv.Atoi(request.value)
-		return true, h.sendTargetDate(ctx, c, target, now.AddDate(0, 0, offset))
+		date := now.AddDate(0, 0, offset)
+		if day.Question.Specific() {
+			return true, h.sendQuestion(ctx, c, target, date, day.Question, memory)
+		}
+		return true, h.sendTargetDateWithHistory(ctx, c, target, date, memory)
 	case quickInputWeekday:
 		weekday, _ := strconv.Atoi(request.value)
 		selected := now
 		for weekdayNumber(selected) != weekday {
 			selected = selected.AddDate(0, 0, 1)
 		}
-		return true, h.sendTargetDate(ctx, c, target, selected)
+		return true, h.sendTargetDateWithHistory(ctx, c, target, selected, memory)
 	case quickInputPeriod:
 		daysCount, _ := strconv.Atoi(request.value)
 		return true, h.sendTargetWeek(ctx, c, target, now, daysCount)
@@ -181,40 +215,4 @@ func (h *Handler) handleQuickTextInput(c tele.Context, input string) (bool, erro
 	default:
 		return false, nil
 	}
-}
-
-func (h *Handler) selectQuickPrimaryGroup(
-	ctx context.Context,
-	c tele.Context,
-	state *dto.UserState,
-	query string,
-) error {
-	universities, err := h.UniversityService.GetAll(ctx)
-	if err != nil {
-		return c.Send("Не удалось загрузить список вузов. Попробуйте позже.")
-	}
-	university, groupQuery, err := resolveGroupInput(query, state.UniversityID, false, universities)
-	if err != nil {
-		return c.Send(err.Error())
-	}
-	var group *domain.Group
-	for _, variant := range groupQueryVariants(groupQuery) {
-		group, err = h.GroupService.GetGroupByName(ctx, university.ID, variant)
-		if err != nil {
-			return c.Send("Не удалось проверить группу. Попробуйте позже.")
-		}
-		if group != nil {
-			break
-		}
-	}
-	if group == nil {
-		return c.Send(university.Name + ": такой активной группы нет.")
-	}
-	if err = h.SubscriptionService.SubscribeAndSetDefault(ctx, fmt.Sprint(c.Sender().ID), group.ID); err != nil {
-		return c.Send("Не удалось сменить основную группу. Попробуйте позже.")
-	}
-	if _, _, err = h.restoreProfile(ctx, c.Sender().ID); err != nil {
-		return c.Send("Группа сохранена, но профиль не удалось обновить. Используйте /start.")
-	}
-	return c.Send("Основная группа изменена: "+university.Name+" · "+group.Name, h.mainMenu(c))
 }

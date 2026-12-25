@@ -94,6 +94,28 @@ for (const width of [320, 390, 768, 1440]) {
   });
 }
 
+test("the site, admin and mini app load the Scheduler mark and favicon", async ({ page }) => {
+  await mockSite(page);
+  await mockAdmin(page);
+  await page.route("**/telegram-web-app.js", (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
+  await page.route("**/api/personal/me", (route) => route.fulfill({ json: { is_admin: true, targets: [] } }));
+  for (const url of ["http://127.0.0.1:15174/", "/#/overview", "/app"]) {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(url);
+    const favicon = await page.locator('link[rel="icon"]').evaluate((link: HTMLLinkElement) => link.href);
+    const icon = await page.request.get(favicon);
+    expect(icon.headers()["content-type"]).toContain("image/svg+xml");
+    const ribbons = page.locator('svg:visible:has(use[href$="#upper"])').first().locator("use");
+    await expect(ribbons).toHaveCount(3);
+    await expect.poll(() => ribbons.evaluateAll((nodes) =>
+      nodes.every((node) => (node as SVGUseElement).getBBox().width > 0),
+    )).toBe(true);
+    await expect(ribbons.first()).not.toHaveCSS("animation-name", "none");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(ribbons.first()).toHaveCSS("animation-name", "none");
+  }
+});
+
 test("reduced motion applies immediately and preserves all content", async ({ page }) => {
   await mockSite(page);
   await page.goto("http://127.0.0.1:15174");

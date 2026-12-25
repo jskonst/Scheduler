@@ -30,6 +30,13 @@ func (r *SupportRequestRepository) Create(
 		return fmt.Errorf("create support request: begin: %w", err)
 	}
 	defer tx.Rollback()
+	if err = CreateTx(ctx, tx, id, userID, requestType, details); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+func CreateTx(ctx context.Context, tx *sqlx.Tx, id, userID, requestType, details string) error {
+	var err error
 
 	if _, err = tx.ExecContext(ctx, `SELECT pg_advisory_xact_lock(hashtext($1))`, "support:"+userID); err != nil {
 		return fmt.Errorf("create support request: lock user: %w", err)
@@ -65,9 +72,6 @@ func (r *SupportRequestRepository) Create(
 		WHERE is_admin
 		ON CONFLICT (id) DO NOTHING`, id, adminMessage); err != nil {
 		return fmt.Errorf("create support request: notify admins: %w", err)
-	}
-	if err = tx.Commit(); err != nil {
-		return fmt.Errorf("create support request: commit: %w", err)
 	}
 	return nil
 }

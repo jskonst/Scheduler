@@ -1,0 +1,300 @@
+free schedule.gaps какие окна
+free schedule.gaps {date.day} какие окна
+free schedule.gaps какие окна {date.day}?
+free schedule.gaps когда окна
+free schedule.gaps у {group} когда окна
+free schedule.gaps когда окна у {group} {date.day}?
+free schedule.gaps покажи все окна
+free schedule.gaps у меня покажи все окна
+free schedule.gaps покажи все окна у нас?
+free schedule.gaps будет окно между парами?
+free schedule.gaps скажи пожалуйста будет окно между парами?
+free schedule.gaps будет окно между парами у группы {group}?
+free schedule.gaps сколько длятся перемены
+free schedule.gaps а у нас сколько длятся перемены
+free schedule.gaps сколько длятся перемены {date.day} у {group}?
+free schedule.gaps покажи перерывы
+free schedule.gaps у {group} {date.day} покажи перерывы
+free schedule.gaps покажи перерывы {date.day}?
+free schedule.gaps есть ли время между занятиями
+free schedule.gaps а есть ли время между занятиями
+free schedule.gaps есть ли время между занятиями у {group}?
+free schedule.gaps сколько времени между парами
+free schedule.gaps подскажи, сколько времени между парами
+free schedule.gaps сколько времени между парами {date.day}?
+free schedule.gaps какой перерыв самый длинный
+free schedule.gaps {date.day} у нас какой перерыв самый длинный
+free schedule.gaps какой перерыв самый длинный у нас {date.day}?
+free schedule.gaps самое большое окно
+free schedule.gaps посмотри самое большое окно
+free schedule.gaps самое большое окно {date.day}?
+free schedule.gaps есть окна в расписании
+free schedule.gaps тогда есть окна в расписании
+free schedule.gaps есть окна в расписании у {group}?
+free schedule.gaps когда можно отдохнуть между занятиями
+free schedule.gaps у меня {date.day} когда можно отдохнуть между занятиями
+free schedule.gaps когда можно отдохнуть между занятиями {date.day}?
+free schedule.gaps когда можно сделать перерыв между парами
+free schedule.gaps {date.day} когда можно сделать перерыв между парами
+free schedule.gaps когда можно сделать перерыв между парами {date.day}?
+free schedule.gaps где есть свободное время
+free schedule.gaps у {group} где есть свободное время
+free schedule.gaps где есть свободное время у {group} {date.day}?
+free schedule.gaps есть разрывы между занятиями
+free schedule.gaps у меня есть разрывы между занятиями
+free schedule.gaps есть разрывы между занятиями у нас?
+free schedule.gaps будут ли окна в расписании
+free schedule.gaps скажи пожалуйста будут ли окна в расписании
+free schedule.gaps будут ли окна в расписании у группы {group}?
+free schedule.gaps когда окошко
+free schedule.gaps а у нас когда окошко
+free schedule.gaps когда окошко {date.day} у {group}?
+free schedule.gaps какие промежутки между парами
+free schedule.gaps у {group} {date.day} какие промежутки между парами
+free schedule.gaps какие промежутки между парами {date.day}?
+free schedule.gaps долго ждать между занятиями
+free schedule.gaps а долго ждать между занятиями
+free schedule.gaps долго ждать между занятиями у {group}?
+free schedule.gaps во сколько перерывы между парами
+free schedule.gaps подскажи, во сколько перерывы между парами
+free schedule.gaps во сколько перерывы между парами {date.day}?
+free schedule.gaps сколько минут на перемены
+free schedule.gaps {date.day} у нас сколько минут на перемены
+free schedule.gaps сколько минут на перемены у нас {date.day}?
+free schedule.gaps когда будет большая перемена
+free schedule.gaps посмотри когда будет большая перемена
+free schedule.gaps когда будет большая перемена {date.day}?
+free schedule.gaps когда самый длинный перерыв
+free schedule.gaps тогда когда самый длинный перерыв
+free schedule.gaps когда самый длинный перерыв у {group}?
+free schedule.gaps найди окошки между занятиями
+free schedule.gaps у меня {date.day} найди окошки между занятиями
+free schedule.gaps найди окошки между занятиями {date.day}?
+free schedule.gaps много окон?
+free schedule.gaps {date.day} много окон?
+free schedule.gaps много окон {date.day}?
+free schedule.gaps насколько большие перерывы
+free schedule.gaps у {group} насколько большие перерывы
+free schedule.gaps насколько большие перерывы у {group} {date.day}?
+free schedule.gaps есть свободные промежутки
+free schedule.gaps у меня есть свободные промежутки
+free schedule.gaps есть свободные промежутки у нас?
+free schedule.gaps сколько у нас окон в расписании
+free schedule.gaps скажи пожалуйста сколько у нас окон в расписании
+free schedule.gaps пары идут подряд или с окнами
+free schedule.gaps а у нас пары идут подряд или с окнами
+free schedule.gaps пары идут подряд или с окнами {date.day} у {group}?
+free schedule.gaps когда у меня будет окно
+free schedule.gaps когда у меня будет окно {date.day}?
+free schedule.gaps что там по переменам
+free schedule.gaps а что там по переменам
+free schedule.gaps что там по переменам у {group}?
+free schedule.gaps в какое время можно отдохнуть между парами
+free schedule.gaps подскажи, в какое время можно отдохнуть между парами
+free schedule.gaps в какое время можно отдохнуть между парами {date.day}?
+free schedule.gaps найдётся время в перерыве
+free schedule.gaps {date.day} у нас найдётся время в перерыве
+free schedule.gaps найдётся время в перерыве у нас {date.day}?
+free schedule.gaps какие паузы между занятиями
+free schedule.gaps посмотри какие паузы между занятиями
+free schedule.gaps какие паузы между занятиями {date.day}?
+free schedule.gaps между парами есть что-нибудь свободное
+free schedule.gaps тогда между парами есть что-нибудь свободное
+free schedule.gaps между парами есть что-нибудь свободное у {group}?
+free schedule.gaps какой самый большой перерыв
+free schedule.gaps у меня {date.day} какой самый большой перерыв
+free schedule.gaps какой самый большой перерыв {date.day}?
+free schedule.gaps сколько времени от конца одной до начала другой
+free schedule.gaps {date.day} сколько времени от конца одной до начала другой
+free schedule.gaps сколько времени от конца одной до начала другой {date.day}?
+free schedule.gaps сколько свободных минут между занятиями
+free schedule.gaps у {group} сколько свободных минут между занятиями
+free schedule.gaps сколько свободных минут между занятиями у {group} {date.day}?
+free schedule.gaps какие промежутки получаются
+free schedule.gaps у меня какие промежутки получаются
+free schedule.gaps какие промежутки получаются у нас?
+free schedule.gaps как много ждать между парами
+free schedule.gaps скажи пожалуйста как много ждать между парами
+free schedule.gaps как много ждать между парами у группы {group}?
+free schedule.gaps посчитай продолжительность перерывов
+free schedule.gaps а у нас посчитай продолжительность перерывов
+free schedule.gaps посчитай продолжительность перерывов {date.day} у {group}?
+free schedule.gaps окна есть или сплошные занятия
+free schedule.gaps у {group} {date.day} окна есть или сплошные занятия
+free schedule.gaps окна есть или сплошные занятия {date.day}?
+free schedule.gaps в какое время длинная перемена
+free schedule.gaps а в какое время длинная перемена
+free schedule.gaps в какое время длинная перемена у {group}?
+free schedule.gaps покажи мне все окошки {date.for}
+free schedule.gaps между парами у {group} {date.day} сколько времени
+free schedule.gaps {date.day} у меня будут длинные окна
+free schedule.gaps есть у {group} перерыв {date.day} побольше?
+free schedule.gaps {date.day} у нас пары подряд?
+free schedule.gaps найди {minutes} минут между парами {date.day}
+free schedule.gaps есть ли окно на {minutes} минут {date.day}
+free schedule.gaps окно больше {minutes} минут есть?
+free schedule.gaps где между занятиями есть хотя бы {minutes} минут
+free schedule.gaps у {group} будет {minutes} минут перерыва {date.day}
+free schedule.gaps {date.day} надо {minutes} минут в перерыве
+free schedule.gaps есть ли между парами свободные {minutes} мин
+free schedule.gaps в какой перерыв поместятся {minutes} минут
+free schedule.gaps {date.day} у меня есть {minutes} минут между занятиями?
+free schedule.lunch успею ли я пообедать между парами
+free schedule.lunch {date.day} успею ли я пообедать между парами
+free schedule.lunch успею ли я пообедать между парами {date.day}?
+free schedule.lunch когда на обед
+free schedule.lunch у {group} когда на обед
+free schedule.lunch когда на обед у {group} {date.day}?
+free schedule.lunch получится сходить поесть
+free schedule.lunch у меня получится сходить поесть
+free schedule.lunch получится сходить поесть у нас?
+free schedule.lunch смогу пообедать
+free schedule.lunch скажи пожалуйста смогу пообедать
+free schedule.lunch смогу пообедать у группы {group}?
+free schedule.lunch когда обеденный перерыв
+free schedule.lunch а у нас когда обеденный перерыв
+free schedule.lunch когда обеденный перерыв {date.day} у {group}?
+free schedule.lunch сколько времени на обед
+free schedule.lunch у {group} {date.day} сколько времени на обед
+free schedule.lunch сколько времени на обед {date.day}?
+free schedule.lunch успею в столовую между занятиями
+free schedule.lunch а успею в столовую между занятиями
+free schedule.lunch успею в столовую между занятиями у {group}?
+free schedule.lunch есть ли время чтобы поесть
+free schedule.lunch подскажи, есть ли время чтобы поесть
+free schedule.lunch есть ли время чтобы поесть {date.day}?
+free schedule.lunch в какой перерыв можно пообедать
+free schedule.lunch {date.day} у нас в какой перерыв можно пообедать
+free schedule.lunch в какой перерыв можно пообедать у нас {date.day}?
+free schedule.lunch можно успеть поесть между парами
+free schedule.lunch посмотри можно успеть поесть между парами
+free schedule.lunch можно успеть поесть между парами {date.day}?
+free schedule.lunch во сколько на обед
+free schedule.lunch тогда во сколько на обед
+free schedule.lunch во сколько на обед у {group}?
+free schedule.lunch обед влезет в расписание
+free schedule.lunch у меня {date.day} обед влезет в расписание
+free schedule.lunch обед влезет в расписание {date.day}?
+free schedule.lunch найди мне время для обеда
+free schedule.lunch {date.day} найди мне время для обеда
+free schedule.lunch найди мне время для обеда {date.day}?
+free schedule.lunch успеваем перекусить
+free schedule.lunch у {group} успеваем перекусить
+free schedule.lunch успеваем перекусить у {group} {date.day}?
+free schedule.lunch когда можно сходить в столовку
+free schedule.lunch у меня когда можно сходить в столовку
+free schedule.lunch когда можно сходить в столовку у нас?
+free schedule.lunch пауза на обед будет
+free schedule.lunch скажи пожалуйста пауза на обед будет
+free schedule.lunch пауза на обед будет у группы {group}?
+free schedule.lunch сколько минут есть на обед
+free schedule.lunch а у нас сколько минут есть на обед
+free schedule.lunch сколько минут есть на обед {date.day} у {group}?
+free schedule.lunch окно на обед найдётся?
+free schedule.lunch у {group} {date.day} окно на обед найдётся?
+free schedule.lunch окно на обед найдётся {date.day}?
+free schedule.lunch хватает ли времени между занятиями на обед
+free schedule.lunch а хватает ли времени между занятиями на обед
+free schedule.lunch хватает ли времени между занятиями на обед у {group}?
+free schedule.lunch какой перерыв лучше для обеда
+free schedule.lunch подскажи, какой перерыв лучше для обеда
+free schedule.lunch какой перерыв лучше для обеда {date.day}?
+free schedule.lunch когда успеть покушать
+free schedule.lunch {date.day} у нас когда успеть покушать
+free schedule.lunch когда успеть покушать у нас {date.day}?
+free schedule.lunch получится ли сбегать за кофе между парами
+free schedule.lunch посмотри получится ли сбегать за кофе между парами
+free schedule.lunch получится ли сбегать за кофе между парами {date.day}?
+free schedule.lunch успею на перемене нормально поесть
+free schedule.lunch тогда успею на перемене нормально поесть
+free schedule.lunch успею на перемене нормально поесть у {group}?
+free schedule.lunch покажи удобное время на обед
+free schedule.lunch у меня {date.day} покажи удобное время на обед
+free schedule.lunch покажи удобное время на обед {date.day}?
+free schedule.lunch есть ли перерыв чтобы перекусить
+free schedule.lunch {date.day} есть ли перерыв чтобы перекусить
+free schedule.lunch есть ли перерыв чтобы перекусить {date.day}?
+free schedule.lunch хватит времени на столовую
+free schedule.lunch у {group} хватит времени на столовую
+free schedule.lunch хватит времени на столовую у {group} {date.day}?
+free schedule.lunch успею сходить в буфет
+free schedule.lunch у меня успею сходить в буфет
+free schedule.lunch успею сходить в буфет у нас?
+free schedule.lunch в какую перемену поесть
+free schedule.lunch скажи пожалуйста в какую перемену поесть
+free schedule.lunch в какую перемену поесть у группы {group}?
+free schedule.lunch на обед времени хватит?
+free schedule.lunch а у нас на обед времени хватит?
+free schedule.lunch на обед времени хватит {date.day} у {group}?
+free schedule.lunch помоги выбрать время между парами на обед
+free schedule.lunch у {group} {date.day} помоги выбрать время между парами на обед
+free schedule.lunch помоги выбрать время между парами на обед {date.day}?
+free schedule.lunch перерыв на обед большой
+free schedule.lunch а перерыв на обед большой
+free schedule.lunch перерыв на обед большой у {group}?
+free schedule.lunch когда реально поесть
+free schedule.lunch подскажи, когда реально поесть
+free schedule.lunch когда реально поесть {date.day}?
+free schedule.lunch можно ли заскочить в столовую на перерыве
+free schedule.lunch {date.day} у нас можно ли заскочить в столовую на перерыве
+free schedule.lunch можно ли заскочить в столовую на перерыве у нас {date.day}?
+free schedule.lunch какое есть окошко на обед
+free schedule.lunch посмотри какое есть окошко на обед
+free schedule.lunch какое есть окошко на обед {date.day}?
+free schedule.lunch когда я смогу покушать между парами
+free schedule.lunch тогда когда я смогу покушать между парами
+free schedule.lunch когда я смогу покушать между парами у {group}?
+free schedule.lunch успею в столовку
+free schedule.lunch у меня {date.day} успею в столовку
+free schedule.lunch успею в столовку {date.day}?
+free schedule.lunch есть полчаса на обед?
+free schedule.lunch {date.day} есть полчаса на обед?
+free schedule.lunch есть полчаса на обед {date.day}?
+free schedule.lunch будет время перекусить
+free schedule.lunch у {group} будет время перекусить
+free schedule.lunch будет время перекусить у {group} {date.day}?
+free schedule.lunch успею ли на обед между лекциями
+free schedule.lunch у меня успею ли на обед между лекциями
+free schedule.lunch успею ли на обед между лекциями у нас?
+free schedule.lunch когда возможно прерваться на обед
+free schedule.lunch скажи пожалуйста когда возможно прерваться на обед
+free schedule.lunch когда возможно прерваться на обед у группы {group}?
+free schedule.lunch что там с обедом между занятиями
+free schedule.lunch а у нас что там с обедом между занятиями
+free schedule.lunch что там с обедом между занятиями {date.day} у {group}?
+free schedule.lunch куда вставить обед между парами
+free schedule.lunch у {group} {date.day} куда вставить обед между парами
+free schedule.lunch куда вставить обед между парами {date.day}?
+free schedule.lunch на какой перемене успею поесть
+free schedule.lunch а на какой перемене успею поесть
+free schedule.lunch на какой перемене успею поесть у {group}?
+free schedule.lunch у меня {date.day} есть {minutes} минут чтобы поесть?
+free schedule.lunch на обед надо {minutes} минут
+free schedule.lunch {date.day} найди на обед {minutes} минут
+free schedule.lunch успею пообедать за {minutes} минут между парами?
+free schedule.lunch на обед есть хотя бы {minutes} минут?
+free schedule.lunch когда можно выделить {minutes} минут на обед {date.day}
+free schedule.lunch хочу обеденный перерыв {minutes} мин
+free schedule.lunch выкрою {minutes} минут на обед?
+free schedule.lunch мне нужно {minutes} минут на обед, получится?
+free schedule.lunch а есть {minutes} мин для обеда {date.day}
+free schedule.lunch нужно {minutes} минут на еду между занятиями
+free schedule.lunch есть ли у {group} {minutes} минут на обед {date.day}
+free schedule.lunch {date.day} успею на полчаса уйти пообедать?
+free schedule.lunch когда будет {minutes} минут чтобы поесть
+free schedule.lunch а если обед занимает {minutes} минут я успею
+free schedule.lunch есть окно на {minutes} минут пообедать
+free schedule.lunch успею ли я за {minutes} минут перекусить
+free schedule.lunch {minutes} минут на обед между парами есть?
+free schedule.lunch {date.day} у меня будет {minutes} минут на столовую
+free schedule.lunch перерыв на обед на {minutes} минут найдётся {date.day}?
+free schedule.lunch между парами нужно {minutes} мин на обед
+free schedule.lunch найди перерыв в {minutes} минут на обед
+free schedule.lunch есть на перекус минут {minutes} между парами?
+free schedule.lunch {date.day} будет время пообедать у {group} между занятиями
+free schedule.lunch хватит {minutes} минут в перерыве на обед
+free schedule.lunch хочу {minutes} минут на перекус, когда лучше?
+free schedule.lunch найдётся время пообедать за {minutes} минут {date.day}
+free schedule.lunch я ем {minutes} минут, есть такое окно на обед?
+free schedule.lunch на какой перемене будет {minutes} минут на обед?
+free schedule.lunch сколько у {group} времени {date.day} чтобы поесть

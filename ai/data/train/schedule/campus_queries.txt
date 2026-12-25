@@ -1,0 +1,423 @@
+free schedule.day набросай мне сетку {date.day}
+free schedule.day набросай мне сетку у {group} {date.day}
+free schedule.day набросай мне сетку у гр {group}
+free schedule.day набросай мне сетку {date.day} у группы {group}
+free schedule.day напомни что у нас по учёбе {date.day}
+free schedule.day напомни что у нас по учёбе у {group} {date.day}
+free schedule.day напомни что у нас по учёбе у гр {group}
+free schedule.day напомни что у нас по учёбе {date.day} у группы {group}
+free schedule.day можно глянуть список пар {date.day}
+free schedule.day можно глянуть список пар у {group} {date.day}
+free schedule.day можно глянуть список пар у гр {group}
+free schedule.day можно глянуть список пар {date.day} у группы {group}
+free schedule.day а че у меня там по универу {date.day}
+free schedule.day а че у меня там по универу у {group} {date.day}
+free schedule.day а че у меня там по универу у гр {group}
+free schedule.day а че у меня там по универу {date.day} у группы {group}
+free schedule.day какие занятия в плане {date.day}
+free schedule.day какие занятия в плане у {group} {date.day}
+free schedule.day какие занятия в плане у гр {group}
+free schedule.day какие занятия в плане {date.day} у группы {group}
+free schedule.day чё там стоит у нас {date.day}
+free schedule.day чё там стоит у нас у {group} {date.day}
+free schedule.day чё там стоит у нас у гр {group}
+free schedule.day чё там стоит у нас {date.day} у группы {group}
+free schedule.day чо по учебе вообще {date.day}
+free schedule.day чо по учебе вообще у {group} {date.day}
+free schedule.day чо по учебе вообще у гр {group}
+free schedule.day чо по учебе вообще {date.day} у группы {group}
+free schedule.day выведи всё что есть по занятиям {date.day}
+free schedule.day выведи всё что есть по занятиям у {group} {date.day}
+free schedule.day выведи всё что есть по занятиям у гр {group}
+free schedule.day выведи всё что есть по занятиям {date.day} у группы {group}
+free schedule.day а у меня учёба будет {date.day}
+free schedule.day а у меня учёба будет у {group} {date.day}
+free schedule.day а у меня учёба будет у гр {group}
+free schedule.day а у меня учёба будет {date.day} у группы {group}
+free schedule.day нужны пары списком {date.day}
+free schedule.day нужны пары списком у {group} {date.day}
+free schedule.day нужны пары списком у гр {group}
+free schedule.day нужны пары списком {date.day} у группы {group}
+free schedule.day мне чё в вуз ехать {date.day}
+free schedule.day мне чё в вуз ехать у {group} {date.day}
+free schedule.day мне чё в вуз ехать у гр {group}
+free schedule.day мне чё в вуз ехать {date.day} у группы {group}
+free schedule.day хочу весь расклад по универу {date.day}
+free schedule.day хочу весь расклад по универу у {group} {date.day}
+free schedule.day хочу весь расклад по универу у гр {group}
+free schedule.day хочу весь расклад по универу {date.day} у группы {group}
+free schedule.day скинь что там из пар {date.day}
+free schedule.day скинь что там из пар у {group} {date.day}
+free schedule.day скинь что там из пар у гр {group}
+free schedule.day скинь что там из пар {date.day} у группы {group}
+free schedule.day какой расклад на учёбу {date.day}
+free schedule.day какой расклад на учёбу у {group} {date.day}
+free schedule.day какой расклад на учёбу у гр {group}
+free schedule.day какой расклад на учёбу {date.day} у группы {group}
+free schedule.day блин что за пары {date.day}
+free schedule.day блин что за пары у {group} {date.day}
+free schedule.day блин что за пары у гр {group}
+free schedule.day блин что за пары {date.day} у группы {group}
+free schedule.day когда тащиться в универ {date.day}
+free schedule.day когда тащиться в универ у {group} {date.day}
+free schedule.day когда тащиться в универ у гр {group}
+free schedule.day когда тащиться в универ {date.day} у группы {group}
+free schedule.day подскажи что в расписухе {date.day}
+free schedule.day подскажи что в расписухе у {group} {date.day}
+free schedule.day подскажи что в расписухе у гр {group}
+free schedule.day подскажи что в расписухе {date.day} у группы {group}
+free schedule.day хочу чекнуть расписон {date.day}
+free schedule.day хочу чекнуть расписон у {group} {date.day}
+free schedule.day хочу чекнуть расписон у гр {group}
+free schedule.day хочу чекнуть расписон {date.day} у группы {group}
+free schedule.day выложи расписание сюда {date.day}
+free schedule.day выложи расписание сюда у {group} {date.day}
+free schedule.day выложи расписание сюда у гр {group}
+free schedule.day выложи расписание сюда {date.day} у группы {group}
+free schedule.day ну и чё по парам {date.day}
+free schedule.day ну и чё по парам у {group} {date.day}
+free schedule.day ну и чё по парам у гр {group}
+free schedule.day ну и чё по парам {date.day} у группы {group}
+free schedule.day бля какие пары {date.day}
+free schedule.day бля какие пары у {group} {date.day}
+free schedule.day бля какие пары у гр {group}
+free schedule.day бля какие пары {date.day} у группы {group}
+free schedule.day где мой распик {date.day}
+free schedule.day где мой распик у {group} {date.day}
+free schedule.day где мой распик у гр {group}
+free schedule.day где мой распик {date.day} у группы {group}
+free schedule.day пары какие у нас {date.day}
+free schedule.day пары какие у нас у {group} {date.day}
+free schedule.day пары какие у нас у гр {group}
+free schedule.day пары какие у нас {date.day} у группы {group}
+free schedule.day чё за учёба {date.day}
+free schedule.day чё за учёба у {group} {date.day}
+free schedule.day чё за учёба у гр {group}
+free schedule.day чё за учёба {date.day} у группы {group}
+free schedule.last когда свалю домой после учёбы {date.day}
+free schedule.last когда свалю домой после учёбы у {group} {date.day}
+free schedule.last когда свалю домой после учёбы
+free schedule.last сколько сидим до конца занятий {date.day}
+free schedule.last сколько сидим до конца занятий у {group} {date.day}
+free schedule.last сколько сидим до конца занятий
+free schedule.last на чём заканчивается учебный день {date.day}
+free schedule.last на чём заканчивается учебный день у {group} {date.day}
+free schedule.last на чём заканчивается учебный день
+free schedule.last до которого часа зависнем в универе {date.day}
+free schedule.last до которого часа зависнем в универе у {group} {date.day}
+free schedule.last до которого часа зависнем в универе
+free schedule.last когда можно уехать из вуза {date.day}
+free schedule.last когда можно уехать из вуза у {group} {date.day}
+free schedule.last когда можно уехать из вуза
+free schedule.last какая дисциплина замыкает день {date.day}
+free schedule.last какая дисциплина замыкает день у {group} {date.day}
+free schedule.last какая дисциплина замыкает день
+free schedule.last когда мы отсидим все пары {date.day}
+free schedule.last когда мы отсидим все пары у {group} {date.day}
+free schedule.last когда мы отсидим все пары
+free schedule.last чем у меня завершается учёба {date.day}
+free schedule.last чем у меня завершается учёба у {group} {date.day}
+free schedule.last чем у меня завершается учёба
+free schedule.last когда нас отпустят с последней пары {date.day}
+free schedule.last когда нас отпустят с последней пары у {group} {date.day}
+free schedule.last когда нас отпустят с последней пары
+free schedule.last какой предмет будет под конец {date.day}
+free schedule.last какой предмет будет под конец у {group} {date.day}
+free schedule.last какой предмет будет под конец
+free schedule.last когда закончу и смогу уехать {date.day}
+free schedule.last когда закончу и смогу уехать у {group} {date.day}
+free schedule.last когда закончу и смогу уехать
+free schedule.last в какое время пары закончатся {date.day}
+free schedule.last в какое время пары закончатся у {group} {date.day}
+free schedule.last в какое время пары закончатся
+free schedule.first во сколько мне надо быть в аудитории {date.day}
+free schedule.first во сколько мне надо быть в аудитории у {group}
+free schedule.first во сколько мне надо быть в аудитории у {group} {date.day}
+free schedule.first на сколько ехать к началу {date.day}
+free schedule.first на сколько ехать к началу у {group}
+free schedule.first на сколько ехать к началу у {group} {date.day}
+free schedule.first со скольки начинается учёба {date.day}
+free schedule.first со скольки начинается учёба у {group}
+free schedule.first со скольки начинается учёба у {group} {date.day}
+free schedule.first что у нас первым стоит {date.day}
+free schedule.first что у нас первым стоит у {group}
+free schedule.first что у нас первым стоит у {group} {date.day}
+free schedule.first к какой паре ехать в универ {date.day}
+free schedule.first к какой паре ехать в универ у {group}
+free schedule.first к какой паре ехать в универ у {group} {date.day}
+free schedule.first во сколько надо приехать к первой {date.day}
+free schedule.first во сколько надо приехать к первой у {group}
+free schedule.first во сколько надо приехать к первой у {group} {date.day}
+free schedule.first с чего у нас стартуют пары {date.day}
+free schedule.first с чего у нас стартуют пары у {group}
+free schedule.first с чего у нас стартуют пары у {group} {date.day}
+free teacher {teacher} с кем занимается {date.day}
+free teacher {teacher} какие занятия проводит {date.day}
+free teacher {teacher} где будет вести {date.day}
+free teacher {teacher} покажи его занятия
+free teacher {teacher} когда читает лекции
+free teacher {teacher} к каким группам придёт {date.day}
+free teacher {teacher} узнать расписание преподавателя
+free teacher {teacher} у кого ведёт пары
+free teacher {teacher} когда начинает преподавать
+free teacher {teacher} где его ловить между парами
+free teacher {teacher} в какой аудитории ведёт
+free teacher {teacher} когда можно застать на кафедре
+free teacher {teacher} какую пару ведёт {date.day}
+free teacher препод {teacher} с кем занимается {date.day}
+free teacher препод {teacher} какие занятия проводит {date.day}
+free teacher препод {teacher} где будет вести {date.day}
+free teacher препод {teacher} покажи его занятия
+free teacher препод {teacher} когда читает лекции
+free teacher препод {teacher} к каким группам придёт {date.day}
+free teacher препод {teacher} узнать расписание преподавателя
+free teacher препод {teacher} у кого ведёт пары
+free teacher препод {teacher} когда начинает преподавать
+free teacher препод {teacher} где его ловить между парами
+free teacher препод {teacher} в какой аудитории ведёт
+free teacher препод {teacher} когда можно застать на кафедре
+free teacher препод {teacher} какую пару ведёт {date.day}
+free teacher а {teacher} с кем занимается {date.day}
+free teacher а {teacher} какие занятия проводит {date.day}
+free teacher а {teacher} где будет вести {date.day}
+free teacher а {teacher} покажи его занятия
+free teacher а {teacher} когда читает лекции
+free teacher а {teacher} к каким группам придёт {date.day}
+free teacher а {teacher} узнать расписание преподавателя
+free teacher а {teacher} у кого ведёт пары
+free teacher а {teacher} когда начинает преподавать
+free teacher а {teacher} где его ловить между парами
+free teacher а {teacher} в какой аудитории ведёт
+free teacher а {teacher} когда можно застать на кафедре
+free teacher а {teacher} какую пару ведёт {date.day}
+free teacher узнай занятость {teacher.gen}
+free teacher узнай занятость {teacher.gen} {date.day}
+free teacher узнай занятость {teacher.gen} в {university.prep}
+free teacher какая нагрузка у {teacher.gen}
+free teacher какая нагрузка у {teacher.gen} {date.day}
+free teacher какая нагрузка у {teacher.gen} в {university.prep}
+free teacher покажи свободные часы у {teacher.gen}
+free teacher покажи свободные часы у {teacher.gen} {date.day}
+free teacher покажи свободные часы у {teacher.gen} в {university.prep}
+free teacher дай посмотреть учебный график {teacher.gen}
+free teacher дай посмотреть учебный график {teacher.gen} {date.day}
+free teacher дай посмотреть учебный график {teacher.gen} в {university.prep}
+free teacher где занятия у {teacher.gen}
+free teacher где занятия у {teacher.gen} {date.day}
+free teacher где занятия у {teacher.gen} в {university.prep}
+free teacher есть чё по парам у {teacher.gen}
+free teacher есть чё по парам у {teacher.gen} {date.day}
+free teacher есть чё по парам у {teacher.gen} в {university.prep}
+free teacher что ведёт препод по фамилии {teacher.gen}
+free teacher что ведёт препод по фамилии {teacher.gen} {date.day}
+free teacher что ведёт препод по фамилии {teacher.gen} в {university.prep}
+free teacher какие лекции у {teacher.gen}
+free teacher какие лекции у {teacher.gen} {date.day}
+free teacher какие лекции у {teacher.gen} в {university.prep}
+free teacher когда последняя у {teacher.gen}
+free teacher когда последняя у {teacher.gen} {date.day}
+free teacher когда последняя у {teacher.gen} в {university.prep}
+free teacher когда окно у {teacher.gen}
+free teacher когда окно у {teacher.gen} {date.day}
+free teacher когда окно у {teacher.gen} в {university.prep}
+free teacher когда можно найти преподавателя {teacher.gen}
+free teacher когда можно найти преподавателя {teacher.gen} {date.day}
+free teacher когда можно найти преподавателя {teacher.gen} в {university.prep}
+free teacher как найти по расписанию {teacher.gen}
+free teacher как найти по расписанию {teacher.gen} {date.day}
+free teacher как найти по расписанию {teacher.gen} в {university.prep}
+setup register меня зовут {teacher}, я {role.staff} в {university.prep}
+setup register меня зовут {teacher}, регистрируюсь как {role.staff}
+setup register меня зовут {teacher}, работаю в {university.prep}, я {role.staff}
+setup register меня зовут {teacher}, я {role.staff} кафедры в {university.prep}
+setup register меня зовут {teacher}, я {role.staff}, запомни меня
+setup register мои данные {teacher}, я {role.staff} в {university.prep}
+setup register мои данные {teacher}, регистрируюсь как {role.staff}
+setup register мои данные {teacher}, работаю в {university.prep}, я {role.staff}
+setup register мои данные {teacher}, я {role.staff} кафедры в {university.prep}
+setup register мои данные {teacher}, я {role.staff}, запомни меня
+setup register {teacher}, я {role.staff} в {university.prep}
+setup register {teacher}, регистрируюсь как {role.staff}
+setup register {teacher}, работаю в {university.prep}, я {role.staff}
+setup register {teacher}, я {role.staff} кафедры в {university.prep}
+setup register {teacher}, я {role.staff}, запомни меня
+setup register моя фамилия {teacher}, я {role.staff} в {university.prep}
+setup register моя фамилия {teacher}, регистрируюсь как {role.staff}
+setup register моя фамилия {teacher}, работаю в {university.prep}, я {role.staff}
+setup register моя фамилия {teacher}, я {role.staff} кафедры в {university.prep}
+setup register моя фамилия {teacher}, я {role.staff}, запомни меня
+setup register я {role.staff} ФИО {teacher}
+setup register я {role.staff} меня зовут {teacher}
+setup register я {role.staff} мои инициалы {teacher}
+setup register я {role.staff} вот мои данные {teacher}
+setup register я {role.staff} я из {university.gen}, зовут {teacher}
+setup register добавьте меня как {role.staff_acc} ФИО {teacher}
+setup register добавьте меня как {role.staff_acc} меня зовут {teacher}
+setup register добавьте меня как {role.staff_acc} мои инициалы {teacher}
+setup register добавьте меня как {role.staff_acc} вот мои данные {teacher}
+setup register добавьте меня как {role.staff_acc} я из {university.gen}, зовут {teacher}
+setup register я новый {role.staff} ФИО {teacher}
+setup register я новый {role.staff} меня зовут {teacher}
+setup register я новый {role.staff} мои инициалы {teacher}
+setup register я новый {role.staff} вот мои данные {teacher}
+setup register я новый {role.staff} я из {university.gen}, зовут {teacher}
+setup register я {role.staff} из {university.gen} ФИО {teacher}
+setup register я {role.staff} из {university.gen} меня зовут {teacher}
+setup register я {role.staff} из {university.gen} мои инициалы {teacher}
+setup register я {role.staff} из {university.gen} вот мои данные {teacher}
+setup register я {role.staff} из {university.gen} я из {university.gen}, зовут {teacher}
+setup register оформи профиль как {role.staff_acc} ФИО {teacher}
+setup register оформи профиль как {role.staff_acc} меня зовут {teacher}
+setup register оформи профиль как {role.staff_acc} мои инициалы {teacher}
+setup register оформи профиль как {role.staff_acc} вот мои данные {teacher}
+setup register оформи профиль как {role.staff_acc} я из {university.gen}, зовут {teacher}
+free register меня зовут {teacher}, я {role.staff} в {university.prep}
+free register меня зовут {teacher}, регистрируюсь как {role.staff}
+free register меня зовут {teacher}, работаю в {university.prep}, я {role.staff}
+free register меня зовут {teacher}, я {role.staff} кафедры в {university.prep}
+free register меня зовут {teacher}, я {role.staff}, запомни меня
+free register мои данные {teacher}, я {role.staff} в {university.prep}
+free register мои данные {teacher}, регистрируюсь как {role.staff}
+free register мои данные {teacher}, работаю в {university.prep}, я {role.staff}
+free register мои данные {teacher}, я {role.staff} кафедры в {university.prep}
+free register мои данные {teacher}, я {role.staff}, запомни меня
+free register {teacher}, я {role.staff} в {university.prep}
+free register {teacher}, регистрируюсь как {role.staff}
+free register {teacher}, работаю в {university.prep}, я {role.staff}
+free register {teacher}, я {role.staff} кафедры в {university.prep}
+free register {teacher}, я {role.staff}, запомни меня
+free register моя фамилия {teacher}, я {role.staff} в {university.prep}
+free register моя фамилия {teacher}, регистрируюсь как {role.staff}
+free register моя фамилия {teacher}, работаю в {university.prep}, я {role.staff}
+free register моя фамилия {teacher}, я {role.staff} кафедры в {university.prep}
+free register моя фамилия {teacher}, я {role.staff}, запомни меня
+free register я {role.staff} ФИО {teacher}
+free register я {role.staff} мои инициалы {teacher}
+free register я {role.staff} вот мои данные {teacher}
+free register я {role.staff} я из {university.gen}, зовут {teacher}
+free register добавьте меня как {role.staff_acc} ФИО {teacher}
+free register добавьте меня как {role.staff_acc} меня зовут {teacher}
+free register добавьте меня как {role.staff_acc} мои инициалы {teacher}
+free register добавьте меня как {role.staff_acc} вот мои данные {teacher}
+free register добавьте меня как {role.staff_acc} я из {university.gen}, зовут {teacher}
+free register я новый {role.staff} ФИО {teacher}
+free register я новый {role.staff} меня зовут {teacher}
+free register я новый {role.staff} мои инициалы {teacher}
+free register я новый {role.staff} вот мои данные {teacher}
+free register я новый {role.staff} я из {university.gen}, зовут {teacher}
+free register я {role.staff} из {university.gen} ФИО {teacher}
+free register я {role.staff} из {university.gen} меня зовут {teacher}
+free register я {role.staff} из {university.gen} мои инициалы {teacher}
+free register я {role.staff} из {university.gen} вот мои данные {teacher}
+free register я {role.staff} из {university.gen} я из {university.gen}, зовут {teacher}
+free register оформи профиль как {role.staff_acc} ФИО {teacher}
+free register оформи профиль как {role.staff_acc} меня зовут {teacher}
+free register оформи профиль как {role.staff_acc} мои инициалы {teacher}
+free register оформи профиль как {role.staff_acc} вот мои данные {teacher}
+free register оформи профиль как {role.staff_acc} я из {university.gen}, зовут {teacher}
+free export хочу получить сетку за неделю в {format.file}
+free export хочу получить файл с парами {date.for}
+free export хочу получить расписание для импорта в {format:календарь}
+free export хочу получить расписание {group} в виде {format:картинки}
+free export хочу получить файл {format.file} со всеми занятиями
+free export хочу получить {format:картинку} с планом на день
+free export хочу получить занятия {date.for} в {format.file}
+free export хочу получить семестровый график в {format.file}
+free export дайте мне сетку за неделю в {format.file}
+free export дайте мне файл с парами {date.for}
+free export дайте мне расписание для импорта в {format:календарь}
+free export дайте мне расписание {group} в виде {format:картинки}
+free export дайте мне файл {format.file} со всеми занятиями
+free export дайте мне {format:картинку} с планом на день
+free export дайте мне занятия {date.for} в {format.file}
+free export дайте мне семестровый график в {format.file}
+free export пришли на скачивание сетку за неделю в {format.file}
+free export пришли на скачивание файл с парами {date.for}
+free export пришли на скачивание расписание для импорта в {format:календарь}
+free export пришли на скачивание расписание {group} в виде {format:картинки}
+free export пришли на скачивание файл {format.file} со всеми занятиями
+free export пришли на скачивание {format:картинку} с планом на день
+free export пришли на скачивание занятия {date.for} в {format.file}
+free export пришли на скачивание семестровый график в {format.file}
+free export мне бы сохранить сетку за неделю в {format.file}
+free export мне бы сохранить файл с парами {date.for}
+free export мне бы сохранить расписание для импорта в {format:календарь}
+free export мне бы сохранить расписание {group} в виде {format:картинки}
+free export мне бы сохранить файл {format.file} со всеми занятиями
+free export мне бы сохранить {format:картинку} с планом на день
+free export мне бы сохранить занятия {date.for} в {format.file}
+free export мне бы сохранить семестровый график в {format.file}
+free export подготовь для скачивания сетку за неделю в {format.file}
+free export подготовь для скачивания файл с парами {date.for}
+free export подготовь для скачивания расписание для импорта в {format:календарь}
+free export подготовь для скачивания расписание {group} в виде {format:картинки}
+free export подготовь для скачивания файл {format.file} со всеми занятиями
+free export подготовь для скачивания {format:картинку} с планом на день
+free export подготовь для скачивания занятия {date.for} в {format.file}
+free export подготовь для скачивания семестровый график в {format.file}
+free export сформируй для меня сетку за неделю в {format.file}
+free export сформируй для меня файл с парами {date.for}
+free export сформируй для меня расписание для импорта в {format:календарь}
+free export сформируй для меня расписание {group} в виде {format:картинки}
+free export сформируй для меня файл {format.file} со всеми занятиями
+free export сформируй для меня {format:картинку} с планом на день
+free export сформируй для меня занятия {date.for} в {format.file}
+free export сформируй для меня семестровый график в {format.file}
+free export можешь прислать сетку за неделю в {format.file}
+free export можешь прислать файл с парами {date.for}
+free export можешь прислать расписание для импорта в {format:календарь}
+free export можешь прислать расписание {group} в виде {format:картинки}
+free export можешь прислать файл {format.file} со всеми занятиями
+free export можешь прислать {format:картинку} с планом на день
+free export можешь прислать занятия {date.for} в {format.file}
+free export можешь прислать семестровый график в {format.file}
+free export сделай копию сетку за неделю в {format.file}
+free export сделай копию файл с парами {date.for}
+free export сделай копию расписание для импорта в {format:календарь}
+free export сделай копию расписание {group} в виде {format:картинки}
+free export сделай копию файл {format.file} со всеми занятиями
+free export сделай копию {format:картинку} с планом на день
+free export сделай копию занятия {date.for} в {format.file}
+free export сделай копию семестровый график в {format.file}
+free daily_on давай с утра присылай мне пары в {time}
+free daily_on давай с утра хочу получать расписание в {time.clock}
+free daily_on давай с утра график должен приходить в {time}
+free daily_on давай с утра кидай мне план в {time.clock}
+free daily_on давай с утра настрой автоматическую отправку к {time.clock}
+free daily_on давай с утра надо чтобы ты слал мне график в {time}
+free daily_on каждый день присылай мне пары в {time}
+free daily_on каждый день хочу получать расписание в {time.clock}
+free daily_on каждый день график должен приходить в {time}
+free daily_on каждый день кидай мне план в {time.clock}
+free daily_on каждый день настрой автоматическую отправку к {time.clock}
+free daily_on каждый день надо чтобы ты слал мне график в {time}
+free daily_on можно по утрам присылай мне пары в {time}
+free daily_on можно по утрам хочу получать расписание в {time.clock}
+free daily_on можно по утрам график должен приходить в {time}
+free daily_on можно по утрам кидай мне план в {time.clock}
+free daily_on можно по утрам настрой автоматическую отправку к {time.clock}
+free daily_on можно по утрам надо чтобы ты слал мне график в {time}
+free daily_on теперь ежедневно присылай мне пары в {time}
+free daily_on теперь ежедневно хочу получать расписание в {time.clock}
+free daily_on теперь ежедневно график должен приходить в {time}
+free daily_on теперь ежедневно кидай мне план в {time.clock}
+free daily_on теперь ежедневно настрой автоматическую отправку к {time.clock}
+free daily_on теперь ежедневно надо чтобы ты слал мне график в {time}
+free daily_on ежедневно присылай мне пары в {time}
+free daily_on ежедневно хочу получать расписание в {time.clock}
+free daily_on ежедневно график должен приходить в {time}
+free daily_on ежедневно кидай мне план в {time.clock}
+free daily_on ежедневно настрой автоматическую отправку к {time.clock}
+free daily_on ежедневно надо чтобы ты слал мне график в {time}
+free reminder я добираюсь {minutes} минут, за это время напомни о паре
+free reminder я добираюсь {minutes} минут, предупреждай за столько до начала
+free reminder я добираюсь {minutes} минут, присылай напоминание заранее
+free reminder я добираюсь {minutes} минут, за столько и пингуй
+free reminder дорога занимает {minutes} мин, за это время напомни о паре
+free reminder дорога занимает {minutes} мин, предупреждай за столько до начала
+free reminder дорога занимает {minutes} мин, присылай напоминание заранее
+free reminder дорога занимает {minutes} мин, за столько и пингуй
+free reminder мне надо {minutes} минут чтобы дойти, за это время напомни о паре
+free reminder мне надо {minutes} минут чтобы дойти, предупреждай за столько до начала
+free reminder мне надо {minutes} минут чтобы дойти, присылай напоминание заранее
+free reminder мне надо {minutes} минут чтобы дойти, за столько и пингуй

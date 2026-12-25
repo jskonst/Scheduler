@@ -12,6 +12,7 @@ import (
 
 	"github.com/J0es1ick/Scheduler/integrations/ivgpu"
 	"github.com/J0es1ick/Scheduler/internal/admin"
+	"github.com/J0es1ick/Scheduler/internal/assistant"
 	"github.com/J0es1ick/Scheduler/internal/buildinfo"
 	"github.com/J0es1ick/Scheduler/internal/config"
 	"github.com/J0es1ick/Scheduler/internal/connectorapi"
@@ -92,6 +93,13 @@ func main() {
 	workerMonitor := worker.NewMonitor()
 	workerMonitor.Register(worker.ConnectorWorkerName, 35*time.Minute)
 	maxBot := maxbot.New(db.DB, cfg.MaxBotToken, cfg.MaxWebhookSecret, cfg.Admin.PublicURL)
+	var model assistant.Parser
+	if cfg.AssistantPort != 0 {
+		model = assistant.NewClient(uint16(cfg.AssistantPort))
+	}
+	if maxBot != nil && cfg.AssistantPort != 0 {
+		maxBot.Assistant = model
+	}
 	if maxBot != nil && cfg.MaxCACertPEM != "" {
 		if err := maxBot.AddTrustedCA(cfg.MaxCACertPEM); err != nil {
 			logger.Error("MAX custom certificate unavailable", "err", err)
@@ -99,6 +107,7 @@ func main() {
 		}
 	}
 	adminServer, err := admin.NewServer(store, auth, parserService, admin.ServerOptions{
+		Assistant:         model,
 		MaxBot:            maxBot,
 		BotUsername:       cfg.BotUsername,
 		ServiceLogs:       servicelogs.NewClient(cfg.Admin.LogSocket),

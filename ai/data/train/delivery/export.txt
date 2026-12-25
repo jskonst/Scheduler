@@ -1,0 +1,99 @@
+free export пришли расписание {format}
+free export дай {date} {format}
+free export выгрузи {group} {format}
+free export отправь {date} расписание {group} {format}
+free export экспорт расписания в {format}
+free export скинь мне пары {date} {format}
+free export хочу скачать расписание {format}
+free export пришли {date} {format}
+free export выгрузи в {format} {group}
+free export скинь расписание {format} {date}
+free export сохрани мои пары {date} {format}
+free export {format} пожалуйста
+free export скинь пары на месяц {format}
+free export скачай мне {format} по группе {group}
+free export пришли файл в формате {format} для группы {group}
+free export хочу скачать {format} с парами {group}
+free export сохрани в {format} расписание группы {group}
+free export можно расписание файлом {format.file}?
+free export мне бы скачать пары в {format.file}
+free export экспортни расписание {date.for}
+free export выгрузка расписания для {group} в {format.file}
+free export сохрани занятия {format}
+free export дай файл с парами {date.for}
+free export сделай выгрузку календаря для {group}
+free export скинь {format} расписание группы {group}
+free export мне бы расписание {format}
+free export скачать все пары одним файлом
+free export сформируй {format.file} по расписанию
+free export скинь файл для импорта в календарь
+free export можешь прислать пары {format}?
+free export пришлите расписание занятий в формате {format.file}
+free export хочу добавить свои пары в календарь, нужен {format.file}
+free export подготовь файл расписания {date.for}
+free export выведи таблицу пар {date.for} как {format.file}
+free export упакуй мои занятия в файл
+free export отправь {format.file} с расписанием {date.for}
+free export сделай экспорт в {format.file} по {group}
+free export нужна выгрузка пар {format}
+free export а где скачать расписание {date.for} в {format.file}
+free export {date.day} все пары пришли {format}
+free export {date.for} расписание пришли {format}
+free export можно файлик {format.file} с парами?
+free export пары {group} для календаря скинь
+free export мне нужен файл с расписанием для {group}
+free export скинь график учёбы в формате {format.file}
+free export есть возможность получить расписание {format}?
+free export выгрузи всё что у меня {date.for}
+free export скинь пары для {group} {format} пожалуйста
+free export сделай расписание {format} чтобы распечатать
+free export дай скачать мой график {date.for}
+free export выгрузи в {format.file} пары {date.for}
+free export расписание для календаря в {format.file} мне
+free export загрузи расписание как {format.file}
+free export мне на телефон сохранить расписание {format}
+free export скинь файлик с парами {group} {date.for}
+free export {group} расписание {date.for} выгрузи {format}
+free export сделай мне файл {format.file} {date.for}
+free export отдай занятия {date.for} одним файлом
+free export нужен экспорт моих занятий {format}
+free export отправь файл {format.file} с лекциями
+free export дай скачать для импорта в календарь
+free export можно скачать расписание {group} {format}
+free export график {date.for} сохрани в {format.file}
+free export хочу экспортировать пары из расписания
+free export пары отправь {format} за эту неделю
+free export выгрузить в файл все занятия {group}
+free export сделай мне выгрузку {date.for} в {format.file}
+free export упакуй в {format.file} график {group}
+free export по группе {group} дай {format}
+free export отправь пожалуйста {format} пары {date.for}
+free export покажи расписание {format}, {date.for}
+free export нужны пары {date.for} {format}
+free export хочу получить расписание файлом, формат {format.file}
+free export скачать {format.file} {date.for}
+free export в {format.file} скинь расписание пж
+free export сделай из расписания {format.file}
+free export выгрузи документ с занятиями по группе {group}
+free export пришли для печати в {format.file}
+free export дай фотку с расписанием {date.for}
+free export можно расписание {format} сохранить?
+free export хочу скачать список занятий {group} {date.for}
+free export сформируй таблицу занятий в {format.file}
+free export экспортируй в файл мои пары
+free export пришли в виде файла {format.file}
+free export мне надо расписание {date.for} скачать к себе
+free export весь график в {format.file} перенеси
+free export хочу скачать {format} {date.for} весь день
+free export сохрани расписание группы {group} {format}
+free export сделай файл для календаря {date.for}
+free export забрать бы пары {format}
+free export отправь как {format.file} {date.for}
+free export 📎 выгрузить пары {group} в {format.file}
+free export отдай {format} {date.for} расписание
+free export скинь для календаря файл с занятиями
+free export экспорт {group} {date.for} формат {format.file}
+free export могу скачать свои пары в {format.file}?
+free export отправь вложением расписание {format}
+free export сбрось расписание {date.for} одним файлом в {format.file}
+free export перешли список пар в формате {format.file}

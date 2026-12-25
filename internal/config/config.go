@@ -12,6 +12,7 @@ import (
 )
 
 type Config struct {
+	AssistantPort            int            `mapstructure:"SCHEDULER_AI_PORT"`
 	MaxBotToken              string         `mapstructure:"MAX_BOT_TOKEN"`
 	MaxWebhookSecret         string         `mapstructure:"MAX_WEBHOOK_SECRET"`
 	MaxCACertPEM             string         `mapstructure:"MAX_CA_CERT_PEM"`
@@ -121,6 +122,7 @@ func initConfig(requireBotToken bool) (*Config, error) {
 	reader.SetDefault("PROJECT_URL", "https://github.com/J0es1ick/Scheduler")
 	reader.SetDefault("BOT_PUBLIC_URL", "https://t.me/schedule_free_bot")
 	for _, key := range []string{
+		"SCHEDULER_AI_PORT",
 		"DEPLOYMENT_ENV",
 		"BOT_TOKEN",
 		"BOT_USERNAME",
@@ -184,6 +186,12 @@ func initConfig(requireBotToken bool) (*Config, error) {
 
 func (c *Config) validate(requireBotToken bool) error {
 	c.DeploymentEnvironment = strings.ToLower(strings.TrimSpace(c.DeploymentEnvironment))
+	if c.AssistantPort < 0 || c.AssistantPort > 65535 {
+		return errors.New("SCHEDULER_AI_PORT must be 0 (disabled) or a valid port")
+	}
+	if c.AssistantPort != 0 && c.DeploymentEnvironment == "production" {
+		return errors.New("experimental SCHEDULER_AI_PORT is only available in development and test")
+	}
 	if c.DeploymentEnvironment != "development" && c.DeploymentEnvironment != "test" && c.DeploymentEnvironment != "production" {
 		return errors.New("DEPLOYMENT_ENV must be one of development, test, production")
 	}

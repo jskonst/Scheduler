@@ -229,13 +229,14 @@ func (s *Store) OperationalHealth(ctx context.Context) (*OperationalHealth, erro
 		SELECT
 			(SELECT missing_default_subscriptions + orphan_group_subscriptions + teacher_subscriptions FROM subscription_integrity) AS subscription_integrity_issues,
 			(SELECT COUNT(*)::int FROM notification_deliveries WHERE status='pending') AS pending_notifications,
-			(SELECT COUNT(*)::int FROM notification_deliveries WHERE status='failed') AS failed_notifications,
+			notifications.failed AS failed_notifications,
 			(SELECT COUNT(*)::int FROM bot_outbox WHERE status='pending') AS pending_outbox,
- (SELECT COUNT(*)::int FROM bot_outbox WHERE kind='service_update' AND status='pending') AS pending_service_updates,
- (SELECT COUNT(*)::int FROM bot_outbox WHERE kind='service_update' AND status='failed') AS failed_service_updates,
- (SELECT COUNT(*)::int FROM bot_outbox WHERE kind='service_updates_prompt' AND status='pending') AS pending_service_updates_prompts,
-			(SELECT COUNT(*)::int FROM bot_outbox WHERE status='failed') AS failed_outbox,
- (SELECT COUNT(*)::int FROM bot_outbox WHERE status='pending' AND kind='lesson_reminder' AND (expires_at IS NULL OR expires_at<=clock_timestamp())) AS expired_pending_reminders,
+			(SELECT COUNT(*)::int FROM bot_outbox WHERE kind='service_update' AND status='pending') AS pending_service_updates,
+			outbox.failed_updates AS failed_service_updates,
+			(SELECT COUNT(*)::int FROM bot_outbox WHERE kind='service_updates_prompt' AND status='pending') AS pending_service_updates_prompts,
+			outbox.failed AS failed_outbox,
+			GREATEST(notifications.latest, outbox.latest) AS last_delivery_failure_at,
+			(SELECT COUNT(*)::int FROM bot_outbox WHERE status='pending' AND kind='lesson_reminder' AND (expires_at IS NULL OR expires_at<=clock_timestamp())) AS expired_pending_reminders,
 			(SELECT COUNT(*)::int FROM connector_ingestion_runs WHERE status IN ('received','processing')) AS pending_connector_runs,
 			(SELECT COUNT(*)::int FROM connector_ingestion_runs WHERE status='failed') AS failed_connector_runs,
 			pg_database_size(current_database()) AS database_bytes,
@@ -247,7 +248,16 @@ func (s *Store) OperationalHealth(ctx context.Context) (*OperationalHealth, erro
 				JOIN telegram_delivery_scope sc ON sc.queue_type=q.queue_type AND sc.id=q.id
 				WHERE q.claimable
 			), 0) AS oldest_pending_seconds,
-			(SELECT MAX(finished_at) FROM parse_logs WHERE status='success') AS last_successful_parse_at`,
+			(SELECT MAX(finished_at) FROM parse_logs WHERE status='success') AS last_successful_parse_at
+		FROM (
+			SELECT COUNT(*)::int AS failed, MAX(updated_at) AS latest
+			FROM notification_deliveries WHERE status='failed'
+		) notifications
+		CROSS JOIN (
+			SELECT COUNT(*)::int AS failed, MAX(updated_at) AS latest,
+				COUNT(*) FILTER (WHERE kind='service_update')::int AS failed_updates
+			FROM bot_outbox WHERE status='failed'
+		) outbox`,
 	); err != nil {
 		return nil, fmt.Errorf("load operational health: %w", err)
 	}
@@ -764,6 +774,38 @@ func (s *Store) SupportRequests(ctx context.Context, status, requestType, queryT
 	return items, nil
 }
 
+func (s *Store) DeleteSupportRequest(ctx context.Context, requestID, expectedStatus string, actor AdminIdentity, ip string) error {
+	tx, err := s.db.BeginTxx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+
+	var status string
+	err = tx.GetContext(ctx, &status, `SELECT status FROM support_requests WHERE id=$1 FOR UPDATE`, requestID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return ErrNotFound
+	}
+	if err != nil {
+		return fmt.Errorf("lock support request: %w", err)
+	}
+	if status != expectedStatus {
+		return ErrConflict
+	}
+	if _, err = tx.ExecContext(ctx, `
+		UPDATE bot_outbox SET request_id=NULL
+		WHERE request_id=$1 AND kind='support_resolution' AND status='pending'`, requestID); err != nil {
+		return fmt.Errorf("preserve queued support reply: %w", err)
+	}
+	if _, err = tx.ExecContext(ctx, `DELETE FROM support_requests WHERE id=$1`, requestID); err != nil {
+		return fmt.Errorf("delete support request: %w", err)
+	}
+	if err = insertAudit(ctx, tx, actor, "delete_support_request", "support_request", requestID, map[string]string{"status": status}, ip); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
 func (s *Store) ResolveSupportRequest(
 	ctx context.Context,
 	requestID, status, reviewNote, actorID string,
@@ -817,11 +859,15 @@ func (s *Store) ResolveSupportRequest(
 }
 
 func (s *Store) WriteAudit(ctx context.Context, actor AdminIdentity, action, objectType, objectID string, details any, ipAddress string) error {
+	return insertAudit(ctx, s.db, actor, action, objectType, objectID, details, ipAddress)
+}
+
+func insertAudit(ctx context.Context, db sqlx.ExecerContext, actor AdminIdentity, action, objectType, objectID string, details any, ipAddress string) error {
 	payload, err := json.Marshal(details)
 	if err != nil {
 		return fmt.Errorf("admin marshal audit details: %w", err)
 	}
-	_, err = s.db.ExecContext(ctx, `
+	_, err = db.ExecContext(ctx, `
 		INSERT INTO admin_audit_logs
 			(id, actor_id, actor_name, action, object_type, object_id, details, ip_address, created_at)
 		VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,NOW())`,

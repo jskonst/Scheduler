@@ -1,0 +1,333 @@
+free note по {subject.dat} в домашнее внеси {note}
+free note по {subject.dat} надо записать в дз {note}
+free note по {subject.dat} пометь у меня в заданиях {note}
+free note по {subject.dat} внеси себе в заметки {note}
+free note по {subject.dat} припиши в домашку {note}
+free note по {subject.dat} запомни задание на дом {note}
+free note по {subject.dat} впиши в список дел {note}
+free note по {subject.dat} оставь такую запись {note}
+free note по {subject.dat} запиши что нужно сделать {note}
+free note по {subject.dat} добавь напоминалку в заметки {note}
+free note по {subject.dat} допиши к паре {note}
+free note по {subject.dat} укажи в качестве дз {note}
+free note по {subject.dat} зафиксируй что задали {note}
+free note по {subject.dat} запиши ДЗшку {note}
+free note по {subject.dat} домашнее вот такое {note}
+free note по {subject.dat} сохрани текст задания {note}
+free note на следующую пару по {subject.dat} в домашнее внеси {note}
+free note на следующую пару по {subject.dat} надо записать в дз {note}
+free note на следующую пару по {subject.dat} пометь у меня в заданиях {note}
+free note на следующую пару по {subject.dat} внеси себе в заметки {note}
+free note на следующую пару по {subject.dat} припиши в домашку {note}
+free note на следующую пару по {subject.dat} запомни задание на дом {note}
+free note на следующую пару по {subject.dat} впиши в список дел {note}
+free note на следующую пару по {subject.dat} оставь такую запись {note}
+free note на следующую пару по {subject.dat} запиши что нужно сделать {note}
+free note на следующую пару по {subject.dat} добавь напоминалку в заметки {note}
+free note на следующую пару по {subject.dat} допиши к паре {note}
+free note на следующую пару по {subject.dat} укажи в качестве дз {note}
+free note на следующую пару по {subject.dat} зафиксируй что задали {note}
+free note на следующую пару по {subject.dat} запиши ДЗшку {note}
+free note на следующую пару по {subject.dat} домашнее вот такое {note}
+free note на следующую пару по {subject.dat} сохрани текст задания {note}
+free note для {subject.gen} в домашнее внеси {note}
+free note для {subject.gen} надо записать в дз {note}
+free note для {subject.gen} пометь у меня в заданиях {note}
+free note для {subject.gen} внеси себе в заметки {note}
+free note для {subject.gen} припиши в домашку {note}
+free note для {subject.gen} запомни задание на дом {note}
+free note для {subject.gen} впиши в список дел {note}
+free note для {subject.gen} оставь такую запись {note}
+free note для {subject.gen} запиши что нужно сделать {note}
+free note для {subject.gen} добавь напоминалку в заметки {note}
+free note для {subject.gen} допиши к паре {note}
+free note для {subject.gen} укажи в качестве дз {note}
+free note для {subject.gen} зафиксируй что задали {note}
+free note для {subject.gen} запиши ДЗшку {note}
+free note для {subject.gen} домашнее вот такое {note}
+free note для {subject.gen} сохрани текст задания {note}
+free note к {subject.dat} в домашнее внеси {note}
+free note к {subject.dat} надо записать в дз {note}
+free note к {subject.dat} пометь у меня в заданиях {note}
+free note к {subject.dat} внеси себе в заметки {note}
+free note к {subject.dat} припиши в домашку {note}
+free note к {subject.dat} запомни задание на дом {note}
+free note к {subject.dat} впиши в список дел {note}
+free note к {subject.dat} оставь такую запись {note}
+free note к {subject.dat} запиши что нужно сделать {note}
+free note к {subject.dat} добавь напоминалку в заметки {note}
+free note к {subject.dat} допиши к паре {note}
+free note к {subject.dat} укажи в качестве дз {note}
+free note к {subject.dat} зафиксируй что задали {note}
+free note к {subject.dat} запиши ДЗшку {note}
+free note к {subject.dat} домашнее вот такое {note}
+free note к {subject.dat} сохрани текст задания {note}
+free note на семинар по {subject.dat} в домашнее внеси {note}
+free note на семинар по {subject.dat} надо записать в дз {note}
+free note на семинар по {subject.dat} пометь у меня в заданиях {note}
+free note на семинар по {subject.dat} внеси себе в заметки {note}
+free note на семинар по {subject.dat} припиши в домашку {note}
+free note на семинар по {subject.dat} запомни задание на дом {note}
+free note на семинар по {subject.dat} впиши в список дел {note}
+free note на семинар по {subject.dat} оставь такую запись {note}
+free note на семинар по {subject.dat} запиши что нужно сделать {note}
+free note на семинар по {subject.dat} добавь напоминалку в заметки {note}
+free note на семинар по {subject.dat} допиши к паре {note}
+free note на семинар по {subject.dat} укажи в качестве дз {note}
+free note на семинар по {subject.dat} зафиксируй что задали {note}
+free note на семинар по {subject.dat} запиши ДЗшку {note}
+free note на семинар по {subject.dat} домашнее вот такое {note}
+free note на семинар по {subject.dat} сохрани текст задания {note}
+free note по предмету {subject} в домашнее внеси {note}
+free note по предмету {subject} надо записать в дз {note}
+free note по предмету {subject} пометь у меня в заданиях {note}
+free note по предмету {subject} внеси себе в заметки {note}
+free note по предмету {subject} припиши в домашку {note}
+free note по предмету {subject} запомни задание на дом {note}
+free note по предмету {subject} впиши в список дел {note}
+free note по предмету {subject} оставь такую запись {note}
+free note по предмету {subject} запиши что нужно сделать {note}
+free note по предмету {subject} добавь напоминалку в заметки {note}
+free note по предмету {subject} допиши к паре {note}
+free note по предмету {subject} укажи в качестве дз {note}
+free note по предмету {subject} зафиксируй что задали {note}
+free note по предмету {subject} запиши ДЗшку {note}
+free note по предмету {subject} домашнее вот такое {note}
+free note по предмету {subject} сохрани текст задания {note}
+free note впиши в дз по {subject.dat} — {note}
+free note впиши как домашнее по {subject.dat} — {note}
+free note впиши в задание по {subject.dat} на дом — {note}
+free note впиши в конспект к паре по {subject.dat} — {note}
+free note впиши для следующей лабы по {subject.dat} — {note}
+free note впиши на дом по {subject.dat} — {note}
+free note впиши к семинару по {subject.dat} — {note}
+free note впиши на {subject.acc} как дз — {note}
+free note запиши в дз по {subject.dat} — {note}
+free note запиши как домашнее по {subject.dat} — {note}
+free note запиши в задание по {subject.dat} на дом — {note}
+free note запиши в конспект к паре по {subject.dat} — {note}
+free note запиши для следующей лабы по {subject.dat} — {note}
+free note запиши к семинару по {subject.dat} — {note}
+free note запиши на {subject.acc} как дз — {note}
+free note набери мне в дз по {subject.dat} — {note}
+free note набери мне как домашнее по {subject.dat} — {note}
+free note набери мне в заметки к {subject.dat} — {note}
+free note набери мне в задание по {subject.dat} на дом — {note}
+free note набери мне в конспект к паре по {subject.dat} — {note}
+free note набери мне для следующей лабы по {subject.dat} — {note}
+free note набери мне на дом по {subject.dat} — {note}
+free note набери мне к семинару по {subject.dat} — {note}
+free note набери мне на {subject.acc} как дз — {note}
+free note не забудь добавить в дз по {subject.dat} — {note}
+free note не забудь добавить как домашнее по {subject.dat} — {note}
+free note не забудь добавить в заметки к {subject.dat} — {note}
+free note не забудь добавить в задание по {subject.dat} на дом — {note}
+free note не забудь добавить в конспект к паре по {subject.dat} — {note}
+free note не забудь добавить для следующей лабы по {subject.dat} — {note}
+free note не забудь добавить на дом по {subject.dat} — {note}
+free note не забудь добавить к семинару по {subject.dat} — {note}
+free note не забудь добавить на {subject.acc} как дз — {note}
+free note сохрани в дз по {subject.dat} — {note}
+free note сохрани как домашнее по {subject.dat} — {note}
+free note сохрани в заметки к {subject.dat} — {note}
+free note сохрани в задание по {subject.dat} на дом — {note}
+free note сохрани в конспект к паре по {subject.dat} — {note}
+free note сохрани для следующей лабы по {subject.dat} — {note}
+free note сохрани на дом по {subject.dat} — {note}
+free note сохрани к семинару по {subject.dat} — {note}
+free note сохрани на {subject.acc} как дз — {note}
+free note закинь как домашнее по {subject.dat} — {note}
+free note закинь в задание по {subject.dat} на дом — {note}
+free note закинь в конспект к паре по {subject.dat} — {note}
+free note закинь для следующей лабы по {subject.dat} — {note}
+free note закинь на дом по {subject.dat} — {note}
+free note закинь к семинару по {subject.dat} — {note}
+free note закинь на {subject.acc} как дз — {note}
+lesson note в эту пару занеси {note}
+lesson note в эту пару допиши {note}
+lesson note в эту пару запиши ещё {note}
+lesson note в эту пару надо вписать {note}
+lesson note в эту пару вставь текст {note}
+lesson note в эту пару добавь задание {note}
+lesson note в эту пару отметь {note}
+lesson note в эту пару закинь мне {note}
+lesson note прям сюда занеси {note}
+lesson note прям сюда допиши {note}
+lesson note прям сюда запиши ещё {note}
+lesson note прям сюда надо вписать {note}
+lesson note прям сюда вставь текст {note}
+lesson note прям сюда добавь задание {note}
+lesson note прям сюда отметь {note}
+lesson note прям сюда закинь мне {note}
+lesson note в карточку занятия занеси {note}
+lesson note в карточку занятия допиши {note}
+lesson note в карточку занятия запиши ещё {note}
+lesson note в карточку занятия надо вписать {note}
+lesson note в карточку занятия вставь текст {note}
+lesson note в карточку занятия добавь задание {note}
+lesson note в карточку занятия отметь {note}
+lesson note в карточку занятия закинь мне {note}
+lesson note в дзшку занеси {note}
+lesson note в дзшку допиши {note}
+lesson note в дзшку запиши ещё {note}
+lesson note в дзшку надо вписать {note}
+lesson note в дзшку вставь текст {note}
+lesson note в дзшку добавь задание {note}
+lesson note в дзшку отметь {note}
+lesson note в дзшку закинь мне {note}
+lesson note в заметки здесь занеси {note}
+lesson note в заметки здесь допиши {note}
+lesson note в заметки здесь запиши ещё {note}
+lesson note в заметки здесь надо вписать {note}
+lesson note в заметки здесь вставь текст {note}
+lesson note в заметки здесь добавь задание {note}
+lesson note в заметки здесь отметь {note}
+lesson note в заметки здесь закинь мне {note}
+lesson note в домашку занеси {note}
+lesson note в домашку допиши {note}
+lesson note в домашку запиши ещё {note}
+lesson note в домашку надо вписать {note}
+lesson note в домашку вставь текст {note}
+lesson note в домашку добавь задание {note}
+lesson note в домашку отметь {note}
+lesson note в домашку закинь мне {note}
+lesson note мне на память занеси {note}
+lesson note мне на память допиши {note}
+lesson note мне на память запиши ещё {note}
+lesson note мне на память надо вписать {note}
+lesson note мне на память вставь текст {note}
+lesson note мне на память добавь задание {note}
+lesson note мне на память отметь {note}
+lesson note мне на память закинь мне {note}
+lesson note под эту лекцию занеси {note}
+lesson note под эту лекцию допиши {note}
+lesson note под эту лекцию запиши ещё {note}
+lesson note под эту лекцию надо вписать {note}
+lesson note под эту лекцию вставь текст {note}
+lesson note под эту лекцию добавь задание {note}
+lesson note под эту лекцию отметь {note}
+lesson note под эту лекцию закинь мне {note}
+lesson note по этой теме занеси {note}
+lesson note по этой теме допиши {note}
+lesson note по этой теме запиши ещё {note}
+lesson note по этой теме надо вписать {note}
+lesson note по этой теме вставь текст {note}
+lesson note по этой теме добавь задание {note}
+lesson note по этой теме отметь {note}
+lesson note по этой теме закинь мне {note}
+free note {subject}, в задание добавь {note}
+free note {subject}, запиши в домашку {note}
+free note {subject}, пометка такая {note}
+free note {subject}, задай мне на дом {note}
+free note {subject}, надо выучить, запиши {note}
+free note {subject}, пусть будет заметка {note}
+free note {subject}, зафиксируй дз {note}
+free note {subject}, добавь задание до следующей пары {note}
+free note {subject}, дз следующее {note}
+free note {subject}, сохрани себе в дз {note}
+free note {subject}, пометь что на дом {note}
+free note {subject}, запомни для семинара {note}
+free note {date.day} {subject}, в задание добавь {note}
+free note {date.day} {subject}, запиши в домашку {note}
+free note {date.day} {subject}, пометка такая {note}
+free note {date.day} {subject}, задай мне на дом {note}
+free note {date.day} {subject}, надо выучить, запиши {note}
+free note {date.day} {subject}, пусть будет заметка {note}
+free note {date.day} {subject}, зафиксируй дз {note}
+free note {date.day} {subject}, добавь задание до следующей пары {note}
+free note {date.day} {subject}, дз следующее {note}
+free note {date.day} {subject}, сохрани себе в дз {note}
+free note {date.day} {subject}, пометь что на дом {note}
+free note {date.day} {subject}, запомни для семинара {note}
+free note {subject} {date.day}, в задание добавь {note}
+free note {subject} {date.day}, запиши в домашку {note}
+free note {subject} {date.day}, пометка такая {note}
+free note {subject} {date.day}, задай мне на дом {note}
+free note {subject} {date.day}, надо выучить, запиши {note}
+free note {subject} {date.day}, пусть будет заметка {note}
+free note {subject} {date.day}, зафиксируй дз {note}
+free note {subject} {date.day}, добавь задание до следующей пары {note}
+free note {subject} {date.day}, дз следующее {note}
+free note {subject} {date.day}, сохрани себе в дз {note}
+free note {subject} {date.day}, пометь что на дом {note}
+free note {subject} {date.day}, запомни для семинара {note}
+free lesson_room для {subject.gen} кабинет теперь {room}
+free lesson_room для {subject.gen} аудитория будет {room}, исправь
+free lesson_room для {subject.gen} исправь номер на {room}
+free lesson_room для {subject.gen} новое место {room}, поменяй
+free lesson_room для {subject.gen} вместо старой аудитории укажи {room}
+free lesson_room для {subject.gen} перемести в {room}
+free lesson_room для {subject.gen} нужна ауд {room}
+free lesson_room для {subject.gen} поставь {room} {scope}
+free lesson_room у {subject.gen} кабинет теперь {room}
+free lesson_room у {subject.gen} аудитория будет {room}, исправь
+free lesson_room у {subject.gen} исправь номер на {room}
+free lesson_room у {subject.gen} новое место {room}, поменяй
+free lesson_room у {subject.gen} вместо старой аудитории укажи {room}
+free lesson_room у {subject.gen} перемести в {room}
+free lesson_room у {subject.gen} нужна ауд {room}
+free lesson_room у {subject.gen} поставь {room} {scope}
+free lesson_room {date.day} {subject} кабинет теперь {room}
+free lesson_room {date.day} {subject} аудитория будет {room}, исправь
+free lesson_room {date.day} {subject} исправь номер на {room}
+free lesson_room {date.day} {subject} новое место {room}, поменяй
+free lesson_room {date.day} {subject} вместо старой аудитории укажи {room}
+free lesson_room {date.day} {subject} перемести в {room}
+free lesson_room {date.day} {subject} нужна ауд {room}
+free lesson_room {date.day} {subject} поставь {room} {scope}
+free lesson_room {subject} {date.day} кабинет теперь {room}
+free lesson_room {subject} {date.day} аудитория будет {room}, исправь
+free lesson_room {subject} {date.day} исправь номер на {room}
+free lesson_room {subject} {date.day} новое место {room}, поменяй
+free lesson_room {subject} {date.day} вместо старой аудитории укажи {room}
+free lesson_room {subject} {date.day} перемести в {room}
+free lesson_room {subject} {date.day} нужна ауд {room}
+free lesson_room {subject} {date.day} поставь {room} {scope}
+free lesson_room на паре по {subject.dat} кабинет теперь {room}
+free lesson_room на паре по {subject.dat} аудитория будет {room}, исправь
+free lesson_room на паре по {subject.dat} исправь номер на {room}
+free lesson_room на паре по {subject.dat} новое место {room}, поменяй
+free lesson_room на паре по {subject.dat} вместо старой аудитории укажи {room}
+free lesson_room на паре по {subject.dat} перемести в {room}
+free lesson_room на паре по {subject.dat} нужна ауд {room}
+free lesson_room на паре по {subject.dat} поставь {room} {scope}
+lesson lesson_room укажи новую ауд {room}
+lesson lesson_room у нас замена, ставь {room}
+lesson lesson_room используем {room} {scope}
+lesson lesson_room перенос в кабинет {room}
+lesson lesson_room идём в {room}, поменяй у меня
+lesson lesson_room поправь кабинет на {room}
+lesson lesson_room номер будет {room} {scope}
+lesson lesson_room ауд поменялась на {room}
+lesson lesson_room поставь-ка {room}
+lesson lesson_room мне надо {room} {scope}
+lesson lesson_room тут укажи новую ауд {room}
+lesson lesson_room тут у нас замена, ставь {room}
+lesson lesson_room тут используем {room} {scope}
+lesson lesson_room тут перенос в кабинет {room}
+lesson lesson_room тут идём в {room}, поменяй у меня
+lesson lesson_room тут поправь кабинет на {room}
+lesson lesson_room тут номер будет {room} {scope}
+lesson lesson_room тут ауд поменялась на {room}
+lesson lesson_room тут поставь-ка {room}
+lesson lesson_room тут мне надо {room} {scope}
+lesson lesson_room здесь укажи новую ауд {room}
+lesson lesson_room здесь у нас замена, ставь {room}
+lesson lesson_room здесь используем {room} {scope}
+lesson lesson_room здесь перенос в кабинет {room}
+lesson lesson_room здесь идём в {room}, поменяй у меня
+lesson lesson_room здесь поправь кабинет на {room}
+lesson lesson_room здесь номер будет {room} {scope}
+lesson lesson_room здесь ауд поменялась на {room}
+lesson lesson_room здесь поставь-ка {room}
+lesson lesson_room здесь мне надо {room} {scope}
+lesson lesson_room для этого занятия укажи новую ауд {room}
+lesson lesson_room для этого занятия у нас замена, ставь {room}
+lesson lesson_room для этого занятия используем {room} {scope}
+lesson lesson_room для этого занятия перенос в кабинет {room}
+lesson lesson_room для этого занятия идём в {room}, поменяй у меня
+lesson lesson_room для этого занятия поправь кабинет на {room}
+lesson lesson_room для этого занятия номер будет {room} {scope}
+lesson lesson_room для этого занятия ауд поменялась на {room}
+lesson lesson_room для этого занятия поставь-ка {room}
+lesson lesson_room для этого занятия мне надо {room} {scope}

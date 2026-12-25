@@ -1,0 +1,243 @@
+free teacher помоги узнать какие пары у преподавателя {teacher.full} {date.day}
+free teacher помоги узнать {teacher} в каких аудиториях ведёт {date.day}
+free teacher помоги узнать у кого ведёт пары {date.day} {teacher.full}
+free teacher помоги узнать в каких группах работает {teacher} {date.day}
+free teacher помоги узнать где преподаёт {date.day} {teacher.full}
+free teacher помоги узнать расписание лектора {teacher.gen} из {university.gen}
+free teacher помоги узнать что читает {teacher.full} {date.day}
+free teacher помоги узнать у препода {teacher.gen} {date.day} какие пары
+free teacher помоги узнать {teacher.full} где будет преподавать {date.day}
+free teacher помоги узнать преподаватель {teacher} что у него {date.day}
+free teacher интересно какие пары у преподавателя {teacher.full} {date.day}
+free teacher интересно {teacher} в каких аудиториях ведёт {date.day}
+free teacher интересно у кого ведёт пары {date.day} {teacher.full}
+free teacher интересно в каких группах работает {teacher} {date.day}
+free teacher интересно где преподаёт {date.day} {teacher.full}
+free teacher интересно расписание лектора {teacher.gen} из {university.gen}
+free teacher интересно что читает {teacher.full} {date.day}
+free teacher интересно у препода {teacher.gen} {date.day} какие пары
+free teacher интересно {teacher.full} где будет преподавать {date.day}
+free teacher интересно преподаватель {teacher} что у него {date.day}
+free teacher проверь какие пары у преподавателя {teacher.full} {date.day}
+free teacher проверь {teacher} в каких аудиториях ведёт {date.day}
+free teacher проверь у кого ведёт пары {date.day} {teacher.full}
+free teacher проверь в каких группах работает {teacher} {date.day}
+free teacher проверь где преподаёт {date.day} {teacher.full}
+free teacher проверь расписание лектора {teacher.gen} из {university.gen}
+free teacher проверь что читает {teacher.full} {date.day}
+free teacher проверь у препода {teacher.gen} {date.day} какие пары
+free teacher проверь {teacher.full} где будет преподавать {date.day}
+free teacher проверь преподаватель {teacher} что у него {date.day}
+free teacher я про другое, какие пары у преподавателя {teacher.full} {date.day}
+free teacher я про другое, {teacher} в каких аудиториях ведёт {date.day}
+free teacher я про другое, у кого ведёт пары {date.day} {teacher.full}
+free teacher я про другое, в каких группах работает {teacher} {date.day}
+free teacher я про другое, где преподаёт {date.day} {teacher.full}
+free teacher я про другое, расписание лектора {teacher.gen} из {university.gen}
+free teacher я про другое, что читает {teacher.full} {date.day}
+free teacher я про другое, у препода {teacher.gen} {date.day} какие пары
+free teacher я про другое, {teacher.full} где будет преподавать {date.day}
+free teacher я про другое, преподаватель {teacher} что у него {date.day}
+free teacher открой мне какие пары у преподавателя {teacher.full} {date.day}
+free teacher открой мне {teacher} в каких аудиториях ведёт {date.day}
+free teacher открой мне у кого ведёт пары {date.day} {teacher.full}
+free teacher открой мне в каких группах работает {teacher} {date.day}
+free teacher открой мне где преподаёт {date.day} {teacher.full}
+free teacher открой мне расписание лектора {teacher.gen} из {university.gen}
+free teacher открой мне что читает {teacher.full} {date.day}
+free teacher открой мне у препода {teacher.gen} {date.day} какие пары
+free teacher открой мне {teacher.full} где будет преподавать {date.day}
+free teacher открой мне преподаватель {teacher} что у него {date.day}
+free teacher а ещё какие пары у преподавателя {teacher.full} {date.day}
+free teacher а ещё {teacher} в каких аудиториях ведёт {date.day}
+free teacher а ещё у кого ведёт пары {date.day} {teacher.full}
+free teacher а ещё в каких группах работает {teacher} {date.day}
+free teacher а ещё где преподаёт {date.day} {teacher.full}
+free teacher а ещё расписание лектора {teacher.gen} из {university.gen}
+free teacher а ещё что читает {teacher.full} {date.day}
+free teacher а ещё у препода {teacher.gen} {date.day} какие пары
+free teacher а ещё {teacher.full} где будет преподавать {date.day}
+free teacher а ещё преподаватель {teacher} что у него {date.day}
+free teacher ладно, а какие пары у преподавателя {teacher.full} {date.day}
+free teacher ладно, а {teacher} в каких аудиториях ведёт {date.day}
+free teacher ладно, а у кого ведёт пары {date.day} {teacher.full}
+free teacher ладно, а в каких группах работает {teacher} {date.day}
+free teacher ладно, а где преподаёт {date.day} {teacher.full}
+free teacher ладно, а расписание лектора {teacher.gen} из {university.gen}
+free teacher ладно, а что читает {teacher.full} {date.day}
+free teacher ладно, а у препода {teacher.gen} {date.day} какие пары
+free teacher ладно, а {teacher.full} где будет преподавать {date.day}
+free teacher ладно, а преподаватель {teacher} что у него {date.day}
+free teacher узнаем какие пары у преподавателя {teacher.full} {date.day}
+free teacher узнаем {teacher} в каких аудиториях ведёт {date.day}
+free teacher узнаем у кого ведёт пары {date.day} {teacher.full}
+free teacher узнаем в каких группах работает {teacher} {date.day}
+free teacher узнаем где преподаёт {date.day} {teacher.full}
+free teacher узнаем расписание лектора {teacher.gen} из {university.gen}
+free teacher узнаем что читает {teacher.full} {date.day}
+free teacher узнаем у препода {teacher.gen} {date.day} какие пары
+free teacher узнаем {teacher.full} где будет преподавать {date.day}
+free teacher узнаем преподаватель {teacher} что у него {date.day}
+free teacher погляди какие пары у преподавателя {teacher.full} {date.day}
+free teacher погляди {teacher} в каких аудиториях ведёт {date.day}
+free teacher погляди у кого ведёт пары {date.day} {teacher.full}
+free teacher погляди в каких группах работает {teacher} {date.day}
+free teacher погляди где преподаёт {date.day} {teacher.full}
+free teacher погляди расписание лектора {teacher.gen} из {university.gen}
+free teacher погляди что читает {teacher.full} {date.day}
+free teacher погляди у препода {teacher.gen} {date.day} какие пары
+free teacher погляди {teacher.full} где будет преподавать {date.day}
+free teacher погляди преподаватель {teacher} что у него {date.day}
+free teacher надо узнать какие пары у преподавателя {teacher.full} {date.day}
+free teacher надо узнать {teacher} в каких аудиториях ведёт {date.day}
+free teacher надо узнать у кого ведёт пары {date.day} {teacher.full}
+free teacher надо узнать в каких группах работает {teacher} {date.day}
+free teacher надо узнать где преподаёт {date.day} {teacher.full}
+free teacher надо узнать расписание лектора {teacher.gen} из {university.gen}
+free teacher надо узнать что читает {teacher.full} {date.day}
+free teacher надо узнать у препода {teacher.gen} {date.day} какие пары
+free teacher надо узнать {teacher.full} где будет преподавать {date.day}
+free teacher надо узнать преподаватель {teacher} что у него {date.day}
+free export давай {date.for} план занятий в виде файла {format.file}
+free export давай {date.for} скинь пары {format:картинкой}
+free export давай можешь дать расписание {group} в {format.file}
+free export давай хочу себе занятия {date.for} в {format.file}
+free export давай {date.for} пары в виде {format:картинки} пришли
+free export давай отправь файл расписания на группу {group}
+free export давай файлик с расписанием {date.for} в {format.file}
+free export хорошо, {date.for} план занятий в виде файла {format.file}
+free export хорошо, {date.for} скинь пары {format:картинкой}
+free export хорошо, можешь дать расписание {group} в {format.file}
+free export хорошо, хочу себе занятия {date.for} в {format.file}
+free export хорошо, {date.for} пары в виде {format:картинки} пришли
+free export хорошо, отправь файл расписания на группу {group}
+free export хорошо, файлик с расписанием {date.for} в {format.file}
+free export а сможешь {date.for} план занятий в виде файла {format.file}
+free export а сможешь {date.for} скинь пары {format:картинкой}
+free export а сможешь можешь дать расписание {group} в {format.file}
+free export а сможешь хочу себе занятия {date.for} в {format.file}
+free export а сможешь {date.for} пары в виде {format:картинки} пришли
+free export а сможешь отправь файл расписания на группу {group}
+free export а сможешь файлик с расписанием {date.for} в {format.file}
+free export по возможности {date.for} план занятий в виде файла {format.file}
+free export по возможности {date.for} скинь пары {format:картинкой}
+free export по возможности можешь дать расписание {group} в {format.file}
+free export по возможности хочу себе занятия {date.for} в {format.file}
+free export по возможности {date.for} пары в виде {format:картинки} пришли
+free export по возможности отправь файл расписания на группу {group}
+free export по возможности файлик с расписанием {date.for} в {format.file}
+free export если получится {date.for} план занятий в виде файла {format.file}
+free export если получится {date.for} скинь пары {format:картинкой}
+free export если получится можешь дать расписание {group} в {format.file}
+free export если получится хочу себе занятия {date.for} в {format.file}
+free export если получится {date.for} пары в виде {format:картинки} пришли
+free export если получится отправь файл расписания на группу {group}
+free export если получится файлик с расписанием {date.for} в {format.file}
+free export нужен экспорт, {date.for} план занятий в виде файла {format.file}
+free export нужен экспорт, {date.for} скинь пары {format:картинкой}
+free export нужен экспорт, можешь дать расписание {group} в {format.file}
+free export нужен экспорт, хочу себе занятия {date.for} в {format.file}
+free export нужен экспорт, {date.for} пары в виде {format:картинки} пришли
+free export нужен экспорт, отправь файл расписания на группу {group}
+free export нужен экспорт, файлик с расписанием {date.for} в {format.file}
+free export сейчас бы {date.for} план занятий в виде файла {format.file}
+free export сейчас бы {date.for} скинь пары {format:картинкой}
+free export сейчас бы можешь дать расписание {group} в {format.file}
+free export сейчас бы хочу себе занятия {date.for} в {format.file}
+free export сейчас бы {date.for} пары в виде {format:картинки} пришли
+free export сейчас бы отправь файл расписания на группу {group}
+free export сейчас бы файлик с расписанием {date.for} в {format.file}
+free export можно {date.for} план занятий в виде файла {format.file}
+free export можно {date.for} скинь пары {format:картинкой}
+free export можно можешь дать расписание {group} в {format.file}
+free export можно хочу себе занятия {date.for} в {format.file}
+free export можно {date.for} пары в виде {format:картинки} пришли
+free export можно отправь файл расписания на группу {group}
+free export можно файлик с расписанием {date.for} в {format.file}
+free export будь добр, {date.for} план занятий в виде файла {format.file}
+free export будь добр, {date.for} скинь пары {format:картинкой}
+free export будь добр, можешь дать расписание {group} в {format.file}
+free export будь добр, хочу себе занятия {date.for} в {format.file}
+free export будь добр, {date.for} пары в виде {format:картинки} пришли
+free export будь добр, отправь файл расписания на группу {group}
+free export будь добр, файлик с расписанием {date.for} в {format.file}
+free schedule.first погоди, с какой пары {date.day} начинаем у {group}
+free schedule.first погоди, какое занятие стоит первым {date.day} у {group}
+free schedule.first погоди, первая {date.day} у {group} во сколько
+free schedule.first погоди, для {group} начало занятий {date.day}
+free schedule.first погоди, по {subject.dat} первая у {group} {date.day} со скольки
+free schedule.first я хочу выяснить с какой пары {date.day} начинаем у {group}
+free schedule.first я хочу выяснить какое занятие стоит первым {date.day} у {group}
+free schedule.first я хочу выяснить первая {date.day} у {group} во сколько
+free schedule.first я хочу выяснить для {group} начало занятий {date.day}
+free schedule.first я хочу выяснить по {subject.dat} первая у {group} {date.day} со скольки
+free schedule.first наконец-то с какой пары {date.day} начинаем у {group}
+free schedule.first наконец-то какое занятие стоит первым {date.day} у {group}
+free schedule.first наконец-то первая {date.day} у {group} во сколько
+free schedule.first наконец-то для {group} начало занятий {date.day}
+free schedule.first наконец-то по {subject.dat} первая у {group} {date.day} со скольки
+free schedule.first а кстати с какой пары {date.day} начинаем у {group}
+free schedule.first а кстати какое занятие стоит первым {date.day} у {group}
+free schedule.first а кстати первая {date.day} у {group} во сколько
+free schedule.first а кстати для {group} начало занятий {date.day}
+free schedule.first а кстати по {subject.dat} первая у {group} {date.day} со скольки
+free schedule.first вот ещё вопрос: с какой пары {date.day} начинаем у {group}
+free schedule.first вот ещё вопрос: какое занятие стоит первым {date.day} у {group}
+free schedule.first вот ещё вопрос: первая {date.day} у {group} во сколько
+free schedule.first вот ещё вопрос: для {group} начало занятий {date.day}
+free schedule.first вот ещё вопрос: по {subject.dat} первая у {group} {date.day} со скольки
+free schedule.first интересно, с какой пары {date.day} начинаем у {group}
+free schedule.first интересно, какое занятие стоит первым {date.day} у {group}
+free schedule.first интересно, первая {date.day} у {group} во сколько
+free schedule.first интересно, для {group} начало занятий {date.day}
+free schedule.first интересно, по {subject.dat} первая у {group} {date.day} со скольки
+free schedule.first чтобы не опоздать, с какой пары {date.day} начинаем у {group}
+free schedule.first чтобы не опоздать, какое занятие стоит первым {date.day} у {group}
+free schedule.first чтобы не опоздать, первая {date.day} у {group} во сколько
+free schedule.first чтобы не опоздать, для {group} начало занятий {date.day}
+free schedule.first чтобы не опоздать, по {subject.dat} первая у {group} {date.day} со скольки
+free schedule.first просто с какой пары {date.day} начинаем у {group}
+free schedule.first просто какое занятие стоит первым {date.day} у {group}
+free schedule.first просто первая {date.day} у {group} во сколько
+free schedule.first просто для {group} начало занятий {date.day}
+free schedule.first просто по {subject.dat} первая у {group} {date.day} со скольки
+free schedule.last надо выяснить когда закончатся занятия у {group} {date.day}
+free schedule.last надо выяснить до какого часа на учёбе {group} {date.day}
+free schedule.last надо выяснить последняя {date.day} по {subject.dat} в группе {group} когда
+free schedule.last надо выяснить во сколько {group} заканчивают {date.day}
+free schedule.last надо выяснить какая пара {date.day} крайняя у {group}
+free schedule.last давай узнаем когда закончатся занятия у {group} {date.day}
+free schedule.last давай узнаем до какого часа на учёбе {group} {date.day}
+free schedule.last давай узнаем последняя {date.day} по {subject.dat} в группе {group} когда
+free schedule.last давай узнаем во сколько {group} заканчивают {date.day}
+free schedule.last давай узнаем какая пара {date.day} крайняя у {group}
+free schedule.last плиз скажи когда закончатся занятия у {group} {date.day}
+free schedule.last плиз скажи до какого часа на учёбе {group} {date.day}
+free schedule.last плиз скажи последняя {date.day} по {subject.dat} в группе {group} когда
+free schedule.last плиз скажи во сколько {group} заканчивают {date.day}
+free schedule.last плиз скажи какая пара {date.day} крайняя у {group}
+free schedule.last и ещё вопрос, когда закончатся занятия у {group} {date.day}
+free schedule.last и ещё вопрос, до какого часа на учёбе {group} {date.day}
+free schedule.last и ещё вопрос, последняя {date.day} по {subject.dat} в группе {group} когда
+free schedule.last и ещё вопрос, во сколько {group} заканчивают {date.day}
+free schedule.last и ещё вопрос, какая пара {date.day} крайняя у {group}
+free schedule.last кстати подскажи когда закончатся занятия у {group} {date.day}
+free schedule.last кстати подскажи до какого часа на учёбе {group} {date.day}
+free schedule.last кстати подскажи последняя {date.day} по {subject.dat} в группе {group} когда
+free schedule.last кстати подскажи во сколько {group} заканчивают {date.day}
+free schedule.last кстати подскажи какая пара {date.day} крайняя у {group}
+free schedule.last помоги понять когда закончатся занятия у {group} {date.day}
+free schedule.last помоги понять до какого часа на учёбе {group} {date.day}
+free schedule.last помоги понять последняя {date.day} по {subject.dat} в группе {group} когда
+free schedule.last помоги понять во сколько {group} заканчивают {date.day}
+free schedule.last помоги понять какая пара {date.day} крайняя у {group}
+free schedule.last а я про другое, когда закончатся занятия у {group} {date.day}
+free schedule.last а я про другое, до какого часа на учёбе {group} {date.day}
+free schedule.last а я про другое, последняя {date.day} по {subject.dat} в группе {group} когда
+free schedule.last а я про другое, во сколько {group} заканчивают {date.day}
+free schedule.last а я про другое, какая пара {date.day} крайняя у {group}
+free schedule.last если можешь, когда закончатся занятия у {group} {date.day}
+free schedule.last если можешь, до какого часа на учёбе {group} {date.day}
+free schedule.last если можешь, последняя {date.day} по {subject.dat} в группе {group} когда
+free schedule.last если можешь, во сколько {group} заканчивают {date.day}
+free schedule.last если можешь, какая пара {date.day} крайняя у {group}

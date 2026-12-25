@@ -1,9 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { schedulerIcon } from "../shared/brand/vite.mjs";
 import { demoApi } from "../shared/demo/server.mjs";
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), mode === "demo" && demoApi()],
+  resolve: { dedupe: ["react"] },
+  plugins: [react(), schedulerIcon, mode === "demo" && demoApi()],
   build: {
     outDir: "../../internal/adminui/dist",
     emptyOutDir: true,

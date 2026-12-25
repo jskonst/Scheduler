@@ -75,8 +75,16 @@ func ApplyRuntimeGrants(
 	parserTables := "universities, groups, semesters, lessons, data_sources, parse_logs, parser_snapshots, parser_diagnostics, lesson_source_identities, group_source_identity_mappings, group_identity_conflicts, publication_reconciliation_queue, connector_ingestion_runs"
 	readOnly := "schema_migrations, effective_lessons, public_site_statistics, public_site_universities, public_site_sources, subscription_integrity, notification_queue_eligibility"
 	botRead := "universities, groups, semesters, data_sources, parse_logs, parser_snapshots, parser_diagnostics, lesson_source_identities, group_source_identity_mappings, group_identity_conflicts, publication_reconciliation_queue, connector_ingestion_runs, lesson_overrides, connector_clients, admin_audit_logs"
+	aiShared := "SELECT, INSERT, UPDATE, DELETE ON ai_dialogs, ai_receipts, ai_pending, scheduler_access"
 	grants := map[string][]string{
 		botRole: {
+			aiShared,
+			"SELECT ON scheduler_accounts, ai_settings, ai_dictionary, ai_subject_aliases, max_delivery_settings",
+			"UPDATE (revision,training_consent) ON scheduler_accounts",
+			"SELECT, INSERT ON ai_examples, ai_contributions",
+			"INSERT, DELETE ON personal_schedule_overrides, personal_notes",
+			"UPDATE (patch,cancelled,lesson_id,valid_to,basis,occurrences,version,updated_at) ON personal_schedule_overrides",
+			"UPDATE (body,due_date,completed,version,updated_at,role,target_id,lesson_id,lesson_date,basis) ON personal_notes",
 			"SELECT ON messenger_settings, messenger_universities, messenger_catalog, telegram_delivery_scope",
 			"SELECT ON " + readOnly,
 			"SELECT ON " + botRead,
@@ -94,13 +102,22 @@ func ApplyRuntimeGrants(
 			"SELECT (token_hash, admin_id, name, auth_method, admin_role, expires_at, created_at, last_seen_at) ON admin_sessions",
 		},
 		adminRole: {
+			aiShared,
+			"SELECT, INSERT, UPDATE, DELETE ON scheduler_accounts, ai_permissions, ai_dictionary, ai_subject_aliases, ai_examples, ai_runs, ai_run_examples, max_delivery_settings, max_deliveries",
+			"SELECT, UPDATE ON ai_settings",
+			"SELECT, INSERT ON ai_events, ai_contributions",
+			"INSERT ON users, teachers, support_requests",
+			"UPDATE ON teachers",
+			"INSERT, UPDATE ON subscriptions",
 			"SELECT, UPDATE ON messenger_settings",
 			"SELECT ON messenger_catalog, telegram_delivery_scope",
 			"SELECT, INSERT, UPDATE, DELETE ON messenger_universities, max_profiles, max_inbox",
 			"SELECT, INSERT, UPDATE, DELETE ON " + parserTables,
 			"SELECT ON " + readOnly,
 			"SELECT, INSERT, UPDATE, DELETE ON lesson_overrides, connector_clients, connector_request_nonces, admin_sessions, privacy_deletion_requests",
-			"SELECT, UPDATE ON users, support_requests",
+			"SELECT, UPDATE ON users",
+			"SELECT, UPDATE, DELETE ON support_requests",
+			"UPDATE (request_id) ON bot_outbox",
 			"SELECT, INSERT, UPDATE, DELETE ON broadcasts, broadcast_attachments, broadcast_recipients",
 			"SELECT ON teachers, schedule_profile_recipients",
 			"SELECT, INSERT, UPDATE, DELETE ON personal_schedule_overrides, personal_sessions, personal_notes",
@@ -139,6 +156,7 @@ func ApplyRuntimeGrants(
 			"enqueue_privacy_deletion(TEXT)",
 		},
 		adminRole: {
+			"enqueue_privacy_deletion(TEXT)",
 			"scheduler_request_notification_cancellation(TEXT, TEXT, TEXT)",
 			"scheduler_request_outbox_cancellation(TEXT, TEXT, TEXT, TEXT)",
 			"scheduler_reconcile_notification_queue()",
@@ -162,7 +180,7 @@ func ApplyRuntimeGrants(
 			"scheduler_lock_privacy_deletion_request(TEXT, TEXT)",
 		},
 	}
-	if _, err = tx.ExecContext(ctx, "REVOKE ALL ON FUNCTION scheduler_anonymize_audit_json(JSONB, TEXT, TEXT), scheduler_profile_schedule_changed(), scheduler_notification_preferences_changed(), scheduler_personal_schedule_changed(), scheduler_service_updates_changed(), scheduler_updates_prompt_delivered() FROM PUBLIC"); err != nil {
+	if _, err = tx.ExecContext(ctx, "REVOKE ALL ON FUNCTION scheduler_anonymize_audit_json(JSONB, TEXT, TEXT), scheduler_profile_schedule_changed(), scheduler_notification_preferences_changed(), scheduler_personal_schedule_changed(), scheduler_service_updates_changed(), scheduler_updates_prompt_delivered(), scheduler_account_created(), scheduler_ai_forget(), scheduler_account_events() FROM PUBLIC"); err != nil {
 		return fmt.Errorf("revoke public internal function privileges: %w", err)
 	}
 	for role, signatures := range functions {

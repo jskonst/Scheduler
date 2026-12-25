@@ -1,0 +1,441 @@
+free daily_on каждое утро мне бы получать план на день к {time}
+free daily_on каждое утро мне бы получать план на день в {time.clock} утра
+free daily_on каждое утро мне бы получать расписание к {time}
+free daily_on каждое утро мне бы получать расписание в {time.clock} утра
+free daily_on каждое утро мне бы получать список занятий к {time}
+free daily_on каждое утро мне бы получать список занятий в {time.clock} утра
+free daily_on каждое утро мне бы получать список пар к {time}
+free daily_on каждое утро мне бы получать список пар в {time.clock} утра
+free daily_on каждое утро скинь мне план на день к {time}
+free daily_on каждое утро скинь мне план на день в {time.clock} утра
+free daily_on каждое утро скинь мне расписание к {time}
+free daily_on каждое утро скинь мне расписание в {time.clock} утра
+free daily_on каждое утро скинь мне список занятий к {time}
+free daily_on каждое утро скинь мне список занятий в {time.clock} утра
+free daily_on каждое утро скинь мне список пар к {time}
+free daily_on каждое утро скинь мне список пар в {time.clock} утра
+free daily_on каждое утро пришли план на день к {time}
+free daily_on каждое утро пришли план на день в {time.clock} утра
+free daily_on каждое утро пришли расписание к {time}
+free daily_on каждое утро пришли расписание в {time.clock} утра
+free daily_on каждое утро пришли список занятий к {time}
+free daily_on каждое утро пришли список занятий в {time.clock} утра
+free daily_on каждое утро пришли список пар к {time}
+free daily_on каждое утро пришли список пар в {time.clock} утра
+free daily_on каждое утро могу я получать план на день к {time}
+free daily_on каждое утро могу я получать план на день в {time.clock} утра
+free daily_on каждое утро могу я получать расписание к {time}
+free daily_on каждое утро могу я получать расписание в {time.clock} утра
+free daily_on каждое утро могу я получать список занятий к {time}
+free daily_on каждое утро могу я получать список занятий в {time.clock} утра
+free daily_on каждое утро могу я получать список пар к {time}
+free daily_on каждое утро могу я получать список пар в {time.clock} утра
+free daily_on по будням и выходным мне бы получать план на день к {time}
+free daily_on по будням и выходным мне бы получать план на день в {time.clock} утра
+free daily_on по будням и выходным мне бы получать расписание к {time}
+free daily_on по будням и выходным мне бы получать расписание в {time.clock} утра
+free daily_on по будням и выходным мне бы получать список занятий к {time}
+free daily_on по будням и выходным мне бы получать список занятий в {time.clock} утра
+free daily_on по будням и выходным мне бы получать список пар к {time}
+free daily_on по будням и выходным мне бы получать список пар в {time.clock} утра
+free daily_on по будням и выходным скинь мне план на день к {time}
+free daily_on по будням и выходным скинь мне план на день в {time.clock} утра
+free daily_on по будням и выходным скинь мне расписание к {time}
+free daily_on по будням и выходным скинь мне расписание в {time.clock} утра
+free daily_on по будням и выходным скинь мне список занятий к {time}
+free daily_on по будням и выходным скинь мне список занятий в {time.clock} утра
+free daily_on по будням и выходным скинь мне список пар к {time}
+free daily_on по будням и выходным скинь мне список пар в {time.clock} утра
+free daily_on по будням и выходным пришли план на день к {time}
+free daily_on по будням и выходным пришли план на день в {time.clock} утра
+free daily_on по будням и выходным пришли расписание к {time}
+free daily_on по будням и выходным пришли расписание в {time.clock} утра
+free daily_on по будням и выходным пришли список занятий к {time}
+free daily_on по будням и выходным пришли список занятий в {time.clock} утра
+free daily_on по будням и выходным пришли список пар к {time}
+free daily_on по будням и выходным пришли список пар в {time.clock} утра
+free daily_on по будням и выходным могу я получать план на день к {time}
+free daily_on по будням и выходным могу я получать план на день в {time.clock} утра
+free daily_on по будням и выходным могу я получать расписание к {time}
+free daily_on по будням и выходным могу я получать расписание в {time.clock} утра
+free daily_on по будням и выходным могу я получать список занятий к {time}
+free daily_on по будням и выходным могу я получать список занятий в {time.clock} утра
+free daily_on по будням и выходным могу я получать список пар к {time}
+free daily_on по будням и выходным могу я получать список пар в {time.clock} утра
+free daily_on ежедневно мне бы получать план на день к {time}
+free daily_on ежедневно мне бы получать план на день в {time.clock} утра
+free daily_on ежедневно мне бы получать расписание к {time}
+free daily_on ежедневно мне бы получать расписание в {time.clock} утра
+free daily_on ежедневно мне бы получать список занятий к {time}
+free daily_on ежедневно мне бы получать список занятий в {time.clock} утра
+free daily_on ежедневно мне бы получать список пар к {time}
+free daily_on ежедневно мне бы получать список пар в {time.clock} утра
+free daily_on ежедневно скинь мне план на день к {time}
+free daily_on ежедневно скинь мне план на день в {time.clock} утра
+free daily_on ежедневно скинь мне расписание к {time}
+free daily_on ежедневно скинь мне расписание в {time.clock} утра
+free daily_on ежедневно скинь мне список занятий к {time}
+free daily_on ежедневно скинь мне список занятий в {time.clock} утра
+free daily_on ежедневно скинь мне список пар к {time}
+free daily_on ежедневно скинь мне список пар в {time.clock} утра
+free daily_on ежедневно пришли план на день к {time}
+free daily_on ежедневно пришли план на день в {time.clock} утра
+free daily_on ежедневно пришли расписание к {time}
+free daily_on ежедневно пришли расписание в {time.clock} утра
+free daily_on ежедневно пришли список занятий к {time}
+free daily_on ежедневно пришли список занятий в {time.clock} утра
+free daily_on ежедневно пришли список пар к {time}
+free daily_on ежедневно пришли список пар в {time.clock} утра
+free daily_on ежедневно могу я получать план на день к {time}
+free daily_on ежедневно могу я получать план на день в {time.clock} утра
+free daily_on ежедневно могу я получать расписание к {time}
+free daily_on ежедневно могу я получать расписание в {time.clock} утра
+free daily_on ежедневно могу я получать список занятий к {time}
+free daily_on ежедневно могу я получать список занятий в {time.clock} утра
+free daily_on ежедневно могу я получать список пар к {time}
+free daily_on ежедневно могу я получать список пар в {time.clock} утра
+free daily_on каждый день мне бы получать план на день к {time}
+free daily_on каждый день мне бы получать план на день в {time.clock} утра
+free daily_on каждый день мне бы получать расписание к {time}
+free daily_on каждый день мне бы получать расписание в {time.clock} утра
+free daily_on каждый день мне бы получать список занятий к {time}
+free daily_on каждый день мне бы получать список занятий в {time.clock} утра
+free daily_on каждый день мне бы получать список пар к {time}
+free daily_on каждый день мне бы получать список пар в {time.clock} утра
+free daily_on каждый день скинь мне план на день к {time}
+free daily_on каждый день скинь мне план на день в {time.clock} утра
+free daily_on каждый день скинь мне расписание к {time}
+free daily_on каждый день скинь мне расписание в {time.clock} утра
+free daily_on каждый день скинь мне список занятий к {time}
+free daily_on каждый день скинь мне список занятий в {time.clock} утра
+free daily_on каждый день скинь мне список пар к {time}
+free daily_on каждый день скинь мне список пар в {time.clock} утра
+free daily_on каждый день пришли план на день к {time}
+free daily_on каждый день пришли план на день в {time.clock} утра
+free daily_on каждый день пришли расписание к {time}
+free daily_on каждый день пришли расписание в {time.clock} утра
+free daily_on каждый день пришли список занятий к {time}
+free daily_on каждый день пришли список занятий в {time.clock} утра
+free daily_on каждый день пришли список пар к {time}
+free daily_on каждый день пришли список пар в {time.clock} утра
+free daily_on каждый день могу я получать план на день к {time}
+free daily_on каждый день могу я получать план на день в {time.clock} утра
+free daily_on каждый день могу я получать расписание к {time}
+free daily_on каждый день могу я получать расписание в {time.clock} утра
+free daily_on каждый день могу я получать список занятий к {time}
+free daily_on каждый день могу я получать список занятий в {time.clock} утра
+free daily_on каждый день могу я получать список пар к {time}
+free daily_on каждый день могу я получать список пар в {time.clock} утра
+free daily_on в {time.clock} утра нужен список моих пар каждый день
+free daily_on в {time.clock} утра нужен список моих пар автоматом
+free daily_on в {time.clock} утра жду график на сегодня каждый день
+free daily_on в {time.clock} утра жду график на сегодня автоматом
+free daily_on в {time.clock} утра отправь мне занятия каждый день
+free daily_on в {time.clock} утра отправь мне занятия автоматом
+free daily_on в {time.clock} утра пускай приходит расписание каждый день
+free daily_on в {time.clock} утра пускай приходит расписание автоматом
+free daily_on к {time} нужен список моих пар каждый день
+free daily_on к {time} нужен список моих пар автоматом
+free daily_on к {time} жду график на сегодня каждый день
+free daily_on к {time} жду график на сегодня автоматом
+free daily_on к {time} отправь мне занятия каждый день
+free daily_on к {time} отправь мне занятия автоматом
+free daily_on к {time} пускай приходит расписание каждый день
+free daily_on к {time} пускай приходит расписание автоматом
+free daily_on ровно в {time.clock} нужен список моих пар каждый день
+free daily_on ровно в {time.clock} нужен список моих пар автоматом
+free daily_on ровно в {time.clock} жду график на сегодня каждый день
+free daily_on ровно в {time.clock} жду график на сегодня автоматом
+free daily_on ровно в {time.clock} отправь мне занятия каждый день
+free daily_on ровно в {time.clock} отправь мне занятия автоматом
+free daily_on ровно в {time.clock} пускай приходит расписание каждый день
+free daily_on ровно в {time.clock} пускай приходит расписание автоматом
+free daily_on пусть автоматически приходили пары в {time}
+free daily_on пусть автоматически прилетали занятия в {time}
+free daily_on пусть автоматически падали сообщения с расписанием в {time}
+free daily_on хочу чтобы сами приходили пары в {time}
+free daily_on хочу чтобы сами прилетали занятия в {time}
+free daily_on хочу чтобы сами падали сообщения с расписанием в {time}
+free daily_on пусть сами приходили пары в {time}
+free daily_on пусть сами прилетали занятия в {time}
+free daily_on пусть сами падали сообщения с расписанием в {time}
+free daily_on надо чтобы мне ежедневно приходили пары в {time}
+free daily_on надо чтобы мне ежедневно прилетали занятия в {time}
+free daily_on надо чтобы мне ежедневно падали сообщения с расписанием в {time}
+free daily_on перенеси ежедневную рассылку на {time.clock} пожалуйста
+free daily_on перенеси автоотправку пар на {time.clock} пожалуйста
+free daily_on перенеси время утреннего сообщения на {time.clock} пожалуйста
+free daily_on перенеси регулярную доставку расписания на {time.clock} пожалуйста
+free daily_on передвинь ежедневную рассылку на {time.clock} пожалуйста
+free daily_on передвинь автоотправку пар на {time.clock} пожалуйста
+free daily_on передвинь время утреннего сообщения на {time.clock} пожалуйста
+free daily_on передвинь регулярную доставку расписания на {time.clock} пожалуйста
+free daily_on поставь ежедневную рассылку на {time.clock} пожалуйста
+free daily_on поставь автоотправку пар на {time.clock} пожалуйста
+free daily_on поставь время утреннего сообщения на {time.clock} пожалуйста
+free daily_on поставь регулярную доставку расписания на {time.clock} пожалуйста
+free daily_on обнови ежедневную рассылку на {time.clock} пожалуйста
+free daily_on обнови автоотправку пар на {time.clock} пожалуйста
+free daily_on обнови время утреннего сообщения на {time.clock} пожалуйста
+free daily_on обнови регулярную доставку расписания на {time.clock} пожалуйста
+free daily_on настрой ежедневную рассылку на {time.clock} пожалуйста
+free daily_on настрой автоотправку пар на {time.clock} пожалуйста
+free daily_on настрой время утреннего сообщения на {time.clock} пожалуйста
+free daily_on настрой регулярную доставку расписания на {time.clock} пожалуйста
+free daily_on {time.clock} вот тогда хочу расписание по утрам
+free daily_on {time.clock} вот тогда отправляй занятия каждый день
+free daily_on {time.clock} вот тогда шли мне план на день
+free daily_on {time.clock} именно в это время хочу расписание по утрам
+free daily_on {time.clock} именно в это время отправляй занятия каждый день
+free daily_on {time.clock} именно в это время шли мне план на день
+free daily_on {time.clock} теперь в это время хочу расписание по утрам
+free daily_on {time.clock} теперь в это время отправляй занятия каждый день
+free daily_on {time.clock} теперь в это время шли мне план на день
+free daily_on под утро присылай расписание каждый день часов в {time}
+free daily_on под утро пиши какие занятия каждый день часов в {time}
+free daily_on под утро хочу список пар каждый день часов в {time}
+free daily_on к завтраку присылай расписание каждый день часов в {time}
+free daily_on к завтраку пиши какие занятия каждый день часов в {time}
+free daily_on к завтраку хочу список пар каждый день часов в {time}
+free daily_on пока еду присылай расписание каждый день часов в {time}
+free daily_on пока еду пиши какие занятия каждый день часов в {time}
+free daily_on пока еду хочу список пар каждый день часов в {time}
+free reminder сообщи минут за {minutes} что скоро занятие
+free reminder сообщи минут за {minutes} о предстоящей паре
+free reminder сообщи минут за {minutes} перед каждой лекцией
+free reminder сообщи минут за {minutes} когда пора идти на пару
+free reminder сообщи за {minutes} мин что скоро занятие
+free reminder сообщи за {minutes} мин о предстоящей паре
+free reminder сообщи за {minutes} мин перед каждой лекцией
+free reminder сообщи за {minutes} мин когда пора идти на пару
+free reminder сообщи за {minutes} минут до начала что скоро занятие
+free reminder сообщи за {minutes} минут до начала о предстоящей паре
+free reminder сообщи за {minutes} минут до начала перед каждой лекцией
+free reminder сообщи за {minutes} минут до начала когда пора идти на пару
+free reminder предупреди минут за {minutes} что скоро занятие
+free reminder предупреди минут за {minutes} о предстоящей паре
+free reminder предупреди минут за {minutes} перед каждой лекцией
+free reminder предупреди минут за {minutes} когда пора идти на пару
+free reminder предупреди за {minutes} мин что скоро занятие
+free reminder предупреди за {minutes} мин о предстоящей паре
+free reminder предупреди за {minutes} мин перед каждой лекцией
+free reminder предупреди за {minutes} мин когда пора идти на пару
+free reminder предупреди за {minutes} минут до начала что скоро занятие
+free reminder предупреди за {minutes} минут до начала о предстоящей паре
+free reminder предупреди за {minutes} минут до начала перед каждой лекцией
+free reminder предупреди за {minutes} минут до начала когда пора идти на пару
+free reminder маякни минут за {minutes} что скоро занятие
+free reminder маякни минут за {minutes} о предстоящей паре
+free reminder маякни минут за {minutes} перед каждой лекцией
+free reminder маякни минут за {minutes} когда пора идти на пару
+free reminder маякни за {minutes} мин что скоро занятие
+free reminder маякни за {minutes} мин о предстоящей паре
+free reminder маякни за {minutes} мин перед каждой лекцией
+free reminder маякни за {minutes} мин когда пора идти на пару
+free reminder маякни за {minutes} минут до начала что скоро занятие
+free reminder маякни за {minutes} минут до начала о предстоящей паре
+free reminder маякни за {minutes} минут до начала перед каждой лекцией
+free reminder маякни за {minutes} минут до начала когда пора идти на пару
+free reminder пингани минут за {minutes} что скоро занятие
+free reminder пингани минут за {minutes} о предстоящей паре
+free reminder пингани минут за {minutes} перед каждой лекцией
+free reminder пингани минут за {minutes} когда пора идти на пару
+free reminder пингани за {minutes} мин что скоро занятие
+free reminder пингани за {minutes} мин о предстоящей паре
+free reminder пингани за {minutes} мин перед каждой лекцией
+free reminder пингани за {minutes} мин когда пора идти на пару
+free reminder пингани за {minutes} минут до начала что скоро занятие
+free reminder пингани за {minutes} минут до начала о предстоящей паре
+free reminder пингани за {minutes} минут до начала перед каждой лекцией
+free reminder пингани за {minutes} минут до начала когда пора идти на пару
+free reminder дёрни минут за {minutes} что скоро занятие
+free reminder дёрни минут за {minutes} о предстоящей паре
+free reminder дёрни минут за {minutes} перед каждой лекцией
+free reminder дёрни минут за {minutes} когда пора идти на пару
+free reminder дёрни за {minutes} мин что скоро занятие
+free reminder дёрни за {minutes} мин о предстоящей паре
+free reminder дёрни за {minutes} мин перед каждой лекцией
+free reminder дёрни за {minutes} мин когда пора идти на пару
+free reminder дёрни за {minutes} минут до начала что скоро занятие
+free reminder дёрни за {minutes} минут до начала о предстоящей паре
+free reminder дёрни за {minutes} минут до начала перед каждой лекцией
+free reminder дёрни за {minutes} минут до начала когда пора идти на пару
+free reminder оповещай минут за {minutes} что скоро занятие
+free reminder оповещай минут за {minutes} о предстоящей паре
+free reminder оповещай минут за {minutes} перед каждой лекцией
+free reminder оповещай минут за {minutes} когда пора идти на пару
+free reminder оповещай за {minutes} мин что скоро занятие
+free reminder оповещай за {minutes} мин о предстоящей паре
+free reminder оповещай за {minutes} мин перед каждой лекцией
+free reminder оповещай за {minutes} мин когда пора идти на пару
+free reminder оповещай за {minutes} минут до начала что скоро занятие
+free reminder оповещай за {minutes} минут до начала о предстоящей паре
+free reminder оповещай за {minutes} минут до начала перед каждой лекцией
+free reminder оповещай за {minutes} минут до начала когда пора идти на пару
+free reminder за {minutes} мин дай сигнал
+free reminder за {minutes} мин пришли напоминалку
+free reminder за {minutes} мин напиши мне
+free reminder за {minutes} мин поставь сигнал
+free reminder за {minutes} мин разбуди меня
+free reminder за {minutes} минут до пары дай сигнал
+free reminder за {minutes} минут до пары пришли напоминалку
+free reminder за {minutes} минут до пары напиши мне
+free reminder за {minutes} минут до пары поставь сигнал
+free reminder за {minutes} минут до пары разбуди меня
+free reminder минут за {minutes} до начала дай сигнал
+free reminder минут за {minutes} до начала пришли напоминалку
+free reminder минут за {minutes} до начала напиши мне
+free reminder минут за {minutes} до начала поставь сигнал
+free reminder минут за {minutes} до начала разбуди меня
+free reminder можешь напоминать о занятиях за {minutes} минут?
+free reminder можешь получать уведомление перед каждой парой за {minutes} минут?
+free reminder можешь будильник на пары за {minutes} минут?
+free reminder можешь предупреждать про лекции за {minutes} минут?
+free reminder давай получать уведомление перед каждой парой за {minutes} минут?
+free reminder давай будильник на пары за {minutes} минут?
+free reminder давай предупреждать про лекции за {minutes} минут?
+free reminder хочу напоминать о занятиях за {minutes} минут?
+free reminder хочу получать уведомление перед каждой парой за {minutes} минут?
+free reminder хочу будильник на пары за {minutes} минут?
+free reminder хочу предупреждать про лекции за {minutes} минут?
+free reminder можно напоминать о занятиях за {minutes} минут?
+free reminder можно получать уведомление перед каждой парой за {minutes} минут?
+free reminder можно будильник на пары за {minutes} минут?
+free reminder можно предупреждать про лекции за {minutes} минут?
+free reminder мне ехать {minutes} минут, за столько и предупреждай
+free reminder мне ехать {minutes} минут, напомни о паре заранее
+free reminder мне ехать {minutes} минут, столько нужно на напоминание
+free reminder собираюсь {minutes} минут, за столько и предупреждай
+free reminder собираюсь {minutes} минут, напомни о паре заранее
+free reminder собираюсь {minutes} минут, столько нужно на напоминание
+free reminder иду до корпуса {minutes} минут, за столько и предупреждай
+free reminder иду до корпуса {minutes} минут, напомни о паре заранее
+free reminder иду до корпуса {minutes} минут, столько нужно на напоминание
+free daily_on каждый день присылай график к {time.clock} | reminder и дай сигнал до пары за {minutes} мин
+free daily_on каждый день присылай график к {time.clock} | reminder и пингуй о начале минут за {minutes}
+free daily_on каждый день присылай график к {time.clock} | reminder плюс напомни до занятия за {minutes} минут
+free daily_on каждый день присылай график к {time.clock} | reminder и предупреждай за {minutes} минут до начала
+free daily_on присылай по утрам пары в {time} | reminder и дай сигнал до пары за {minutes} мин
+free daily_on присылай по утрам пары в {time} | reminder и пингуй о начале минут за {minutes}
+free daily_on присылай по утрам пары в {time} | reminder плюс напомни до занятия за {minutes} минут
+free daily_on присылай по утрам пары в {time} | reminder и предупреждай за {minutes} минут до начала
+free daily_on ежедневно занятия в {time.clock} | reminder и дай сигнал до пары за {minutes} мин
+free daily_on ежедневно занятия в {time.clock} | reminder и пингуй о начале минут за {minutes}
+free daily_on ежедневно занятия в {time.clock} | reminder плюс напомни до занятия за {minutes} минут
+free daily_on ежедневно занятия в {time.clock} | reminder и предупреждай за {minutes} минут до начала
+free daily_on включи ежедневку на {time.clock} | reminder и дай сигнал до пары за {minutes} мин
+free daily_on включи ежедневку на {time.clock} | reminder и пингуй о начале минут за {minutes}
+free daily_on включи ежедневку на {time.clock} | reminder плюс напомни до занятия за {minutes} минут
+free daily_on включи ежедневку на {time.clock} | reminder и предупреждай за {minutes} минут до начала
+free daily_on хочу список на день в {time.clock} | reminder и дай сигнал до пары за {minutes} мин
+free daily_on хочу список на день в {time.clock} | reminder и пингуй о начале минут за {minutes}
+free daily_on хочу список на день в {time.clock} | reminder плюс напомни до занятия за {minutes} минут
+free daily_on хочу список на день в {time.clock} | reminder и предупреждай за {minutes} минут до начала
+free schedule скинь пары {group} {date.for} | export и ещё отправь как {format.file}
+free schedule скинь пары {group} {date.for} | export и продублируй в {format.file}
+free schedule скинь пары {group} {date.for} | export и заодно выгрузи в {format.file}
+free schedule скинь пары {group} {date.for} | export плюс сохрани в {format.file}
+free schedule расписание группы {group} {date.for} | export и ещё отправь как {format.file}
+free schedule расписание группы {group} {date.for} | export и продублируй в {format.file}
+free schedule расписание группы {group} {date.for} | export и заодно выгрузи в {format.file}
+free schedule расписание группы {group} {date.for} | export плюс сохрани в {format.file}
+free schedule нужно расписание {group} {date.for} | export и ещё отправь как {format.file}
+free schedule нужно расписание {group} {date.for} | export и продублируй в {format.file}
+free schedule нужно расписание {group} {date.for} | export и заодно выгрузи в {format.file}
+free schedule нужно расписание {group} {date.for} | export плюс сохрани в {format.file}
+free schedule покажи занятия группы {group} {date.for} | export и ещё отправь как {format.file}
+free schedule покажи занятия группы {group} {date.for} | export и продублируй в {format.file}
+free schedule покажи занятия группы {group} {date.for} | export и заодно выгрузи в {format.file}
+free schedule покажи занятия группы {group} {date.for} | export плюс сохрани в {format.file}
+free export сделай мне сетку {date.for} в {format.file}
+free export сделай мне сетку {date.for} в виде {format:картинки}
+free export сделай мне сетку {date.for} {format:файлом}
+free export сделай мне занятия группы {group} в {format.file}
+free export сделай мне занятия группы {group} в виде {format:картинки}
+free export сделай мне занятия группы {group} {format:файлом}
+free export сделай мне список пар {date.for} в {format.file}
+free export сделай мне список пар {date.for} в виде {format:картинки}
+free export сделай мне список пар {date.for} {format:файлом}
+free export сделай мне расписание на всю группу {group} в {format.file}
+free export сделай мне расписание на всю группу {group} в виде {format:картинки}
+free export сделай мне расписание на всю группу {group} {format:файлом}
+free export подготовишь сетку {date.for} в {format.file}
+free export подготовишь сетку {date.for} в виде {format:картинки}
+free export подготовишь сетку {date.for} {format:файлом}
+free export подготовишь занятия группы {group} в {format.file}
+free export подготовишь занятия группы {group} в виде {format:картинки}
+free export подготовишь занятия группы {group} {format:файлом}
+free export подготовишь список пар {date.for} в {format.file}
+free export подготовишь список пар {date.for} в виде {format:картинки}
+free export подготовишь список пар {date.for} {format:файлом}
+free export подготовишь расписание на всю группу {group} в {format.file}
+free export подготовишь расписание на всю группу {group} в виде {format:картинки}
+free export подготовишь расписание на всю группу {group} {format:файлом}
+free export перешли сетку {date.for} в {format.file}
+free export перешли сетку {date.for} в виде {format:картинки}
+free export перешли занятия группы {group} в {format.file}
+free export перешли занятия группы {group} в виде {format:картинки}
+free export перешли занятия группы {group} {format:файлом}
+free export перешли список пар {date.for} в {format.file}
+free export перешли список пар {date.for} в виде {format:картинки}
+free export перешли список пар {date.for} {format:файлом}
+free export перешли расписание на всю группу {group} в {format.file}
+free export перешли расписание на всю группу {group} в виде {format:картинки}
+free export перешли расписание на всю группу {group} {format:файлом}
+free export выгрузи сетку {date.for} в {format.file}
+free export выгрузи сетку {date.for} в виде {format:картинки}
+free export выгрузи сетку {date.for} {format:файлом}
+free export выгрузи занятия группы {group} в {format.file}
+free export выгрузи занятия группы {group} в виде {format:картинки}
+free export выгрузи занятия группы {group} {format:файлом}
+free export выгрузи список пар {date.for} в {format.file}
+free export выгрузи список пар {date.for} в виде {format:картинки}
+free export выгрузи список пар {date.for} {format:файлом}
+free export выгрузи расписание на всю группу {group} в {format.file}
+free export выгрузи расписание на всю группу {group} в виде {format:картинки}
+free export выгрузи расписание на всю группу {group} {format:файлом}
+free export а где можно скачать график в {format.file} файле
+free export а где можно скачать график {format:картинкой}
+free export а где можно скачать график файл {format:для календаря}
+free export а где можно скачать план занятий в {format.file} файле
+free export а где можно скачать план занятий {format:картинкой}
+free export а где можно скачать план занятий файл {format:для календаря}
+free export а где можно скачать сетку группы {group} в {format.file} файле
+free export а где можно скачать сетку группы {group} {format:картинкой}
+free export а где можно скачать сетку группы {group} файл {format:для календаря}
+free export а где можно скачать расписание {date.for} в {format.file} файле
+free export а где можно скачать расписание {date.for} {format:картинкой}
+free export а где можно скачать расписание {date.for} файл {format:для календаря}
+free export могу получить график в {format.file} файле
+free export могу получить график {format:картинкой}
+free export могу получить график файл {format:для календаря}
+free export могу получить план занятий в {format.file} файле
+free export могу получить план занятий {format:картинкой}
+free export могу получить план занятий файл {format:для календаря}
+free export могу получить сетку группы {group} в {format.file} файле
+free export могу получить сетку группы {group} {format:картинкой}
+free export могу получить сетку группы {group} файл {format:для календаря}
+free export могу получить расписание {date.for} в {format.file} файле
+free export могу получить расписание {date.for} {format:картинкой}
+free export могу получить расписание {date.for} файл {format:для календаря}
+free export дай мне график в {format.file} файле
+free export дай мне график {format:картинкой}
+free export дай мне график файл {format:для календаря}
+free export дай мне план занятий в {format.file} файле
+free export дай мне план занятий {format:картинкой}
+free export дай мне план занятий файл {format:для календаря}
+free export дай мне сетку группы {group} в {format.file} файле
+free export дай мне сетку группы {group} {format:картинкой}
+free export дай мне сетку группы {group} файл {format:для календаря}
+free export дай мне расписание {date.for} в {format.file} файле
+free export дай мне расписание {date.for} {format:картинкой}
+free export дай мне расписание {date.for} файл {format:для календаря}
+free export {date.for} в виде {format:картинки} скинь занятия
+free export {date.for} в виде {format:картинки} пришли план пар
+free export {date.for} в виде {format:картинки} вышли мне расписание
+free export {date.for} {format:файлом} скинь занятия
+free export {date.for} {format:файлом} пришли план пар
+free export {date.for} {format:файлом} вышли мне расписание
+free export {date.for} в {format.file} скинь занятия
+free export {date.for} в {format.file} пришли план пар
+free export {date.for} в {format.file} вышли мне расписание

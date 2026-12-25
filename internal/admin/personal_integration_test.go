@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/J0es1ick/Scheduler/internal/assistant"
 	"github.com/J0es1ick/Scheduler/internal/database"
 	"github.com/J0es1ick/Scheduler/internal/domain"
 	"github.com/J0es1ick/Scheduler/internal/repository"
@@ -239,6 +240,29 @@ func TestPersonalAPIWithRuntimePrivileges(t *testing.T) {
 	export, err := repository.NewUserRepository(botDB).ExportUserData(ctx, user)
 	if err != nil || len(export.PersonalChanges) != 1 || len(export.PersonalSessions) != 1 || len(export.Notes) != 1 {
 		t.Fatalf("bot export privileges: %+v %v", export, err)
+	}
+	engine := assistant.Engine{DB: botDB}
+	if reply, err := engine.Talk(ctx, assistant.Input{ID: "start", Text: "привет", User: user, Surface: "telegram"}); err != nil || reply.Text == "" {
+		t.Fatalf("bot chat permissions %v %v", reply, err)
+	}
+	if reply, err := engine.Talk(ctx, assistant.Input{ID: "daily", Text: "Присылай расписание в 07:00", User: user, Surface: "telegram"}); err != nil || len(reply.Changed) != 1 {
+		t.Fatalf("bot delivery settings %v %v", reply, err)
+	}
+	proposal, err := engine.Talk(ctx, assistant.Input{ID: "ask-update", Text: "Поставь здесь 305-ю, запиши к нему задачи 5 и 6", Target: suffix, Lesson: suffix, Date: "2026-09-07", User: user, Surface: "telegram"})
+	if err != nil || proposal.Ticket == "" {
+		t.Fatalf("prepare change %v %v", proposal, err)
+	}
+	reply, err := engine.Talk(ctx, assistant.Input{ID: "do-update", Text: "да", Ticket: proposal.Ticket, User: user, Surface: "telegram"})
+	if err != nil || len(reply.Changed) != 2 {
+		t.Fatalf("bot atomic edit permissions %v %v", reply, err)
+	}
+	response = request("POST", "/api/personal/chat", `{"id":"chat","text":"привет"}`, false)
+	if response.Code != 403 {
+		t.Fatal("chat without CSRF", response.Code)
+	}
+	response = request("POST", "/api/personal/chat", `{"id":"chat","text":"привет"}`, true)
+	if response.Code != 200 || !strings.Contains(response.Body.String(), "Scheduler AI") {
+		t.Fatal("chat with CSRF", response.Code, response.Body)
 	}
 	var writable bool
 	if err = botDB.Get(&writable, `SELECT has_table_privilege(current_user,'personal_schedule_overrides','UPDATE')`); err != nil || writable {

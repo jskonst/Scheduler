@@ -1,0 +1,212 @@
+ask.group я не уверен в номере группы
+ask.group номер не вспомню, что-то другое было
+ask.group номер группы вылетел из головы
+ask.group там цифра неправильная у группы
+ask.group не к тем студентам заглянули
+ask.group а я вообще про другую группу
+ask.group не для этой группы надо
+ask.group я не помню группу, но эту точно не надо
+ask.group в номере в конце другая цифра
+ask.group не тех ты нашёл, я код плохо помню
+ask.group шифр не совпадает
+ask.group не могу вспомнить название группы
+ask.group я название группы спутал с соседней
+ask.group в номере что-то напутал
+ask.group а группа другая должна быть
+ask.group перепроверь группу, с ней что-то не так
+ask.group для группы номер которой я не помню
+ask.group а там ещё другая группа была, сейчас найду
+ask.group у кого именно забыл, у {group} или у {group.second}
+ask.group там {group} наверное, но есть ещё {group.second}
+ask.group между {group} и {group.second} пока сомневаюсь
+ask.group для {group} либо у {group.second}, повтори это
+ask.group либо ребята из {group}, либо из {group.second}
+ask.group не то {group}, не то {group.second}
+ask.group возможно у {group}, возможно у {group.second}
+ask.group смотри в {group} или в {group.second} как тогда
+ask.group скажи то же самое для {group} либо {group.second}
+ask.date кажется вопрос был про другой день
+ask.date я дату указал неверно, сейчас вспомню
+ask.date с днём недели что-то у меня не сходится
+ask.date в какой день хотел забыл
+ask.date перепутал число в календаре
+ask.date посмотри на другой день, этот не подойдёт
+ask.date про какое число уже и не вспомню
+ask.date я ошибся в календаре
+ask.date по датам у меня путаница
+ask.date там другой день был вроде
+ask.date не на этот день глянь
+ask.date да нет же, число совсем не такое
+ask.date не про это число я говорил
+ask.date число я неправильно вспомнил
+ask.date день не этот, но какой не знаю
+ask.date не этот день недели имел в виду
+ask.date день не тот получился
+ask.date на другое число хотелось
+ask.date не уверен, {date} может, а может {date.second}
+ask.date сейчас выбираю между {date} и {date.second}
+ask.date глянь или {date} или {date.second} всё то же самое
+ask.date день по-моему {date}, хотя возможно {date.second}
+ask.date если {date} или {date.second} всё то же самое
+ask.date меня интересует один из дней, {date} либо {date.second}
+ask.minutes на перерыв требуется другое время
+ask.minutes а можно заложить побольше времени?
+ask.minutes минут понадобится больше чем я просил
+ask.minutes я не знаю какое количество минут потребуется
+ask.minutes я имел в виду другую продолжительность
+ask.minutes времечко на обед нужно покороче
+ask.minutes по длительности что-то не сходится
+ask.minutes ты понял неправильно сколько нужно времени
+ask.minutes да нет, мне нужно чуть больше минут
+ask.minutes в минутах у меня просчёт
+ask.minutes минут нужно поменьше оказывается
+ask.minutes про свободные минуты неправильно написал
+ask.minutes точно не помню длительность
+ask.minutes я ошибся со временем на перекус
+ask.minutes запас времени мне другой нужен
+ask.minutes по времени хочу взять с запасом, подскажи
+ask.minutes количество минут не такое, как я сказал
+ask.minutes в расчёте минут сделал ошибку
+ask.minutes на обед времени уйдёт меньше
+ask.minutes с перерывом не укладываюсь в эти минуты
+ask.minutes мне либо {minutes} либо целых {minutes.second} надо
+ask.minutes минут {minutes}, может и {minutes.second} ещё не решил
+ask.minutes а если времени потребуется {minutes} мин или {minutes.second}
+ask.minutes и ещё минут на {minutes} или может на {minutes.second}
+ask.minutes то ли минут {minutes} свободных то ли {minutes.second}
+ask.minutes на еду или {minutes} или {minutes.second}, пока не знаю
+ask.kind нет, вопрос не об этом был
+ask.kind я другую вещь хотел узнать
+ask.kind я о чём-то другом спрашиваю
+ask.kind я другое вообще хотел услышать
+ask.kind а мне совсем другое интересно
+ask.kind забыл что хотел посмотреть, не то
+ask.kind речь про другое была
+ask.kind всё совсем не так я спрашивал
+ask.kind подожди, мы же о разном
+ask.kind информация совсем другая нужна
+ask.kind я чего-то и сам не знаю что спросил
+ask.kind совсем не о том я начал
+ask.kind не так спросил, имел в виду кое-что другое
+ask.kind другой вопрос меня интересует про пары
+ask.kind так, хочу или @ или ~, пока не решил что
+ask.kind дай либо @ либо ~
+ask.kind про @ либо всё же ~ хочу спросить
+ask.kind я хотел @ или может лучше ~, сомневаюсь
+ask.kind то ли про @ то ли про ~ я забыл
+ask.kind то ли @ то ли всё-таки ~
+ask.kind либо про @ либо про ~ уже запутался
+ask.kind не определился ещё, про @ или про ~
+ask.kind интересует @ или ~ не помню что из них
+ask.kind по поводу @ или ~ вопрос
+ask.kind подожди, то ли мне надо @, то ли ~
+ask.kind сам не знаю чего хочу, @ или ~
+same.date тогда за эту же дату, {date} пересчитай
+same.date я о том же дне, то есть {date}
+same.date {date} получается, день же тот же
+same.date на прежний день, выходит {date}
+same.date календарь не меняем, {date}
+same.date за этот же день недели {date} что там
+same.date оставляем дату без изменений, {date}
+same.date ну тот же самый день, но {date}
+same.group по этим же ребятам из {group} повтори
+same.group проверь у них же, у {group} что получится
+same.group там же в группе {group} что будет
+same.group речь про ту же самую группу с номером {group}
+same.group в прежней группе, это {group}
+same.group оставим прежнюю группу {group} покажи ещё раз
+same.group по этой же {group} когда получается
+same.group по той же самой группе, то есть {group}
+same.minutes время на это же самое {minutes} мин
+same.minutes с тем же запасом, {minutes} минут
+same.minutes на прежние {minutes} минут как считали
+same.minutes тот же расчёт на {minutes} минут
+same.minutes на столько же времени, {minutes} минут
+same.minutes столько же мне надо на перерыв, {minutes} минут
+same.minutes с той же продолжительностью в {minutes} мин
+same.minutes то же по времени на еду, {minutes}
+direct.date на самом деле глянь {date}
+direct.date на другое число надо, {date}
+direct.date вспомнил день, {date}
+direct.date извини за путаницу, {date}
+direct.date ну погоди, если {date} тогда
+direct.date число неверное, меняй на {date}
+direct.date ещё раз проверь {date}
+direct.date если перенести запрос {date}
+direct.date то же самое за {date}
+direct.date а если {date} что изменится
+direct.date если я не путаю мне {date}
+direct.date мне кажется лучше {date}
+direct.group чуть не ошибся, для {group} проверь
+direct.group эту группу не надо, {group} лучше
+direct.group нет, номер на самом деле {group}
+direct.group другая группа, то есть {group}
+direct.group то же самое по {group}
+direct.group для {group}, теперь правильно
+direct.group с группой ошиблась, это {group}
+direct.group и у {group} пожалуйста
+direct.group забыл уточнить номер, {group}
+direct.group я про группу {group} спрашивал
+direct.group хотя лучше у ребят из {group}
+direct.group на самом деле это {group}
+direct.minutes чуть больше, на {minutes} минут
+direct.minutes меньше надо, {minutes} мин
+direct.minutes на перерыв надо ещё раз пересчитать на {minutes} минут
+direct.minutes кажется нужно {minutes} минут
+direct.minutes мне нужен запас в {minutes} минут
+direct.minutes время не так посчитал, пусть {minutes}
+direct.minutes ну мне где-то {minutes} мин понадобится
+direct.minutes заложи на это {minutes} минут
+direct.minutes если нужно выкроить {minutes} минут
+direct.minutes на это хватит {minutes} минут
+direct.minutes понадобится примерно {minutes} минут
+direct.minutes рассчитываю на {minutes} минут
+direct.minutes если меньше, {minutes} минут скажем
+topic а нет, меня интересует @, про ~ забудь
+topic всё-таки про @ расскажи
+topic мне просто @
+topic я другое спрашивал, @
+topic можешь объяснить @
+topic теперь давай @ пожалуйста
+topic может лучше @ покажешь
+topic а про @ для них же?
+topic о другом хочу узнать, @
+topic с ними же теперь @
+topic а можешь @ там глянуть
+topic не ~, я просила @
+topic нет зачем мне ~, я говорю про @
+topic ~ не нужно, хочу @
+detail где у них эта лекция состоится
+detail по ней в каком кабинете собираемся
+detail а кто из преподов к ним придёт
+detail аудитория уже известна для неё?
+detail это им в какой корпус идти
+detail кто читает её у этих ребят
+detail а предмет чей, кто преподаватель
+detail а где на неё собираются
+detail и кто её им проводить будет
+detail кабинет для этого занятия скажи
+outside ты знаешь сколько стоит обед или завтрак
+outside как настроить уведомления на телефоне
+outside мне менять группу или нет
+outside меня не та группа в профиле стоит
+outside я не хочу получать сообщения о парах
+outside как попасть из дома в универ
+outside я номер телефона потерял
+outside надо удалить расписание и все данные
+outside пароли у вас где хранятся
+outside сделай рассылку для моих студентов
+outside смени время отправки расписания
+outside у меня неправильный номер телефона
+outside а можешь найти адрес этого преподавателя
+outside убери подписку или выключи оповещения
+outside а ты можешь написать мне доклад
+outside если отменить первую пару что будет
+outside как просто пообщаться с тобой
+outside какая погода за окном
+outside поменяй аудиторию на следующей паре
+outside напомни через {minutes} минут или через {minutes.second}
+outside поставь {group} или {group.second} основной
+outside хочу перейти на новую группу {group}
+outside как исправить дату рождения
+outside сколько времени сейчас в другом городе

@@ -1,10 +1,21 @@
 package dto
 
-import "time"
+import (
+	"time"
 
-import "github.com/J0es1ick/Scheduler/internal/domain"
+	"github.com/J0es1ick/Scheduler/internal/assistant"
+	"github.com/J0es1ick/Scheduler/internal/domain"
+)
+
+type GroupPreview struct {
+	GroupID, UniversityID, Name string
+	Confirming                  bool
+	CanSubscribe                bool
+}
 
 type UserState struct {
+	LastDay                            assistant.DayMemory
+	GroupPreview                       GroupPreview
 	InviteSubgroups                    []int
 	Role                               domain.UserRole
 	TeacherID                          string

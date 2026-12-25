@@ -1,0 +1,165 @@
+free next_lesson.next какая следующая пара?
+free next_lesson.next когда у меня следующая пара
+free next_lesson.current что сейчас идет
+free next_lesson.next где ближайшее занятие
+free next_lesson.next через сколько следующая пара
+free next_lesson.next куда идти дальше
+free next_lesson.next что у меня дальше?
+free next_lesson.next когда следующая
+free next_lesson.next а следующая за ней?
+free next_lesson.next до начала следующей сколько?
+free next_lesson.next во сколько следующая пара?
+free next_lesson.next покажи время ближайшей пары
+free next_lesson.next что после этой пары
+free next_lesson.next следующая в каком корпусе?
+lesson next_lesson.next а что идёт дальше
+lesson next_lesson.next когда начнётся следующая?
+free next_lesson.next что по следующей
+free next_lesson.next куда на след пару
+free next_lesson.next следом какая дисциплина?
+free next_lesson.next когда начнётся ближайшая
+free next_lesson.next назови следующую пару и аудиторию
+free next_lesson.next у меня ещё будет занятие?
+free next_lesson.next во сколько следующая лекция начинается
+free next_lesson.current щас какая пара должна быть
+free next_lesson.current что за пара идёт сейчас
+free next_lesson.current у меня сейчас что по расписанию
+free next_lesson.next сколько осталось до новой пары
+free next_lesson.next хочу узнать следующую пару
+free next_lesson.next через сколько нужно на следующую
+free next_lesson.next какой номер аудитории у следующей?
+free next_lesson.next моя ближайшая лекция где будет
+free next_lesson.current мне сейчас куда?
+free next_lesson.next кто ведёт следующую пару
+free next_lesson.current где у меня сейчас занятие
+free next_lesson.current сейчас перерыв или пара
+free next_lesson.next что дальше по парам
+free next_lesson.next кто у меня следующий по расписанию
+free next_lesson.next подскажи время начала ближайшего занятия
+free next_lesson.next во сколько начинается следующая
+free next_lesson.next покажи мне ближайшее занятие, пожалуйста
+free next_lesson.next нам куда на следующую лекцию
+free next_lesson.next подскажи какая пара будет следующей
+free next_lesson.next после перерыва что идёт
+free next_lesson.current а на какое занятие сейчас идти
+free next_lesson.next какая у нас след пара и где
+free next_lesson.current какой у нас сейчас предмет
+free next_lesson.next сколько до начала следующего занятия
+free next_lesson.next следующая скоро?
+free next_lesson.current к какой аудитории сейчас идти
+free next_lesson.next через сколько на занятия
+free next_lesson.next я успеваю на ближайшую пару?
+free next_lesson.current сейчас что-то идёт?
+free next_lesson.next когда мне на следующую
+free next_lesson.next покажи следующую в расписании
+free next_lesson.next до следующей далеко
+free next_lesson.current какое занятие у нас сейчас по плану
+free next_lesson.next у кого следующая лекция
+free next_lesson.next где будет следующее занятие
+free next_lesson.next ну а ближайший семинар когда
+lesson next_lesson.next а после этой?
+lesson next_lesson.next это последняя или следующая ещё будет
+lesson next_lesson.next покажи ту, которая идёт следом
+lesson next_lesson.next а за ней какая
+lesson next_lesson.next после обеда какая следующая
+lesson next_lesson.next покажи следующую за этой
+lesson next_lesson.next а после что будет
+lesson next_lesson.next теперь следующую открой
+lesson next_lesson.next во сколько та что дальше?
+lesson next_lesson.next а ещё дальше
+lesson next_lesson.next сколько перерыв перед следующей парой
+lesson next_lesson.next за этой парой какая лекция
+lesson next_lesson.next тогда следующая у кого
+lesson next_lesson.next что у меня после неё
+lesson next_lesson.next и где будет следующее
+lesson next_lesson.next а дальше в какую аудиторию
+free next_lesson.current что за занятие прямо сейчас
+free next_lesson.next во сколько скоро начнётся новая пара
+free next_lesson.next у меня потом какая по расписанию
+free next_lesson.next напомни где будет ближайшая пара и у кого
+free next_lesson.next а у нас после перерыва что
+free next_lesson.current я пришёл, сейчас что идёт по расписанию
+free next_lesson.next сколько осталось времени до ближайшей пары
+free next_lesson.next куда бежать дальше
+free next_lesson.next скоро там следующая
+free next_lesson.next скажи время следующего занятия
+free next_lesson.current кто сейчас преподаёт у нас
+free next_lesson.next до звонка на следующую пару сколько осталось
+free next_lesson.next на следующее занятие куда
+free next_lesson.next узнай для меня куда идти после этой лекции
+free next_lesson.current что за пара у нас сейчас будет
+free next_lesson.next покажи кабинет на след пару
+free next_lesson.next следующий предмет какой у меня стоит
+free next_lesson.current в какой аудитории я должен быть сейчас
+free next_lesson.next забыл что идёт дальше
+free next_lesson.current назови текущую пару
+free next_lesson.current где я должен сейчас сидеть?
+free next_lesson.current на какое занятие мы сейчас идём
+free next_lesson.current насколько я опаздываю на текущую пару
+free next_lesson.next посмотри моё ближайшее занятие
+free next_lesson.next мне нужен только следующий предмет
+free next_lesson.next сколько ещё до занятия?
+free next_lesson.next что за урок дальше
+free next_lesson.current мы сейчас в каком кабинете
+free next_lesson.current скажи, у меня пара сейчас есть?
+free next_lesson.current проверишь что сейчас за занятие по плану
+free next_lesson.current у кого сейчас учимся
+free next_lesson.current что прямо сейчас у группы за пара
+free next_lesson.next на следующую опять сюда?
+free next_lesson.next сколько у нас до следующей
+free next_lesson.next в какой корпус после перерыва
+free next_lesson.next мне надо следующую пару найти
+free next_lesson.next покажи ближайшую лекцию и во сколько она
+free next_lesson.next где следующее по времени занятие
+free next_lesson.current какая сейчас по счёту идёт лекция
+free next_lesson.next покажи мне текущую и следующую пару
+free next_lesson.next что за лекция только началась
+free next_lesson.current какая сейчас должна быть пара
+free next_lesson.next нам на следующую к кому
+free next_lesson.next а ближайшая уже началась?
+free next_lesson.next после этой нас ещё что-нибудь ждёт
+free next_lesson.next увидеть бы следующую пару
+free next_lesson.current я уже пришёл, куда сейчас идти
+free next_lesson.next когда следующая пара начинается вообще?
+free next_lesson.next где у меня следующая по плану?
+free next_lesson.next следующая пара в каком здании
+free next_lesson.current кто сейчас ведёт занятие у нас
+free next_lesson.next уточни какое занятие будет дальше
+free next_lesson.current мы сейчас у кого на паре?
+free next_lesson.next я не успел, скажи что будет следом
+free next_lesson.next опять занятие? через сколько
+free next_lesson.next сколько до следующего урока
+free next_lesson.next какая там следующая аудитория
+free next_lesson.next момент, дальше пара у кого?
+free next_lesson.next до следующей лекции сколько осталось времени
+free next_lesson.next дальше что за пара в расписании
+free next_lesson.next когда идти на ближайшую пару?
+free next_lesson.current название пары которая идёт сейчас
+free next_lesson.next где будет самая ближайшая лекция
+free next_lesson.next я не помню где следующая
+free next_lesson.current нам сейчас на какую пару нужно
+free next_lesson.next ближайшая пара в какое время?
+free next_lesson.next что идёт сразу после текущего занятия
+free next_lesson.next скоро следующая лекция или есть время?
+free next_lesson.next подскажи место следующей пары
+free next_lesson.next ближайшее по времени занятие покажешь?
+lesson next_lesson.next дальше за ней что?
+lesson next_lesson.next а следующая по очереди?
+lesson next_lesson.next что мне предстоит потом
+lesson next_lesson.next хорошо а что после этой
+lesson next_lesson.next и когда мне на следующую?
+lesson next_lesson.next а следом что стоит
+lesson next_lesson.next мне нужен следующий по списку предмет
+lesson next_lesson.next покажи пару после этой лекции
+lesson next_lesson.next а потом сразу занятие?
+lesson next_lesson.next следующая в этом же корпусе?
+lesson next_lesson.next окей, следующая где
+lesson next_lesson.next сколько у меня потом будет времени до пары
+lesson next_lesson.next затем куда идти
+lesson next_lesson.next после её окончания что нас ждёт
+lesson next_lesson.next посмотри следующую после неё
+lesson next_lesson.next а следом какая аудитория
+lesson next_lesson.next а потом?
+lesson next_lesson.next после этой практики куда
+lesson next_lesson.next а дальше надолго перерыв?
+lesson next_lesson.next есть после этой что-то ещё

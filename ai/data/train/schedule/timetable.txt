@@ -1,0 +1,234 @@
+free schedule.day листни расписание {date.for} вперёд
+free schedule.day листни мой учебный график {date.for} вперёд
+free schedule.day листни мои пары {date.for} вперёд
+free schedule.day перемотай расписание {date.for} вперёд
+free schedule.day перемотай мой учебный график {date.for} вперёд
+free schedule.day перемотай мои пары {date.for} вперёд
+free schedule.day пролистай расписание {date.for} вперёд
+free schedule.day пролистай мой учебный график {date.for} вперёд
+free schedule.day пролистай мои пары {date.for} вперёд
+free schedule.day прокрути расписание {date.for} вперёд
+free schedule.day прокрути мой учебный график {date.for} вперёд
+free schedule.day прокрути мои пары {date.for} вперёд
+free schedule.day покажи полную картину занятий для {group} {date.for}
+free schedule.day покажи все занятия для {group} {date.for}
+free schedule.day покажи полный расклад по парам для {group} {date.for}
+free schedule.day покажи полный список лекций для {group} {date.for}
+free schedule.day накидай полную картину занятий для {group} {date.for}
+free schedule.day накидай все занятия для {group} {date.for}
+free schedule.day накидай полный расклад по парам для {group} {date.for}
+free schedule.day накидай полный список лекций для {group} {date.for}
+free schedule.day выпиши полную картину занятий для {group} {date.for}
+free schedule.day выпиши все занятия для {group} {date.for}
+free schedule.day выпиши полный расклад по парам для {group} {date.for}
+free schedule.day выпиши полный список лекций для {group} {date.for}
+free schedule.day выведи полную картину занятий для {group} {date.for}
+free schedule.day выведи все занятия для {group} {date.for}
+free schedule.day выведи полный расклад по парам для {group} {date.for}
+free schedule.day выведи полный список лекций для {group} {date.for}
+free schedule.day а если смотреть {date.day}, что будет
+free schedule.day а если смотреть {date.day}, какие занятия
+free schedule.day а если смотреть {date.day}, что у меня
+free schedule.day если глянуть {date.day}, что будет
+free schedule.day если глянуть {date.day}, какие занятия
+free schedule.day если глянуть {date.day}, что у меня
+free schedule.day а что насчёт {date.day}, что будет
+free schedule.day а что насчёт {date.day}, какие занятия
+free schedule.day а что насчёт {date.day}, что у меня
+free schedule.day и как там {date.day}, что будет
+free schedule.day и как там {date.day}, какие занятия
+free schedule.day и как там {date.day}, что у меня
+free schedule.day иду на {subject.acc} {date.day}?
+free schedule.day попадаю на {subject.acc} {date.day}?
+free schedule.day стоит идти на {subject.acc} {date.day}?
+free schedule.day что у группы {group} {date:седня} пожалуй
+free schedule.day глянь для {group} {date:седня} пожалуй
+free schedule.day шо там у {group} {date:седня} пожалуй
+free schedule.day чё по занятиям у {group} {date:седня} пожалуй
+free schedule.day у меня {date.day} к первой вставать или позже
+free schedule.day у меня {date.day} занятия рано или поспать успею
+free schedule.day у меня {date.day} можно выспаться или с утра на пары
+lesson schedule.day кто принимает эту работу
+lesson schedule.day кто проводит у нас эту пару
+lesson schedule.day кто ведёт эту практическую
+lesson schedule.day кто читает эту лекцию
+lesson schedule.day какой преподаватель принимает эту работу
+lesson schedule.day какой преподаватель проводит у нас эту пару
+lesson schedule.day какой преподаватель ведёт эту практическую
+lesson schedule.day какой преподаватель читает эту лекцию
+free schedule.last после какой пары заканчивается день {date.day}?
+free schedule.last после какой пары уходим домой {date.day}?
+free schedule.last после какой пары уже свободны {date.day}?
+free schedule.last после какой пары расходимся {date.day}?
+free schedule.last с какого занятия заканчивается день {date.day}?
+free schedule.last с какого занятия уходим домой {date.day}?
+free schedule.last с какого занятия уже свободны {date.day}?
+free schedule.last с какого занятия расходимся {date.day}?
+free schedule.last с какой пары заканчивается день {date.day}?
+free schedule.last с какой пары уходим домой {date.day}?
+free schedule.last с какой пары уже свободны {date.day}?
+free schedule.last с какой пары расходимся {date.day}?
+free schedule.last после какого предмета заканчивается день {date.day}?
+free schedule.last после какого предмета уходим домой {date.day}?
+free schedule.last после какого предмета уже свободны {date.day}?
+free schedule.last после какого предмета расходимся {date.day}?
+free schedule.last во сколько ухожу из вуза после занятий {date.day}
+free schedule.last во сколько можно домой с последних пар {date.day}
+free schedule.last во сколько выхожу с учёбы {date.day}
+free schedule.last во сколько у меня конец учебного дня {date.day}
+free schedule.last когда ухожу из вуза после занятий {date.day}
+free schedule.last когда можно домой с последних пар {date.day}
+free schedule.last когда выхожу с учёбы {date.day}
+free schedule.last когда у меня конец учебного дня {date.day}
+free schedule.last {date.day} что у нас идёт последним
+free schedule.last {date.day} что у нас стоит на последней паре
+free schedule.last {date.day} что у нас будет заключительным занятием
+free schedule.last {date.day} какая дисциплина идёт последним
+free schedule.last {date.day} какая дисциплина стоит на последней паре
+free schedule.last {date.day} какая дисциплина будет заключительным занятием
+free schedule.last {date.day} какой предмет идёт последним
+free schedule.last {date.day} какой предмет стоит на последней паре
+free schedule.last {date.day} какой предмет будет заключительным занятием
+free schedule.last финал занятий у {group} {date.day} когда?
+free schedule.last конец учебного дня у {group} {date.day} когда?
+free schedule.last завершение пар у {group} {date.day} когда?
+free next_lesson.next сколько минут ещё до следующего занятия
+free next_lesson.next сколько минут ещё до новой пары
+free next_lesson.next сколько минут ещё пока начнётся следующая
+free next_lesson.next сколько минут ещё до начала очередной лекции
+free next_lesson.next сколько осталось до следующего занятия
+free next_lesson.next сколько осталось пока начнётся следующая
+free next_lesson.next сколько осталось до начала очередной лекции
+free next_lesson.next через сколько времени до следующего занятия
+free next_lesson.next через сколько времени до новой пары
+free next_lesson.next через сколько времени пока начнётся следующая
+free next_lesson.next через сколько времени до начала очередной лекции
+free next_lesson.next сколько мне ждать до следующего занятия
+free next_lesson.next сколько мне ждать до новой пары
+free next_lesson.next сколько мне ждать пока начнётся следующая
+free next_lesson.next сколько мне ждать до начала очередной лекции
+free next_lesson.next успею перекусить, когда следующая пара?
+free next_lesson.next успею перекусить, что дальше по расписанию?
+free next_lesson.next успею перекусить, через сколько опять на пары?
+free next_lesson.next успею перекусить, когда начало следующей?
+free next_lesson.next а кофе взять успею, когда следующая пара?
+free next_lesson.next а кофе взять успею, что дальше по расписанию?
+free next_lesson.next а кофе взять успею, через сколько опять на пары?
+free next_lesson.next а кофе взять успею, когда начало следующей?
+free next_lesson.next пора уже идти, когда следующая пара?
+free next_lesson.next пора уже идти, что дальше по расписанию?
+free next_lesson.next пора уже идти, через сколько опять на пары?
+free next_lesson.next пора уже идти, когда начало следующей?
+free next_lesson.next осталось много времени, когда следующая пара?
+free next_lesson.next осталось много времени, что дальше по расписанию?
+free next_lesson.next осталось много времени, через сколько опять на пары?
+free next_lesson.next осталось много времени, когда начало следующей?
+free next_lesson.next я в корпусе, куда на следующую
+free next_lesson.next я в корпусе, где ближайшая пара
+free next_lesson.next я в корпусе, куда идти на пару
+free next_lesson.next уже на месте, куда на следующую
+free next_lesson.next уже на месте, где ближайшая пара
+free next_lesson.next уже на месте, куда идти на пару
+free next_lesson.next я опаздываю, куда на следующую
+free next_lesson.next я опаздываю, где ближайшая пара
+free next_lesson.next я опаздываю, куда идти на пару
+lesson next_lesson.next что в расписании сразу после этой лекции
+lesson next_lesson.next что в расписании за этой практикой
+lesson next_lesson.next что в расписании после выбранной пары
+lesson next_lesson.next что в расписании следом за этой лабой
+lesson next_lesson.next что идёт сразу после этой лекции
+lesson next_lesson.next что идёт за этой практикой
+lesson next_lesson.next что идёт после выбранной пары
+lesson next_lesson.next что идёт следом за этой лабой
+lesson next_lesson.next какая пара сразу после этой лекции
+lesson next_lesson.next какая пара за этой практикой
+lesson next_lesson.next какая пара после выбранной пары
+lesson next_lesson.next какая пара следом за этой лабой
+free next_lesson.current что за занятие в этот момент?
+free next_lesson.current что за занятие в данную минуту?
+free next_lesson.current что за занятие сейчас у нас?
+free next_lesson.current что за занятие прямо в эту минуту?
+free next_lesson.current какая у нас лекция в этот момент?
+free next_lesson.current какая у нас лекция в данную минуту?
+free next_lesson.current какая у нас лекция сейчас у нас?
+free next_lesson.current какая у нас лекция прямо в эту минуту?
+free next_lesson.current какая идёт пара в этот момент?
+free next_lesson.current какая идёт пара в данную минуту?
+free next_lesson.current какая идёт пара сейчас у нас?
+free next_lesson.current какая идёт пара прямо в эту минуту?
+free next_lesson.current где занимается группа в этот момент?
+free next_lesson.current где занимается группа в данную минуту?
+free next_lesson.current где занимается группа сейчас у нас?
+free next_lesson.current где занимается группа прямо в эту минуту?
+lesson lesson_room кабинет теперь {room} {scope} пожалуйста
+lesson lesson_room вот тут будет {room} {scope} пожалуйста
+lesson lesson_room у нас сейчас {room} {scope} пожалуйста
+lesson lesson_room исправь на {room} {scope} пожалуйста
+lesson lesson_room здесь {scope:до конца курса} {room}
+lesson lesson_room здесь поставь {scope:до конца семестра} {room}
+lesson lesson_room здесь помещение {scope:на все повторы} {room}
+lesson lesson_room у этой пары {scope:до конца курса} {room}
+lesson lesson_room у этой пары поставь {scope:до конца семестра} {room}
+lesson lesson_room у этой пары помещение {scope:на все повторы} {room}
+lesson lesson_room пожалуйста {scope:до конца курса} {room}
+lesson lesson_room пожалуйста поставь {scope:до конца семестра} {room}
+lesson lesson_room пожалуйста помещение {scope:на все повторы} {room}
+lesson lesson_room перенеси в {room} только {scope:на этот раз}
+lesson lesson_room поменяй на {room} только {scope:на этот раз}
+lesson lesson_room поправь кабинет на {room} только {scope:на этот раз}
+lesson lesson_room у нас эта пара в {room}, поменяй {scope:везде до конца семестра}
+lesson lesson_room у нас эта пара в {room}, запиши {scope:везде до конца семестра}
+lesson lesson_room у нас эта пара в {room}, исправь {scope:везде до конца семестра}
+lesson lesson_room эта лекция в {room}, поменяй {scope:везде до конца семестра}
+lesson lesson_room эта лекция в {room}, запиши {scope:везде до конца семестра}
+lesson lesson_room эта лекция в {room}, исправь {scope:везде до конца семестра}
+lesson lesson_room выбранная пара в {room}, поменяй {scope:везде до конца семестра}
+lesson lesson_room выбранная пара в {room}, запиши {scope:везде до конца семестра}
+lesson lesson_room выбранная пара в {room}, исправь {scope:везде до конца семестра}
+free lesson_room внеси {room} как кабинет по {subject.dat}
+free lesson_room внеси {room} вместо старой аудитории для {subject.gen}
+free lesson_room внеси {room} для занятий по {subject.dat}
+free lesson_room поставь {room} как кабинет по {subject.dat}
+free lesson_room поставь {room} вместо старой аудитории для {subject.gen}
+free lesson_room поставь {room} для занятий по {subject.dat}
+free lesson_room укажи {room} как кабинет по {subject.dat}
+free lesson_room укажи {room} вместо старой аудитории для {subject.gen}
+free lesson_room укажи {room} для занятий по {subject.dat}
+free lesson_room {date.day} верная аудитория для {subject.gen} {room}, поменяй
+free lesson_room {date.day} верная аудитория для {subject.gen} {room}, поправь у меня
+free lesson_room {date.day} верная аудитория для {subject.gen} {room}, исправь пожалуйста
+free lesson_room {date.day} у нас {subject} {room}, поменяй
+free lesson_room {date.day} у нас {subject} {room}, поправь у меня
+free lesson_room {date.day} у нас {subject} {room}, исправь пожалуйста
+free lesson_room {date.day} по {subject.dat} правильный кабинет {room}, поменяй
+free lesson_room {date.day} по {subject.dat} правильный кабинет {room}, поправь у меня
+free lesson_room {date.day} по {subject.dat} правильный кабинет {room}, исправь пожалуйста
+free lesson_room {date.day} у нас {subject} в {room}, | note заодно впиши домашку {note}
+free lesson_room {date.day} у нас {subject} в {room}, | note отметь у неё {note}
+free lesson_room {date.day} у нас {subject} в {room}, | note а в комментарий добавь {note}
+free lesson_room {date.day} у нас {subject} в {room}, | note и внеси к ней пометку {note}
+free lesson_room {date.day} у нас {subject} в {room}, | note запомни что задали {note}
+free lesson_room перенеси {subject.acc} в ауд. {room}, | note заодно впиши домашку {note}
+free lesson_room перенеси {subject.acc} в ауд. {room}, | note отметь у неё {note}
+free lesson_room перенеси {subject.acc} в ауд. {room}, | note а в комментарий добавь {note}
+free lesson_room перенеси {subject.acc} в ауд. {room}, | note и внеси к ней пометку {note}
+free lesson_room перенеси {subject.acc} в ауд. {room}, | note запомни что задали {note}
+free lesson_room {subject} будет в {room} {date.day}, | note заодно впиши домашку {note}
+free lesson_room {subject} будет в {room} {date.day}, | note отметь у неё {note}
+free lesson_room {subject} будет в {room} {date.day}, | note а в комментарий добавь {note}
+free lesson_room {subject} будет в {room} {date.day}, | note и внеси к ней пометку {note}
+free lesson_room {subject} будет в {room} {date.day}, | note запомни что задали {note}
+free lesson_room занятие по {subject.dat} перенеси в {room}, | note заодно впиши домашку {note}
+free lesson_room занятие по {subject.dat} перенеси в {room}, | note отметь у неё {note}
+free lesson_room занятие по {subject.dat} перенеси в {room}, | note а в комментарий добавь {note}
+free lesson_room занятие по {subject.dat} перенеси в {room}, | note и внеси к ней пометку {note}
+free lesson_room занятие по {subject.dat} перенеси в {room}, | note запомни что задали {note}
+lesson lesson_room здесь кабинет {room}, | note а в заметке напиши {note}
+lesson lesson_room здесь кабинет {room}, | note в задания внеси {note}
+lesson lesson_room здесь кабинет {room}, | note сохрани ещё пометку {note}
+lesson lesson_room исправь эту аудиторию на {room}, | note а в заметке напиши {note}
+lesson lesson_room исправь эту аудиторию на {room}, | note в задания внеси {note}
+lesson lesson_room исправь эту аудиторию на {room}, | note сохрани ещё пометку {note}
+lesson lesson_room поставь {room} {scope}, | note а в заметке напиши {note}
+lesson lesson_room поставь {room} {scope}, | note в задания внеси {note}
+lesson lesson_room поставь {room} {scope}, | note сохрани ещё пометку {note}

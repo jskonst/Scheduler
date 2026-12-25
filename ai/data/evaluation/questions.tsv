@@ -1,0 +1,132 @@
+first	free schedule.first к которому часу ехать на первую {date:в четверг}?
+first	free schedule.first чем открывается учебный день у {group:КФ-78} {date:завтра}
+first	free schedule.first у меня начало занятий {date:во вторник} на сколько?
+first	free schedule.first первая у {group:ЗТ-44} {date:сегодня} во сколько стоит
+first	free schedule.first какой предмет будет с утра самым первым {date:в среду}
+first	free schedule.first {date:послезавтра} мне к скольким подойти на пары
+first	free schedule.first во сколько стартуем {date:в субботу} в универе?
+first	free schedule.first покажи самую раннюю пару для {group:4/824} {date:на пятницу}
+last	free schedule.last во сколько можно будет уехать домой {date:завтра} после всех занятий?
+last	free schedule.last когда у {group:3-РД-Б} {date:в среду} заканчивается учебный день?
+last	free schedule.last что у меня идёт заключительной парой {date:в пятницу}
+last	free schedule.last во сколько у нас финиш по парам {date:в четверг}?
+last	free schedule.last скажи конец последней пары у {group:МЕ-39} {date:сегодня}
+last	free schedule.last до которого времени я занят учёбой {date:в среду}
+last	free schedule.last {date:послезавтра} у {group:4/403} последним стоит что?
+last	free schedule.last когда я смогу уйти с последней пары {date:завтра}
+count	free schedule.count посчитай мне пары у {group:ТР-83} {date:на завтра}
+count	free schedule.count на сколько учебных пар мы идём {date:в понедельник}?
+count	free schedule.count сколько всего занятий запланировано у {group:ПО-52} {date:в субботу}
+count	free schedule.count хочу узнать общее число пар {date:на послезавтра}
+count	free schedule.count {date:сегодня} у меня в сумме сколько пар стоит
+count	free schedule.count пар то сколько у нас будет {date:в четверг}?
+count	free schedule.count {date:завтра} у {group:1/609} сколько насчитаешь занятий
+count	free schedule.count количество пар подскажи {date:на среду} пожалуйста
+gaps	free schedule.gaps какой самый большой промежуток между занятиями {date:в пятницу}?
+gaps	free schedule.gaps найди где у {group:6/732} есть свободное время между парами {date:в среду}
+gaps	free schedule.gaps насколько длинные у меня окна {date:на завтра}
+gaps	free schedule.gaps мне нужны все перерывы за учебный день {date:в субботу}
+gaps	free schedule.gaps сколько можно будет отдохнуть между парами {date:во вторник}?
+gaps	free schedule.gaps {date:сегодня} у {group:ТГ-64} есть разрывы в расписании?
+gaps	free schedule.gaps окошки у нас в какое время?
+gaps	free schedule.gaps а какие перерывы получаются у них {date:в среду}
+lunch	free schedule.lunch успеваю сходить в столовую между занятиями {date:сегодня}?
+lunch	free schedule.lunch есть полчаса у меня чтобы пообедать {date:завтра}?
+lunch	free schedule.lunch найдётся {minutes:35} минут на обед между парами {date:в пятницу}
+lunch	free schedule.lunch когда же мне успеть поесть между лекциями
+lunch	free schedule.lunch в какой перерыв можно сбегать за едой {date:в понедельник}
+lunch	free schedule.lunch {date:завтра} группа {group:КН-42} когда сможет пообедать?
+lunch	free schedule.lunch хочу на обед {minutes:45} минут, есть подходящее окно?
+lunch	free schedule.lunch столовая между парами мне светит {date:в среду}?
+next	free next_lesson.next через сколько надо оказаться на следующем занятии?
+next	free next_lesson.next подскажи ближайшую пару и где она будет
+next	free next_lesson.next на какой предмет мне прямо сейчас идти дальше
+next	free next_lesson.next в какой кабинет идём на следующее занятие
+next	free next_lesson.next что идёт следующим номером у нас?
+next	free next_lesson.next во сколько у меня начнётся ближайшая лекция
+next	free next_lesson.next дальше какая пара и кто ведёт?
+next	free next_lesson.next а ближайшая у {group:3/688} где начнётся
+current	free next_lesson.current какой предмет у нас по расписанию в данный момент
+current	free next_lesson.current какая пара сейчас должна быть в разгаре
+current	free next_lesson.current где вся группа сейчас сидит на паре?
+current	free next_lesson.current сейчас кто у меня ведёт занятие
+current	free next_lesson.current я проспал, что уже идёт из пар?
+current	free next_lesson.current в какой аудитории сейчас учатся {group:3-ЭС-Д}?
+current	free next_lesson.current на какой паре мы прямо сейчас
+current	free next_lesson.current текущая лекция до какого времени?
+span	free schedule.span во сколько первые занятия начинаются и чем день заканчивается {date:в пятницу}?
+span	free schedule.span со скольки и до скольки {group:ДГ-10} учатся {date:в среду}?
+span	free schedule.span начало и конец учебного дня покажи {date:на четверг}
+span	free schedule.span {date:завтра} когда приходим и когда расходимся
+span	free schedule.span скажи с какого и до какого времени пары {date:в понедельник}
+span	free schedule.span {date:во вторник} хочу знать время первой и конца последней
+span	free schedule.span первая и последняя пары у {group:ГМ-62} {date:на субботу}
+span	free schedule.span {date:сегодня} во сколько я начинаю и во сколько освобожусь
+day	free schedule.day пришли на весь день пары {date:на пятницу}
+day	free schedule.day хочу посмотреть весь список у {group:1/456} {date:на четверг}
+day	free schedule.day что у меня за предметы стоят {date:завтра} в расписании?
+day	free schedule.day покажи сразу всё что будет {date:в понедельник} у {group:МК-48}
+day	free schedule.day дай полную картину по занятиям {date:на послезавтра}
+day	free schedule.day можно мне план всех занятий {date:на среду}
+day	free schedule.day выпиши все пары для {group:4/859} {date:на завтра}
+day	free schedule.day давай как раньше все занятия {date:на субботу}
+outside	free unknown помоги написать введение к диплому
+outside	free unknown что сегодня подают на обед в универе
+outside	free unknown какая пара обуви лучше на зиму?
+outside	free unknown ты случайно не знаешь расписание троллейбуса?
+outside	free unknown где тут рядом недорогая столовая
+outside	free unknown чем занять себя после последней пары
+outside	free unknown переведи эту фразу на немецкий
+outside	free unknown до скольки работает деканат по пятницам
+outside	free unknown на какой балл сдали первую контрольную?
+outside	free unknown когда будет следующее собрание жильцов
+outside	free unknown в столовой карточкой можно расплатиться?
+outside	free unknown помоги решить интеграл к следующей паре
+outside	free unknown что посоветуешь съесть в перерыве
+outside	free unknown я проголодался, может закажем еду
+outside	free unknown выбери за меня тему для реферата
+outside	free unknown найди мне расписание поездов до питера
+outside	free unknown сколько окон нужно для проветривания аудитории
+outside	free unknown где достать журнал посещаемости
+outside	free unknown когда начнётся выдача учебников первокурсникам
+outside	free unknown во сколько сегодня закат в Иваново
+negation	free unknown ты только не выключай отправку, передумал
+negation	free unknown даже не думай убирать утреннее расписание
+negation	free unknown не отключите мне случайно пары по утрам
+negation	free unknown можно узнать что произойдёт при смене группы на {group:МН-99}
+negation	free unknown просьба ничего в ежедневной рассылке не менять
+negation	free unknown если отключу утреннюю доставку, как потом включить?
+negation	free unknown к группе {group:3/844} меня пожалуйста не привязывай
+negation	free unknown напоминания за {minutes:41} минуту пока ставить не нужно
+negation	lesson unknown задание {note:подготовиться к защите} не сохраняй, я всё сдал
+negation	lesson unknown оставь старое помещение, на {room:В-708} не меняй
+negation	free unknown подожди с переводом в {group:3-ПС-Е}, хочу уточнить
+negation	free unknown я не просила включать отправку в {time:07:51}
+negation	free unknown об отмене утреннего расписания пока речи нет
+negation	free unknown не надо отписывать меня от ежедневных сообщений с занятиями
+negation	free unknown если поставлю напоминание за {minutes:8} минут, оно сработает?
+negation	free unknown группу в профиле менять рано, я пока не перевёлся
+negation	free schedule не делай {group:ТН-84} моей, открой только расписание
+negation	free schedule покажи мне {group:5/614} {date:на пятницу}, ничего не сохраняй
+negation	free schedule можно без смены основной увидеть пары {group:3/966}?
+negation	free schedule без добавления в мои группы глянь {group:ЦГ-17} {date:на сегодня}
+control	free change_group выбери мне новую основную, теперь у меня {group:АП-67}
+control	free change_group прикрепи мой профиль к {group:1/937} вместо прошлой группы
+control	free daily_off нет, мне больше не надо присылать утренний план пар
+control	free daily_off не хочу получать расписание каждый день, отключи его
+control	free daily_on ставь мне на {time:06:41} эту рассылку расписания
+control	free daily_on присылай каждое утро к {time:07:49} что у нас по парам
+control	free reminder я хочу получать оповещение за {minutes:31} минуту перед парой
+control	free reminder уведомляй минут за {minutes:28} о начале занятий
+control	free teacher во сколько у {teacher:Ложкиной Е. Б.} {date:завтра} пары?
+control	free teacher посмотри какие у {teacher:Бирюкова} занятия в расписании
+control	free export скинь файл с парами {date:на среду} в формате {format:CSV}
+control	free export мне надо скачать {group:ОВ-23} в {format:ICS}
+control	lesson note запиши здесь на дом {note:перевести диалог с 36 страницы}
+control	free note по {subject:психофизиологии} занеси задание — {note:таблица рефлексов}
+control	lesson lesson_room перекинь эту пару в {room:В-220} {scope:на весь семестр}
+control	free lesson_room {date:завтра} теперь {subject:химия} будет в кабинете {room:В-702}
+control	setup register {role:студентка} из группы {group:1/901}, универ {university:ИГХТУ}
+control	free register я хочу тут зарегистрироваться как {role:препод}, {teacher:Сидорчук М. В.}
+control	free change_group сделай основной группу {group:МУ-52}, | daily_on расписание утром шли в {time:08:34}
+control	lesson lesson_room поправь на кабинет {room:402а}, | note а в дз запиши {note:подготовить стенд}

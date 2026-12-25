@@ -1,0 +1,96 @@
+free reminder напомни за {minutes} минут до пары
+free reminder напоминания за {minutes} минут
+free reminder напомни о паре за {minutes} мин
+free reminder включи напоминания за {minutes} минут
+free reminder предупреди за {minutes} мин до начала
+free reminder напоминай о занятии за {minutes} минут
+free reminder хочу напоминание за {minutes} минут до занятий
+free reminder хочу за {minutes} минут знать о паре
+free reminder шли уведомление за {minutes} минут до начала каждой пары
+free reminder напомни плиз за {minutes} минут до занятий
+free reminder предупреждение поставь на {minutes} мин до
+free reminder можешь напоминать за {minutes} минут?
+free reminder минут за {minutes} до лекции пиши
+free reminder за {minutes} минут предупреждай меня о паре
+free reminder сделай напоминалку за {minutes} минут до занятий
+free reminder буди за {minutes} мин до первой пары
+free reminder пусть напоминание приходит за {minutes} минут
+free reminder предупреди минут за {minutes} до начала пары
+free reminder пиши заранее о занятии, минут за {minutes}
+free reminder заранее предупреждай, за {minutes} минут где-то
+free reminder я хочу уведомления за {minutes} мин до пары
+free reminder настрой уведомление о паре на {minutes} минут до её начала
+free reminder кидай оповещение за {minutes} минут
+free reminder скажи мне за {minutes} минут до начала
+free reminder за {minutes} минут до пары пришли напоминание
+free reminder сделай чтобы напоминало за {minutes} минут до лекций
+free reminder поставь оповещение о парах за {minutes} минут
+free reminder хочу получать предупреждение за {minutes} минут до
+free reminder напоминание о занятиях мне нужно за {minutes} минут
+free reminder как будет оставаться {minutes} минут до пары — напомни
+free reminder пошли уведомление за {minutes} минут до урока
+free reminder о начале за {minutes} минут напиши
+free reminder каждый раз предупреждай за {minutes} минут до занятия
+free reminder за {minutes} мин до пары пингуй
+free reminder за {minutes} минут до старта лекции дай знать
+free reminder поставь мне напоминалку минут за {minutes}
+free reminder мне достаточно за {minutes} минут до пары напомнить
+free reminder напоминания давай за {minutes} мин
+free reminder за {minutes} минут мне напоминай про пары
+free reminder предупреждай до начала за {minutes} минут
+free reminder напомни о первой паре за {minutes} минут
+free reminder выставь {minutes} минут до начала на уведомления
+free reminder присылай сообщение когда до пары {minutes} минут осталось
+free reminder надо напомнить за {minutes} минут до занятия
+free reminder заранее скажи что будет пара, минут за {minutes}
+free reminder предупреждать о паре надо за {minutes} мин
+free reminder оповещай за {minutes} минут перед каждой парой
+free reminder оставь напоминание за {minutes} минут
+free reminder мне нужно заранее, поставь за {minutes} минут до начала занятий
+free reminder не забудь напомнить за {minutes} минут до пары
+free reminder напомни о следующей паре за {minutes} минут
+free reminder пускай за {minutes} минут до начала срабатывает напоминалка
+free reminder переведи напоминания на {minutes} минут до начала
+free reminder включи предварительные уведомления за {minutes} минут
+free reminder можешь за {minutes} мин до каждой пары кидать сообщение?
+free reminder сделай предупреждения о начале за {minutes} мин
+free reminder за {minutes} минут до занятий сообщи об этом
+free reminder пинг за {minutes} минут до пары нужен
+free reminder добавь напоминание до пары {minutes} минут
+free reminder уведомлять про занятие за {minutes} мин
+free reminder напоминать за {minutes} минут пожалуйста
+free reminder про ближайшую напомни за {minutes} минут
+free reminder напомни мне когда останется {minutes} минут
+free reminder минут {minutes} до начала — включи уведомление
+free reminder напомни за {minutes} минут, чтобы не опоздать
+free reminder запусти напоминания за {minutes} минут до каждого занятия
+free reminder дай знать что скоро пара за {minutes} минут
+free reminder перед началом пар уведомляй минут за {minutes}
+free reminder сделай уведомление до занятий, интервал {minutes} минут
+free reminder поставь таймер за {minutes} мин до пары
+free reminder включить напоминание о паре, за {minutes} минут
+free reminder пингани меня за {minutes} минут до начала
+free reminder напомни про занятия минут за {minutes} пожалуйста
+free reminder добавь оповещение когда до пары останется {minutes} мин
+free reminder надо чтобы предупреждало за {minutes} минут до пары
+free reminder уведомление о начале сделай раньше минут за {minutes}
+free reminder пиши мне за {minutes} минут до семинара
+free reminder установи предупреждение на {minutes} минут до начала
+free reminder рассылай уведомления за {minutes} мин перед парами
+free reminder давай напоминать о занятиях за {minutes} минут
+free reminder за {minutes} минут до лекции маякни
+free reminder перед парой напомни, время {minutes} минут
+free reminder хочу предупреждение перед началом за {minutes} мин
+free reminder напомни за {minutes:полчаса} до пары
+free reminder за {minutes:четверть часа} до занятия сообщи
+free reminder пиши про пары за {minutes:час} до начала
+free reminder поставь напоминание за {minutes:полчаса}
+free reminder оповещай за {minutes:час} до пары
+free reminder сделай напоминание за {minutes:полчаса} до занятий
+free reminder напомни минут за {minutes} до семинара
+free reminder сообщай о начале занятий за {minutes} минут до них
+free reminder можно мне за {minutes} мин присылать напоминания
+free reminder напоминание за {minutes} минут до каждой пары, давай так
+free reminder за {minutes} минут отправляй уведомление о ближайшей паре
+free reminder переставь предупреждение за {minutes} минут до пары
+free reminder предупреждай до первой за {minutes} минут

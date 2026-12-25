@@ -1,0 +1,244 @@
+free unknown рановато переводить меня в {group}
+free unknown не торопись с переводом в {group}
+free unknown пока пусть остаётся старая основная
+free unknown смена основной мне не нужна
+free unknown отмена, не делай {group} главной
+free unknown я ещё не решил менять на {group}
+free unknown я насчёт {group} просто узнаю
+free unknown основной {group} ставить не собираюсь
+free unknown я ещё не в {group}, не трогай настройки
+free unknown как мне потом вернуть прошлую группу
+free unknown а можно иметь две основные группы?
+free unknown я не просил менять мою группу
+free unknown что будет со старой подпиской если сделать основной {group}?
+free unknown сколько групп можно добавить
+free unknown другая группа мне пока не нужна
+free unknown из {group} я уже ушёл, не подписывай
+free unknown не переключаться на {group}
+free unknown оставь всё по-старому включая группу
+free unknown не записывай меня к {group}
+free unknown подумал и не хочу на {group}
+free unknown добавлять {group} в профиль пока не надо
+free unknown пока оставь {group} в покое
+free unknown я спрашиваю про {group}, но ничего не меняй
+free unknown не хочу делать главной {group}
+free unknown если изменить группу всё сотрётся?
+free unknown я хотел перейти в {group}, но это уже не нужно
+free unknown нет, основную оставим прежнюю
+free unknown не просил меня привязывать к {group}
+free unknown не надо заново регистрировать меня
+free unknown вопрос про подписку на {group}
+free unknown можно ли переключать основной вуз
+free unknown а как поменять роль на {role.staff_acc}?
+free unknown вдруг сменю группу на {group}, как вернуть обратно?
+free unknown ничего сохранять не нужно
+free unknown можно ли самому менять группу в профиле?
+free unknown не стоит подписываться на {group}
+free unknown не передвигай отправку на {time.clock}
+free unknown расписание в {time.clock} не подключай
+free unknown не активируй ничего утром
+free unknown менять время рассылки рано
+free unknown я ещё не согласился на ежедневку
+free unknown не ставь на утро отправку пар
+free unknown не запускай сообщения с расписанием
+free unknown в {time.clock} слать пока не надо, я думаю
+free unknown никаких изменений в ежедневке
+free unknown доставку не трогать
+free unknown как выбрать другое время ежедневки
+free unknown зачем нужна ежедневная отправка
+free unknown рассылка в {time.clock} будет по выходным?
+free unknown а почему расписание приходит рано утром
+free unknown а в каком часовом поясе приходят пары
+free unknown расписание по утрам не отменяй
+free unknown не надо прекращать рассылку
+free unknown отключать расписание передумал
+free unknown не убирай ежедневное получение
+free unknown утренние сообщения пусть остаются
+free unknown я не прошу отписать меня от расписания
+free unknown не хочу выключать ежедневную рассылку
+free unknown я передумала включать ежедневку
+free unknown нет, в {time.clock} оставь всё как было
+free unknown если отключить отправку пары останутся?
+free unknown я не хочу ничего подключать
+free unknown стой не настраивай доставку
+free unknown можно потом отменить отправку расписания?
+free unknown я смогу отключить ежедневку?
+free unknown что будет если включить автоматическую рассылку
+free unknown вчера хотел выключить сообщения, сейчас передумал
+free unknown не меняй параметры напоминаний
+free unknown не надо запускать напоминания
+free unknown напоминания о занятиях не включай
+free unknown не устанавливай за {minutes} минут
+free unknown пока не ставь напоминание
+free unknown рановато напоминать за {minutes} минут
+free unknown если я включу напоминания как часто они будут
+free unknown как поставить предупреждение за {minutes} минут?
+free unknown не просил уведомлять за {minutes} мин
+free unknown за {minutes} минут предупреждать не нужно
+free unknown не надо заранее писать перед парами
+free unknown оставь мои напоминания без изменений
+free unknown я же не просил напоминания за {minutes} минут
+free unknown пока просто объясни как настроить напоминание
+free unknown зачем ты напоминаешь мне про пары?
+free unknown а напоминаешь на каждую пару или только на первую?
+free unknown сколько напоминаний можно включить
+free unknown нет нет, за {minutes} минут не надо
+free unknown в {time.clock} ничего присылать не надо было
+free unknown а занятия не пропадут если я отключу рассылку?
+free unknown возможна ли выгрузка в календарь
+free unknown как получить расписание файлом
+free unknown ты умеешь присылать в {format.file}?
+free unknown не нужно загружать расписание
+free unknown не экспортируй ничего
+free unknown отмена скачивания
+free unknown как делать личные изменения?
+free unknown я не хочу менять аудиторию на {room}
+free unknown не трогай занятие по {subject.dat}
+free unknown не переноси {subject.acc} в {room}
+free unknown в {room} ничего не переносить
+free unknown не делай записей по {subject.dat}
+free unknown добавлять задание по {subject.dat} рано
+free unknown как добавить заметку к паре
+free unknown кто видит мою домашку?
+free unknown про {subject.acc} не записывай
+free unknown мне не надо записывать {note}
+free unknown не запоминай что {note}
+free unknown сколько заметок можно добавить?
+free unknown я ещё не знаю домашнего задания
+free unknown если поменяю аудиторию это увидят все?
+free unknown хотел записать {note}, но уже не нужно
+free unknown пока не знаю что записать
+lesson unknown стоп, ничего не переделывай
+lesson unknown тут не нужно менять аудиторию
+lesson unknown я не просил править на {room}
+lesson unknown рано переносить эту пару
+lesson unknown тут никакой {room} не будет, не трогай
+lesson unknown не меняй здесь ничего
+lesson unknown отмени просьбу перенести в {room}
+lesson unknown подожди с заменой на {room}
+lesson unknown а если сменить кабинет на {room}, остальные увидят?
+lesson unknown переносить пару в {room} я передумал
+lesson unknown не вписывай кабинет {room}
+lesson unknown учебную аудиторию пока оставь как есть
+lesson unknown старая аудитория правильная
+lesson unknown в {room} не переносим
+lesson unknown нет, здесь не {room}, оставь как было
+lesson unknown всё отменяется никаких правок
+lesson unknown этот кабинет пока не меняем
+lesson unknown не надо редактировать здесь аудиторию на {room}
+lesson unknown пока не уверен насчёт {room}
+lesson unknown не нужно сохранять эти изменения
+lesson unknown менять кабинет не стоит
+lesson unknown это я для примера сказал {room}
+lesson unknown ни в коем случае не переноси в {room}
+lesson unknown я не просила ставить {room}
+lesson unknown я просто спросил, {room} ставить не нужно
+lesson unknown домашку не трогай
+lesson unknown я передумал добавлять комментарий
+lesson unknown никаких заметок добавлять не нужно
+lesson unknown не надо писать {note}
+lesson unknown в задание это не сохраняй {note}
+lesson unknown добавлять заметку пока рано
+lesson unknown пока я не знаю какое тут дз
+lesson unknown не записывай в домашнее задание {note}
+lesson unknown комментировать пока не надо
+lesson unknown не надо туда вписывать {note}
+lesson unknown я сам сделаю пометку
+lesson unknown не нужно запоминать {note}
+lesson unknown в задания {note} пока не добавляй
+lesson unknown пометку оставим как была
+lesson unknown ничего здесь не пиши
+lesson unknown можно потом удалить заметку?
+lesson unknown нельзя пока писать задание
+lesson unknown я не просил сохранить {note}
+lesson unknown не хочу оставлять комментарий
+lesson unknown как тут менять задание?
+lesson unknown ой нет, дз вносить не будем
+free unknown не надо выбирать {group} главной
+free unknown не надо менять расписание на {time.clock}
+free unknown не надо убирать ежедневное расписание
+free unknown не надо записывать задание по {subject.dat}
+free unknown не надо настраивать ежедневку
+free unknown пока не нужно ставить основную группу {group}
+free unknown пока не нужно ставить рассылку в {time.clock}
+free unknown пока не нужно напоминать за {minutes} минут
+free unknown пока не нужно менять роль
+free unknown пока не нужно сохранять домашку
+free unknown я не просил подписываться на {group}
+free unknown я не просил подключать ежедневные сообщения
+free unknown я не просил отменять отправку пар
+free unknown я не просил исправлять аудиторию на {room}
+free unknown я не просил включать уведомления за {minutes} минут
+free unknown рано ещё выбирать {group} главной
+free unknown рано ещё менять расписание на {time.clock}
+free unknown рано ещё убирать ежедневное расписание
+free unknown рано ещё записывать задание по {subject.dat}
+free unknown рано ещё настраивать ежедневку
+free unknown я передумала ставить основную группу {group}
+free unknown я передумала ставить рассылку в {time.clock}
+free unknown я передумала напоминать за {minutes} минут
+free unknown я передумала менять роль
+free unknown я передумала сохранять домашку
+free unknown я не собираюсь подписываться на {group}
+free unknown я не собираюсь подключать ежедневные сообщения
+free unknown я не собираюсь отменять отправку пар
+free unknown я не собираюсь исправлять аудиторию на {room}
+free unknown я не собираюсь включать уведомления за {minutes} минут
+free unknown хотелось бы узнать как выбирать {group} главной
+free unknown хотелось бы узнать как менять расписание на {time.clock}
+free unknown хотелось бы узнать как убирать ежедневное расписание
+free unknown хотелось бы узнать как записывать задание по {subject.dat}
+free unknown хотелось бы узнать как настраивать ежедневку
+free unknown расскажи как можно ставить основную группу {group}
+free unknown расскажи как можно ставить рассылку в {time.clock}
+free unknown расскажи как можно напоминать за {minutes} минут
+free unknown расскажи как можно менять роль
+free unknown расскажи как можно сохранять домашку
+free unknown объясни как подписываться на {group}
+free unknown объясни как подключать ежедневные сообщения
+free unknown объясни как отменять отправку пар
+free unknown объясни как исправлять аудиторию на {room}
+free unknown объясни как включать уведомления за {minutes} минут
+free unknown где можно выбирать {group} главной
+free unknown где можно менять расписание на {time.clock}
+free unknown где можно убирать ежедневное расписание
+free unknown где можно записывать задание по {subject.dat}
+free unknown где можно настраивать ежедневку
+free unknown не стоит ставить основную группу {group}
+free unknown не стоит ставить рассылку в {time.clock}
+free unknown не стоит напоминать за {minutes} минут
+free unknown не стоит менять роль
+free unknown не стоит сохранять домашку
+free unknown есть ли возможность подписываться на {group}
+free unknown есть ли возможность подключать ежедневные сообщения
+free unknown есть ли возможность отменять отправку пар
+free unknown есть ли возможность исправлять аудиторию на {room}
+free unknown есть ли возможность включать уведомления за {minutes} минут
+free schedule не меняя мою группу открой {group}
+free schedule просто выведи {group} и без подписок
+free schedule не хочу подписываться, мне бы пары {group}
+free schedule можно глянуть {group} без смены своей?
+free schedule мою оставь, а {group} покажи
+free schedule я только спросить что там у {group}
+free schedule {group} посмотри, ни на кого подписывать не надо
+free schedule я не из {group}, просто интересно что у них
+free schedule посмотреть {group}, основную не трогать
+free schedule покажи пары {group} без изменения профиля
+free schedule а можно {group} просто посмотреть
+free schedule ничего не сохраняй, открой расписание {group}
+free schedule не надо добавлять мне группу, глянь {group}
+free schedule просто на раз открой {group} {date.for}
+free schedule хочу увидеть пары {group}, без всяких изменений
+free schedule основную не переключай, что у {group} {date.day}?
+free schedule {group} покажи, не подключай
+free schedule не надо делать основной, покажи занятия {group}
+free schedule просто проверить занятия {group} {date.for}, не подписывай меня
+free schedule не привязывай меня, покажи {group}
+free schedule разово посмотри {group}, основную оставь
+free schedule без подписки мне бы увидеть {group} {date.for}
+free schedule я про {group} спрашиваю без подписки
+free schedule открой для просмотра {group}, менять не будем
+free schedule только посмотреть {group}, основную оставь старую
+free schedule не меняй ничего, кинь расписание {group} {date.for}
+free schedule {group} хочу посмотреть со стороны
+free schedule не подписывай меня, покажи {group} {date.for}

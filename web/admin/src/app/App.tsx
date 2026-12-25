@@ -213,7 +213,6 @@ export default function App() {
       await api.logout();
       clearViewState();
       setExplicitLogout(true);
-      clearViewState();
       setUser(null);
       setAuthError("");
     } catch (error) {
@@ -256,11 +255,11 @@ export default function App() {
       default:
         return (
           <OverviewPage
+            operatorId={user?.id}
             canEdit={!!user && canAccessView("editor", user.role)}
             canOperate={!!user && canAccessView("sources", user.role)}
             canViewUsers={!!user && canAccessView("users", user.role)}
             onNavigate={navigate}
-            onParserRuns={() => navigate("logs", "parsers")}
           />
         );
     }

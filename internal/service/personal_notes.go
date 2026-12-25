@@ -25,6 +25,13 @@ type PersonalNoteInput struct {
 }
 
 func (s *ScheduleService) SavePersonalNote(ctx context.Context, userID string, input PersonalNoteInput) (*domain.PersonalNote, error) {
+	item, err := s.PreparePersonalNote(ctx, userID, input)
+	if err != nil {
+		return nil, err
+	}
+	return s.personalRepo.SaveNote(ctx, *item, input.Version, input.Rebind)
+}
+func (s *ScheduleService) PreparePersonalNote(ctx context.Context, userID string, input PersonalNoteInput) (*domain.PersonalNote, error) {
 	input.Body = strings.TrimSpace(input.Body)
 	if input.Body == "" || utf8.RuneCountInString(input.Body) > 4000 || strings.ContainsRune(input.Body, 0) {
 		return nil, validation.PersonalInput("Напишите заметку от 1 до 4000 символов")
@@ -68,7 +75,7 @@ func (s *ScheduleService) SavePersonalNote(ctx context.Context, userID string, i
 			return nil, validation.PersonalInput("Занятие изменилось. Обновите расписание и выберите его снова")
 		}
 	}
-	return s.personalRepo.SaveNote(ctx, item, input.Version, input.Rebind)
+	return &item, nil
 }
 
 type PersonalNoteView struct {

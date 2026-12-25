@@ -259,6 +259,7 @@ export interface OperationalHealth {
   failed_service_updates?: number;
   pending_service_updates_prompts?: number;
   failed_outbox: number;
+  last_delivery_failure_at?: string | null;
   pending_connector_runs: number;
   failed_connector_runs: number;
   database_bytes: number;

@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/J0es1ick/Scheduler/internal/domain"
+	"github.com/J0es1ick/Scheduler/internal/service/catalog"
 	"github.com/J0es1ick/Scheduler/internal/telegram-bot/dto"
 	"github.com/J0es1ick/Scheduler/internal/telegram-bot/keyboards"
 	tgbotapi "gopkg.in/telebot.v3"
@@ -58,8 +59,13 @@ func (h *Handler) HandleTextInput(c tgbotapi.Context) error {
 	userID := c.Sender().ID
 	state := h.StateManager.Get(userID)
 	input := strings.TrimSpace(c.Text())
+	if h.AI != nil && (state == nil || state.Step == "done" || state.Step == "choosing_role") && (h.AI.Parser != nil || isAssistantControl(input)) {
+		if sent, err := h.assistantMessage(c, input, ""); sent {
+			return err
+		}
+	}
 	if state == nil || state.Step == "done" {
-		handled, err := h.handleQuickTextInput(c, input)
+		handled, err := h.handleQuickTextInput(c, input, state)
 		if handled {
 			return err
 		}
@@ -95,23 +101,12 @@ func (h *Handler) HandleTextInput(c tgbotapi.Context) error {
 		if err != nil {
 			return c.Send(err.Error(), groupInputBack(state))
 		}
-		var group *domain.Group
-		variants := groupQueryVariants(query)
-		for _, variant := range variants {
-			group, err = h.GroupService.GetGroupByName(ctx, university.ID, variant)
-			if err != nil {
-				slog.Error("find group failed", "group", variant, "err", err)
-				return c.Send("Ошибка при поиске группы. Попробуйте позже.", groupInputBack(state))
-			}
-			if group != nil {
-				break
-			}
+		group, groups, err := catalog.LookupGroup(ctx, h.GroupService, university.ID, query)
+		if err != nil {
+			slog.Error("find group failed", "err", err)
+			return c.Send("Не удалось выполнить поиск. Попробуйте позже.", groupInputBack(state))
 		}
 		if group == nil {
-			groups, searchErr := h.GroupService.FindActiveByName(ctx, university.ID, variants[len(variants)-1])
-			if searchErr != nil {
-				return c.Send("Не удалось выполнить поиск. Попробуйте позже.", groupInputBack(state))
-			}
 			return c.Send(qualifiedGroupSuggestionsText(university.Name, groups), groupInputBack(state))
 		}
 
@@ -129,14 +124,7 @@ func (h *Handler) HandleTextInput(c tgbotapi.Context) error {
 			menu.Inline(menu.Row(menu.Data("Подтвердить основную группу", "confirm_primary_group", "save", state.FlowNonce)), menu.Row(menu.Data("Выбрать другую", "confirm_primary_group", "back", state.FlowNonce)))
 			return c.Send(fmt.Sprintf("Основная группа: %s · %s\n\nПодтвердите выбор. Напоминания можно настроить отдельно после просмотра расписания.", state.University, state.Query), menu)
 		}
-		userIDText := fmt.Sprint(userID)
-		var saveErr error
-		if state.SetSelectedGroupDefault {
-			saveErr = h.SubscriptionService.SubscribeAndSetDefault(ctx, userIDText, state.GroupID)
-		} else {
-			saveErr = h.SubscriptionService.Subscribe(ctx, userIDText, state.GroupID, "group")
-		}
-		if saveErr != nil {
+		if saveErr := h.SubscriptionService.Subscribe(ctx, fmt.Sprint(userID), state.GroupID, "group"); saveErr != nil {
 			slog.Error("subscribe failed", "user", userID, "group", state.GroupID, "err", saveErr)
 			return c.Send("Не удалось сохранить подписку. Попробуйте ещё раз позже.", groupInputBack(state))
 		}

@@ -1,0 +1,18 @@
+free schedule А что у {group:ИСТ-31} {date:на завтра}?
+free schedule Привет, сколько у нас пар {date:сегодня}?
+free schedule {date:послезавтра} мне к скольки
+free schedule расписание на {date:понедельник} у группы {group:3/216}
+free schedule Не трогай мою группу, мне нужны только пары {group:2/487}
+free register Я {role:студентка} {university:ИГЭУ}, учусь в {group:1-ЭП-А}
+setup register Моя фамилия {teacher:Вяземский}, я {role:препод}
+free register я из {university:хима}, учусь в {group:3/371}
+free change_group Можешь переключить меня на {group:2/342}?
+free teacher Скажи, когда у {teacher:Селивановой} занятие
+free daily_off давай больше без утренней рассылки
+free reminder про пары напомни минут за {minutes:40}
+free export Хочу {format:PDF} расписания {date:на следующую неделю}
+lesson note запиши на дом {note:купить ватман и краски}
+free unknown ни за что не ставь основную {group:ПМИ-51}
+free unknown а как заказать пиццу
+free unknown помоги с выбором ноутбука
+free unknown никуда меня не переводи

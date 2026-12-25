@@ -1,0 +1,166 @@
+setup register {group}
+setup register {university} {group}
+setup register моя группа {group}
+setup register {teacher}
+setup register {role:студент} {group}
+setup register я {role:студент} {university} из {group}
+setup register {role:студентка} {university} группа {group}
+setup register {role:преподаватель} {teacher}
+setup register я из {university}, {role:препод}, {teacher}
+setup register {university} {role:студент} {group}
+setup register {university} {role:преподаватель} {teacher}
+setup register учусь в {university} на {group}
+setup register я {role:преподаватель}
+setup register {role:студент}
+setup register {university}
+free register я {role:студент} {university}, группа {group}
+free register привет я {role:студентка} {university} из {group}
+free register хочу зарегистрироваться в {university} {group}
+free register учусь в {university}, моя группа {group}
+free register я из {group}, {university}
+free register я {role:студент} из {group}
+free register {role:студент} {university} {group}
+free register запиши меня как {role:студента} {university} {group}
+free register я {role:студнт} в {university} группа {group}
+free register я {role:студентка} в {university:политехе} {group}
+free register я {role:преподаватель} {university}, {teacher}
+free register я {role:препод}, меня зовут {teacher}
+free register преподаю в {university} моё имя {teacher}
+free register регистрация {role:препод} {teacher} {university}
+free register я {role:преподаватель} в {university}, фамилия {teacher}
+free register привет, я {role.student}, группа {group}
+free register здравствуйте! я из {university.gen}, группа {group}
+free register хочу начать, я {role.student} из {group}
+free register я здесь новенькая, учусь в {university.prep} на {group}
+free register запиши что я {role.student} в {university.prep}
+free register всем привет, я {role.student} группы {group} в {university.prep}
+free register {university}, по учёбе я из {group}
+free register настрой мне профиль, {role.student} {group}
+free register группа у меня {group} в {university.prep}
+free register привяжи меня как {role.student_acc}, {university}, {group}
+free register первый раз здесь. я {role.student}, вуз {university}
+free register это {group} из {university.gen}, я {role.student}
+free register мне нужна регистрация на группу {group}
+free register мой вуз {university} и я в {group}
+free register я из {university.gen}, номер моей группы {group}
+free register добрый день я {role.student} из {university.gen} группа {group}
+free register учусь на {group} в {university.prep}
+free register учусь в {university.prep}, обозначение группы {group}
+free register я в {group}, учусь в {university.prep}
+free register из {university.gen} я, группа {group}
+free register у меня группа {group}, я из {university.gen}
+free register я поступил в {university}, определили в {group}
+free register я поступила, учусь в группе {group}
+free register я в универе {university} в группе {group}
+free register регай на {group} из {university.gen}
+free register начинаем. {role.student}, из {university.gen}, учусь в {group}
+free register я тут первый раз, моя группа {group}
+free register помоги зарегистрироваться в {university.prep} в {group}
+free register хочу к вам, {university} {group}
+free register я {role.student} в группе {group}
+free register я {role.student} с {university.gen} из группы {group}
+free register в {university.prep} учусь на {group}, {role.student}
+free register регистрация студента, вуз {university} группа {group}
+free register зарегистрируй в группе {group}, вуз {university}
+free register профиль для студента из {university.gen}, {group}
+free register я первокурсник из группы {group} в {university.prep}
+free register только зашёл, я {role.student} {group} из {university.gen}
+free register я из группы {group} в универе {university}
+free register пришёл за расписанием. я {role.student}, группа {group}
+free register можно зарегистрировать меня на {group} в {university.prep}?
+free register я {role.student}, моя учёба в {university.prep}, гр {group}
+free register начать как {role.student_acc}, {group}
+free register данные для регистрации — {university}, группа {group}
+free register зарегистрироваться хочу, {group}, {role.student}
+free register {role.student} {group} из {university.gen}, добрый день
+free register здравствуйте, я {role.staff}, меня зовут {teacher}
+free register мои данные: {role.staff} {university}, {teacher}
+free register я веду пары в {university.prep}, фамилия {teacher}
+free register хочу завести профиль {role.staff}, {teacher}
+free register я преподаю в {university.prep}, зовут {teacher}
+free register добрый день, {teacher}, работаю в {university.prep}
+free register моё фио {teacher}, я {role.staff} из {university.gen}
+free register я {role.staff} в {university.prep} под фамилией {teacher}
+free register прошу записать меня как {role.staff_acc}, {teacher}
+free register нужен преподавательский профиль в {university.prep}, ФИО {teacher}
+free register преподаю, {teacher} из {university.gen}
+free register я из {university.gen}, {role.staff} по фамилии {teacher}
+free register регистрация преподавателя {teacher} из {university.gen}
+free register привет, {role.staff} {university} {teacher}
+free register {teacher}, преподаю в {university.prep}
+free register здравствуйте, это {role.staff} {teacher}
+free register я {role.staff} мой вуз {university} а фамилия {teacher}
+free register я работаю в {university.prep}, {role.staff} {teacher}
+free register моя роль {role.staff}, имя {teacher}
+free register хочу подключиться как {role.staff} из {university.gen}, зовут {teacher}
+free register регистрируюсь как {role.staff}, в расписании {teacher}
+free register {teacher}, я {role.staff}, вуз {university}
+free register в {university.prep} я {role.staff}, {teacher}
+free register зарегистрируйте меня как {role.staff_acc} {university}, {teacher}
+free register я {role.staff} и хочу видеть своё расписание, {teacher}
+free register я не студент, я {role.staff}, моя фамилия {teacher}
+free register я {role.staff}. Вуз {university}. ФИО {teacher}
+free register хочу начать, преподаю в {university.prep} как {teacher}
+free register преподавательский аккаунт, {university}, {teacher}
+setup register выбираю роль {role.student}
+setup register я буду как {role.student}
+setup register вариант {role.student}
+setup register буду пользоваться как {role.staff}
+setup register регистрируюсь как {role.staff}
+setup register {role.staff}, конечно
+setup register моя роль {role.student}
+setup register я в {university.prep}
+setup register с {university.gen}
+setup register мне нужен {university}
+setup register выбираю {university}
+setup register вуз у меня {university}
+setup register университет {university}
+setup register учусь в {university.prep}
+setup register я учусь в {university.prep}
+setup register мой университет это {university}
+setup register номер моей группы {group}
+setup register гр. {group}
+setup register у меня {group}
+setup register нужна группа {group}
+setup register у нас группа {group} называется
+setup register у нас обозначение {group}
+setup register это будет {group}
+setup register я учусь с {group}
+setup register я на {group}
+setup register я из {group}
+setup register я из группы {group}
+setup register учебная группа {group}, {university}
+setup register {group} из {university.gen}
+setup register {group}, студент
+setup register в группе {group} я {role.student}
+setup register {role.student}, учусь в группе {group}
+setup register в {university.prep} на {group}
+setup register группа {group} в универе {university}
+setup register как {role.student_acc} из {group}
+setup register запишите меня в {group}
+setup register универ {university}, гр {group}
+setup register я {teacher}
+setup register моё фио {teacher}
+setup register моя фамилия {teacher}
+setup register фамилия у меня {teacher}
+setup register по фамилии {teacher} ищите
+setup register меня зовут {teacher}
+setup register {teacher} моё имя
+setup register {teacher}, это я
+setup register ищите меня по {teacher}
+setup register я записан как {teacher}
+setup register в расписании я {teacher}
+setup register это {role.staff}, {teacher}
+setup register {role.staff} с {university.gen}, фамилия {teacher}
+setup register я {role.staff} по фамилии {teacher}
+setup register вуз {university}, я {role.staff}, {teacher}
+setup register запишите как {role.staff_acc}, фамилия {teacher}
+setup register подписан в расписании как {teacher}
+setup register я веду в {university.prep}, {teacher}
+setup register {teacher}, работаю в {university.prep}
+setup register преподаю, зовут {teacher}
+setup register могу дать фамилию, {teacher}
+setup register я {role.staff} в {university.prep}
+setup register для меня роль {role.staff}
+setup register {teacher}, я {role.staff}
+setup register меня в базе зовут {teacher}, из {university.gen}

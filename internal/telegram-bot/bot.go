@@ -166,6 +166,7 @@ func Register(ctx context.Context, bot *tele.Bot, handler *handlers.Handler) <-c
 	bot.Handle(&tele.Btn{Unique: "show_help"}, handler.HandleShowHelp)
 	bot.Handle(&tele.Btn{Unique: "help_topic"}, handler.HandleHelpTopic)
 	bot.Handle(&tele.Btn{Unique: "confirm_primary_group"}, handler.HandleConfirmPrimaryGroup)
+	bot.Handle(&tele.Btn{Unique: "quick_group"}, handler.PrivateOnly(handler.HandleQuickGroup))
 	bot.Handle(&tele.Btn{Unique: "schedule_feedback"}, handler.HandleScheduleFeedback)
 	bot.Handle(&tele.Btn{Unique: "search_view_settings"}, handler.HandleSearchViewSettings)
 	bot.Handle(&tele.Btn{Unique: "set_search_view"}, handler.HandleSetSearchView)
@@ -194,6 +195,10 @@ func Register(ctx context.Context, bot *tele.Bot, handler *handlers.Handler) <-c
 	bot.Handle("Настройки", handler.PrivateOnly(handler.HandleSettings))
 	bot.Handle("Горячая линия", handler.PrivateOnly(handler.HandleHotline))
 
+	bot.Handle("/ai", handler.PrivateOnly(handler.HandleAI))
+	bot.Handle("/account", handler.PrivateOnly(handler.HandleAccount))
+	bot.Handle("/new", handler.PrivateOnly(handler.HandleAI))
+	bot.Handle(&tele.Btn{Unique: "ai_answer"}, handler.HandleAIAnswer)
 	bot.Handle(tele.OnText, handler.HandleTextInput)
 	return commandsReady
 }

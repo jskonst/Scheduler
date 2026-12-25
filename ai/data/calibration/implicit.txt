@@ -1,0 +1,139 @@
+free schedule.day {date.day} какие будут лекции у группы {group} по {subject.dat}
+free schedule.day скинь сюда пары {group} {date.for} если можешь
+free schedule.day есть занятия у ребят из {group} {date.day}
+free schedule.day расскажешь про {subject.acc} {date.day} по расписанию
+free schedule.day посмотрим {date.for} план учёбы
+free schedule.day {group} что у них на очереди {date.day}
+free schedule.day {date.day} есть хоть что-то в расписании?
+free schedule.day мне бы только предмет {subject} в расписании {group}
+free schedule.day {date.day} что будет читать у нас кафедра по {subject.dat}
+free schedule.day у меня в группе вообще стоят пары {date.day}
+free schedule.first {date.day} чтобы к началу успеть, когда первая?
+free schedule.first с какой лекции начинаем {date.day} по {subject.dat}
+free schedule.first самое первое занятие для {group} во сколько {date.day}
+free schedule.first во сколько {date.day} у ребят из {group} старт учёбы
+free schedule.last дай мне конец последней пары {date.day} группы {group}
+free schedule.last сколько времени до конца пар {date.day}, во сколько заканчиваем
+free schedule.last {date.day} до скольки {group} учатся в этот день
+free schedule.last по {subject.dat} что у нас последним стоит {date.day}
+free schedule.count подсчитаешь мне занятия {group} {date.day}
+free schedule.count {date.day} всего сколько раз будут пары по {subject.dat}
+free schedule.count надо понять, сколько лекций в расписании {date.day} у {group}
+free schedule.count сколько {date.day} сидеть пар, чисто количество
+free schedule.span {date.day} надолго у нас занятия, от начала до конца сколько времени
+free schedule.gaps у {group} окна в плане {date.day} намечаются?
+free schedule.lunch когда {date.day} есть {minutes} мин чтобы пообедать
+free next_lesson.current сейчас у {group} что идёт в расписании
+free next_lesson.next кинь ближайшее занятие для группы {group}
+free next_lesson.next какая у нас там будет пара следующей
+lesson schedule подскажешь кто читает этот предмет
+free teacher найти бы {teacher.full} в преподавателях
+free teacher покажи мне какие пары читает {teacher} {date.day} по плану
+free teacher узнать расписание преподавателя {teacher.gen} {date.for}
+free teacher {date.day} {teacher.full} с кем ведёт занятия
+free teacher как глянуть план занятий лектора {teacher.gen}
+free teacher меня интересует у кого будет {teacher} {date.day}
+free teacher пары с преподавателем {teacher.full} {date.day} можно глянуть
+free teacher проверь по базе есть {teacher.full} среди преподавателей
+free teacher покажешь где {date.day} препод {teacher} ведёт занятия
+free export скинь файл для импорта в календарь с парами {group}
+free export нужен документ в {format.file} {date.for} со списком занятий
+free export дай сохранить как {format.file} расписание группы {group}
+free export пару дней хочу иметь офлайн, пришли расписание {date.for} файлом
+free export выгрузи в виде {format:картинки} все пары {group} {date.day}
+free export отправь мне занятия {date.for} в файл {format.file}
+setup register номер моей группы в {university.prep} вот {group}
+setup register {role.student} из {university.gen}, номер в списке групп {group}
+setup register {group} моя по учёбе
+setup register буду {role.staff_acc}, {teacher.full}
+setup register в списках меня найдёшь как {teacher.full}, я {role.staff}
+free register я тут впервые, {role.student} {university.gen}, прикрепи к {group}
+free register оформляем мой профиль, я {role.staff} в {university.prep} {teacher.full}
+free register хочу начать как {role.student} из {university.gen} с группой {group}
+free register {teacher.full} это я, являюсь {role.staff} из {university.gen}
+free change_group можно в профиле сделать основной {group}?
+free change_group отныне буду в {group}, смени основную на неё
+free change_group я на другую перевёлся, хочу основную группу {group}
+free change_group выстави по дефолту группу {group}, основную меняем
+free change_group в качестве моей укажи {group}
+free daily_on включи мне рассылку плана по утрам на {time.clock}
+free daily_on сделай чтобы каждый день в {time} приходил список пар
+free daily_on ежедневно к {time.clock} отправляй учёбу в личку
+free daily_on поставишь ежедневный график на {time}?
+free daily_on хочу чтобы пары на день появлялись тут в {time.clock}
+free daily_off останови утренние сообщения о парах у меня
+free daily_off мне больше не нужна доставка плана каждое утро
+free daily_off надоело автополучение расписания, убери его
+free daily_off выключай уже рассылку занятий на сегодня
+free reminder пиши пожалуйста когда останется {minutes} минут до пары
+free reminder подавай сигнал минут за {minutes} до каждого занятия
+free reminder за {minutes} мин до начала пар жду оповещение
+free reminder пришли предупреждение за {minutes} минут перед лекцией
+free reminder ставим оповещения о парах за {minutes} мин
+lesson lesson_room прошу перенести занятие сюда {room}
+lesson lesson_room вбить надо другой кабинет {room}
+lesson lesson_room пусть у этого занятия будет аудитория {room} {scope}
+lesson lesson_room {scope} сюда поставь кабинет {room}
+lesson lesson_room на этой неделе замени кабинет здесь на {room}
+lesson lesson_room положено в {room}, исправь у этой пары аудиторию
+free lesson_room {date.day} все занятия по {subject.dat} перенеси в {room}
+free lesson_room для {subject.gen} {date.day} кабинет пусть будет {room}
+free lesson_room пара по {subject.dat} {date.day} должна быть в ауд {room}
+lesson note на дом на эту пару запиши вот это: {note.task}
+lesson note добавь к этому занятию такой текст {note}
+lesson note в графе комментарий к лекции отметь {note.task}
+lesson note задание хочу себе сохранить — {note.task}
+lesson note можно в заметках к паре записать {note}
+lesson note зафиксируй здесь домашнее {note.task}
+lesson note прикрепляю заметку {note}
+free note мне нужна запись для {subject.gen} — {note}
+free note добавь к занятиям по {subject.dat} комментарий {note.task}
+free note пометь на паре по {subject.dat} {note.task}
+free note к {subject.dat} домашнее запиши {note.task}
+free note на {subject.acc} надо записать задание {note.task}
+free note запиши {note.task} к {subject.dat}
+free unknown какая пара чисел даёт сумму десять
+free unknown чай или кофе будешь с утра?
+free unknown как начать учёбу заново
+free unknown сколько длится обед у сотрудников
+free unknown с какой остановки идёт автобус до политеха
+free unknown какой предмет нужно сдавать на экзамене для поступления
+free unknown как найти свободное время на репетитора
+free unknown до какого времени принимают заявления
+free unknown хочу узнать когда проходит платёж по карте
+free unknown подскажи цену проездного студента
+free unknown первую главу по литературе уже прочитали
+free unknown когда пары будут дешевле в магазине обуви?
+free unknown скок сегодня снега выпало
+free unknown {group} не надо мне ставить главной, не хочу
+free unknown не просил я присылать мне всё в {time.clock}
+free unknown заявку на переход в {group} пока не подавай
+free unknown как выключают сообщения о расписании по утрам
+free unknown в какие сроки нужно закрыть задолженности
+free unknown когда проходит день первокурсника
+free unknown что взять из дома в общежитие
+free unknown ты лекции по праву можешь объяснить?
+free unknown как у студентов проходит первая практика на заводе
+free unknown куда идти за справкой о стипендии
+free unknown хочу в институт поступать, сколько стоит
+free unknown можно ли устроиться к вам на работу
+free unknown помоги с выбором темы для проекта по статистике
+free unknown первый корпус от второго далеко
+free unknown преподаватель говорил взять учебники с собой
+free unknown сколько окон и компьютеров в классе
+free unknown когда можно будет позвонить куратору
+free unknown как готовиться к первой сессии
+free unknown почему день такой короткий зимой
+free unknown можно попросить решить задание по химии?
+lesson unknown пожалуйста не трогай заметки к занятию
+lesson unknown в {room} не хочу переносить
+lesson unknown есть у кого ручка
+lesson unknown расскажи как добавлять домашнее задание к паре
+free register я {role.student} из {university.gen} в {group}, | daily_on каждый день к {time} пришли занятия
+free change_group выставь основную группу {group} | reminder и за {minutes} минут напоминай о парах
+free daily_off отмени утренние сводки | reminder и за {minutes} мин до занятий сообщай
+free change_group перепривяжи на {group} | daily_on плюс включи сводку к {time.clock}
+free schedule открой список пар {date.for} | export и мне его в {format.file}
+free schedule глянь занятия {date.for} группы {group}, | export скинь их файлом
+lesson lesson_room установи тут кабинет {room} | note и в примечание укажи {note.task}
+lesson note впиши на дом {note.task} | lesson_room и тут кабинет поставь {room}

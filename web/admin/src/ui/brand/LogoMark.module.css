@@ -5,30 +5,6 @@
   padding-inline: 5px;
   flex-shrink: 0;
 }
-.logo-mark {
-  display: grid;
-  width: 30px;
-  grid-template-columns: minmax(0, 1fr);
-  overflow: clip;
-  gap: 3px;
-  transform: skew(-20deg);
-}
-.logo-mark span {
-  width: 88%;
-  height: 7px;
-  background: color-mix(in srgb, var(--chosen-accent, #9670ff) 50%, white);
-  border-radius: 2px;
-  animation: draw 0.5s var(--ease-out) backwards;
-}
-.logo-mark .line-b {
-  margin-left: 12%;
-  background: var(--chosen-accent, #ab84ff);
-  animation-delay: 0.08s;
-}
-.logo-mark .logo-mark-dot {
-  background: var(--feature-accent, #8d5af4);
-  animation-delay: 0.16s;
-}
 .logo-lockup strong {
   display: block;
   font-size: 21px;
@@ -40,10 +16,4 @@
   font-size: 11px;
   color: var(--muted);
   letter-spacing: 0.01em;
-}
-@keyframes draw {
-  from {
-    transform: translateX(-4px) scaleX(0.3);
-    opacity: 0;
-  }
 }

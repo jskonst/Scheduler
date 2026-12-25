@@ -1,3 +1,4 @@
+import { ScheduleContours } from "../personal-shared/ScheduleContours";
 import { dayOverview, type Agenda } from "./model";
 import styles from "./NowNext.module.css";
 import buttonStyles from "../../ui/button/Button.module.css";
@@ -55,20 +56,7 @@ export function NowNext({ target, revision }: { target: Target; revision: number
   const unavailable = !published && !agenda.days.some((day) => day.lessons.length);
   return (
     <section className={styles["personal-now"]} aria-label="Сейчас и дальше">
-      <svg
-        className={styles.contours}
-        viewBox="0 0 360 200"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        {Array.from({ length: 19 }, (_, i) => (
-          <path
-            key={i}
-            pathLength={1}
-            d={`M ${65 + i * 16} 210 C 170 ${140 + i * 6}, ${225 + i * 8} ${190 - i * 6}, 375 ${-70 + i * 11}`}
-          />
-        ))}
-      </svg>
+      <ScheduleContours />
       <div className={styles["personal-now-heading"]}>
         <span>
           <Clock3 size={16} /> Сейчас и дальше

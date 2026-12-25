@@ -7,6 +7,7 @@ import (
 
 	"github.com/J0es1ick/Scheduler/internal/domain"
 	"github.com/google/uuid"
+	"github.com/jmoiron/sqlx"
 )
 
 func (r *PersonalScheduleRepository) Notes(ctx context.Context, userID string) ([]domain.PersonalNote, error) {
@@ -21,6 +22,14 @@ func (r *PersonalScheduleRepository) SaveNote(ctx context.Context, item domain.P
 		return nil, err
 	}
 	defer tx.Rollback()
+	result, err := SaveNoteTx(ctx, tx, item, expected, rebind)
+	if err != nil {
+		return nil, err
+	}
+	return result, tx.Commit()
+}
+func SaveNoteTx(ctx context.Context, tx *sqlx.Tx, item domain.PersonalNote, expected int64, rebind bool) (*domain.PersonalNote, error) {
+	var err error
 	var owner string
 	if err = tx.GetContext(ctx, &owner, `SELECT id FROM users WHERE id=$1 AND NOT bot_blocked FOR UPDATE`, item.UserID); err != nil {
 		return nil, err
@@ -53,7 +62,7 @@ func (r *PersonalScheduleRepository) SaveNote(ctx context.Context, item domain.P
 	if err != nil {
 		return nil, err
 	}
-	return &item, tx.Commit()
+	return &item, nil
 }
 
 func (r *PersonalScheduleRepository) DeleteNote(ctx context.Context, userID, id string, version int64) error {

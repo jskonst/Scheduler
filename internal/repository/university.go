@@ -14,7 +14,7 @@ type UniversityRepository struct {
 	db *sqlx.DB
 }
 
-const universityColumns = `id, name, full_name, schedule_url, timezone, locale,
+const universityColumns = `id, name, COALESCE(full_name,'') AS full_name, COALESCE(schedule_url,'') AS schedule_url, timezone, locale,
 	first_weekday, academic_week_anchor, is_active, created_at, updated_at`
 
 func NewUniversityRepository(db *sqlx.DB) *UniversityRepository {

@@ -1,0 +1,100 @@
+note	lesson note надо приписать к этой лекции {note:пропуски закрываем до мая}
+note	lesson note запиши мне задание целиком: {note:конспект по двум главам и тест на портале}
+note	free note сделай к {subject:правоведению} пометку — {note:обновить список законов}
+note	lesson note хочу чтобы тут было написано {note:нужно подготовить два тезиса}
+note	free note в задания к {subject:теории графов} впиши {note:построение дерева, вариант Б}
+note	lesson note пометь пожалуйста под парой {note:препод отпустит на 10 минут раньше}
+note	free note мне в домашку по {subject:генетике} добавь {note:читать параграф 36}
+note	lesson note можешь запомнить как дз {note:сравнить показатели за 2021 и 2023}
+note	free note по {subject:китайскому} задали, запомни, {note:прописать 40 иероглифов}
+note	lesson note внеси сюда задание на следующий раз — {note:в Moodle пройти опрос №5}
+note	free note домашнее к {subject:теплотехнике} запиши {note:расчёт потерь тепла}
+note	lesson note коммент оставлю такой: {note:на этой неделе мы в Б-105}
+note	lesson note занеси мне в дз {note:стр. 75, зад. 6а и 6б}
+note	free note добавь к предмету {subject:Финансы} заметку {note:прийти на полчаса позже}
+note	lesson note ещё в примечании напиши {note:не забыть про оплату экскурсии}
+negation	free unknown не перепривязывай меня пока к {group:ТЛ-66}, рано
+negation	free unknown что будет если поставить {group:4/334} вместо текущей?
+negation	free unknown я ещё подумаю насчёт утренней отправки, ничего не включай
+negation	lesson unknown с заменой на {room:В-508} погоди, она под вопросом
+negation	free unknown ты меня не так понял, выключать ежедневку не просил
+negation	free unknown не шли в {time:07:08}, я пока время не выбрал
+negation	lesson unknown дз пока не вписывай, могу ошибиться
+negation	free unknown можно узнать как работает смена основной группы?
+negation	lesson unknown не записывай {note:сдача отчёта}, это уже сделали
+negation	free unknown не нужно сейчас ставить напоминание за {minutes:46} минут
+negation	free unknown не отменяй отправку плана по утрам
+negation	free unknown номер группы мне менять пока незачем
+negation	free schedule расписание {group:ДИ-93} дай глянуть, но мою не меняй
+negation	free schedule мне {group:1/864} лишь для просмотра {date:на понедельник}, без привязки
+negation	free schedule не делай меня участником, просто посмотри пары у {group:ЭД-32}
+outside	free unknown когда открывается читальный зал на первом этаже?
+outside	free unknown скинь меню на обед из столовки
+outside	free unknown у тебя много знакомых среди студентов
+outside	free unknown реши за меня контрольную по высшей математике
+outside	free unknown сколько стоит проезд по студенческому
+outside	free unknown кто отвечает за распределение мест в общаге
+outside	free unknown на какой балл надо написать тест
+outside	free unknown в какой срок нужно вернуть книжки
+outside	free unknown чей сегодня день рождения в нашей группе
+outside	free unknown можно ли забрать документы по доверенности?
+outside	free unknown помоги выбрать тему для практики
+outside	free unknown скажи когда пойдёт снег
+outside	free unknown покажи мне дорогу к остановке
+outside	free unknown ты вообще понимаешь сарказм?
+outside	free unknown что надо для получения красного диплома
+followup	free schedule а можешь для них ещё {date:на понедельник}?
+followup	free schedule посмотри ту же дату, только группа {group:ПЭ-86}
+followup	free schedule тогда как у них {date:в четверг}?
+followup	free schedule давай теперь такое же, но уже по моей группе
+followup	free schedule нет, я про {date:послезавтра}
+followup	free schedule а на этот же день у {group:5/607} что?
+followup	lesson schedule какой там кабинет написан?
+followup	lesson schedule а она со скольки начинается
+followup	lesson next_lesson а следующее за этим занятием какое?
+followup	lesson schedule что за преподаватель тут у нас будет?
+schedule	free schedule до скольки торчать в универе {date:в среду}?
+schedule	free schedule {date:завтра} получится уйти до обеда?
+schedule	free schedule у {group:АП-41} {date:в пятницу} между парами большие окна?
+schedule	free schedule с чего начнутся занятия {date:в четверг} у {group:3-РМ-П}?
+schedule	free schedule {date:в субботу} мне в универ к какому времени?
+schedule	free schedule узнать бы сколько у меня будет занятий {date:послезавтра}
+schedule	free schedule какое у {group:ИТ-37} расписание {date:на 9 сентября}
+schedule	free schedule во сколько будет последняя у нас {date:завтра}?
+schedule	free schedule {date:в понедельник} пар много поставили нам?
+schedule	free schedule узнай план у {group:5/717} {date:на среду} пожалуйста
+combined	free schedule покажи расписание у {group:5/923} {date:на вторник} | export и заодно вышли в {format:PDF}
+combined	lesson lesson_room впиши вместо этой {room:806}, | note а на дом добавь {note:выучить два определения}
+combined	free daily_off давай прекратим получать ежедневку, | reminder а за {minutes:34} минуты перед парой напоминай
+combined	free change_group по умолчанию открывай {group:АР-56} | daily_on и подключи отправку на {time:08:52}
+combined	free change_group поправь главную группу на {group:ИП-91} | daily_off и отключи расписание по утрам
+combined	free daily_on присылай расписание в {time:06:57} ежедневно, | reminder ещё хочу напоминание за {minutes:11} минут
+combined	free lesson_room {date:завтра} перенеси {subject:алгебру} в {room:А-632} | note и в дз добавь {note:решить вариант 8}
+combined	free register я из {university:ИГЭУ}, группа {group:2-ИЭ-Х}, | daily_on мне нужно ежедневное расписание в {time:07:38}
+combined	lesson lesson_room тут поставь {room:201}, | note ещё хочу заметку {note:взять материалы к зачёту}
+combined	free schedule какие пары стоят {date:на пятницу}? | export и пришли это всё {format:картинкой}
+control	free change_group у меня поменялась группа, поставь {group:ФБ-90} главной
+control	free change_group привяжи лучше к группе {group:4/860}
+control	free daily_on мне каждое утро нужен список занятий к {time:07:28}
+control	free daily_on включи мне отправку расписания раз в день в {time:06:34}
+control	free daily_off больше не присылай по утрам пары, надоело
+control	free daily_off хочу отказаться от автоматических сообщений с расписанием
+control	free reminder за {minutes:36} минут предупреди меня о каждой паре
+control	free reminder поставь уведомление за {minutes:7} минут перед началом занятий
+control	free teacher {teacher:Прохоров А. Е.} {date:сегодня} у кого ведёт пары
+control	free teacher во сколько начинает работать {teacher:Юдина} {date:в понедельник}?
+control	setup register {role:студент} из {university:политеха} с группы {group:ДП-55}
+control	free register зарегистрируй меня, я {role:преподаватель} из {university:ИГХТУ}, {teacher:Бойкова В.П.}
+control	free export выгрузи мне занятия {date:на сентябрь}, формат {format:ICS}
+control	free export можно мне {format:картинкой} то что у {group:МЕ-53} {date:в среду}
+control	lesson lesson_room смени здесь номер кабинета, теперь {room:219а}
+control	free lesson_room {date:завтра} у {subject:оптики} будет {room:905}, поправь
+control	free next_lesson мне на следующую в какой кабинет бежать
+control	free next_lesson чем у нас сейчас занимаются на паре?
+control	free teacher посмотри в каких аудиториях {date:в пятницу} ведёт {teacher:Яковлева О.И.}
+control	setup register мне надо как {role:преподу} войти, я {teacher:Григорьев Р. Д.}
+control	free schedule сколко пар будт {date:завтра} у {group:ГТ-35}?
+control	free teacher откой пары у {teacher:Рыжова} {date:на седня}
+control	free change_group помняй групппу мне на {group:4/304}
+control	free reminder напомии за {minutes:27} минут до перой пары
+control	free daily_off убери расслку пар каждое утрро

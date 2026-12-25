@@ -1,0 +1,489 @@
+free schedule.first во сколько первая
+free schedule.first {date.day} во сколько первая
+free schedule.first во сколько первая {date.day}?
+free schedule.first к скольки на учёбу
+free schedule.first у {group} к скольки на учёбу
+free schedule.first к скольки на учёбу у {group} {date.day}?
+free schedule.first ко скольки мне приходить
+free schedule.first у меня ко скольки мне приходить
+free schedule.first ко скольки мне приходить у нас?
+free schedule.first назови время начала занятий
+free schedule.first скажи пожалуйста назови время начала занятий
+free schedule.first назови время начала занятий у группы {group}?
+free schedule.first во сколько начинается первая пара
+free schedule.first а у нас во сколько начинается первая пара
+free schedule.first во сколько начинается первая пара {date.day} у {group}?
+free schedule.first к какому часу на учёбу
+free schedule.first у {group} {date.day} к какому часу на учёбу
+free schedule.first к какому часу на учёбу {date.day}?
+free schedule.first на сколько мне к первой
+free schedule.first а на сколько мне к первой
+free schedule.first на сколько мне к первой у {group}?
+free schedule.first когда приходить на первую пару
+free schedule.first подскажи, когда приходить на первую пару
+free schedule.first когда приходить на первую пару {date.day}?
+free schedule.first во сколько нужно быть в вузе
+free schedule.first {date.day} у нас во сколько нужно быть в вузе
+free schedule.first во сколько нужно быть в вузе у нас {date.day}?
+free schedule.first в какое время начинается учебный день
+free schedule.first посмотри в какое время начинается учебный день
+free schedule.first в какое время начинается учебный день {date.day}?
+free schedule.first какая первая пара
+free schedule.first тогда какая первая пара
+free schedule.first какая первая пара у {group}?
+free schedule.first с чего начинаем день
+free schedule.first у меня {date.day} с чего начинаем день
+free schedule.first с чего начинаем день {date.day}?
+free schedule.first как рано надо встать на пары
+free schedule.first {date.day} как рано надо встать на пары
+free schedule.first как рано надо встать на пары {date.day}?
+free schedule.first когда начало занятий
+free schedule.first у {group} когда начало занятий
+free schedule.first когда начало занятий у {group} {date.day}?
+free schedule.first когда нужно быть на парах
+free schedule.first у меня когда нужно быть на парах
+free schedule.first когда нужно быть на парах у нас?
+free schedule.first во сколько старт занятий
+free schedule.first скажи пожалуйста во сколько старт занятий
+free schedule.first во сколько старт занятий у группы {group}?
+free schedule.first что у нас первым в расписании
+free schedule.first где будет первая пара
+free schedule.first у {group} {date.day} где будет первая пара
+free schedule.first где будет первая пара {date.day}?
+free schedule.first к скольким в универ
+free schedule.first а к скольким в универ
+free schedule.first к скольким в универ у {group}?
+free schedule.first со скольких пары
+free schedule.first подскажи, со скольких пары
+free schedule.first со скольких пары {date.day}?
+free schedule.first с какой пары начинаем
+free schedule.first {date.day} у нас с какой пары начинаем
+free schedule.first с какой пары начинаем у нас {date.day}?
+free schedule.first во сколько стартуем
+free schedule.first посмотри во сколько стартуем
+free schedule.first во сколько стартуем {date.day}?
+free schedule.first покажи первую пару
+free schedule.first тогда покажи первую пару
+free schedule.first покажи первую пару у {group}?
+free schedule.first когда первая в расписании
+free schedule.first у меня {date.day} когда первая в расписании
+free schedule.first когда первая в расписании {date.day}?
+free schedule.first в какое время к первой
+free schedule.first {date.day} в какое время к первой
+free schedule.first в какое время к первой {date.day}?
+free schedule.first к скольки ехать на пары
+free schedule.first у {group} к скольки ехать на пары
+free schedule.first к скольки ехать на пары у {group} {date.day}?
+free schedule.first когда начинается учёба
+free schedule.first у меня когда начинается учёба
+free schedule.first когда начинается учёба у нас?
+free schedule.first скажи первый предмет
+free schedule.first скажи пожалуйста скажи первый предмет
+free schedule.first скажи первый предмет у группы {group}?
+free schedule.first на какую пару приходить с утра
+free schedule.first а у нас на какую пару приходить с утра
+free schedule.first на какую пару приходить с утра {date.day} у {group}?
+free schedule.first где и когда первая
+free schedule.first у {group} {date.day} где и когда первая
+free schedule.first где и когда первая {date.day}?
+free schedule.first первое занятие во сколько
+free schedule.first а первое занятие во сколько
+free schedule.first первое занятие во сколько у {group}?
+free schedule.first начало первой пары
+free schedule.first подскажи, начало первой пары
+free schedule.first начало первой пары {date.day}?
+free schedule.first с какого времени учимся
+free schedule.first {date.day} у нас с какого времени учимся
+free schedule.first с какого времени учимся у нас {date.day}?
+free schedule.first во сколько к первому занятию
+free schedule.first посмотри во сколько к первому занятию
+free schedule.first во сколько к первому занятию {date.day}?
+free schedule.first в какой аудитории первая
+free schedule.first тогда в какой аудитории первая
+free schedule.first в какой аудитории первая у {group}?
+free schedule.first когда стартует учёба
+free schedule.first у меня {date.day} когда стартует учёба
+free schedule.first когда стартует учёба {date.day}?
+free schedule.first как называется первая пара
+free schedule.first {date.day} как называется первая пара
+free schedule.first как называется первая пара {date.day}?
+free schedule.first с чего начнётся учёба
+free schedule.first у {group} с чего начнётся учёба
+free schedule.first с чего начнётся учёба у {group} {date.day}?
+free schedule.first к которому часу на занятия
+free schedule.first у меня к которому часу на занятия
+free schedule.first к которому часу на занятия у нас?
+free schedule.first что за пара стоит первой
+free schedule.first скажи пожалуйста что за пара стоит первой
+free schedule.first что за пара стоит первой у группы {group}?
+free schedule.first первая лекция в каком кабинете
+free schedule.first а у нас первая лекция в каком кабинете
+free schedule.first первая лекция в каком кабинете {date.day} у {group}?
+free schedule.first в какое время начинается самая ранняя пара
+free schedule.first у {group} {date.day} в какое время начинается самая ранняя пара
+free schedule.first в какое время начинается самая ранняя пара {date.day}?
+free schedule.first {date.day} у {group} что идёт первым
+free schedule.first первая пара для {group} {date.for}
+free schedule.first назови первое занятие {date.for}
+free schedule.first когда у меня {date.day} начало пар
+free schedule.first {date.day} мне со скольки в университете надо быть
+free schedule.first {date.day} к какому часу приезжать на учёбу
+free schedule.first скажи мне во сколько начало первой пары {date.day}
+free schedule.first у {group} какой первый предмет {date.day}
+free schedule.first пара с утра у {group} во сколько {date.day}
+free schedule.first когда у нас первая {date.day} и где она
+free schedule.last конец пар во сколько
+free schedule.last {date.day} конец пар во сколько
+free schedule.last конец пар во сколько {date.day}?
+free schedule.last когда домой
+free schedule.last у {group} когда домой
+free schedule.last когда домой у {group} {date.day}?
+free schedule.last когда заканчивается учёба
+free schedule.last у меня когда заканчивается учёба
+free schedule.last когда заканчивается учёба у нас?
+free schedule.last во сколько я свободен
+free schedule.last скажи пожалуйста во сколько я свободен
+free schedule.last во сколько я свободен у группы {group}?
+free schedule.last до которого часа пары
+free schedule.last а у нас до которого часа пары
+free schedule.last до которого часа пары {date.day} у {group}?
+free schedule.last когда закончится последняя пара
+free schedule.last у {group} {date.day} когда закончится последняя пара
+free schedule.last когда закончится последняя пара {date.day}?
+free schedule.last когда можно будет уйти домой
+free schedule.last а когда можно будет уйти домой
+free schedule.last когда можно будет уйти домой у {group}?
+free schedule.last до скольки сидим в универе
+free schedule.last подскажи, до скольки сидим в универе
+free schedule.last до скольки сидим в универе {date.day}?
+free schedule.last в какое время заканчиваем
+free schedule.last {date.day} у нас в какое время заканчиваем
+free schedule.last в какое время заканчиваем у нас {date.day}?
+free schedule.last во сколько конец занятий
+free schedule.last посмотри во сколько конец занятий
+free schedule.last во сколько конец занятий {date.day}?
+free schedule.last покажи последнюю пару
+free schedule.last тогда покажи последнюю пару
+free schedule.last покажи последнюю пару у {group}?
+free schedule.last когда конец последнего занятия
+free schedule.last у меня {date.day} когда конец последнего занятия
+free schedule.last когда конец последнего занятия {date.day}?
+free schedule.last когда закончится учебный день
+free schedule.last {date.day} когда закончится учебный день
+free schedule.last когда закончится учебный день {date.day}?
+free schedule.last что у нас последнее
+free schedule.last до скольких я на парах
+free schedule.last у меня до скольких я на парах
+free schedule.last до скольких я на парах у нас?
+free schedule.last во сколько уходим с учёбы
+free schedule.last скажи пожалуйста во сколько уходим с учёбы
+free schedule.last во сколько уходим с учёбы у группы {group}?
+free schedule.last назови время окончания пар
+free schedule.last а у нас назови время окончания пар
+free schedule.last назови время окончания пар {date.day} у {group}?
+free schedule.last конец последней пары
+free schedule.last у {group} {date.day} конец последней пары
+free schedule.last конец последней пары {date.day}?
+free schedule.last до скольки мы заняты
+free schedule.last а до скольки мы заняты
+free schedule.last какой предмет последний
+free schedule.last подскажи, какой предмет последний
+free schedule.last какой предмет последний {date.day}?
+free schedule.last последняя во сколько
+free schedule.last {date.day} у нас последняя во сколько
+free schedule.last последняя во сколько у нас {date.day}?
+free schedule.last когда мы освобождаемся
+free schedule.last посмотри когда мы освобождаемся
+free schedule.last когда мы освобождаемся {date.day}?
+free schedule.last во сколько я закончу учиться
+free schedule.last тогда во сколько я закончу учиться
+free schedule.last во сколько я закончу учиться у {group}?
+free schedule.last когда уйду из универа
+free schedule.last у меня {date.day} когда уйду из универа
+free schedule.last когда уйду из универа {date.day}?
+free schedule.last какая пара стоит последней
+free schedule.last {date.day} какая пара стоит последней
+free schedule.last какая пара стоит последней {date.day}?
+free schedule.last самая поздняя пара по расписанию
+free schedule.last у {group} самая поздняя пара по расписанию
+free schedule.last самая поздняя пара по расписанию у {group} {date.day}?
+free schedule.last во сколько можно домой
+free schedule.last у меня во сколько можно домой
+free schedule.last во сколько можно домой у нас?
+free schedule.last когда закончится последняя лекция
+free schedule.last скажи пожалуйста когда закончится последняя лекция
+free schedule.last когда закончится последняя лекция у группы {group}?
+free schedule.last до какого времени сидеть на занятиях
+free schedule.last а у нас до какого времени сидеть на занятиях
+free schedule.last до какого времени сидеть на занятиях {date.day} у {group}?
+free schedule.last до какого часа у меня пары
+free schedule.last до какого часа у меня пары {date.day}?
+free schedule.last конец учебного дня
+free schedule.last а конец учебного дня
+free schedule.last конец учебного дня у {group}?
+free schedule.last во сколько отпустят с последней пары
+free schedule.last подскажи, во сколько отпустят с последней пары
+free schedule.last во сколько отпустят с последней пары {date.day}?
+free schedule.last какая дисциплина в конце дня
+free schedule.last {date.day} у нас какая дисциплина в конце дня
+free schedule.last какая дисциплина в конце дня у нас {date.day}?
+free schedule.last во сколько я смогу уехать с пар
+free schedule.last посмотри во сколько я смогу уехать с пар
+free schedule.last во сколько я смогу уехать с пар {date.day}?
+free schedule.last когда я могу идти домой
+free schedule.last тогда когда я могу идти домой
+free schedule.last когда я могу идти домой у {group}?
+free schedule.last до скольки занятия
+free schedule.last у меня {date.day} до скольки занятия
+free schedule.last до скольки занятия {date.day}?
+free schedule.last до какой пары учимся
+free schedule.last {date.day} до какой пары учимся
+free schedule.last до какой пары учимся {date.day}?
+free schedule.last какая последняя и когда кончается
+free schedule.last у {group} какая последняя и когда кончается
+free schedule.last какая последняя и когда кончается у {group} {date.day}?
+free schedule.last время окончания последней
+free schedule.last у меня время окончания последней
+free schedule.last время окончания последней у нас?
+free schedule.last к какому времени закончатся занятия
+free schedule.last скажи пожалуйста к какому времени закончатся занятия
+free schedule.last к какому времени закончатся занятия у группы {group}?
+free schedule.last а когда уже всё закончится
+free schedule.last а у нас а когда уже всё закончится
+free schedule.last а когда уже всё закончится {date.day} у {group}?
+free schedule.last до скольки торчать на парах
+free schedule.last у {group} {date.day} до скольки торчать на парах
+free schedule.last до скольки торчать на парах {date.day}?
+free schedule.last {date.day} когда после пар можно будет уйти?
+free schedule.last покажи последнюю пару {date.for}
+free schedule.last на группе {group} {date.day} когда освободятся
+free schedule.last как поздно я {date.day} закончу
+free schedule.last когда там {date.day} заканчивается последняя у {group}
+free schedule.last {date.day} до скольки мне в универе быть
+free schedule.last скажи во сколько мы {date.day} освободимся
+free schedule.last у {group} конец учёбы {date.day} на какое время
+free schedule.last что {date.day} у меня на последней паре
+free schedule.last когда у {group} {date.day} финиш
+free schedule.span со скольки до скольки пары
+free schedule.span {date.day} со скольки до скольки пары
+free schedule.span со скольки до скольки пары {date.day}?
+free schedule.span с какого до какого времени учимся
+free schedule.span у {group} с какого до какого времени учимся
+free schedule.span с какого до какого времени учимся у {group} {date.day}?
+free schedule.span со скольких и до скольких занятия
+free schedule.span у меня со скольких и до скольких занятия
+free schedule.span со скольких и до скольких занятия у нас?
+free schedule.span когда начинаем и когда заканчиваем
+free schedule.span скажи пожалуйста когда начинаем и когда заканчиваем
+free schedule.span когда начинаем и когда заканчиваем у группы {group}?
+free schedule.span во сколько приходить и уходить
+free schedule.span а у нас во сколько приходить и уходить
+free schedule.span во сколько приходить и уходить {date.day} у {group}?
+free schedule.span начало и конец занятий
+free schedule.span у {group} {date.day} начало и конец занятий
+free schedule.span начало и конец занятий {date.day}?
+free schedule.span какие первая и последняя пары
+free schedule.span а какие первая и последняя пары
+free schedule.span какие первая и последняя пары у {group}?
+free schedule.span с какой и по какую пару учимся
+free schedule.span подскажи, с какой и по какую пару учимся
+free schedule.span с какой и по какую пару учимся {date.day}?
+free schedule.span скажи границы учебного дня
+free schedule.span {date.day} у нас скажи границы учебного дня
+free schedule.span скажи границы учебного дня у нас {date.day}?
+free schedule.span когда к первой и во сколько домой
+free schedule.span посмотри когда к первой и во сколько домой
+free schedule.span когда к первой и во сколько домой {date.day}?
+free schedule.span начало и конец пар
+free schedule.span тогда начало и конец пар
+free schedule.span начало и конец пар у {group}?
+free schedule.span со скольки и до скольки я занят
+free schedule.span у меня {date.day} со скольки и до скольки я занят
+free schedule.span со скольки и до скольки я занят {date.day}?
+free schedule.span покажи первую и последнюю
+free schedule.span {date.day} покажи первую и последнюю
+free schedule.span покажи первую и последнюю {date.day}?
+free schedule.span время начала и окончания учёбы
+free schedule.span у {group} время начала и окончания учёбы
+free schedule.span время начала и окончания учёбы у {group} {date.day}?
+free schedule.span когда начало и конец учебного дня
+free schedule.span у меня когда начало и конец учебного дня
+free schedule.span когда начало и конец учебного дня у нас?
+free schedule.span когда приходить в универ и когда свободен
+free schedule.span скажи пожалуйста когда приходить в универ и когда свободен
+free schedule.span когда приходить в универ и когда свободен у группы {group}?
+free schedule.span первая во сколько и до скольки последняя
+free schedule.span а у нас первая во сколько и до скольки последняя
+free schedule.span первая во сколько и до скольки последняя {date.day} у {group}?
+free schedule.span с какого часа и до какого учёба
+free schedule.span у {group} {date.day} с какого часа и до какого учёба
+free schedule.span с какого часа и до какого учёба {date.day}?
+free schedule.span со скольки пары и когда освобожусь
+free schedule.span а со скольки пары и когда освобожусь
+free schedule.span со скольки пары и когда освобожусь у {group}?
+free schedule.span когда приезжать и уезжать
+free schedule.span подскажи, когда приезжать и уезжать
+free schedule.span когда приезжать и уезжать {date.day}?
+free schedule.span первое и последнее занятие покажи
+free schedule.span {date.day} у нас первое и последнее занятие покажи
+free schedule.span первое и последнее занятие покажи у нас {date.day}?
+free schedule.span во сколько начинается и заканчивается учебный день
+free schedule.span посмотри во сколько начинается и заканчивается учебный день
+free schedule.span во сколько начинается и заканчивается учебный день {date.day}?
+free schedule.span время первой и последней пары
+free schedule.span тогда время первой и последней пары
+free schedule.span время первой и последней пары у {group}?
+free schedule.span к скольки ехать и когда закончим
+free schedule.span у меня {date.day} к скольки ехать и когда закончим
+free schedule.span к скольки ехать и когда закончим {date.day}?
+free schedule.span во сколько в универ и когда обратно
+free schedule.span {date.day} во сколько в универ и когда обратно
+free schedule.span во сколько в универ и когда обратно {date.day}?
+free schedule.span от и до скольки учимся
+free schedule.span у {group} от и до скольки учимся
+free schedule.span от и до скольки учимся у {group} {date.day}?
+free schedule.span на сколько к первой и во сколько конец последней
+free schedule.span у меня на сколько к первой и во сколько конец последней
+free schedule.span на сколько к первой и во сколько конец последней у нас?
+free schedule.span со скольки по сколько занятия
+free schedule.span скажи пожалуйста со скольки по сколько занятия
+free schedule.span со скольки по сколько занятия у группы {group}?
+free schedule.span в какое время начинается и заканчивается учёба
+free schedule.span а у нас в какое время начинается и заканчивается учёба
+free schedule.span в какое время начинается и заканчивается учёба {date.day} у {group}?
+free schedule.span когда стартуем и когда финишируем
+free schedule.span у {group} {date.day} когда стартуем и когда финишируем
+free schedule.span когда стартуем и когда финишируем {date.day}?
+free schedule.span покажи рамки дня {date.for}
+free schedule.span первая и последняя пара {date.for} у {group}
+free schedule.span мне время начала и конца {date.for}
+free schedule.span во сколько {date.day} у {group} первая и до скольки пары
+free schedule.span со скольки у меня {date.day} пары и до скольки
+free schedule.span когда {date.day} начинать и когда домой
+free schedule.span от первой до последней покажи время {date.for}
+free schedule.count сколько пар
+free schedule.count {date.day} сколько пар
+free schedule.count сколько пар {date.day}?
+free schedule.count сколько занятий всего
+free schedule.count у {group} сколько занятий всего
+free schedule.count сколько занятий всего у {group} {date.day}?
+free schedule.count количество пар
+free schedule.count у меня количество пар
+free schedule.count количество пар у нас?
+free schedule.count сколько всего пар
+free schedule.count скажи пожалуйста сколько всего пар
+free schedule.count сколько всего пар у группы {group}?
+free schedule.count сколько у нас пар
+free schedule.count много ли занятий
+free schedule.count у {group} {date.day} много ли занятий
+free schedule.count много ли занятий {date.day}?
+free schedule.count сколько в итоге пар
+free schedule.count а сколько в итоге пар
+free schedule.count сколько в итоге пар у {group}?
+free schedule.count по количеству сколько занятий
+free schedule.count подскажи, по количеству сколько занятий
+free schedule.count по количеству сколько занятий {date.day}?
+free schedule.count посчитай число пар
+free schedule.count {date.day} у нас посчитай число пар
+free schedule.count посчитай число пар у нас {date.day}?
+free schedule.count сколько предметов в расписании
+free schedule.count посмотри сколько предметов в расписании
+free schedule.count сколько предметов в расписании {date.day}?
+free schedule.count сколько будет занятий за день
+free schedule.count тогда сколько будет занятий за день
+free schedule.count сколько будет занятий за день у {group}?
+free schedule.count сколько пар нам поставили
+free schedule.count у меня {date.day} сколько пар нам поставили
+free schedule.count сколько пар нам поставили {date.day}?
+free schedule.count пар много?
+free schedule.count {date.day} пар много?
+free schedule.count пар много {date.day}?
+free schedule.count сколько раз на пары
+free schedule.count у {group} сколько раз на пары
+free schedule.count сколько раз на пары у {group} {date.day}?
+free schedule.count подсчитай общее количество занятий
+free schedule.count у меня подсчитай общее количество занятий
+free schedule.count подсчитай общее количество занятий у нас?
+free schedule.count сколько всего пар по расписанию
+free schedule.count скажи пожалуйста сколько всего пар по расписанию
+free schedule.count сколько всего пар по расписанию у группы {group}?
+free schedule.count сколько занятий получается
+free schedule.count а у нас сколько занятий получается
+free schedule.count сколько занятий получается {date.day} у {group}?
+free schedule.count много пар предстоит
+free schedule.count у {group} {date.day} много пар предстоит
+free schedule.count много пар предстоит {date.day}?
+free schedule.count сколько мы пар учимся
+free schedule.count а сколько мы пар учимся
+free schedule.count сколько запланировано пар
+free schedule.count подскажи, сколько запланировано пар
+free schedule.count сколько запланировано пар {date.day}?
+free schedule.count сколько на этот день занятий
+free schedule.count {date.day} у нас сколько на этот день занятий
+free schedule.count сколько на этот день занятий у нас {date.day}?
+free schedule.count скажи сколько занятий будет
+free schedule.count посмотри скажи сколько занятий будет
+free schedule.count скажи сколько занятий будет {date.day}?
+free schedule.count сколько пар по плану
+free schedule.count тогда сколько пар по плану
+free schedule.count сколько пар по плану у {group}?
+free schedule.count сколько всего учиться пар
+free schedule.count у меня {date.day} сколько всего учиться пар
+free schedule.count сколько всего учиться пар {date.day}?
+free schedule.count сколько штук пар за день
+free schedule.count {date.day} сколько штук пар за день
+free schedule.count сколько штук пар за день {date.day}?
+free schedule.count количество занятий подскажи
+free schedule.count у {group} количество занятий подскажи
+free schedule.count количество занятий подскажи у {group} {date.day}?
+free schedule.count хочу знать сколько пар
+free schedule.count у меня хочу знать сколько пар
+free schedule.count хочу знать сколько пар у нас?
+free schedule.count пар то сколько
+free schedule.count скажи пожалуйста пар то сколько
+free schedule.count пар то сколько у группы {group}?
+free schedule.count сколько занятий намечается
+free schedule.count а у нас сколько занятий намечается
+free schedule.count сколько занятий намечается {date.day} у {group}?
+free schedule.count сколько пар нас ждёт
+free schedule.count у {group} {date.day} сколько пар нас ждёт
+free schedule.count сколько пар нас ждёт {date.day}?
+free schedule.count посчитай мои пары
+free schedule.count а посчитай мои пары
+free schedule.count посчитай мои пары у {group}?
+free schedule.count сколько насчитаешь пар
+free schedule.count подскажи, сколько насчитаешь пар
+free schedule.count сколько насчитаешь пар {date.day}?
+free schedule.count мне бы число занятий
+free schedule.count {date.day} у нас мне бы число занятий
+free schedule.count мне бы число занятий у нас {date.day}?
+free schedule.count сколько в сумме занятий
+free schedule.count посмотри сколько в сумме занятий
+free schedule.count сколько в сумме занятий {date.day}?
+free schedule.count сколько занятий в этот день
+free schedule.count тогда сколько занятий в этот день
+free schedule.count сколько занятий в этот день у {group}?
+free schedule.count дай количество пар
+free schedule.count у меня {date.day} дай количество пар
+free schedule.count дай количество пар {date.day}?
+free schedule.count сколько всего предстоит занятий
+free schedule.count {date.day} сколько всего предстоит занятий
+free schedule.count сколько всего предстоит занятий {date.day}?
+free schedule.count сколько пар будет в расписании
+free schedule.count у {group} сколько пар будет в расписании
+free schedule.count сколько пар будет в расписании у {group} {date.day}?
+free schedule.count сколько учиться пар
+free schedule.count у меня сколько учиться пар
+free schedule.count сколько учиться пар у нас?
+free schedule.count покажи сколько пар {date.for}
+free schedule.count {date.day} сколько у {group} пар по расписанию
+free schedule.count сколько {date.day} у меня будет занятий
+free schedule.count сколько там пар поставили {group} {date.for}
+free schedule.count узнай сколько будет пар у {group} {date.day}
+free schedule.count у {group} {date.day} какая нагрузка по количеству пар
+free schedule.count сколько {date.day} пар всего у меня
+free schedule.count количество пар у группы {group} {date.for}
+free schedule.count мне {date.day} сколько пар отсидеть
+free schedule.count ясно, а {date.day} их сколько?
+free schedule.count а сколько у них {date.day} запланировано занятий
+free schedule.count на сколько пар идти {date.day}

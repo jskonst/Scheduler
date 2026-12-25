@@ -47,6 +47,38 @@ for (const width of [320, 390, 768, 1440]) {
   });
 }
 
+test("service choices stay centered and fit the Telegram viewport", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    Object.assign(window, { Telegram: { WebApp: { contentSafeAreaInset: { top: 32, bottom: 24 } } } });
+  });
+  await setup(page, true);
+  await page.goto("/app");
+  const heading = page.getByRole("heading", { name: "Куда перейдём?" });
+  const personal = page.getByRole("button", { name: /Личное расписание/ });
+  const admin = page.getByRole("link", { name: /Админка/ });
+  await expect(heading).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[715, 645], [320, 568], [390, 844], [568, 320]]) {
+    await page.setViewportSize({ width, height });
+    await expect(heading).toHaveCSS("text-align", "center");
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
+    const first = (await personal.boundingBox())!;
+    const second = (await admin.boundingBox())!;
+    expect(first.y).toBeGreaterThan(32);
+    expect(second.y + second.height).toBeLessThanOrEqual(height - 24);
+    expect(first.width).toBeCloseTo(second.width, 0);
+    expect(first.x + second.x + second.width).toBeCloseTo(width, 0);
+    if (width > height) {
+      expect(first.y).toBe(second.y);
+      expect(first.x + first.width).toBeLessThan(second.x);
+    } else {
+      expect(first.x).toBe(second.x);
+      expect(first.y + first.height).toBeLessThan(second.y);
+    }
+  }
+});
+
 test("refresh keeps lessons and scroll position through slow and failed responses", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });

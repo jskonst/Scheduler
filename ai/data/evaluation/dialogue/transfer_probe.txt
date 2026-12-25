@@ -1,0 +1,60 @@
+setup register Я с кафедры, {role:преподаватель} {teacher:Виктор Антонович Лобанов}, давай начнём
+free register Запиши в профиль данные, {university:ИГЭУ} {role:студент} {group:ВШ-23}
+setup register Моя роль {role:преподаватель}, звать {teacher:Кукушкина Ольга Васильевна}
+setup register Представлюсь для регистрации, {teacher:Ковалёв Николай}, я тут {role:лектор}
+free teacher Хочу посмотреть, что ведёт {teacher:Рядовых И М} {date:в четверг}
+free teacher Уточни, будут ли у {teacher:Олега Сергеевича} пары {date:послезавтра}
+free teacher {teacher:Осипова Татьяна} где преподаёт {date:завтра}?
+free teacher Чьи группы {date:в среду} ведёт {teacher:Леонид Петрович Гаврилов}?
+free change_group Можем основную обновить? Выбираю {group:ГМ-81}
+free change_group Для меня теперь главная именно {group:3/710}
+free daily_off Хватит меня с утра засыпать списками занятий
+free daily_off Уберёшь автоматическую отправку моего расписания?
+free daily_on Я бы хотел каждое утро получать пары ровно в {time:07:18}
+free daily_on Пусть расписание прилетает к {time:6:43} ежедневно
+free reminder Маякни, когда до начала пары будет оставаться {minutes:17} мин
+free reminder Можно за {minutes:27} минут до занятий получать напоминалку?
+free export Сделай из моего плана {date:на среду} {format:пдф}
+free export Отправишь мой учебный день {date:на завтра} {format:фоткой}?
+free export Накинь мне {format:CSV} с парами {group:ТШ-47} {date:за неделю}
+lesson lesson_room Обнови для меня аудиторию, теперь {room:403в}
+lesson lesson_room {scope:До конца семестра} пусть будет в {room:Б-440}
+lesson lesson_room На это занятие пойдём в {room:И-172}, поправишь?
+lesson note В комментариях к занятию допиши {note:подготовиться к мини-зачёту}
+free note Для {subject:инженерной механики} впиши в дз {note:посчитать две опоры}
+lesson note Подпиши здесь {note:буду позже минут на пять}
+lesson note Пометка на дом {note:пункт 5, стр. 162, кроме задачи 8}
+lesson note Дополни примечание {note:согласовать с завкафом до вечера}
+free note К {subject:информатике} добавь на дом {note:не забыть провести тесты}
+free schedule.count Не скажешь, сколько учебных пар {date:в пятницу} у {group:ЕП-61}?
+free schedule.last Какая завершает день {date:во вторник} у {group:4/831}?
+free schedule.first Чем {date:завтра} открываются занятия у {group:БА-72}?
+free schedule.span {date:В четверг} со скольки до скольки {group:ИТ-60} в вузе?
+free schedule.day Глянь, что мне {date:послезавтра} поставили
+free schedule.gaps Будут у {group:РН-87} длинные перерывы {date:завтра}?
+free next_lesson.current Что за занятие прямо щас по времени?
+free next_lesson.next А после текущего занятия что у нас идёт?
+free schedule.day Не меняя профиль, глянь у {group:СД-63} занятия {date:в среду}
+free schedule.day А у {group:ВВ-89} {date:в субботу} что за план по {subject:физике}?
+free unknown Мне бы получить студбилет, в какой кабинет идти?
+free unknown Расскажи, как зовут старосту потока
+free unknown А когда в библиотеке санитарный день?
+free unknown В какой столовой подешевле пообедать между парами?
+free unknown У меня не запускается портал, выручишь?
+free unknown Что там с повышением стипендии в этом месяце?
+free unknown Я домашку уже залил на диск, всё норм
+free unknown Проверь на ошибки письмо завкафу
+free unknown Ты умеешь делать презентации по истории?
+free unknown Не надо выключать утренние рассылки
+free unknown Эту пару оставь как есть, ничего не записывай
+free unknown Я не просил напоминать о занятиях
+lesson unknown В {room:В-912} нас не переноси, всё отменилось
+free unknown Подписывать меня на {group:БМ-54} пока не надо
+free daily_on По утрам в {time:08:12} кидай план, | reminder а за {minutes:12} минут до пары напомни
+free change_group Поменяй основную группу на {group:Р-17}, | daily_on расписание шли в {time:06:27} ежедневно
+free schedule Покажи {group:МП-69} {date:в пятницу}, | export потом сохрани как {format:фото}
+lesson lesson_room Мы теперь в {room:Г-350}, | note в пометки занеси {note:сдача курсового}
+lesson lesson_room Исправь у меня кабинет на {room:205}, | note к паре допиши {note:будет тест из пяти вопросов}
+free daily_off Перестань отправлять план каждый день, | reminder но за {minutes:38} минут до начала напоминай
+free daily_on Установи ежедневную рассылку к {time:6:48} | reminder и предупреди за {minutes:13} минут до каждой пары
+lesson lesson_room Занятие перенесли в {room:408б}, | note запиши на дом {note:составить таблицу измерений}

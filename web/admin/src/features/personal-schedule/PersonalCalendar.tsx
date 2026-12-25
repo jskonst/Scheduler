@@ -4,6 +4,7 @@ import buttonStyles from "../../ui/button/Button.module.css";
 import personalUIStyles from "../personal-shared/PersonalUI.module.css";
 import stateStyles from "../../ui/state/State.module.css";
 import { WeekOverview } from "./week-overview/WeekOverview";
+import { discuss, useRefresh } from "../personal-ai/Chat";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   NotebookPen,
@@ -39,8 +40,9 @@ import { NoteEditor, type Note } from "../personal-notes/Notes";
 
 export function PersonalCalendar({ profile }: { profile: Profile }) {
   const [targetID, setTargetID] = useState(
-    profile.targets.find((item) => item.id === new URLSearchParams(window.location.search).get("target"))
-      ?.id ||
+    profile.targets.find(
+      (item) => item.id === new URLSearchParams(window.location.search).get("target"),
+    )?.id ||
       profile.targets.find((t) => t.primary)?.id ||
       profile.targets[0]?.id ||
       "",
@@ -97,7 +99,9 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
     if (!heading) return;
     setPicked(day);
     heading.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
       block: "start",
     });
     if (focus) heading.focus({ preventScroll: true });
@@ -109,10 +113,21 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
       ? value
       : today(target.timezone);
   });
-  const [noteEditing, setNoteEditing] = useState<{ date: string; item: PersonalLesson; note?: Note }>();
+  const [noteEditing, setNoteEditing] = useState<{
+    date: string;
+    item: PersonalLesson;
+    note?: Note;
+  }>();
   const [notes, setNotes] = useState<Note[]>([]);
   const [notesError, setNotesError] = useState(false);
   const [revision, setRevision] = useState(0);
+  useRefresh("schedule", setRevision);
+  useRefresh("notes", setRevision);
+  useEffect(() => {
+    const refresh = () => setRevision((n) => n + 1);
+    window.addEventListener("focus", refresh);
+    return () => window.removeEventListener("focus", refresh);
+  }, []);
   const key = `${date}:${revision}`;
   useEffect(() => {
     let active = true;
@@ -137,6 +152,7 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
     error?: string;
   }>();
   const [editing, setEditing] = useState<{
+    publication: string;
     date: string;
     item: PersonalLesson;
   }>();
@@ -173,6 +189,15 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
   const current = loaded?.date === date ? loaded : undefined;
   const loading = loaded?.key !== key;
   const localToday = today(target.timezone);
+  const latest = current?.data?.days
+    .find((day) => day.date === editing?.date)
+    ?.lessons.find(({ original }) =>
+      (original.personal_key || original.ID) ===
+      (editing?.item.original.personal_key || editing?.item.original.ID)
+    );
+  const conflict = editing && current?.data &&
+    (editing.publication !== current.data.publication ||
+     JSON.stringify(latest?.changes) !== JSON.stringify(editing.item.changes));
   async function remove(change: Change) {
     if (
       !window.confirm(
@@ -310,7 +335,9 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
                 onClick={(event) => jumpTo(day.date, event.detail === 0)}
               >
                 <span>
-                  {new Date(`${day.date}T12:00:00`).toLocaleDateString("ru-RU", { weekday: "short" })}
+                  {new Date(`${day.date}T12:00:00`).toLocaleDateString("ru-RU", {
+                    weekday: "short",
+                  })}
                 </span>
                 <strong>{Number(day.date.slice(-2))}</strong>
                 <i
@@ -396,9 +423,9 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
             <section className={styles["personal-review"]} aria-label="Согласование правок">
               <h2>Вуз обновил расписание</h2>
               <p>
-                Ваши правки приостановлены. Можно перенести их на занятия в тех же слотах: группа, день,
-                время и подгруппа должны совпасть. Предмет и преподаватель в новом расписании могут
-                отличаться.
+                Ваши правки приостановлены. Можно перенести их на занятия в тех же слотах: группа,
+                день, время и подгруппа должны совпасть. Предмет и преподаватель в новом расписании
+                могут отличаться.
               </p>
               <p>
                 Совпало занятий: {current.data.review.kept}. Нет однозначного совпадения:{" "}
@@ -434,7 +461,9 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
               <section key={day.date} className={styles["personal-day"]}>
                 <h2 id={`personal-day-${day.date}`} tabIndex={-1}>
                   <span>
-                    {new Date(day.date + "T12:00:00").toLocaleDateString("ru-RU", { weekday: "long" })}
+                    {new Date(day.date + "T12:00:00").toLocaleDateString("ru-RU", {
+                      weekday: "long",
+                    })}
                   </span>
                   {dateLabel(day.date)}
                   {day.date === localToday && (
@@ -492,6 +521,27 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
                           <div className={styles["personal-lesson-actions"]}>
                             <button
                               className={classNames(
+                                buttonStyles.button,
+                                buttonStyles["button-ghost"],
+                              )}
+                              onClick={() =>
+                                discuss({
+                                  target: target.id,
+                                  date: day.date,
+                                  lesson: item.original.personal_key || item.original.ID,
+                                  label:
+                                    item.lesson.Subject +
+                                    " · " +
+                                    dateLabel(day.date) +
+                                    " · " +
+                                    item.lesson.TimeStart,
+                                })
+                              }
+                            >
+                              Обсудить с AI
+                            </button>
+                            <button
+                              className={classNames(
                                 buttonStyles["button"],
                                 buttonStyles["button-ghost"],
                               )}
@@ -509,7 +559,13 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
                               )}
                               aria-label={`Изменить ${item.lesson.Subject}, ${dateLabel(day.date)}`}
                               disabled={loading || !!current.data?.review || reviewing}
-                              onClick={() => setEditing({ date: day.date, item })}
+                              onClick={() =>
+                                setEditing({
+                                  date: day.date,
+                                  item,
+                                  publication: current.data?.publication || "",
+                                })
+                              }
                             >
                               <Pencil size={16} aria-hidden="true" />
                               <span>Изменить</span>
@@ -522,7 +578,8 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
                                 note.target_id === target.id &&
                                 (note.current_date || note.lesson_date.slice(0, 10)) === day.date &&
                                 (note.current_lesson_id === item.original.ID ||
-                                  note.lesson_id === (item.original.personal_key || item.original.ID)),
+                                  note.lesson_id ===
+                                    (item.original.personal_key || item.original.ID)),
                             )
                             .map((note) => (
                               <button
@@ -621,7 +678,12 @@ function Calendar({ target, children }: { target: Target; children: ReactNode })
           key={`${editing.date}:${editing.item.original.ID}`}
           {...editing}
           target={target.id}
-          publication={current?.data?.publication || ""}
+          conflict={!!conflict}
+          latest={latest}
+          onRebase={() => {
+            if (latest && current?.data)
+              setEditing({ ...editing, publication: current.data.publication, item: latest });
+          }}
           onClose={() => setEditing(undefined)}
           onSaved={() => {
             setEditing(undefined);

@@ -1,0 +1,236 @@
+lesson unknown аудиторию на {room} не исправляй
+lesson unknown аудиторию не надо менять на {room}
+lesson unknown аудиторию в {room} не переноси
+lesson unknown аудиторию на {room} ставить не нужно
+lesson unknown место занятия на {room} не исправляй
+lesson unknown место занятия не надо менять на {room}
+lesson unknown место занятия в {room} не переноси
+lesson unknown место занятия на {room} ставить не нужно
+lesson unknown кабинет на {room} не исправляй
+lesson unknown кабинет не надо менять на {room}
+lesson unknown кабинет в {room} не переноси
+lesson unknown кабинет на {room} ставить не нужно
+lesson unknown помещение на {room} не исправляй
+lesson unknown помещение не надо менять на {room}
+lesson unknown помещение в {room} не переноси
+lesson unknown помещение на {room} ставить не нужно
+lesson unknown пока ничего не правь, не переноси в {room}
+lesson unknown пока ничего не правь, на {room} не исправляй
+lesson unknown пока ничего не правь, кабинет {room} ставить не надо
+lesson unknown оставь прежний вариант, не переноси в {room}
+lesson unknown оставь прежний вариант, на {room} не исправляй
+lesson unknown оставь прежний вариант, кабинет {room} ставить не надо
+lesson unknown сохрани всё как есть, не переноси в {room}
+lesson unknown сохрани всё как есть, на {room} не исправляй
+lesson unknown сохрани всё как есть, кабинет {room} ставить не надо
+lesson unknown старая аудитория верная, не переноси в {room}
+lesson unknown старая аудитория верная, на {room} не исправляй
+lesson unknown старая аудитория верная, кабинет {room} ставить не надо
+lesson unknown номер {room} не надо ставить, он занят
+lesson unknown номер {room} не надо ставить, это не наша пара
+lesson unknown номер {room} пока не вписывай, он занят
+lesson unknown номер {room} пока не вписывай, это не наша пара
+lesson unknown номер {room} не указывай, он занят
+lesson unknown номер {room} не указывай, это не наша пара
+lesson unknown номер {room} вносить не нужно, он занят
+lesson unknown номер {room} вносить не нужно, это не наша пара
+lesson unknown аудиторию {room} не надо ставить, он занят
+lesson unknown аудиторию {room} не надо ставить, это не наша пара
+lesson unknown аудиторию {room} пока не вписывай, он занят
+lesson unknown аудиторию {room} пока не вписывай, это не наша пара
+lesson unknown аудиторию {room} не указывай, он занят
+lesson unknown аудиторию {room} не указывай, это не наша пара
+lesson unknown аудиторию {room} вносить не нужно, он занят
+lesson unknown аудиторию {room} вносить не нужно, это не наша пара
+lesson unknown кабинет {room} не надо ставить, он занят
+lesson unknown кабинет {room} не надо ставить, это не наша пара
+lesson unknown кабинет {room} пока не вписывай, он занят
+lesson unknown кабинет {room} пока не вписывай, это не наша пара
+lesson unknown кабинет {room} не указывай, он занят
+lesson unknown кабинет {room} не указывай, это не наша пара
+lesson unknown кабинет {room} вносить не нужно, он занят
+lesson unknown кабинет {room} вносить не нужно, это не наша пара
+lesson unknown не надо сюда добавлять {note}, это уже неактуально
+lesson unknown не надо сюда добавлять {note}, я всё помню
+lesson unknown не надо сюда добавлять {note}, всё сдано
+lesson unknown не надо сюда добавлять {note}, я передумал
+lesson unknown не надо сюда добавлять {note}, это другой предмет
+lesson unknown в дз не пиши {note}, это уже неактуально
+lesson unknown в дз не пиши {note}, я всё помню
+lesson unknown в дз не пиши {note}, всё сдано
+lesson unknown в дз не пиши {note}, я передумал
+lesson unknown в дз не пиши {note}, это другой предмет
+lesson unknown не сохраняй к этой лекции {note}, это уже неактуально
+lesson unknown не сохраняй к этой лекции {note}, я всё помню
+lesson unknown не сохраняй к этой лекции {note}, всё сдано
+lesson unknown не сохраняй к этой лекции {note}, я передумал
+lesson unknown не сохраняй к этой лекции {note}, это другой предмет
+lesson unknown не записывай в примечание {note}, это уже неактуально
+lesson unknown не записывай в примечание {note}, я всё помню
+lesson unknown не записывай в примечание {note}, всё сдано
+lesson unknown не записывай в примечание {note}, я передумал
+lesson unknown не записывай в примечание {note}, это другой предмет
+lesson unknown заметку пока не добавляй, я помню
+lesson unknown заметку сохранять не надо, я помню
+lesson unknown заметку не надо делать, я помню
+lesson unknown заметку мне не нужен, я помню
+lesson unknown запись пока не добавляй, я помню
+lesson unknown запись сохранять не надо, я помню
+lesson unknown запись не надо делать, я помню
+lesson unknown запись мне не нужен, я помню
+lesson unknown задание пока не добавляй, я помню
+lesson unknown задание сохранять не надо, я помню
+lesson unknown задание не надо делать, я помню
+lesson unknown задание мне не нужен, я помню
+lesson unknown комментарий пока не добавляй, я помню
+lesson unknown комментарий сохранять не надо, я помню
+lesson unknown комментарий не надо делать, я помню
+lesson unknown комментарий мне не нужен, я помню
+free unknown привязку на {group} не меняй
+free unknown привязку не меняй на {group}
+free unknown привязку не нужно исправлять на {group}
+free unknown основную группу на {group} не меняй
+free unknown основную группу не меняй на {group}
+free unknown основную группу не нужно исправлять на {group}
+free unknown настройки группы на {group} не меняй
+free unknown настройки группы не меняй на {group}
+free unknown настройки группы не нужно исправлять на {group}
+free unknown я не хочу переходить в {group}
+free unknown я не хочу подписываться на {group}
+free unknown я не хочу менять группу на {group}
+free unknown я не хочу чтобы меня записывали в {group}
+free unknown пока я не хочу переходить в {group}
+free unknown пока я не хочу подписываться на {group}
+free unknown пока я не хочу менять группу на {group}
+free unknown пока я не хочу чтобы меня записывали в {group}
+free unknown мне не надо переходить в {group}
+free unknown мне не надо подписываться на {group}
+free unknown мне не надо менять группу на {group}
+free unknown мне не надо чтобы меня записывали в {group}
+free unknown группу {group} не ставь основной
+free unknown группу {group} подключать не надо
+free unknown группу {group} не добавляй мне
+free unknown группу {group} не хочу добавлять
+free unknown вот эту группу {group} не ставь основной
+free unknown вот эту группу {group} подключать не надо
+free unknown вот эту группу {group} не добавляй мне
+free unknown вот эту группу {group} не хочу добавлять
+free unknown {group} не ставь основной
+free unknown {group} подключать не надо
+free unknown {group} не добавляй мне
+free unknown {group} не хочу добавлять
+free unknown к {group} пожалуйста не подписывай
+free unknown к {group} пока не переводи
+free unknown к {group} меня не переключай
+free unknown на {group} пожалуйста не подписывай
+free unknown на {group} пока не переводи
+free unknown на {group} меня не переключай
+free unknown пожалуйста не надо убирать ежедневное расписание
+free unknown пожалуйста не надо отключать мне уведомления
+free unknown пожалуйста не надо включать сообщения каждое утро
+free unknown пожалуйста не надо останавливать рассылку плана
+free unknown пожалуйста не надо отписывать от автоматической отправки
+free unknown пожалуйста не надо убирать утреннее сообщение
+free unknown пожалуйста не надо менять время рассылки
+free unknown только не надо убирать ежедневное расписание
+free unknown только не надо отключать мне уведомления
+free unknown только не надо включать сообщения каждое утро
+free unknown только не надо останавливать рассылку плана
+free unknown только не надо отписывать от автоматической отправки
+free unknown только не надо убирать утреннее сообщение
+free unknown только не надо менять время рассылки
+free unknown не нужно пока убирать ежедневное расписание
+free unknown не нужно пока отключать мне уведомления
+free unknown не нужно пока включать сообщения каждое утро
+free unknown не нужно пока останавливать рассылку плана
+free unknown не нужно пока отписывать от автоматической отправки
+free unknown не нужно пока убирать утреннее сообщение
+free unknown не нужно пока менять время рассылки
+free unknown я не просил отключать мне уведомления
+free unknown я не просил включать сообщения каждое утро
+free unknown я не просил останавливать рассылку плана
+free unknown я не просил отписывать от автоматической отправки
+free unknown я не просил убирать утреннее сообщение
+free unknown я не просил менять время рассылки
+free unknown не вздумай убирать ежедневное расписание
+free unknown не вздумай отключать мне уведомления
+free unknown не вздумай включать сообщения каждое утро
+free unknown не вздумай останавливать рассылку плана
+free unknown не вздумай отписывать от автоматической отправки
+free unknown не вздумай убирать утреннее сообщение
+free unknown не вздумай менять время рассылки
+free unknown не отключай автоматическую доставку пар
+free unknown не отключай уведомления о занятиях
+free unknown не отключай моё утреннее расписание
+free unknown не отключай план на каждый день
+free unknown смотри не убери автоматическую доставку пар
+free unknown смотри не убери уведомления о занятиях
+free unknown смотри не убери моё утреннее расписание
+free unknown смотри не убери план на каждый день
+free unknown пожалуйста не отменяй автоматическую доставку пар
+free unknown пожалуйста не отменяй уведомления о занятиях
+free unknown пожалуйста не отменяй моё утреннее расписание
+free unknown пожалуйста не отменяй план на каждый день
+free unknown не выключайте автоматическую доставку пар
+free unknown не выключайте уведомления о занятиях
+free unknown не выключайте моё утреннее расписание
+free unknown не выключайте план на каждый день
+free unknown не стоит за {minutes} минут до занятия писать
+free unknown не стоит за {minutes} минут слать оповещение
+free unknown не стоит предупреждать про пары за {minutes} мин
+free unknown не стоит включать напоминание за {minutes} минут
+free unknown не нужно мне за {minutes} минут до занятия писать
+free unknown не нужно мне за {minutes} минут слать оповещение
+free unknown не нужно мне предупреждать про пары за {minutes} мин
+free unknown не нужно мне включать напоминание за {minutes} минут
+free unknown не просил за {minutes} минут до занятия писать
+free unknown не просил за {minutes} минут слать оповещение
+free unknown не просил предупреждать про пары за {minutes} мин
+free unknown не просил включать напоминание за {minutes} минут
+free unknown не хочу чтобы ты начал за {minutes} минут до занятия писать
+free unknown не хочу чтобы ты начал за {minutes} минут слать оповещение
+free unknown не хочу чтобы ты начал предупреждать про пары за {minutes} мин
+free unknown не хочу чтобы ты начал включать напоминание за {minutes} минут
+free unknown сообщения за {minutes} минут включать не надо
+free unknown сообщения за {minutes} минут прошу не настраивать
+free unknown сообщения за {minutes} минут пока не подключай
+free unknown пинги за {minutes} минут включать не надо
+free unknown пинги за {minutes} минут прошу не настраивать
+free unknown пинги за {minutes} минут пока не подключай
+free unknown уведомления за {minutes} минут включать не надо
+free unknown уведомления за {minutes} минут прошу не настраивать
+free unknown уведомления за {minutes} минут пока не подключай
+free daily_off надоело получать расписание по утрам
+free daily_off надоело каждое утро читать список занятий
+free daily_off надоело видеть ежедневную рассылку
+free daily_off больше не хочу получать расписание по утрам
+free daily_off больше не хочу каждое утро читать список занятий
+free daily_off больше не хочу видеть ежедневную рассылку
+free daily_off устал получать расписание по утрам
+free daily_off устал каждое утро читать список занятий
+free daily_off устал видеть ежедневную рассылку
+free daily_off давай больше не будешь каждый день отправлять график
+free daily_off давай больше не будешь по утрам скидывать список занятий
+free daily_off давай больше не будешь рассылать расписание на сегодня
+free daily_off давай больше не будешь автоматически присылать занятия
+free daily_off пожалуйста перестань каждый день отправлять график
+free daily_off пожалуйста перестань по утрам скидывать список занятий
+free daily_off пожалуйста перестань рассылать расписание на сегодня
+free daily_off пожалуйста перестань автоматически присылать занятия
+free daily_off со следующего дня перестань каждый день отправлять график
+free daily_off со следующего дня перестань по утрам скидывать список занятий
+free daily_off со следующего дня перестань рассылать расписание на сегодня
+free daily_off со следующего дня перестань автоматически присылать занятия
+free daily_off хватит мне каждый день отправлять график
+free daily_off хватит мне по утрам скидывать список занятий
+free daily_off хватит мне рассылать расписание на сегодня
+free daily_off хватит мне автоматически присылать занятия
+free daily_off отмени доставку расписания на утро пожалуйста
+free daily_off отмени регулярные сообщения с парами пожалуйста
+free daily_off отмени отправку списка занятий каждый день пожалуйста
+free daily_off прекрати доставку расписания на утро пожалуйста
+free daily_off прекрати регулярные сообщения с парами пожалуйста
+free daily_off прекрати отправку списка занятий каждый день пожалуйста
+free daily_off выруби доставку расписания на утро пожалуйста
+free daily_off выруби регулярные сообщения с парами пожалуйста
+free daily_off выруби отправку списка занятий каждый день пожалуйста

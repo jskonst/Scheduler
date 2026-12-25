@@ -1,0 +1,100 @@
+free schedule.day у {group:ИСТ-24} {date:в четверг} полный расклад по парам можно
+free schedule.day {subject:социологии} нет случайно у {group:АПД-52} {date:завтра}?
+free schedule.day {date:сегодня} учусь вообще, глянь по сетке
+free schedule.day закинь что там стоит у {group:РП-49} {date:на среду}
+free schedule.day хочу прикинуть нагрузку, покажи {date:на завтра} все занятия
+free schedule.first как рано {date:в пятницу} придётся приехать на первую
+free schedule.first первая лекция {date:завтра} у {group:МК-34} со скольки будет идти?
+free schedule.first {date:сегодня} начало пар по {subject:философии} когда у {group:ФД-12}
+free schedule.last на какое время {date:завтра} приходится конец пар у {group:3/951}
+free schedule.last {group:ТВ-60} до какого часа у них учёба {date:во вторник}?
+free schedule.last давай финиш последней пары {date:на понедельник}
+free schedule.count у {group:СД-44} {date:сегодня} скок лекций, мне просто цифру
+free schedule.count сколько {date:завтра} пар будет именно по {subject:теоретической механике}
+free schedule.count {date:в среду} пар в итоге много у {group:5/806}?
+free schedule.gaps пару часов между лекциями есть {date:завтра}, покажи окна
+free schedule.gaps проверь длинные перерывы {date:в четверг} у {group:ИТМ-32}
+free schedule.lunch где {date:завтра} выкроить на перекус минут {minutes:35}
+free schedule.span {date:в субботу} как долго торчать в универе от первой до последней пары?
+free next_lesson.current вообще какая пара щас должна идти
+free next_lesson.next напомни, к чему готовиться на ближайшей паре
+free teacher что в расписании у профессора {teacher:Забелина Николая Павловича} {date:завтра}
+free teacher все лекции препода {teacher:Селезнёвой} {date:в пятницу} глянуть бы
+free teacher у кого пары ведёт {teacher:Савицкий В. А.} {date:сегодня}?
+free teacher мне бы занятия по фамилии {teacher:Давыдова} {date:на четверг}
+free teacher {teacher:Киселев М Ю} что у него стоит {date:на понедельник}
+free teacher найди где {date:в четверг} преподаёт {teacher:Прохоров Пётр}
+free teacher интересно в какое время будет занят {teacher:Гришин Д.А.}
+free teacher хочу глянуть занятия лектора {teacher:Островской О Н}
+free export нужен отдельный файлик с парами {date:на среду} для {group:ГТ-53}
+free export {format:PDF} со своей сеткой {date:на завтра} можно получить?
+free export запакуй расписание {group:МКП-85} в формате {format:PNG}
+free export закинь {date:на неделю} в файл формата {format:ICS}
+free export отдай мои пары {format:картинкой} {date:на понедельник}
+free export можно выгрузить пары {group:СП-71} в таблицу {format:CSV}?
+setup register {university:ИВГПУ} учусь там, моя группа {group:ЭК-51}
+setup register оформляюсь на профиль {role:преподавателя} я {teacher:Белых Дарья Сергеевна}
+free register я {role:студент} учусь в {university:ИГЭУ} номер группы {group:4/796}
+free register мне нужно начать как {role:преподаватель} из {university:политеха} я {teacher:Головин Е.Р.}
+setup register к {group:ИР-97} отношусь я
+free change_group давай главную перепривяжем, будет {group:МТ-17}
+free change_group {group:4/950} это теперь моя новая группа, обнови пожалуйста
+free change_group другую надо как основную выбрать — {group:ВГ-51}
+free daily_on автоматическую отправку каждый день сдвинь на {time:07:18}
+free daily_on ежедневно к {time:восьми утра} скидывай что учить
+free daily_on короче в {time:6:48} утра присылай пары на день
+free daily_off можно больше не получать расписание автоматически по утрам?
+free daily_off хочу отрубить отправку ежедневных сообщений с расписанием
+free daily_off достало утреннее расписание, отмени его рассылку
+free reminder за {minutes:14} мин до любой пары нужен пинг
+free reminder перед занятиями минут за {minutes:22} маякни в чат
+free reminder хочу напоминалки до начала пар с запасом {minutes:40} минут
+lesson lesson_room теперь эта лекция в кабинете {room:В-719}, замени
+lesson lesson_room замени на {room:425} тут {scope:до конца семестра}
+lesson lesson_room укажи для этой лабы ауд. {room:Б-14а}
+free lesson_room {date:в пятницу} на {subject:сопротивлении материалов} аудиторию переправь на {room:Г-35}
+free lesson_room {subject:химию} {date:завтра} поставь в {room:510}
+lesson note запиши на будущее к занятию {note:взять черновик с графиками}
+lesson note на дом дали {note:задачки 44 и 96 из сборника}, запиши
+lesson note в примечания давай текст {note:доклады сдаём строго до 13:15}
+lesson note отметь тут задание — {note:прочитать параграфы 6–9}
+lesson note давай допишем что {note:нужен белый халат}
+free note оставь заметку для {subject:истории науки} {note:принести тезисы по теме}
+free note к {subject:начертательной геометрии} запиши {note:лист А3, тушь и циркуль}
+free note зафиксируй по {subject:матану} дз {note:сделать работу над ошибками}
+free note пометь пожалуйста на {subject:русский язык} задание {note:принести распечатку}
+free unknown какой корпус в универе отремонтировали первым
+free unknown кто будет со мной готовиться к математике
+free unknown с какой пары обуви разумнее начинать бегать
+free unknown первокурсникам дают скидку на обед?
+free unknown в какие дни открыт прокат коньков у университета
+free unknown занятия по вокалу сколько стоят за час?
+free unknown где мне посмотреть рейтинг общежитий
+free unknown доброе утро, сегодня отличная погода
+free unknown зачем нам столько лекций по экономике
+free unknown кто объяснит, что значит дифференциал
+free unknown расшифруй пожалуйста как правильно читать аббревиатуру кафедры
+free unknown сколько у меня осталось денег на проезд
+free unknown во сколько сегодня закрывается буфет в общаге
+free unknown где купить учебник по сопротивлению материалов?
+free unknown сколько времени до летних каникул в днях?
+free unknown когда сегодня привезут заказ в корпус
+free unknown за сколько минут реально добраться до остановки пешком
+free unknown никто не подскажет номер деканата?
+free unknown как работает эта кнопка с напоминалками?
+free unknown о переводе в {group:СТ-83} пока не может быть речи
+free unknown только не привязывай {group:5/936}, я не решил
+lesson unknown не надо изменять аудиторию на {room:М-706}
+lesson unknown а это задание зачтут за прошлую неделю?
+free unknown как попасть в сборную нашего вуза по волейболу
+free unknown кто препода придумал называть лектором
+free change_group сделай основной {group:КР-77} | daily_on и включи ежедневную сводку к {time:6:39}
+free register моя группа {group:ЗГ-28} в {university:ИГЭУ} | daily_on плюс пары по утрам присылай к {time:08:12}
+free daily_on рассылку поставь на {time:7 утра} | reminder и до пары маякни за {minutes:12} минут
+free schedule выведи сетку {group:РС-22} {date:на среду} | export и запиши в файл {format:PDF}
+lesson lesson_room поставь кабинет {room:Б-76}, | note а в заметку впиши {note:захватить макет}
+free change_group давай перейдём к {group:ФП-25}, | daily_off заодно убери утреннюю доставку
+free schedule покажи занятия {date:на понедельник}, | export потом выгрузи их {format:картинкой}
+free daily_off прекрати ежедневную отправку | reminder и перед парой напоминай за {minutes:29} минут
+free register я {role:студент} {university:политеха} группа {group:ИЭ-29}, | reminder пиши за {minutes:10} мин до пар
+lesson note прикрепи к занятию {note:глава три}, | lesson_room а кабинет смени на {room:402а}

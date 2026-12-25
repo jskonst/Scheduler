@@ -1,3 +1,4 @@
+import { useRefresh } from "../personal-ai/Chat";
 import stateStyles from "../../ui/state/State.module.css";
 import { classNames } from "../../../../shared/classNames";
 import styles from "./Notes.module.css";
@@ -73,6 +74,8 @@ export function Notes({ targets }: { targets: Target[] }) {
   const [notes, setNotes] = useState<Note[]>();
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
+  useRefresh("notes", setRevision);
+  useRefresh("schedule", setRevision);
   const [editing, setEditing] = useState<Note>();
   const [binding, setBinding] = useState<Note>();
   const [selection, setSelection] = useState<NoteSelection>();

@@ -101,7 +101,7 @@ func TestRuntimeDatabasePrivileges(t *testing.T) {
 	}{
 		{botRole, "personal_schedule_overrides", "SELECT", true},
 		{botRole, "personal_notes", "SELECT", true},
-		{botRole, "personal_notes", "INSERT", false},
+		{botRole, "personal_notes", "INSERT", true},
 		{adminRole, "personal_notes", "INSERT", true},
 		{adminRole, "personal_notes", "DELETE", true},
 		{parserRole, "personal_notes", "SELECT", false},
@@ -137,6 +137,8 @@ func TestRuntimeDatabasePrivileges(t *testing.T) {
 		{botRole, "support_requests", "INSERT", true},
 		{botRole, "support_requests", "UPDATE", false},
 		{botRole, "support_requests", "DELETE", false},
+		{adminRole, "support_requests", "DELETE", true},
+		{adminRole, "bot_outbox", "UPDATE", false},
 		{adminRole, "worker_status", "UPDATE", false},
 		{adminRole, "operational_maintenance", "UPDATE", true},
 		{adminRole, "admin_audit_logs", "DELETE", true},
@@ -161,6 +163,10 @@ func TestRuntimeDatabasePrivileges(t *testing.T) {
 		if allowed != test.want {
 			t.Errorf("%s %s %s: %t", test.role, test.table, test.privilege, allowed)
 		}
+	}
+	var canDetachReply bool
+	if err = db.GetContext(ctx, &canDetachReply, `SELECT has_column_privilege($1,'bot_outbox','request_id','UPDATE')`, adminRole); err != nil || !canDetachReply {
+		t.Fatalf("admin cannot detach queued support reply: %v", err)
 	}
 	var csrfReadable bool
 	if err = db.GetContext(ctx, &csrfReadable, `SELECT has_column_privilege($1,'admin_sessions','csrf_token','SELECT')`, botRole); err != nil || csrfReadable {

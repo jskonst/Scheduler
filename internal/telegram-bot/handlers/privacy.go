@@ -30,7 +30,7 @@ func privacyText() string {
 		"• обращения об источниках расписания и их статус;\n" +
 		"• технические события доставки без содержимого личной переписки.\n\n" +
 		"Бот не получает номер телефона и не читает другие чаты. " +
-		"Получить копию данных: /my_data\nУдалить профиль: /delete_me"
+		"Управление аккаунтом: /account\nЧтобы выбрать участие в обучении Scheduler AI, напишите «Конфиденциальность».\nПолучить копию данных: /my_data\nУдалить профиль: /delete_me"
 }
 
 func (h *Handler) HandleMyData(c tele.Context) error {
@@ -74,7 +74,7 @@ func (h *Handler) HandleDeleteMe(c tele.Context) error {
 	state.PendingDeleteExpiresAt = time.Now().Add(10 * time.Minute)
 	h.StateManager.Set(c.Sender().ID, state)
 	return c.Send(
-		"Удалить профиль, подписки, личные правки и заметки, ожидающие уведомления и обращения на горячую линию? Это действие нельзя отменить.",
+		"Удалить весь аккаунт Scheduler, включая доступ через связанные мессенджеры, подписки, личные правки, заметки, ожидающие уведомления, обучающие примеры и обращения? Сначала можно скачать данные через /my_data. Это действие нельзя отменить.",
 		keyboards.DeleteProfileConfirmation(state.PendingDeleteToken),
 	)
 }

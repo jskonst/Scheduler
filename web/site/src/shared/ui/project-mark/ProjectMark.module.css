@@ -8,29 +8,3 @@
   font-weight: 650;
   letter-spacing: -0.055em;
 }
-.public-brand-mark {
-  display: grid;
-  width: 31px;
-  gap: 3px;
-  transform: skew(-20deg);
-}
-.public-brand-mark > * {
-  width: 88%;
-  height: 7px;
-  background: #cbb6ff;
-  border-radius: 2px;
-  transition: transform 0.4s var(--ease-out);
-}
-.public-brand-mark :nth-child(2) {
-  margin-left: 12%;
-  background: #ab84ff;
-}
-.public-brand-mark :last-child {
-  background: #8d5af4;
-}
-.public-brand:hover .public-brand-mark :first-child {
-  transform: translate(4px, -2px);
-}
-.public-brand:hover .public-brand-mark :last-child {
-  transform: translate(-4px, 2px);
-}

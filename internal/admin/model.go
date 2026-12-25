@@ -103,6 +103,7 @@ type OperationalHealth struct {
 	ConnectorPayloadBytes        int64               `json:"connector_payload_bytes" db:"connector_payload_bytes"`
 	SnapshotPayloadBytes         int64               `json:"snapshot_payload_bytes" db:"snapshot_payload_bytes"`
 	OldestPendingSeconds         int64               `json:"oldest_pending_seconds" db:"oldest_pending_seconds"`
+	LastDeliveryFailureAt        *time.Time          `json:"last_delivery_failure_at" db:"last_delivery_failure_at"`
 	LastSuccessfulParseAt        *time.Time          `json:"last_successful_parse_at" db:"last_successful_parse_at"`
 	DailyWorker                  domain.WorkerStatus `json:"daily_worker"`
 	ReminderWorker               domain.WorkerStatus `json:"reminder_worker"`

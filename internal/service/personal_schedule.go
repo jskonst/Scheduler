@@ -42,6 +42,9 @@ type PersonalSchedule struct {
 }
 
 func (s *ScheduleService) PersonalTargets(ctx context.Context, userID string) ([]domain.PersonalTarget, error) {
+	if s.Scope.Channel != "" {
+		return s.personalRepo.ChannelTargets(ctx, userID, false, s.Scope.Channel)
+	}
 	return s.personalRepo.Targets(ctx, userID)
 }
 
@@ -216,6 +219,19 @@ type PersonalChangeInput struct {
 }
 
 func (s *ScheduleService) SavePersonalChange(ctx context.Context, userID string, input PersonalChangeInput) (*domain.PersonalOverride, error) {
+	item, err := s.PreparePersonalChange(ctx, userID, input)
+	if err != nil {
+		return nil, err
+	}
+	return s.personalRepo.Save(ctx, item.PersonalOverride, input.Version, item.Publication)
+}
+
+type PreparedChange struct {
+	domain.PersonalOverride
+	Publication string
+}
+
+func (s *ScheduleService) PreparePersonalChange(ctx context.Context, userID string, input PersonalChangeInput) (*PreparedChange, error) {
 	date, err := time.Parse(time.DateOnly, input.Date)
 	if err != nil || len(input.Date) != 10 {
 		return nil, validation.PersonalInput("Укажите дату занятия")
@@ -301,7 +317,7 @@ func (s *ScheduleService) SavePersonalChange(ctx context.Context, userID string,
 	if err != nil {
 		return nil, err
 	}
-	return s.personalRepo.Save(ctx, item, input.Version, schedule.Publication)
+	return &PreparedChange{item, schedule.Publication}, nil
 }
 
 func validatePersonalPatch(p domain.PersonalLessonPatch) error {

@@ -1,0 +1,160 @@
+free schedule.day покажи мне полное расписание
+free schedule.day {date.day} покажи мне полное расписание
+free schedule.day покажи мне полное расписание {date.day}?
+free schedule.day выведи расписание занятий
+free schedule.day у {group} выведи расписание занятий
+free schedule.day выведи расписание занятий у {group} {date.day}?
+free schedule.day давай все пары
+free schedule.day у меня давай все пары
+free schedule.day давай все пары у нас?
+free schedule.day посмотри моё расписание
+free schedule.day скажи пожалуйста посмотри моё расписание
+free schedule.day посмотри моё расписание у группы {group}?
+free schedule.day весь список занятий
+free schedule.day а у нас весь список занятий
+free schedule.day весь список занятий {date.day} у {group}?
+free schedule.day подробно покажи учебный день
+free schedule.day у {group} {date.day} подробно покажи учебный день
+free schedule.day подробно покажи учебный день {date.day}?
+free schedule.day какие пары в плане
+free schedule.day а какие пары в плане
+free schedule.day какие пары в плане у {group}?
+free schedule.day что по учёбе
+free schedule.day подскажи, что по учёбе
+free schedule.day что по учёбе {date.day}?
+free schedule.day что в расписании
+free schedule.day {date.day} у нас что в расписании
+free schedule.day что в расписании у нас {date.day}?
+free schedule.day какой у нас график
+free schedule.day посмотри какой у нас график
+free schedule.day какой у нас график {date.day}?
+free schedule.day какие предметы стоят
+free schedule.day тогда какие предметы стоят
+free schedule.day какие предметы стоят у {group}?
+free schedule.day пришли мой план занятий
+free schedule.day у меня {date.day} пришли мой план занятий
+free schedule.day пришли мой план занятий {date.day}?
+free schedule.day какие дисциплины в расписании
+free schedule.day {date.day} какие дисциплины в расписании
+free schedule.day какие дисциплины в расписании {date.day}?
+free schedule.day покажи весь день
+free schedule.day у {group} покажи весь день
+free schedule.day покажи весь день у {group} {date.day}?
+free schedule.day все занятия скинь
+free schedule.day у меня все занятия скинь
+free schedule.day все занятия скинь у нас?
+free schedule.day полная сетка пар
+free schedule.day скажи пожалуйста полная сетка пар
+free schedule.day полная сетка пар у группы {group}?
+free schedule.day дай мне расписание целиком
+free schedule.day а у нас дай мне расписание целиком
+free schedule.day дай мне расписание целиком {date.day} у {group}?
+free schedule.day хочу увидеть весь список
+free schedule.day у {group} {date.day} хочу увидеть весь список
+free schedule.day хочу увидеть весь список {date.day}?
+free schedule.day пары на весь день
+free schedule.day а пары на весь день
+free schedule.day пары на весь день у {group}?
+free schedule.day а какие вообще будут пары
+free schedule.day подскажи, а какие вообще будут пары
+free schedule.day а какие вообще будут пары {date.day}?
+free schedule.day что мне поставили
+free schedule.day {date.day} у нас что мне поставили
+free schedule.day что мне поставили у нас {date.day}?
+free schedule.day я хочу посмотреть расписание
+free schedule.day посмотри я хочу посмотреть расписание
+free schedule.day я хочу посмотреть расписание {date.day}?
+free schedule.day что у нас запланировано
+free schedule.day тогда что у нас запланировано
+free schedule.day покажи занятия за весь день
+free schedule.day у меня {date.day} покажи занятия за весь день
+free schedule.day покажи занятия за весь день {date.day}?
+free schedule.day расписание на этот день
+free schedule.day {date.day} расписание на этот день
+free schedule.day расписание на этот день {date.day}?
+free schedule.day все пары списком
+free schedule.day у {group} все пары списком
+free schedule.day все пары списком у {group} {date.day}?
+free schedule.day покажи что стоит в расписании
+free schedule.day у меня покажи что стоит в расписании
+free schedule.day покажи что стоит в расписании у нас?
+free schedule.day как учимся
+free schedule.day скажи пожалуйста как учимся
+free schedule.day как учимся у группы {group}?
+free schedule.day что по расписанию
+free schedule.day а у нас что по расписанию
+free schedule.day что по расписанию {date.day} у {group}?
+free schedule.day мне нужен весь план
+free schedule.day у {group} {date.day} мне нужен весь план
+free schedule.day мне нужен весь план {date.day}?
+free schedule.day покажи все занятия по порядку
+free schedule.day а покажи все занятия по порядку
+free schedule.day покажи все занятия по порядку у {group}?
+free schedule.day выведи мне пары
+free schedule.day подскажи, выведи мне пары
+free schedule.day выведи мне пары {date.day}?
+free schedule.day скинь список пар
+free schedule.day {date.day} у нас скинь список пар
+free schedule.day скинь список пар у нас {date.day}?
+free schedule.day пришли полный график учёбы
+free schedule.day посмотри пришли полный график учёбы
+free schedule.day пришли полный график учёбы {date.day}?
+free schedule.day дай посмотреть на расписание
+free schedule.day тогда дай посмотреть на расписание
+free schedule.day дай посмотреть на расписание у {group}?
+free schedule.day какие будут занятия
+free schedule.day у меня {date.day} какие будут занятия
+free schedule.day какие будут занятия {date.day}?
+free schedule.day что у меня по парам
+free schedule.day {date.day} что у меня по парам
+free schedule.day что у меня по парам {date.day}?
+free schedule.day что {date.day} у нас по плану
+free schedule.day глянь ещё {date.for}
+free schedule.day а у {group} {date.day}?
+free schedule.day а там что {date.day}
+free schedule.day а у меня {date.day}
+free schedule.day и у них {date.for}
+free schedule.day тоже для меня {date.for}
+free schedule.day теперь {date.for}
+free schedule.day такое же {date.for}
+free schedule.day а что в этот же день?
+free schedule.day тогда а что в этот же день?
+free schedule.day а что в этот же день у {group}?
+free schedule.day а у меня в тот день?
+free schedule.day а у меня в тот день {date.day}?
+free schedule.day для своей группы тоже покажи
+free schedule.day {date.day} для своей группы тоже покажи
+free schedule.day для своей группы тоже покажи {date.day}?
+free schedule.day давай по моей тогда
+free schedule.day у {group} давай по моей тогда
+free schedule.day давай по моей тогда у {group} {date.day}?
+free schedule.day то же для {group}
+free schedule.day теперь как у {group}
+free schedule.day а вот у {group}?
+free schedule.day мои {date.for} покажи
+free schedule.day а {date.day} что будет
+free schedule.day покажи по {group} {date.for}
+free schedule.day что по занятиям у {group} {date.for}
+free schedule.day полный список у {group} {date.day}
+free schedule.day {date.day} у нас какие предметы
+free schedule.day выведи все занятия {date.for}
+free schedule.day хочу полное расписание {date.for}
+free schedule.day перечисли все занятия {date.for}
+free schedule.day опять всё расписание {date.for}
+free schedule.day {date.day} {group} учатся или нет
+free schedule.day есть ли {date.day} занятия у {group}
+free schedule.day покажи день {date.day} целиком
+free schedule.day как учится группа {group} {date.day}
+free schedule.day когда у меня {subject} {date.day}
+free schedule.day {date.day} есть {subject}?
+free schedule.day покажи {subject.acc} {date.for}
+free schedule.day {date.day} в каком кабинете {subject}
+free schedule.day у кого {date.day} {subject}
+free schedule.day кто ведёт {subject.acc} {date.day}
+free schedule.day когда пара по {subject.dat} у {group} {date.day}
+free schedule.day скажи где {subject} {date.day}
+free schedule.day {subject} как стоит {date.day}
+free schedule.day посмотри у меня {subject.acc} {date.for}
+free schedule.day мне надо узнать время занятия по {subject.dat} {date.day}
+free schedule.day во сколько идём на {subject.acc} {date.day}
+free schedule.day что насчёт {subject.gen} у меня {date.day}

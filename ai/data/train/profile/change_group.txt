@@ -1,0 +1,105 @@
+free change_group смени группу на {group}
+free change_group измени основную на {group}
+free change_group переведи меня на {group}
+free change_group замени мою группу на {group}
+free change_group смени вуз и группу на {university} {group}
+free change_group теперь я в {group}
+free change_group поставь основной {group}
+free change_group хочу сменить группу на {group}
+free change_group мне нужна {group} как основная
+free change_group поменять группу на {group}
+free change_group переключи на {group}
+free change_group сделать основной {group}
+free change_group выбери {university} {group} основной
+free change_group у меня новая группа {group}
+free change_group новая основная {group}
+free change_group сделай {group} главной
+free change_group переведи в группу {group}
+free change_group поменяй основную группу на {group}
+free change_group меняю группу на {group}
+free change_group измени группу в профиле на {group}
+free change_group смени учебную группу на {group}
+free change_group хочу перейти на группу {group}
+free change_group переведи-ка на {group}
+free change_group можешь поставить {group}?
+free change_group переключить на другую группу {group}
+free change_group назначь {group} основной вместо прошлой
+free change_group теперь я учусь на {group}, смени
+free change_group хочу получать всё для {group} по умолчанию
+free change_group задай основную группу {group}
+free change_group сделай главной группу {group} из {university.gen}
+free change_group по умолчанию используй {group}
+free change_group по умолчанию хочу видеть {group}
+free change_group выбрать основную группу {group}
+free change_group переставь основную с нынешней на {group}
+free change_group ставим другую основную — {group}
+free change_group поменяй профиль на группу {group}
+free change_group давай мою основную заменим на {group}
+free change_group вместо моей текущей поставь {group}
+free change_group основная у меня теперь {group}
+free change_group новая группа {group}, поменяй пожалуйста
+free change_group {group} теперь главная
+free change_group {group} запиши как мою основную
+free change_group {group} можно сделать главной?
+free change_group хочу сменить основную, пусть будет {group}
+free change_group изменить основную привязку на {group}
+free change_group зафиксируй {group} в качестве основной
+free change_group я на курсе выше, смени на {group}
+free change_group основной сделай другую — {group}
+free change_group пусть первой открывается {group}
+free change_group закрепи за мной {group} как основную
+free change_group группа поменялась, новая {group}
+free change_group перевёлся, теперь {group}
+free change_group поменяй мне в настройках группу на {group}
+free change_group мне теперь нужно постоянно видеть {group}
+free change_group переведи на другую группу, номер {group}
+free change_group давай переключимся на {group} в {university.prep}
+free change_group установи новую группу {group} в {university.prep}
+free change_group другой вуз, ставь {university} {group}
+free change_group жить буду с расписанием {group}, замени
+free change_group смени моё расписание на {group}
+free change_group хочу выбрать себе {group} для главного экрана
+free change_group сохрани {group} как основное расписание
+free change_group основная группа теперь должна быть {group}
+free change_group моя группа сменилась на {group}
+free change_group поставь основной {group}, старую оставь в подписках
+free change_group сменить основную на {group} пожалуйста
+free change_group как основную укажи {group}
+free change_group сделай так чтобы {group} была главной
+free change_group теперь прикрепи меня к {group}
+free change_group обнови основную группу в профиле, я теперь {group}
+free change_group поменяй на {group} из {university.gen} по умолчанию
+free change_group замени мою текущую группу на {group} из {university.gen}
+free change_group хочу чтобы основная была {group}
+free change_group отныне показывай {group} как основную
+free change_group главную группу выставь {group}
+free change_group перевестись на {group}
+free change_group можем сменить основную на {group}?
+free change_group у меня ошибка в профиле, исправь группу на {group}
+free change_group сохрани другую основную {group}
+free change_group переключи моё расписание на {group}
+free change_group ставь группу {group} вместо моей
+free change_group выбираю {group} в качестве основной группы
+free change_group запомни мою новую группу {group}
+free change_group дай сменить основную на {group}
+free change_group переехали в {group}, переключай
+free change_group давай вместо старой группы {group}
+free change_group сделай {group} главной у меня
+free change_group Мой новый номер группы {group}, обнови пожалуйста
+free change_group хотел бы поменять группу на {group}
+free change_group теперь меня надо прикрепить к {group}
+free change_group у нас сменился номер, привяжи {group}
+free change_group надо сменить группу. {group}
+free change_group поправь привязку, нужна {group}
+free change_group обнови мою группу, ставь {group}
+free change_group пожалуйста, основную группу поменяйте на {group}
+free change_group новая основная — {group} из {university.gen}
+free change_group меня перевели, перепривяжи к {group}
+free change_group сейчас нужна другая главная, {group}
+free change_group переключи мне на {group} по умолчанию
+free change_group измени главную привязку, надо {group}
+free change_group давай {group} будет главным расписанием
+free change_group поменяем мою группу на {group}?
+free change_group мою заменить на {group}
+free change_group основной хочу выбрать {group} из {university.gen}
+free change_group сделай профилем по умолчанию группу {group}

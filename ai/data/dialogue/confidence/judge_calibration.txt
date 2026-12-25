@@ -1,0 +1,35 @@
+ask.group группа у меня другая оказалась, секунду
+ask.group я номер группы толком не знаю пока
+ask.group для группы я не тот код вписал
+ask.group это либо {group} либо кажется {group.second}
+ask.date с датой у нас какая-то нестыковка
+ask.date я не тот день набрал, погодите
+ask.date не про тот день ты говоришь
+ask.date вроде {date} или наверное {date.second} мне
+ask.minutes мне понадобится немножко меньше времени
+ask.minutes не уверен теперь в количестве минут
+ask.minutes я длительность наобум написал
+ask.minutes беру {minutes} или даже {minutes.second} минут пока не решил
+ask.kind не про это разговор шёл
+ask.kind мне совсем другое важно
+ask.kind всё ещё решаю, @ или ~
+ask.kind @ либо может лучше ~ не уверен
+same.group у тех же студентов из группы {group}
+same.minutes на то же самое время, {minutes} минут уйдёт
+same.date я про то же число говорю, {date}
+direct.group тогда я хотел у {group}
+direct.group я цифру не так набрал {group}
+direct.minutes полагаю минут {minutes} нужно
+direct.minutes давай посмотрим на {minutes} минут
+direct.date забудь старую дату, теперь {date}
+direct.date мне всё же {date} покажи
+topic интересует меня теперь @
+topic ~ я уже посмотрел, лучше @
+topic а по ним ещё @ можешь
+detail кому у них вести этот предмет
+detail где они будут на этой паре
+outside на сайте у меня ошибка
+outside как подписаться на группу {group} в боте
+outside хочешь я анекдот расскажу
+outside покажи где вход в библиотеку
+outside как поменять пароль в личном кабинете

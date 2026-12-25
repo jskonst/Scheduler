@@ -1,0 +1,46 @@
+.page {
+  max-width: 560px;
+  margin: 6dvh auto;
+  padding: 24px;
+  color: var(--ink);
+}
+.page,
+.page label,
+.page form {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.page h1,
+.page p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.page span {
+  color: var(--olive);
+  font-weight: 650;
+}
+.page :is(button, input, select, code) {
+  min-width: 0;
+  max-width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  background: var(--surface);
+  color: inherit;
+  font-size: 16px;
+}
+.page button {
+  cursor: pointer;
+  text-align: left;
+}
+.page button:hover,
+.page code {
+  background: var(--olive-soft);
+}
+.page button[data-danger="true"] {
+  color: var(--red);
+}

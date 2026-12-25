@@ -1,0 +1,213 @@
+free next_lesson.current сейчас идёт какая-нибудь пара?
+free next_lesson.current у группы {group} сейчас идёт какая-нибудь пара?
+free next_lesson.current какое занятие проходит прямо сейчас
+free next_lesson.current а у {group} какое занятие проходит прямо сейчас
+free next_lesson.current в данный момент какая пара идёт
+free next_lesson.current у группы {group} в данный момент какая пара идёт
+free next_lesson.current где сейчас занимаемся
+free next_lesson.current а у {group} где сейчас занимаемся
+free next_lesson.current кто прямо сейчас у нас ведёт
+free next_lesson.current у кого мы сейчас по расписанию
+free next_lesson.current что по парам на данный момент
+free next_lesson.current у группы {group} что по парам на данный момент
+free next_lesson.current где сейчас пара
+free next_lesson.current а у {group} где сейчас пара
+free next_lesson.current я опоздал, какая сейчас пара
+free next_lesson.current у группы {group} я опоздал, какая сейчас пара
+free next_lesson.current где текущая пара
+free next_lesson.current а у {group} где текущая пара
+free next_lesson.current назови текущий предмет
+free next_lesson.current у группы {group} назови текущий предмет
+free next_lesson.current что сейчас за лекция идёт
+free next_lesson.current а у {group} что сейчас за лекция идёт
+free next_lesson.current до скольки идёт текущая
+free next_lesson.current у группы {group} до скольки идёт текущая
+free next_lesson.current сколько осталось до конца текущей пары
+free next_lesson.current а у {group} сколько осталось до конца текущей пары
+free next_lesson.current в данный момент кто ведёт
+free next_lesson.current у группы {group} в данный момент кто ведёт
+free next_lesson.current покажи что идёт в эту минуту
+free next_lesson.current а у {group} покажи что идёт в эту минуту
+free next_lesson.current сейчас есть занятие?
+free next_lesson.current у группы {group} сейчас есть занятие?
+free next_lesson.current какая по счёту пара сейчас
+free next_lesson.current а у {group} какая по счёту пара сейчас
+free next_lesson.current что сейчас в расписании
+free next_lesson.current у группы {group} что сейчас в расписании
+free next_lesson.current какой сейчас предмет
+free next_lesson.current а у {group} какой сейчас предмет
+free next_lesson.current что сейчас должно идти
+free next_lesson.current у группы {group} что сейчас должно идти
+free next_lesson.current кто сейчас преподаёт
+free next_lesson.current а у {group} кто сейчас преподаёт
+free next_lesson.current аудитория текущей пары
+free next_lesson.current у группы {group} аудитория текущей пары
+free next_lesson.current на какой мы сейчас паре
+free next_lesson.current когда закончится пара которая сейчас идёт
+free next_lesson.current у группы {group} когда закончится пара которая сейчас идёт
+free next_lesson.current где прямо сейчас должны быть
+free next_lesson.current а у {group} где прямо сейчас должны быть
+free next_lesson.current что уже идёт из занятий
+free next_lesson.current у группы {group} что уже идёт из занятий
+free next_lesson.current я опаздываю куда сейчас идти
+free next_lesson.current а у {group} я опаздываю куда сейчас идти
+free next_lesson.current прям сейчас пара какая
+free next_lesson.current у группы {group} прям сейчас пара какая
+free next_lesson.current идёт сейчас учёба?
+free next_lesson.current а у {group} идёт сейчас учёба?
+free next_lesson.current что сейчас за предмет по плану
+free next_lesson.current у группы {group} что сейчас за предмет по плану
+free next_lesson.current в какой аудитории в данный момент пара
+free next_lesson.current а у {group} в какой аудитории в данный момент пара
+free next_lesson.current текущая пара в какой аудитории
+free next_lesson.current у группы {group} текущая пара в какой аудитории
+free next_lesson.current сколько осталось до конца пары которая сейчас
+free next_lesson.current а у {group} сколько осталось до конца пары которая сейчас
+free next_lesson.current покажи текущую лекцию
+free next_lesson.current у группы {group} покажи текущую лекцию
+free next_lesson.current предмет который идёт в данный момент
+free next_lesson.current а у {group} предмет который идёт в данный момент
+free next_lesson.current что за пара идёт на данный момент
+free next_lesson.current у группы {group} что за пара идёт на данный момент
+free next_lesson.current какая пара сейчас у нас началась
+free next_lesson.current какую пару я сейчас пропускаю
+free next_lesson.current у группы {group} какую пару я сейчас пропускаю
+free next_lesson.current что сегодня сейчас идёт
+free next_lesson.current а у {group} что сегодня сейчас идёт
+free next_lesson.current сейчас где занятие проходит
+free next_lesson.current у группы {group} сейчас где занятие проходит
+free next_lesson.current мы щас учимся или перемена
+free next_lesson.current покажи какая идёт пара
+free next_lesson.current у группы {group} покажи какая идёт пара
+free next_lesson.current в настоящий момент какое занятие
+free next_lesson.current а у {group} в настоящий момент какое занятие
+free next_lesson.current что у нас должно идти сейчас
+free next_lesson.current в какой аудитории сейчас сидим
+free next_lesson.current а у {group} в какой аудитории сейчас сидим
+free next_lesson.current какая дисциплина в данную минуту
+free next_lesson.current у группы {group} какая дисциплина в данную минуту
+free next_lesson.current дай инфу по текущей паре
+free next_lesson.current а у {group} дай инфу по текущей паре
+free next_lesson.current какая сейчас по расписанию дисциплина
+free next_lesson.current у группы {group} какая сейчас по расписанию дисциплина
+free next_lesson.current покажи что сейчас за занятие
+free next_lesson.current а у {group} покажи что сейчас за занятие
+free next_lesson.current кабинет где сейчас идёт пара
+free next_lesson.current у группы {group} кабинет где сейчас идёт пара
+free next_lesson.current до скольки сейчас пара
+free next_lesson.current а у {group} до скольки сейчас пара
+free next_lesson.current кто ведёт текущую пару
+free next_lesson.current у группы {group} кто ведёт текущую пару
+free next_lesson.current где сейчас по плану занятия
+free next_lesson.current а у {group} где сейчас по плану занятия
+free next_lesson.current текущее занятие какое
+free next_lesson.current у группы {group} текущее занятие какое
+free next_lesson.current в данный момент есть пара
+free next_lesson.current а у {group} в данный момент есть пара
+free next_lesson.current сейчас мы на какой лекции
+free next_lesson.current что за занятие в настоящее время
+free next_lesson.current а у {group} что за занятие в настоящее время
+free next_lesson.current на какой паре сейчас сидим
+free next_lesson.current у группы {group} на какой паре сейчас сидим
+free next_lesson.current время окончания текущей пары
+free next_lesson.current а у {group} время окончания текущей пары
+free next_lesson.current что там прямо сейчас
+free next_lesson.current у группы {group} что там прямо сейчас
+free next_lesson.current идут ли сейчас пары
+free next_lesson.current а у {group} идут ли сейчас пары
+free next_lesson.current кто препод на текущем занятии
+free next_lesson.current у группы {group} кто препод на текущем занятии
+free next_lesson.next следующее занятие во сколько
+free next_lesson.next у группы {group} следующее занятие во сколько
+free next_lesson.next через сколько начнётся следующая
+free next_lesson.next а у {group} через сколько начнётся следующая
+free next_lesson.next скажи следующую пару и аудиторию
+free next_lesson.next у группы {group} скажи следующую пару и аудиторию
+free next_lesson.next самая ближайшая пара
+free next_lesson.next а у {group} самая ближайшая пара
+free next_lesson.next что будет после перерыва
+free next_lesson.next у группы {group} что будет после перерыва
+free next_lesson.next какая ближайшая по расписанию
+free next_lesson.next а у {group} какая ближайшая по расписанию
+free next_lesson.next следом какая пара
+free next_lesson.next у группы {group} следом какая пара
+free next_lesson.next что за пара будет дальше
+free next_lesson.next а у {group} что за пара будет дальше
+free next_lesson.next куда идти на следующую
+free next_lesson.next у группы {group} куда идти на следующую
+free next_lesson.next во сколько дальше занятия
+free next_lesson.next а у {group} во сколько дальше занятия
+free next_lesson.next какой предмет следующим
+free next_lesson.next у группы {group} какой предмет следующим
+free next_lesson.next где будет следующая лекция
+free next_lesson.next а у {group} где будет следующая лекция
+free next_lesson.next долго ждать следующего занятия
+free next_lesson.next у группы {group} долго ждать следующего занятия
+free next_lesson.next кто ведёт следующую
+free next_lesson.next а у {group} кто ведёт следующую
+free next_lesson.next сколько времени до следующей
+free next_lesson.next у группы {group} сколько времени до следующей
+free next_lesson.next на какую пару идти следующей
+free next_lesson.next а у {group} на какую пару идти следующей
+free next_lesson.next сколько минут осталось до следующей пары
+free next_lesson.next у группы {group} сколько минут осталось до следующей пары
+free next_lesson.next где следующая пара у меня
+free next_lesson.next подскажи куда бежать на следующую пару
+free next_lesson.next у группы {group} подскажи куда бежать на следующую пару
+free next_lesson.next какая у нас следом пара
+free next_lesson.next что у меня после перемены
+free next_lesson.next на следующую в какой кабинет
+free next_lesson.next а у {group} на следующую в какой кабинет
+free next_lesson.next покажи ближайшую пару сегодня
+free next_lesson.next у группы {group} покажи ближайшую пару сегодня
+free next_lesson.next сейчас на какую пару идти дальше
+free next_lesson.next а у {group} сейчас на какую пару идти дальше
+free next_lesson.next что за занятие начнётся следующим
+free next_lesson.next у группы {group} что за занятие начнётся следующим
+free next_lesson.next что у нас на следующей паре
+free next_lesson.next дальше на какой предмет
+free next_lesson.next у группы {group} дальше на какой предмет
+free next_lesson.next когда и где следующая пара
+free next_lesson.next а у {group} когда и где следующая пара
+free next_lesson.next в какое время следующее занятие
+free next_lesson.next у группы {group} в какое время следующее занятие
+free next_lesson.next номер аудитории на следующую пару
+free next_lesson.next а у {group} номер аудитории на следующую пару
+free next_lesson.next у группы {group} сколько до начала следующего занятия
+free next_lesson.next куда сейчас бежать на следующую
+free next_lesson.next а у {group} куда сейчас бежать на следующую
+free next_lesson.next какое у нас ближайшее занятие
+free next_lesson.next пара после этой где будет
+free next_lesson.next а у {group} пара после этой где будет
+free next_lesson.next когда идём на следующую
+free next_lesson.next у группы {group} когда идём на следующую
+free next_lesson.next покажи ближайшую пару с преподавателем
+free next_lesson.next а у {group} покажи ближайшую пару с преподавателем
+free next_lesson.next через сколько минут будет следующая
+free next_lesson.next у группы {group} через сколько минут будет следующая
+free next_lesson.next какая пара после текущей
+free next_lesson.next а у {group} какая пара после текущей
+free next_lesson.next какая ближайшая по времени
+free next_lesson.next у группы {group} какая ближайшая по времени
+free next_lesson.next с какой группой следующая пара
+free next_lesson.next а у {group} с какой группой следующая пара
+free next_lesson.next далеко ещё до следующей пары
+free next_lesson.next у группы {group} далеко ещё до следующей пары
+free next_lesson.next где следующая по расписанию
+free next_lesson.next а у {group} где следующая по расписанию
+free next_lesson.next а после этой в какую аудиторию
+free next_lesson.next у группы {group} а после этой в какую аудиторию
+free next_lesson.next где ближайшая лекция проходит
+free next_lesson.next а у {group} где ближайшая лекция проходит
+free next_lesson.next куда мне идти дальше на пары
+free next_lesson.next у группы {group} куда мне идти дальше на пары
+free next_lesson.next следующую пару скажи
+free next_lesson.next а у {group} следующую пару скажи
+free next_lesson.next начало следующего занятия во сколько
+free next_lesson.next у группы {group} начало следующего занятия во сколько
+free next_lesson.next скоро следующая пара?
+free next_lesson.next а у {group} скоро следующая пара?
+free next_lesson.next что будет следующей парой
+free next_lesson.next у группы {group} что будет следующей парой
+free next_lesson.next во сколько начало ближайшего занятия
+free next_lesson.next а у {group} во сколько начало ближайшего занятия

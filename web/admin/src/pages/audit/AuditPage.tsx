@@ -36,6 +36,7 @@ const actionCopy: Record<string, { title: string; icon: typeof ShieldCheck }> =
     update_lesson: { title: "Изменено занятие", icon: Pencil },
     delete_lesson: { title: "Удалено занятие", icon: Trash2 },
     restore_lesson: { title: "Восстановлено занятие", icon: RotateCcw },
+    delete_support_request: { title: "Удалено обращение", icon: Trash2 },
     resolve_support_request: {
       title: "Рассмотрено обращение",
       icon: MessagesSquare,
@@ -101,6 +102,9 @@ function auditObjectLabel(item: {
     return item.details.method === "telegram"
       ? "Telegram Mini App"
       : "Локальный ключ доступа";
+  }
+  if (item.action === "delete_support_request") {
+    return `Заявка ${item.object_id}`;
   }
   if (item.action === "resolve_support_request") {
     const status =

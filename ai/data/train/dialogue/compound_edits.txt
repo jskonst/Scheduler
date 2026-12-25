@@ -1,0 +1,528 @@
+free lesson_room смени тут в ауд. {room}, | note а в домашнем напиши {note.task}
+free lesson_room смени тут в ауд. {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room смени тут в ауд. {room}, | note к ней же прикрепи {note.task}
+free lesson_room смени тут в ауд. {room}, | note в заметках оставь {note.task}
+free lesson_room смени тут в ауд. {room}, | note а на дом запиши {note.task}
+free lesson_room смени тут в кабинет {room}, | note а в домашнем напиши {note.task}
+free lesson_room смени тут в кабинет {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room смени тут в кабинет {room}, | note к ней же прикрепи {note.task}
+free lesson_room смени тут в кабинет {room}, | note в заметках оставь {note.task}
+free lesson_room смени тут в кабинет {room}, | note а на дом запиши {note.task}
+free lesson_room смени тут в {room}, | note а в домашнем напиши {note.task}
+free lesson_room смени тут в {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room смени тут в {room}, | note к ней же прикрепи {note.task}
+free lesson_room смени тут в {room}, | note в заметках оставь {note.task}
+free lesson_room смени тут в {room}, | note а на дом запиши {note.task}
+free lesson_room перенеси пару в ауд. {room}, | note а в домашнем напиши {note.task}
+free lesson_room перенеси пару в ауд. {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room перенеси пару в ауд. {room}, | note к ней же прикрепи {note.task}
+free lesson_room перенеси пару в ауд. {room}, | note в заметках оставь {note.task}
+free lesson_room перенеси пару в ауд. {room}, | note а на дом запиши {note.task}
+free lesson_room перенеси пару в кабинет {room}, | note а в домашнем напиши {note.task}
+free lesson_room перенеси пару в кабинет {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room перенеси пару в кабинет {room}, | note к ней же прикрепи {note.task}
+free lesson_room перенеси пару в кабинет {room}, | note в заметках оставь {note.task}
+free lesson_room перенеси пару в кабинет {room}, | note а на дом запиши {note.task}
+free lesson_room перенеси пару в {room}, | note а в домашнем напиши {note.task}
+free lesson_room перенеси пару в {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room перенеси пару в {room}, | note к ней же прикрепи {note.task}
+free lesson_room перенеси пару в {room}, | note в заметках оставь {note.task}
+free lesson_room перенеси пару в {room}, | note а на дом запиши {note.task}
+free lesson_room поставь занятие в ауд. {room}, | note а в домашнем напиши {note.task}
+free lesson_room поставь занятие в ауд. {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room поставь занятие в ауд. {room}, | note к ней же прикрепи {note.task}
+free lesson_room поставь занятие в ауд. {room}, | note в заметках оставь {note.task}
+free lesson_room поставь занятие в ауд. {room}, | note а на дом запиши {note.task}
+free lesson_room поставь занятие в кабинет {room}, | note а в домашнем напиши {note.task}
+free lesson_room поставь занятие в кабинет {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room поставь занятие в кабинет {room}, | note к ней же прикрепи {note.task}
+free lesson_room поставь занятие в кабинет {room}, | note в заметках оставь {note.task}
+free lesson_room поставь занятие в кабинет {room}, | note а на дом запиши {note.task}
+free lesson_room поставь занятие в {room}, | note а в домашнем напиши {note.task}
+free lesson_room поставь занятие в {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room поставь занятие в {room}, | note к ней же прикрепи {note.task}
+free lesson_room поставь занятие в {room}, | note в заметках оставь {note.task}
+free lesson_room поставь занятие в {room}, | note а на дом запиши {note.task}
+free lesson_room поменяй у меня в ауд. {room}, | note а в домашнем напиши {note.task}
+free lesson_room поменяй у меня в ауд. {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room поменяй у меня в ауд. {room}, | note к ней же прикрепи {note.task}
+free lesson_room поменяй у меня в ауд. {room}, | note в заметках оставь {note.task}
+free lesson_room поменяй у меня в ауд. {room}, | note а на дом запиши {note.task}
+free lesson_room поменяй у меня в кабинет {room}, | note а в домашнем напиши {note.task}
+free lesson_room поменяй у меня в кабинет {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room поменяй у меня в кабинет {room}, | note к ней же прикрепи {note.task}
+free lesson_room поменяй у меня в кабинет {room}, | note в заметках оставь {note.task}
+free lesson_room поменяй у меня в кабинет {room}, | note а на дом запиши {note.task}
+free lesson_room поменяй у меня в {room}, | note а в домашнем напиши {note.task}
+free lesson_room поменяй у меня в {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room поменяй у меня в {room}, | note к ней же прикрепи {note.task}
+free lesson_room поменяй у меня в {room}, | note в заметках оставь {note.task}
+free lesson_room поменяй у меня в {room}, | note а на дом запиши {note.task}
+free lesson_room перенеси {subject.acc} в ауд. {room}, | note а в домашнем напиши {note.task}
+free lesson_room перенеси {subject.acc} в ауд. {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room перенеси {subject.acc} в ауд. {room}, | note к ней же прикрепи {note.task}
+free lesson_room перенеси {subject.acc} в ауд. {room}, | note в заметках оставь {note.task}
+free lesson_room перенеси {subject.acc} в ауд. {room}, | note а на дом запиши {note.task}
+free lesson_room перенеси {subject.acc} в кабинет {room}, | note а в домашнем напиши {note.task}
+free lesson_room перенеси {subject.acc} в кабинет {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room перенеси {subject.acc} в кабинет {room}, | note к ней же прикрепи {note.task}
+free lesson_room перенеси {subject.acc} в кабинет {room}, | note в заметках оставь {note.task}
+free lesson_room перенеси {subject.acc} в кабинет {room}, | note а на дом запиши {note.task}
+free lesson_room перенеси {subject.acc} в {room}, | note а в домашнем напиши {note.task}
+free lesson_room перенеси {subject.acc} в {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room перенеси {subject.acc} в {room}, | note к ней же прикрепи {note.task}
+free lesson_room перенеси {subject.acc} в {room}, | note в заметках оставь {note.task}
+free lesson_room перекинь {subject.acc} в ауд. {room}, | note а в домашнем напиши {note.task}
+free lesson_room перекинь {subject.acc} в ауд. {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room перекинь {subject.acc} в ауд. {room}, | note к ней же прикрепи {note.task}
+free lesson_room перекинь {subject.acc} в ауд. {room}, | note в заметках оставь {note.task}
+free lesson_room перекинь {subject.acc} в ауд. {room}, | note а на дом запиши {note.task}
+free lesson_room перекинь {subject.acc} в кабинет {room}, | note а в домашнем напиши {note.task}
+free lesson_room перекинь {subject.acc} в кабинет {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room перекинь {subject.acc} в кабинет {room}, | note к ней же прикрепи {note.task}
+free lesson_room перекинь {subject.acc} в кабинет {room}, | note в заметках оставь {note.task}
+free lesson_room перекинь {subject.acc} в кабинет {room}, | note а на дом запиши {note.task}
+free lesson_room перекинь {subject.acc} в {room}, | note а в домашнем напиши {note.task}
+free lesson_room перекинь {subject.acc} в {room}, | note добавь к ней в комментарий {note.task}
+free lesson_room перекинь {subject.acc} в {room}, | note к ней же прикрепи {note.task}
+free lesson_room перекинь {subject.acc} в {room}, | note в заметках оставь {note.task}
+free lesson_room перекинь {subject.acc} в {room}, | note а на дом запиши {note.task}
+free note добавь задание на {subject.acc} {note.task}
+free note добавь к {subject.dat} {note.task}
+free note добавь в домашку по {subject.dat} {note.task}
+free note добавь у {subject.gen} пометку {note.task}
+free note добавь для {subject.gen} примечание {note.task}
+free note сохрани к предмету {subject} заметку {note.task}
+free note сохрани домашку по {subject.dat} {note.task}
+free note сохрани задание на {subject.acc} {note.task}
+free note сохрани к {subject.dat} {note.task}
+free note сохрани в домашку по {subject.dat} {note.task}
+free note сохрани у {subject.gen} пометку {note.task}
+free note сохрани для {subject.gen} примечание {note.task}
+free note сделай к предмету {subject} заметку {note.task}
+free note сделай домашку по {subject.dat} {note.task}
+free note сделай задание на {subject.acc} {note.task}
+free note сделай к {subject.dat} {note.task}
+free note сделай в домашку по {subject.dat} {note.task}
+free note сделай у {subject.gen} пометку {note.task}
+free note сделай для {subject.gen} примечание {note.task}
+free note запиши к предмету {subject} заметку {note.task}
+free note запиши задание на {subject.acc} {note.task}
+free note запиши к {subject.dat} {note.task}
+free note запиши в домашку по {subject.dat} {note.task}
+free note запиши у {subject.gen} пометку {note.task}
+free note запиши для {subject.gen} примечание {note.task}
+free note оставь к предмету {subject} заметку {note.task}
+free note оставь домашку по {subject.dat} {note.task}
+free note оставь задание на {subject.acc} {note.task}
+free note оставь к {subject.dat} {note.task}
+free note оставь в домашку по {subject.dat} {note.task}
+free note оставь у {subject.gen} пометку {note.task}
+free note оставь для {subject.gen} примечание {note.task}
+free note впиши к предмету {subject} заметку {note.task}
+free note впиши домашку по {subject.dat} {note.task}
+free note впиши задание на {subject.acc} {note.task}
+free note впиши к {subject.dat} {note.task}
+free note впиши в домашку по {subject.dat} {note.task}
+free note впиши у {subject.gen} пометку {note.task}
+free note впиши для {subject.gen} примечание {note.task}
+free note прикрепи к предмету {subject} заметку {note.task}
+free note прикрепи домашку по {subject.dat} {note.task}
+free note прикрепи задание на {subject.acc} {note.task}
+free note прикрепи к {subject.dat} {note.task}
+free note прикрепи в домашку по {subject.dat} {note.task}
+free note прикрепи у {subject.gen} пометку {note.task}
+free note прикрепи для {subject.gen} примечание {note.task}
+lesson note прицепи к паре тут задание {note.task}
+lesson note прицепи к паре здесь заметку {note.task}
+lesson note прицепи к паре на дом {note.task}
+lesson note прицепи к паре к занятию пометку {note.task}
+lesson note прицепи к паре примечание к этой паре {note.task}
+lesson note прицепи к паре задание сюда, {note.task}
+lesson note прицепи к паре текст {note.task}
+lesson note впиши тут задание {note.task}
+lesson note впиши здесь заметку {note.task}
+lesson note впиши на дом {note.task}
+lesson note впиши к занятию пометку {note.task}
+lesson note впиши примечание к этой паре {note.task}
+lesson note впиши задание сюда, {note.task}
+lesson note впиши текст {note.task}
+lesson note запиши пожалуйста тут задание {note.task}
+lesson note запиши пожалуйста здесь заметку {note.task}
+lesson note запиши пожалуйста на дом {note.task}
+lesson note запиши пожалуйста к занятию пометку {note.task}
+lesson note запиши пожалуйста примечание к этой паре {note.task}
+lesson note запиши пожалуйста задание сюда, {note.task}
+lesson note запиши пожалуйста текст {note.task}
+lesson note сделай тут задание {note.task}
+lesson note сделай здесь заметку {note.task}
+lesson note сделай на дом {note.task}
+lesson note сделай к занятию пометку {note.task}
+lesson note сделай примечание к этой паре {note.task}
+lesson note сделай задание сюда, {note.task}
+lesson note сделай текст {note.task}
+lesson note оставь тут задание {note.task}
+lesson note оставь здесь заметку {note.task}
+lesson note оставь на дом {note.task}
+lesson note оставь к занятию пометку {note.task}
+lesson note оставь примечание к этой паре {note.task}
+lesson note оставь задание сюда, {note.task}
+lesson note оставь текст {note.task}
+lesson note можно записать домашку {note.task}?
+lesson note можно сохранить в заметках {note.task}?
+lesson note можно пометить к занятию {note.task}?
+lesson note можно дописать на дом {note.task}?
+lesson note можно вписать в конспект {note.task}?
+lesson note можешь записать домашку {note.task}?
+lesson note можешь сохранить в заметках {note.task}?
+lesson note можешь пометить к занятию {note.task}?
+lesson note можешь дописать на дом {note.task}?
+lesson note можешь вписать в конспект {note.task}?
+lesson note получится записать домашку {note.task}?
+lesson note получится сохранить в заметках {note.task}?
+lesson note получится пометить к занятию {note.task}?
+lesson note получится дописать на дом {note.task}?
+lesson note получится вписать в конспект {note.task}?
+lesson note сможешь записать домашку {note.task}?
+lesson note сможешь сохранить в заметках {note.task}?
+lesson note сможешь пометить к занятию {note.task}?
+lesson note сможешь дописать на дом {note.task}?
+lesson note сможешь вписать в конспект {note.task}?
+lesson lesson_room измени кабинет на {room}
+lesson lesson_room измени кабинет на {room} только {scope:на этот раз}
+lesson lesson_room измени кабинет на {room} {scope}
+lesson lesson_room измени кабинет теперь {room}
+lesson lesson_room исправь аудиторию в этой паре на {room}
+lesson lesson_room исправь аудиторию в этой паре на {room} только {scope:на этот раз}
+lesson lesson_room исправь аудиторию в этой паре на {room} {scope}
+lesson lesson_room исправь аудиторию в этой паре теперь {room}
+lesson lesson_room кабинет тут поменяй на {room}
+lesson lesson_room кабинет тут поменяй на {room} только {scope:на этот раз}
+lesson lesson_room кабинет тут поменяй на {room} {scope}
+lesson lesson_room кабинет тут поменяй теперь {room}
+lesson lesson_room здесь сделай замену кабинета на {room}
+lesson lesson_room здесь сделай замену кабинета на {room} только {scope:на этот раз}
+lesson lesson_room здесь сделай замену кабинета на {room} {scope}
+lesson lesson_room здесь сделай замену кабинета теперь {room}
+lesson lesson_room здесь вместо старой аудитории будет {room}
+lesson lesson_room здесь новый кабинет {room}, исправь
+lesson lesson_room здесь надо поменять на {room}
+lesson lesson_room здесь {room}, измени у себя
+lesson lesson_room здесь теперь в {room}, поправишь?
+lesson lesson_room у нас вместо старой аудитории будет {room}
+lesson lesson_room у нас новый кабинет {room}, исправь
+lesson lesson_room у нас надо поменять на {room}
+lesson lesson_room у нас {room}, измени у себя
+lesson lesson_room у нас теперь в {room}, поправишь?
+lesson lesson_room на этой паре вместо старой аудитории будет {room}
+lesson lesson_room на этой паре новый кабинет {room}, исправь
+lesson lesson_room на этой паре надо поменять на {room}
+lesson lesson_room на этой паре {room}, измени у себя
+lesson lesson_room на этой паре теперь в {room}, поправишь?
+lesson lesson_room в этот раз вместо старой аудитории будет {room}
+lesson lesson_room в этот раз новый кабинет {room}, исправь
+lesson lesson_room в этот раз надо поменять на {room}
+lesson lesson_room в этот раз {room}, измени у себя
+lesson lesson_room в этот раз теперь в {room}, поправишь?
+lesson lesson_room у этой пары вместо старой аудитории будет {room}
+lesson lesson_room у этой пары новый кабинет {room}, исправь
+lesson lesson_room у этой пары надо поменять на {room}
+lesson lesson_room у этой пары {room}, измени у себя
+lesson lesson_room у этой пары теперь в {room}, поправишь?
+lesson schedule а скажи кто у нас на этой паре
+lesson schedule а скажи у кого проходит эта пара
+lesson schedule а скажи мы у кого на ней
+lesson schedule а скажи сколько она по времени
+lesson schedule а скажи она какая по счёту
+lesson schedule а скажи какой там корпус
+lesson schedule а скажи у кого в группе эта лекция
+lesson schedule а скажи кто у нас ведёт именно её
+lesson schedule а скажи на сколько минут эта пара
+lesson schedule а скажи кто ведёт эту пару у нас
+lesson schedule подскажи плиз кто у нас на этой паре
+lesson schedule подскажи плиз у кого проходит эта пара
+lesson schedule подскажи плиз мы у кого на ней
+lesson schedule подскажи плиз сколько она по времени
+lesson schedule подскажи плиз она какая по счёту
+lesson schedule подскажи плиз какой там корпус
+lesson schedule подскажи плиз у кого в группе эта лекция
+lesson schedule подскажи плиз кто у нас ведёт именно её
+lesson schedule подскажи плиз на сколько минут эта пара
+lesson schedule подскажи плиз кто ведёт эту пару у нас
+lesson schedule можешь уточнить кто у нас на этой паре
+lesson schedule можешь уточнить у кого проходит эта пара
+lesson schedule можешь уточнить мы у кого на ней
+lesson schedule можешь уточнить сколько она по времени
+lesson schedule можешь уточнить она какая по счёту
+lesson schedule можешь уточнить какой там корпус
+lesson schedule можешь уточнить у кого в группе эта лекция
+lesson schedule можешь уточнить кто у нас ведёт именно её
+lesson schedule можешь уточнить на сколько минут эта пара
+lesson schedule можешь уточнить кто ведёт эту пару у нас
+lesson schedule слушай кто у нас на этой паре
+lesson schedule слушай у кого проходит эта пара
+lesson schedule слушай мы у кого на ней
+lesson schedule слушай сколько она по времени
+lesson schedule слушай она какая по счёту
+lesson schedule слушай какой там корпус
+lesson schedule слушай у кого в группе эта лекция
+lesson schedule слушай кто у нас ведёт именно её
+lesson schedule слушай на сколько минут эта пара
+lesson schedule слушай кто ведёт эту пару у нас
+lesson schedule давай посмотрим кто у нас на этой паре
+lesson schedule давай посмотрим у кого проходит эта пара
+lesson schedule давай посмотрим мы у кого на ней
+lesson schedule давай посмотрим сколько она по времени
+lesson schedule давай посмотрим она какая по счёту
+lesson schedule давай посмотрим какой там корпус
+lesson schedule давай посмотрим у кого в группе эта лекция
+lesson schedule давай посмотрим кто у нас ведёт именно её
+lesson schedule давай посмотрим на сколько минут эта пара
+lesson schedule давай посмотрим кто ведёт эту пару у нас
+free teacher когда свободен {teacher.full}
+free teacher когда свободен {date.day} {teacher.full}
+free teacher когда свободен {teacher.full} {date.day}
+free teacher когда свободен {teacher.full} из {university.gen}
+free teacher когда начинает работать {teacher.full}
+free teacher когда начинает работать {date.day} {teacher.full}
+free teacher когда начинает работать {teacher.full} {date.day}
+free teacher когда начинает работать {teacher.full} из {university.gen}
+free teacher во сколько заканчивает вести пары {teacher.full}
+free teacher во сколько заканчивает вести пары {date.day} {teacher.full}
+free teacher во сколько заканчивает вести пары {teacher.full} {date.day}
+free teacher во сколько заканчивает вести пары {teacher.full} из {university.gen}
+free teacher какие лекции ведёт {teacher.full}
+free teacher какие лекции ведёт {date.day} {teacher.full}
+free teacher какие лекции ведёт {teacher.full} {date.day}
+free teacher какие лекции ведёт {teacher.full} из {university.gen}
+free teacher есть ли у него занятия, {teacher.full}
+free teacher есть ли у него занятия, {date.day} {teacher.full}
+free teacher есть ли у него занятия, {teacher.full} {date.day}
+free teacher есть ли у него занятия, {teacher.full} из {university.gen}
+free teacher где читает лекции {teacher.full}
+free teacher где читает лекции {date.day} {teacher.full}
+free teacher где читает лекции {teacher.full} {date.day}
+free teacher где читает лекции {teacher.full} из {university.gen}
+free teacher по фамилии найди {teacher.full}
+free teacher по фамилии найди {teacher.full} {date.for}
+free teacher по фамилии найди {teacher.full} где будет {date.day}
+free teacher по фамилии найди {teacher.full} из {university.gen}
+free teacher поищи по имени {teacher.full}
+free teacher поищи по имени {teacher.full} {date.for}
+free teacher поищи по имени {teacher.full} где будет {date.day}
+free teacher поищи по имени {teacher.full} из {university.gen}
+free teacher ищу по фио {teacher.full}
+free teacher ищу по фио {teacher.full} {date.for}
+free teacher ищу по фио {teacher.full} где будет {date.day}
+free teacher ищу по фио {teacher.full} из {university.gen}
+free teacher посмотри по фамилии {teacher.full}
+free teacher посмотри по фамилии {teacher.full} {date.for}
+free teacher посмотри по фамилии {teacher.full} где будет {date.day}
+free teacher посмотри по фамилии {teacher.full} из {university.gen}
+free teacher надо расписание препода {teacher.full}
+free teacher надо расписание препода {teacher.full} {date.for}
+free teacher надо расписание препода {teacher.full} где будет {date.day}
+free teacher надо расписание препода {teacher.full} из {university.gen}
+free teacher {teacher.full} к кому идёт {date.day}
+free teacher {teacher.full} у кого будет вести {date.day}
+free teacher {teacher.full} где {date.day} читает
+free teacher {teacher.full} как работает {date.day}
+setup register меня зовут {teacher.full}, я {role.staff}
+setup register меня зовут {teacher.full}, моя роль {role.staff}
+setup register меня зовут {teacher.full}, работаю как {role.staff}
+setup register меня зовут {teacher.full}, я из {university.gen}, {role.staff}
+setup register зовут {teacher.full}, я {role.staff}
+setup register зовут {teacher.full}, моя роль {role.staff}
+setup register зовут {teacher.full}, работаю как {role.staff}
+setup register зовут {teacher.full}, я из {university.gen}, {role.staff}
+setup register моя фамилия и имя {teacher.full}, я {role.staff}
+setup register моя фамилия и имя {teacher.full}, моя роль {role.staff}
+setup register моя фамилия и имя {teacher.full}, работаю как {role.staff}
+setup register моя фамилия и имя {teacher.full}, я из {university.gen}, {role.staff}
+setup register я {teacher.full}, я {role.staff}
+setup register я {teacher.full}, моя роль {role.staff}
+setup register я {teacher.full}, работаю как {role.staff}
+setup register я {teacher.full}, я из {university.gen}, {role.staff}
+setup register я тут под фамилией {teacher.full}, я {role.staff}
+setup register я тут под фамилией {teacher.full}, моя роль {role.staff}
+setup register я тут под фамилией {teacher.full}, работаю как {role.staff}
+setup register я тут под фамилией {teacher.full}, я из {university.gen}, {role.staff}
+free register привет я из {university.gen} группа {group} | daily_on и присылай в {time.clock} расписание
+free register привет я из {university.gen} группа {group} | daily_on шли в {time} мой план
+free register привет я из {university.gen} группа {group} | daily_on и хочу получать занятия в {time}
+free register привет я из {university.gen} группа {group} | daily_on хочу получать расписание в {time}
+free register привет я из {university.gen} я в {group} | daily_on и присылай в {time.clock} расписание
+free register привет я из {university.gen} я в {group} | daily_on шли в {time} мой план
+free register привет я из {university.gen} я в {group} | daily_on и хочу получать занятия в {time}
+free register привет я из {university.gen} я в {group} | daily_on хочу получать расписание в {time}
+free register привет я из {university.gen} учусь в {group} | daily_on и присылай в {time.clock} расписание
+free register привет я из {university.gen} учусь в {group} | daily_on шли в {time} мой план
+free register привет я из {university.gen} учусь в {group} | daily_on и хочу получать занятия в {time}
+free register привет я из {university.gen} учусь в {group} | daily_on хочу получать расписание в {time}
+free register привет я из {university.gen} моя группа {group} | daily_on и присылай в {time.clock} расписание
+free register привет я из {university.gen} моя группа {group} | daily_on шли в {time} мой план
+free register привет я из {university.gen} моя группа {group} | daily_on и хочу получать занятия в {time}
+free register привет я из {university.gen} моя группа {group} | daily_on хочу получать расписание в {time}
+free register я из {university.gen} группа {group} | daily_on и присылай в {time.clock} расписание
+free register я из {university.gen} группа {group} | daily_on шли в {time} мой план
+free register я из {university.gen} группа {group} | daily_on и хочу получать занятия в {time}
+free register я из {university.gen} группа {group} | daily_on хочу получать расписание в {time}
+free register я из {university.gen} я в {group} | daily_on и присылай в {time.clock} расписание
+free register я из {university.gen} я в {group} | daily_on шли в {time} мой план
+free register я из {university.gen} я в {group} | daily_on и хочу получать занятия в {time}
+free register я из {university.gen} я в {group} | daily_on хочу получать расписание в {time}
+free register я из {university.gen} учусь в {group} | daily_on и присылай в {time.clock} расписание
+free register я из {university.gen} учусь в {group} | daily_on шли в {time} мой план
+free register я из {university.gen} учусь в {group} | daily_on и хочу получать занятия в {time}
+free register я из {university.gen} учусь в {group} | daily_on хочу получать расписание в {time}
+free register я из {university.gen} моя группа {group} | daily_on и присылай в {time.clock} расписание
+free register я из {university.gen} моя группа {group} | daily_on шли в {time} мой план
+free register я из {university.gen} моя группа {group} | daily_on и хочу получать занятия в {time}
+free register я из {university.gen} моя группа {group} | daily_on хочу получать расписание в {time}
+free register {university} группа {group} | daily_on и присылай в {time.clock} расписание
+free register {university} группа {group} | daily_on шли в {time} мой план
+free register {university} группа {group} | daily_on и хочу получать занятия в {time}
+free register {university} группа {group} | daily_on хочу получать расписание в {time}
+free register {university} я в {group} | daily_on и присылай в {time.clock} расписание
+free register {university} я в {group} | daily_on шли в {time} мой план
+free register {university} я в {group} | daily_on и хочу получать занятия в {time}
+free register {university} я в {group} | daily_on хочу получать расписание в {time}
+free register {university} учусь в {group} | daily_on и присылай в {time.clock} расписание
+free register {university} учусь в {group} | daily_on шли в {time} мой план
+free register {university} учусь в {group} | daily_on и хочу получать занятия в {time}
+free register {university} учусь в {group} | daily_on хочу получать расписание в {time}
+free register {university} моя группа {group} | daily_on и присылай в {time.clock} расписание
+free register {university} моя группа {group} | daily_on шли в {time} мой план
+free register {university} моя группа {group} | daily_on и хочу получать занятия в {time}
+free register {university} моя группа {group} | daily_on хочу получать расписание в {time}
+free register здравствуйте, {university} группа {group} | daily_on и присылай в {time.clock} расписание
+free register здравствуйте, {university} группа {group} | daily_on шли в {time} мой план
+free register здравствуйте, {university} группа {group} | daily_on и хочу получать занятия в {time}
+free register здравствуйте, {university} группа {group} | daily_on хочу получать расписание в {time}
+free register здравствуйте, {university} я в {group} | daily_on и присылай в {time.clock} расписание
+free register здравствуйте, {university} я в {group} | daily_on шли в {time} мой план
+free register здравствуйте, {university} я в {group} | daily_on и хочу получать занятия в {time}
+free register здравствуйте, {university} я в {group} | daily_on хочу получать расписание в {time}
+free register здравствуйте, {university} учусь в {group} | daily_on и присылай в {time.clock} расписание
+free register здравствуйте, {university} учусь в {group} | daily_on шли в {time} мой план
+free register здравствуйте, {university} учусь в {group} | daily_on и хочу получать занятия в {time}
+free register здравствуйте, {university} учусь в {group} | daily_on хочу получать расписание в {time}
+free register здравствуйте, {university} моя группа {group} | daily_on и присылай в {time.clock} расписание
+free register здравствуйте, {university} моя группа {group} | daily_on шли в {time} мой план
+free register здравствуйте, {university} моя группа {group} | daily_on и хочу получать занятия в {time}
+free register здравствуйте, {university} моя группа {group} | daily_on хочу получать расписание в {time}
+free change_group сделай главной {group} | daily_off и отмени утренние рассылки
+free change_group сделай главной {group} | daily_off и выключи ежедневную доставку
+free change_group сделай главной {group} | daily_off и отключи уведомления по утрам
+free change_group поменяй мою группу на {group} | daily_off и отмени утренние рассылки
+free change_group поменяй мою группу на {group} | daily_off и выключи ежедневную доставку
+free change_group поменяй мою группу на {group} | daily_off и отключи уведомления по утрам
+free change_group назначь {group} основной | daily_off и отмени утренние рассылки
+free change_group назначь {group} основной | daily_off и выключи ежедневную доставку
+free change_group назначь {group} основной | daily_off и отключи уведомления по утрам
+free change_group основную поменяй на {group} | daily_off и отмени утренние рассылки
+free change_group основную поменяй на {group} | daily_off и выключи ежедневную доставку
+free change_group основную поменяй на {group} | daily_off и отключи уведомления по утрам
+free register {university} я в {group} я первый раз тут
+free register {university} я в {group} только зарегистрировался
+free register {university} я в {group} впервые захожу сюда
+free register {university} я в {group} зашёл впервые
+free register {university} я в {group} давно хотел подключиться
+free register моя группа {group} из {university.gen} я первый раз тут
+free register моя группа {group} из {university.gen} только зарегистрировался
+free register моя группа {group} из {university.gen} впервые захожу сюда
+free register моя группа {group} из {university.gen} зашёл впервые
+free register моя группа {group} из {university.gen} давно хотел подключиться
+free register {university}, {group} я первый раз тут
+free register {university}, {group} только зарегистрировался
+free register {university}, {group} впервые захожу сюда
+free register {university}, {group} зашёл впервые
+free register {university}, {group} давно хотел подключиться
+free daily_on в {time.clock} утра ставь рассылку пар
+free daily_on в {time.clock} утра поставь мне список занятий
+free daily_on в {time.clock} утра буду ждать от тебя расписание
+free daily_on в {time.clock} утра отправляй пары автоматически
+free daily_on в {time.clock} утра жду от тебя план
+free daily_on в {time.clock} утра хочу рассылку расписания
+free daily_on на {time.clock} ставь рассылку пар
+free daily_on на {time.clock} поставь мне список занятий
+free daily_on на {time.clock} буду ждать от тебя расписание
+free daily_on на {time.clock} отправляй пары автоматически
+free daily_on на {time.clock} жду от тебя план
+free daily_on на {time.clock} хочу рассылку расписания
+free daily_on к {time.clock} ставь рассылку пар
+free daily_on к {time.clock} поставь мне список занятий
+free daily_on к {time.clock} буду ждать от тебя расписание
+free daily_on к {time.clock} отправляй пары автоматически
+free daily_on к {time.clock} жду от тебя план
+free daily_on к {time.clock} хочу рассылку расписания
+free daily_on ежедневно в {time.clock} ставь рассылку пар
+free daily_on ежедневно в {time.clock} поставь мне список занятий
+free daily_on ежедневно в {time.clock} буду ждать от тебя расписание
+free daily_on ежедневно в {time.clock} отправляй пары автоматически
+free daily_on ежедневно в {time.clock} жду от тебя план
+free daily_on ежедневно в {time.clock} хочу рассылку расписания
+free schedule можно просто глянуть {group} без добавления в основные
+free schedule можно просто глянуть {group} а менять группу не хочу
+free schedule можно просто глянуть {group} без смены основной
+free schedule можно просто глянуть {group}, не нужно привязывать
+free schedule можно увидеть расписание {group} без добавления в основные
+free schedule можно увидеть расписание {group} а менять группу не хочу
+free schedule можно увидеть расписание {group} без смены основной
+free schedule можно увидеть расписание {group}, не нужно привязывать
+free schedule можно один раз посмотреть пары {group} без добавления в основные
+free schedule можно один раз посмотреть пары {group} а менять группу не хочу
+free schedule можно один раз посмотреть пары {group} без смены основной
+free schedule можно один раз посмотреть пары {group}, не нужно привязывать
+free schedule можно проверить занятия {group} без добавления в основные
+free schedule можно проверить занятия {group} а менять группу не хочу
+free schedule можно проверить занятия {group} без смены основной
+free schedule можно проверить занятия {group}, не нужно привязывать
+free schedule я хочу просто глянуть {group} без добавления в основные
+free schedule я хочу просто глянуть {group} а менять группу не хочу
+free schedule я хочу просто глянуть {group} без смены основной
+free schedule я хочу просто глянуть {group}, не нужно привязывать
+free schedule я хочу увидеть расписание {group} без добавления в основные
+free schedule я хочу увидеть расписание {group} а менять группу не хочу
+free schedule я хочу увидеть расписание {group} без смены основной
+free schedule я хочу увидеть расписание {group}, не нужно привязывать
+free schedule я хочу один раз посмотреть пары {group} без добавления в основные
+free schedule я хочу один раз посмотреть пары {group} а менять группу не хочу
+free schedule я хочу один раз посмотреть пары {group} без смены основной
+free schedule я хочу один раз посмотреть пары {group}, не нужно привязывать
+free schedule я хочу проверить занятия {group} без добавления в основные
+free schedule я хочу проверить занятия {group} а менять группу не хочу
+free schedule я хочу проверить занятия {group} без смены основной
+free schedule я хочу проверить занятия {group}, не нужно привязывать
+free schedule прошу просто глянуть {group} без добавления в основные
+free schedule прошу просто глянуть {group} а менять группу не хочу
+free schedule прошу просто глянуть {group} без смены основной
+free schedule прошу просто глянуть {group}, не нужно привязывать
+free schedule прошу увидеть расписание {group} без добавления в основные
+free schedule прошу увидеть расписание {group} а менять группу не хочу
+free schedule прошу увидеть расписание {group} без смены основной
+free schedule прошу увидеть расписание {group}, не нужно привязывать
+free schedule прошу один раз посмотреть пары {group} без добавления в основные
+free schedule прошу один раз посмотреть пары {group} а менять группу не хочу
+free schedule прошу один раз посмотреть пары {group} без смены основной
+free schedule прошу один раз посмотреть пары {group}, не нужно привязывать
+free schedule прошу проверить занятия {group} без добавления в основные
+free schedule прошу проверить занятия {group} а менять группу не хочу
+free schedule прошу проверить занятия {group} без смены основной
+free schedule прошу проверить занятия {group}, не нужно привязывать
+free schedule мне бы просто глянуть {group} без добавления в основные
+free schedule мне бы просто глянуть {group} а менять группу не хочу
+free schedule мне бы просто глянуть {group} без смены основной
+free schedule мне бы просто глянуть {group}, не нужно привязывать
+free schedule мне бы увидеть расписание {group} без добавления в основные
+free schedule мне бы увидеть расписание {group} а менять группу не хочу
+free schedule мне бы увидеть расписание {group} без смены основной
+free schedule мне бы увидеть расписание {group}, не нужно привязывать
+free schedule мне бы один раз посмотреть пары {group} без добавления в основные
+free schedule мне бы один раз посмотреть пары {group} а менять группу не хочу
+free schedule мне бы один раз посмотреть пары {group} без смены основной
+free schedule мне бы один раз посмотреть пары {group}, не нужно привязывать
+free schedule мне бы проверить занятия {group} без добавления в основные
+free schedule мне бы проверить занятия {group} а менять группу не хочу
+free schedule мне бы проверить занятия {group} без смены основной
+free schedule мне бы проверить занятия {group}, не нужно привязывать

@@ -7,7 +7,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/J0es1ick/Scheduler/internal/assistant"
 	"github.com/J0es1ick/Scheduler/internal/domain"
+	"github.com/J0es1ick/Scheduler/internal/helpers"
 	"github.com/J0es1ick/Scheduler/internal/repository"
 	"github.com/J0es1ick/Scheduler/internal/service"
 	"github.com/J0es1ick/Scheduler/internal/service/catalog"
@@ -18,6 +20,7 @@ type profile struct {
 	Stage, University, Role string
 	Target                  option
 	Choices                 []option
+	LastDay                 assistant.DayMemory `json:",omitzero"`
 }
 
 func (p *profile) menu(stage, title string, choices []option) string {
@@ -46,8 +49,7 @@ func (p *profile) pick(input string) option {
 func (b *Bot) reply(ctx context.Context, p *profile, input string) (string, error) {
 	input = strings.TrimSpace(input)
 	if input == "/reset" {
-		*p = profile{}
-		return "Профиль удалён. Начать заново — /start", nil
+		return "Управление аккаунтом — /account", nil
 	}
 	db := b.scope.DB
 	universities := catalog.NewUniversityService(repository.NewUniversityRepository(db))
@@ -94,6 +96,7 @@ func (b *Bot) reply(ctx context.Context, p *profile, input string) (string, erro
 	schedule := service.NewScheduleService(repository.NewLessonRepository(db), repository.NewSemesterRepository(db), groups)
 	schedule.Scope = b.scope
 	if p.Stage == "choice" && selection.ID != "" {
+		input = "/today"
 		p.Stage = "ready"
 		p.Target = selection
 		p.Choices = nil
@@ -109,14 +112,15 @@ func (b *Bot) reply(ctx context.Context, p *profile, input string) (string, erro
 				choices = append(choices, option{name, name})
 			}
 		} else {
-			rows, err := groups.FindActiveByName(ctx, u.ID, input)
+			group, rows, err := catalog.LookupGroup(ctx, groups, u.ID, input)
 			if err != nil {
 				return "", err
 			}
+			if group != nil {
+				choices = append(choices, option{group.ID, group.Name})
+			}
 			for _, g := range rows {
-				if g.UniversityID == u.ID {
-					choices = append(choices, option{g.ID, g.Name})
-				}
+				choices = append(choices, option{g.ID, g.Name})
 			}
 		}
 		if len(choices) == 0 {
@@ -130,27 +134,62 @@ func (b *Bot) reply(ctx context.Context, p *profile, input string) (string, erro
 	if err != nil {
 		return "У вуза не настроен часовой пояс. Сменить вуз — /change", nil
 	}
-	date := time.Now().In(zone)
-	if input == "/tomorrow" || strings.EqualFold(input, "завтра") {
-		date = date.AddDate(0, 0, 1)
+	now := time.Now().In(zone)
+	previous := p.LastDay
+	day, ok := b.requestedDay(ctx, input, now, previous)
+	if !ok {
+		memory, prompt := previous.Clarify(day, now)
+		p.LastDay = memory
+		return prompt, nil
 	}
-	var lessons []domain.Lesson
-	if p.Role == "teacher" {
-		lessons, err = schedule.GetScheduleForTeacher(ctx, u.ID, p.Target.Name, date)
-	} else {
-		g, err := groups.GetActiveGroupByID(ctx, p.Target.ID)
+	date := now.AddDate(0, 0, day.Offset)
+	view, notice, err := groupView(ctx, groups, *p, day.Group)
+	if err != nil || notice != "" {
+		return notice, err
+	}
+	if day.Question.Subject != "" {
+		names, err := schedule.DisciplineNames(ctx, u.ID)
 		if err != nil {
 			return "", err
 		}
-		if g == nil || g.UniversityID != u.ID {
-			return "Группа недоступна. Выберите другую — /change", nil
+		q, prompt, err := assistant.CheckSubject(ctx, b.Assistant, "", input, day.Question, names)
+		if err != nil || prompt.Text != "" {
+			return prompt.Text, err
 		}
-		lessons, err = schedule.GetScheduleForGroup(ctx, p.Target.ID, date)
-		if err != nil {
-			return "", err
-		}
+		day.Question = q
 	}
-	return dayText(u.Name, p, date, lessons), err
+	days, err := dayLessons(ctx, schedule, groups, view, date, day.Question.Until(date))
+	if err != nil {
+		return "", err
+	}
+	if days == nil {
+		return "Расписание недоступно. Выберите другое — /change", nil
+	}
+	previous = previous.Repaired(day, now)
+	group := ""
+	if day.Group != "" && (p.Role != "student" || p.Target.ID != view.Target.ID) {
+		group = view.Target.Name
+	}
+	if day.Question.Specific() {
+		answer := day.Question.Answer(days, date, now, view.Role == "teacher")
+		p.LastDay = previous.Continue(answer, group, day.Question, now).Observe(input, now)
+		return u.Name + " · " + view.Target.Name + " · " + answer.Date.Format("02.01.2006") + "\n" + answer.Text + "\n\n/today — сегодня\n/tomorrow — завтра", nil
+	}
+	if b.Assistant != nil {
+		p.LastDay = previous.Continue(assistant.Answer{Date: date}, group, day.Question, now).Observe(input, now)
+	}
+	return dayText(u.Name, &view, date, days[helpers.NormalizeDate(date)]), nil
+}
+
+func dayLessons(ctx context.Context, schedule *service.ScheduleService, groups *repository.GroupRepository, view profile, from, to time.Time) (map[time.Time][]domain.Lesson, error) {
+	if view.Role == "teacher" {
+		return schedule.GetScheduleForTeacherRange(ctx, view.University, view.Target.Name, from, to)
+	}
+	g, err := groups.GetActiveGroupByID(ctx, view.Target.ID)
+	if err != nil || g == nil || g.UniversityID != view.University {
+		return nil, err
+	}
+	return schedule.GetScheduleForGroupRange(ctx, view.Target.ID, from, to)
 }
 
 func dayText(university string, p *profile, date time.Time, lessons []domain.Lesson) string {
@@ -178,5 +217,5 @@ func dayText(university string, p *profile, date time.Time, lessons []domain.Les
 		}
 		text += line
 	}
-	return text + "\n\n/today — сегодня\n/tomorrow — завтра\n/change — сменить расписание\n/reset — удалить профиль"
+	return text + "\n\n/today — сегодня\n/tomorrow — завтра\n/change — сменить расписание\n/account — управление аккаунтом"
 }

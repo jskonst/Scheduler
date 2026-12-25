@@ -1,0 +1,391 @@
+start * kkk как мы начали этот разговор
+start * kkk снова о том с чего мы начали
+start * kkk возврат к началу переписки что я спрашивал тогда
+start * kkk повтори откуда всё начиналось
+start * kkk можно ещё раз то с чего стартовали
+start * kkk покажи начало нашего диалога
+start * kkk что за запрос у меня с самого начала был
+start * kkk верни к первой теме нашего чата
+start * kkk давай самый первый запрос который был тут
+start * kkk вернуться к первому сообщению в чате
+start * kkk что ты сказал в ответ на моё первое сообщение
+start * kkk повтори самое первое за сегодня
+start * kkk хочу опять к началу разговора
+start * kkk ты что мне писал в самом начале
+start * kkk отмотай к началу беседы
+previous * kkk покажи что было прямо перед этим ответом
+previous * kkk на шаг назад откатись
+previous * kkk давай к предыдущему вопросу до этого
+previous * kkk обратно к предпоследнему сообщению
+previous * kkk повтори прошлый запрос а этот пока забудем
+previous * kkk верни всю прошлую тему как она была
+previous * kkk что было за один запрос до этого
+previous * kkk верни предыдущий запрос он был правильный
+recent @ kkk вспомни где у нас было про @
+recent @ kkk вернись к последнему запросу про @
+recent @ kkk давай повторим последний раз когда спрашивал про @
+recent @ kkk что получилось когда мы смотрели @
+recent @ kkk ещё раз тот вопрос насчёт @
+recent @ kkk напомни как в итоге было про @
+recent @ kkk повтори где обсуждали @
+recent @ kkk покажи снова ответ с расчётом про @
+recent @ kkk назад к тому про @
+recent @ kkk а последний раз про @ что ты ответил
+recent @ kkk повтори последнюю тему про @
+recent @ kkk а что ты отвечал когда меня интересовали @
+recent @ kkk как было с расчётом про @
+recent @ kkk меня снова интересует прошлый ответ про @
+recent @ kkk хочу заново тот последний расчёт про @
+recent @ kkk верни наиболее свежий ответ про @
+recent @ kkk последнее сообщение где про @ отвечал
+recent @ kkk подними тот вопрос из истории про @
+earliest @ kkk из этих расчётов про @ давай более ранний
+earliest @ kkk первый по порядку ответ про @
+earliest @ kkk напомни в первый раз у нас про @ что было
+earliest @ kkk повтори где речь первый раз шла про @
+earliest @ kkk когда я впервые уточнял про @ ты что ответил
+earliest @ kkk вернись к изначальному варианту про @
+earliest @ kkk а в самом первом вопросе насчёт @ что было
+earliest @ kkk самый ранний из ответов о том про @
+earliest @ kkk хочу старейший ответ про @
+earliest @ kkk повтори про @ но первый по счёту
+earliest @ kkk мне про @ из начала нашей переписки
+earliest @ kkk повтори ответ где в первый раз смотрели @
+earliest @ kkk подними первый вопрос про @
+earliest @ kkk первый запрос про @ в этом разговоре
+earliest @ kkk к первому вопросу из тех где были @
+back * bkk группу давай вернём как было раньше
+back * bkk хочу вернуться к предыдущей группе а остальные условия пусть останутся
+back * bkk номер был другой верни его обратно
+back * bkk восстанови прошлую группу не трогай дату
+back * bkk только группу назад всё остальное оставь
+back * bkk вернуться надо к группе до этого
+back * bkk давай опять для тех ребят что были раньше
+back * bkk в прошлую группу перейди с тем же вопросом
+back * bkk хочу прошлую группу в этот же день
+back * bkk а для прежней группы по этому же предмету
+back * bkk вернуться к прошлой группе без изменения предмета
+back * bkk дата верная а группу верни предыдущую
+back * bkk оставь предмет и день но верни группу
+back * bkk группу как в прошлом вопросе день как сейчас
+back * kbk хочу дату обратно а остальное не меняем
+back * kbk откати на прежний день
+back * kbk ставим дату что была раньше оставляем предмет
+back * kbk верни назад дату группу не меняй
+back * kbk день прошлый оставь а предмет тот же
+back * kbk только дату откати пожалуйста
+back * kbk число которое было перед этим
+back * kbk дату вернуть ту что была а группу эту
+back * kbk как на предыдущую дату если оставить всё остальное
+back * kbk прежнее число интересует больше ничего менять не надо
+back * kbk дата нужна та что до этого а группа как сейчас
+back * kbk перейди обратно на тот день предмет не меняем
+back * kkb верни предмет который был до этого а группу не трогай
+back * kkb дата и группа те же но дисциплину надо предыдущую
+back * kkb возвращайся к прежней дисциплине
+back * kkb а предмет верни назад оставь дату
+back * kkb хочу ещё раз посмотреть по прошлому предмету
+back * kkb откати на предыдущий предмет всё прочее так же
+back * kkb по старой дисциплине в этой же группе
+back * kkb верни прошлый предмет не меняя дату
+back * kkb дисциплину поставь обратно как раньше
+back * kkb на тот же день по предыдущему курсу
+back * kkb а что насчёт прошлой дисциплины у них
+back * kkb давай вернёмся к тому предмету который спрашивал до этого
+repair * kkk я про {subject.acc} а ты про что
+repair * kkk ты перепутал дисциплину мне нужна {subject}
+repair * kkk не туда посмотри по {subject.dat}
+repair * kkk я же говорил по {subject.dat}
+repair * kkk имелась в виду {subject}
+repair * kkk исправь предмет в моём запросе на {subject.acc}
+repair * kkk нет предмет {subject}
+repair * kkk по {subject.dat} я имел в виду а не это
+repair * kkk речь про {subject.acc} вообще то
+repair * kkk не то там {subject}
+repair * kkk другой предмет выбрал речь о {subject.dat}
+repair * kkk какая ещё дисциплина давай лучше {subject.acc}
+repair * kkk неправильно понял предмет я о {subject.dat}
+repair * kkk я спросил про {subject.acc} а ты не то выдал
+repair * kkk мне про {subject.acc} нужна информация
+repair * kkk я ошибся в названии это {subject}
+repair * kkk предмет другой там {subject}
+repair * kkk не про это говорил а про {subject.acc}
+repair * kkk с предметом косяк по {subject.dat} посмотри
+repair * kkk поправлю по {subject.dat} надо
+repair * kkk подожди это к {subject.dat} относится
+repair * kkk вообще не то давай по {subject.dat}
+repair * kkk не тот курс говорю про {subject.acc}
+repair * kkk извиняюсь мне всё-таки {subject.acc}
+repair * kkk ты по другому предмету смотришь надо по {subject.dat}
+repair * kkk название мимо у меня {subject}
+repair * kkk предмет исправь нужна {subject}
+repair * kkk ты не понял только {subject.acc} смотри
+repair * kkk группу ты не угадал нужна {group}
+repair * kkk я вообще-то спрашивал у {group}
+repair * kkk не этих смотри я имел в виду {group}
+repair * kkk надо по группе {group} остальное правильно
+repair * kkk не то ответил для {group} мне расчёт нужен
+repair * kkk перепутали номер {group}
+repair * kkk я говорил для {group} тот же вопрос
+repair * kkk я не про них имел в виду {group}
+repair * kkk всё правильно кроме группы бери {group}
+repair * kkk {group} было а ты по другой смотришь
+repair * kkk у {group} в моём вопросе а не у них
+repair * kkk с группой промахнулся нужна {group}
+repair * kkk да нет номер был {group}
+repair * kkk не ту открыл имелась в виду {group}
+repair * kkk там ошибка я про {group} на {date}
+repair * kkk не ту дату взял мне на {date}
+repair * kkk по дню не понял я имел в виду {date}
+repair * kkk я спросил на {date} все остальные условия те же
+repair * kkk дата была {date} неправильно посмотрел
+repair * kkk число ошибочное проверь на {date}
+repair * kkk говорю на {date} а ты про другое
+repair * kkk а на {date} я же попросил
+repair * kkk перепутал день проверь {date}
+repair * kkk мне не на этот день посмотри {date}
+repair * kkk давай всё-таки на {date} остальное правильно
+repair * kkk поправка на {date} хотел
+repair * kkk стоп это за {date} надо было
+repair * kkk с числом вышла ошибка выбери {date}
+repair * kkk {date} должно быть там
+repair * kkk ты смотрел не на тот день нужно на {date}
+refine count kkk количество занятий спрашивал а не время
+refine count kkk я имел в виду число пар
+refine count kkk спрашиваю сколько их всего
+refine count kkk не так я просто хотел посчитать занятия
+refine count kkk в смысле сколько у них пар то
+refine count kkk мне бы только количество узнать
+refine count kkk ты не понял вопрос был сколько всего пар
+refine count kkk не весь день интересует а сколько занятий
+refine first kkk наоборот первая нужна
+refine first kkk утро имел в виду к скольки приходить
+refine first kkk не последняя а во сколько первая
+refine first kkk спрашивал с чего пары начинаются
+refine first kkk не так понял мне нужно начало учёбы
+refine first kkk я о первом занятии говорил
+refine last kkk на самом деле я про последнюю
+refine last kkk не утро интересует а окончание учёбы
+refine last kkk спрашивал когда заканчивают
+refine last kkk нет не первая а последняя
+refine last kkk я имею в виду конец дня
+refine last kkk во сколько домой вот что спрашиваю
+refine day kkr нет нужен весь день списком
+refine day kkr надо просто всё расписание
+refine day kkr не эту пару а все занятия
+refine day kkr нет всё целиком что стоит за день
+refine day kkr не считай а покажи весь список
+refine day kkr ошибся запросом открой вообще весь день
+refine day kkr хочу посмотреть расписание целиком а не по предмету
+refine gaps kkr я говорил про свободные перерывы
+refine gaps kkr нет мне окна нужны
+refine gaps kkr имею в виду перерывы между занятиями
+refine lunch kkr я про обед на самом деле
+refine lunch kkr нет интересует когда в столовую
+refine lunch kkr имел в виду про перекус
+refine span kkr надо начало и конец сразу
+refine span kkr интересует сколько по времени от начала до конца
+refine span kkr я про длительность всего дня
+refine span kkr не так понял со скольки до скольки мне нужно
+switch @ rrr новый вопрос про @ у {group} на {date}
+switch @ rrr теперь давай про @ у {group} на {date}
+switch @ rrr в другой группе {group} на {date} интересует @
+switch @ rrr давай заново про @ на {date} для группы {group}
+switch @ rrr по поводу @ для {group} на {date}
+switch @ rrr теперь другая тема про @ у {group} на {date}
+switch @ rrr забудь прошлое расскажи про @ у {group} на {date}
+switch @ rrr меня теперь интересует @ на {date} у меня
+switch @ rrr лучше другой вопрос про @ у нас на {date}
+switch @ rrr начнём сначала про @ для меня на {date}
+switch @ rrr всё это забудь а мне на {date} покажи @
+switch @ rrr заново у меня на {date} про @
+switch @ rrr давай сначала на {date} @ для моей группы
+switch @ rrr у меня @ на {date} смотри
+switch @ rrr а у нашей группы @ на {date}
+switch @ rrr теперь про моё расписание на {date} покажи @
+switch @ rrr совсем другой вопрос про @
+switch @ rrr забудь предыдущие вопросы покажи @
+switch @ rrr стартуем заново мне на сегодня про @
+request @ kkr теперь у них на {date} про @
+request @ kkr про @ у этой группы на {date} глянь
+request @ kkr а в этот день у них ещё про @ скажи
+request @ kkr теперь интересует @ у них
+request @ kkr у них же на {date} посмотри @
+request day kkr без фильтра весь день им покажи
+request day kkr отмени фильтр предмета что за пары вообще
+request day kkr хочу список у этой группы полностью
+request day kkr что за пары стоят в этот день у них все
+request day kkr больше без предмета всё их расписание на {date}
+request day kkr сними фильтр и глянь всё что было в этот день
+request day kkr дай полное расписание у них за {date}
+request day kkr ты мне просто покажи весь их день
+request day kkr забудь пока про предмет что у группы {group} в целом
+request day kkk когда эта дисциплина у них в расписании
+request day kkk все занятия по этому курсу в другой день на {date}
+request day kkk а по {subject.dat} как в этот день
+request day kkk а давай все занятия по {subject.dat} у них за {date}
+request count kkk много раз она у них будет
+request count kkk сколько раз по этому курсу у них пары
+request count kkk её сколько раз там поставили
+request count kkk а их по ней в итоге сколько
+request count kkk какая цифра в итоге сколько пар по нему
+request count kkk на {date} по ней в группе {group} посчитай
+request count kkk у {group} пересчитай именно по этому предмету на {date}
+request count kkk посчитай их по ней в тот же день
+request count kkk сколько по {subject.dat} у {group} на {date}
+request count kkr а в общем пар у них сколько
+request count kkr сейчас по всем предметам вместе пересчитай
+request count kkr у них сколько на {date} в общей сложности
+request last kkr и когда они уже домой уходят
+request last kkr они в этот день во сколько освобождаются
+request last kkr у них на {date} во сколько учеба заканчивается
+request first kkr а когда им к первой на {date}
+request first kkr первое занятие в целом в этот день
+request span kkr сколько в сумме по времени от первой пары до конца
+request span kkr они учатся от и до по часам как
+carry * kkk те же условия а посмотри на {date}
+carry * kkk им на {date} с таким же ограничением
+carry * kkk такой же продолжительности на {date} посмотри
+carry * kkk тот же расчёт для группы {group}
+carry * kkk а что если посчитать на {date} так же
+carry * kkk давай только номер изменим в вопросе на {group}
+carry * kkk тот же вопрос про них на {date}
+carry * kkk всё остальное верно давай только на {date}
+carry * kkk та же дисциплина на {date} проверь для {group}
+carry * kkk а если вместо неё {subject.acc} на тот же день
+carry * kkk а по {subject.dat} в тех же условиях
+carry * kkk с предметом {subject} повтори подсчёт для {group}
+carry * kkr без ограничений по предмету у них
+carry * kkr больше не фильтруй по предмету
+carry * kkr то же самое по всем предметам целиком
+pass * rrr напомни перед первой парой на {date}
+pass * rrr верни старую подписку для {group}
+pass * rrr хочу вернуть настройки уведомлений
+pass * rrr верни старое расписание после отмены пары
+pass * rrr это про преподавателя а не предмет
+pass * rrr что задали по {subject.dat}
+pass * rrr нет я имел в виду домашку
+pass * rrr я спрашивал в какой аудитории
+pass * rrr кто на самом деле преподаёт {subject.acc}
+pass * rrr не тот день вернись или поставь {date}
+pass * rrr нет надо что-то другое
+pass * rrr вопрос не тот
+pass * rrr мне на {date} или раньше
+pass * rrr {group} или мою группу ещё не решил
+pass * rrr я ошибся в дате
+pass * rrr опечатка в номере группы
+pass * rrr не про этот предмет
+pass * rrr исправь имя преподавателя на {date}
+pass * rrr верни отменённое занятие на {date}
+pass * rrr я ошибся
+pass * rrr ой неправильно сказал
+pass * rrr у меня в вопросе опечатка
+pass * rrr ты не туда смотришь
+pass * rrr стоп ты что-то напутал
+pass * rrr я вообще не про это спросил
+pass * rrr я перепутал группу
+pass * rrr я ошибся когда писал
+pass * rrr вопрос мой неверно поняли
+pass * rrr в запросе ошибка получилась
+pass * rrr я ошибся в сообщении
+pass * rrr перепутал предмет в прошлом запросе
+pass * rrr нет ты открыл другой день
+pass * rrr дата неверная была
+pass * rrr верни удалённую пару
+pass * rrr откати правки на завтра
+pass * rrr отмени изменения в этой паре
+pass * rrr я хочу откатить перенос пары
+pass * rrr у меня настройки сбились исправь
+pass * rrr я писал по ошибке
+pass * rrr там не тот номер
+pass * rrr отмени правку аудитории
+pass * rrr удали изменение преподавателя
+pass * rrr здесь ошибка
+pass * rrr я про другую группу спрашиваю
+pass * rrr я уточню попозже
+pass * rrr какая погода на {date}
+pass * rrr не то написал в запросе
+pass * rrr это про домашнее задание на {date}
+pass * rrr верни настройки профиля как было
+pass * rrr отписаться от этой группы
+pass * rrr отредактируй занятие по {subject.dat}
+pass * rrr на этой паре нужны изменения
+pass * rrr нет это не тот предмет
+pass * rrr когда дедлайн по {subject.dat}
+pass * rrr что было задано в прошлый раз
+repair * kkk а мне бы по {subject.dat} посмотреть
+repair * kkk надо по {subject.dat} пересмотреть
+repair * kkk вообще-то по {subject.dat} я хотел
+repair * kkk мне надо было про {subject.acc} спросить
+repair * kkk у меня в вопросе был предмет {subject}
+repair * kkk ты мне про другое ответил надо по {subject.dat}
+repair * kkk вот же указал {subject.acc}
+repair * kkk не ту дисциплину говорю по {subject.dat}
+repair * kkk я про предмет {subject} писал
+repair * kkk там же стоит {subject}
+repair * kkk не это я про {subject.acc}
+repair * kkk неверно услышал говорю {subject}
+repair * kkk я же про {subject.acc} в том же вопросе
+repair * kkk {subject} у меня там написана
+repair * kkk как я сказал предмет {subject}
+repair * kkk мне надо было узнать насчёт {subject.gen}
+repair * kkk про {subject.acc} давай все остальное так же
+repair * kkk говорю надо было для {group}
+repair * kkk не этот номер нужен {group}
+repair * kkk я для других спрашивал у {group}
+repair * kkk не тот номер я про {group}
+repair * kkk верно будет у {group}
+repair * kkk оставь всё как есть но группа {group}
+repair * kkk ты про других отвечаешь я про {group}
+repair * kkk с группой ошибся надо {group}
+repair * kkk имелась в виду группа {group} всё прочее так же
+repair * kkk для {group} вот что я сказал
+repair * kkk на {date} же речь была
+repair * kkk дата другая глянь на {date}
+repair * kkk число поправь на {date} остальное оставь
+repair * kkk поправка по дню на {date}
+repair * kkk я написал на {date} зачем другой день
+repair * kkk стоп речь была про {date}
+repair * kkk на {date} хотел спросить
+repair * kkk ты смотришь не то просил на {date}
+repair * kkk а день {date} должен быть
+repair * kkk замени в вопросе только дату на {date}
+refine @ kkr я говорил про @
+refine @ kkr неправильно меня понял надо @
+refine @ kkr я имел в виду про @
+refine @ kkr нет мне нужен ответ про @
+refine @ kkr на самом деле спросить хотел про @
+refine @ kkr я о другом спрашиваю про @
+refine @ kkr ты меня не так понял вопрос насчёт @
+refine @ kkr я уточню речь про @
+refine @ kkr перепутали надо про @ спросить
+refine @ kkr ошибка в типе вопроса интересует @
+request span kkr с которого часа и до какого времени они занимаются
+request span kkr им сколько по времени учиться
+request span kkr сколько по времени у ребят весь день
+request span kkr они с какого времени до скольки там
+request span kkr какой по длительности день у них
+request span kkr во сколько там начало и когда заканчивается
+request count kkk сколько раз по этому предмету у них вышло
+request count kkk сколько всего раз в этот день он будет
+request count kkk сколько раз она вообще стоит в расписании
+request day kkr покажи весь список занятий на {date} им
+request day kkr без фильтра всё что у них за день
+request day kkr в этот день всё их расписание дай
+request day kkr а если в целом за день список пар им вывести
+request day kkr в общем на {date} что за занятия у них
+carry * kkk если те же условия на {date} у них
+carry * kkk на {date} столько же времени найдётся
+carry * kkk а на {date} с таким же временем
+carry * kkk пересчитай для {group} с таким же ограничением
+carry * kkk получается на {date} такой же перерыв найти
+carry * kkk такой же на {date} у них
+back * bkk обратно только группу а предмет пусть останется
+back * bkk давай у предыдущей группы не меняя предмет
+back * bkk а вернуть группу и сохранить день можно
+back * kkb вернулись бы к дисциплине которая была перед этим
+back * kkb только предмет откати назад пожалуйста
+back * kkb опять вернуться к прежнему предмету на ту же дату
+back * kbk вернём дату оставляя остальных как есть
+back * kbk отмотай число обратно условия те же
+back * kbk давай назад на прежнюю дату с теми же условиями

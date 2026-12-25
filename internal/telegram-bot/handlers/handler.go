@@ -5,6 +5,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/J0es1ick/Scheduler/internal/assistant"
 	"github.com/J0es1ick/Scheduler/internal/domain"
 	"github.com/J0es1ick/Scheduler/internal/service"
 	catalogservice "github.com/J0es1ick/Scheduler/internal/service/catalog"
@@ -22,6 +23,8 @@ func reqCtx() (context.Context, context.CancelFunc) {
 }
 
 type Handler struct {
+	AI                    *assistant.Engine
+	Assistant             assistant.Parser
 	UpdatesService        serviceUpdatesService
 	ProfileService        scheduleProfileService
 	ScheduleService       scheduleService

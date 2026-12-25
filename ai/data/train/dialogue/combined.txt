@@ -1,0 +1,108 @@
+free change_group переведи на группу {group}, | daily_on присылай пары в {time}
+free change_group переведи меня на {group} | daily_on и отправляй расписание каждый день в {time}
+free change_group измени группу на {group} | daily_on и присылай в {time}
+free change_group смени группу на {group} | daily_on и отправляй пары в {time}
+free change_group поменяй группу на {group}, | daily_on присылай расписание в {time}
+free change_group сделай {group} основной | daily_on и включи ежедневную отправку в {time}
+free change_group переключи на {group} | daily_off и отключи ежедневку
+free change_group поставь {group} основной | reminder и напоминай за {minutes} минут
+free daily_on присылай в {time} | reminder и напомни о паре за {minutes} мин
+free daily_on расписание хочу в {time}, | reminder а напоминание за {minutes} минут
+free register я {role:студент} {university} {group}, | daily_on присылай каждый день в {time}
+free lesson_room {date} {subject} в {room}, | note запиши к нему {note}
+free lesson_room перенеси {subject} в {room} | note и запиши задание {note}
+free lesson_room {subject} {date} в {room}, | note добавь заметку {note}
+free lesson_room {date} {subject} в аудитории {room}, | note запиши {note}
+lesson lesson_room поставь кабинет {room} | note и запиши на дом {note}
+lesson lesson_room смени на {room}, | note добавь {note}
+free change_group выбери мне основную {group} | daily_on и настрой ежедневку в {time}
+free change_group меня переведи на {group}, | daily_on рассылку сделай в {time.clock}
+free change_group {group} ставим основной | daily_on и по утрам пишем в {time}
+free change_group поменяй мою группу на {group}, | daily_on расписание хочу получать в {time.clock}
+free change_group теперь группа {group}, | daily_on скидывай в {time}
+free change_group перепривяжи к {group} | daily_on и присылай мне пары в {time.clock} каждый день
+free change_group нужна основная {group}, | daily_on время доставки {time}
+free change_group назначь по умолчанию {group} | daily_on и отправляй по утрам в {time.clock}
+free change_group сделай {group} главной, | daily_on ещё мне нужно расписание каждый день в {time}
+free change_group выставь {group} основной | daily_on и включи ежедневную отправку в {time.clock}
+free change_group смени основную на {group} | daily_on и кидай мне утром в {time}
+free change_group хочу перейти на {group} | daily_on и получать расписание в {time.clock}
+free change_group настрой другую основную группу {group}, | daily_on отправляй каждый день в {time}
+free change_group перевёлся в {group}, | daily_on включи мне рассылку в {time.clock}
+free change_group задай основную группу {group} | daily_on и время отправки расписания {time.clock}
+free change_group сначала меняем группу на {group}, | daily_on потом рассылку на {time.clock}
+free change_group замени группу на {group}, | daily_on а пары мне присылай к {time}
+free change_group перейти на {group} | daily_on и поставить ежедневку на {time.clock}
+free change_group переключи на {group} | daily_on и шли пары в {time}
+free change_group привяжи {group} как основную, | daily_on план на день в {time.clock}
+free change_group измени основную группу на {group} | reminder и напоминай за {minutes} минут до занятий
+free change_group поменяй на {group}, | reminder предупреждай за {minutes} мин
+free change_group поставь {group} по умолчанию | reminder и добавь уведомления за {minutes} минут
+free change_group сделай мне группу {group} основной, | reminder плюс напоминания за {minutes} минут
+free change_group хочу сменить группу на {group} | reminder и узнавать о парах за {minutes} минут
+free change_group выбрать {group} | reminder и включить напоминания за {minutes} минут
+free change_group пусть будет {group}, | reminder за {minutes} минут до пары пришли сообщение
+free change_group измени группу на {group} | reminder и сообщай о занятии заранее за {minutes} минут
+free change_group установи основную {group} | reminder и поставь напоминание за {minutes} мин
+free change_group привяжи меня к {group}, | reminder напоминать за {minutes} минут
+free daily_on ежедневно в {time.clock} присылай расписание | reminder и перед парой минут за {minutes} пиши
+free daily_on рассылку поставь на {time}, | reminder предупреждение за {minutes} минут
+free daily_on хочу сводку в {time.clock} | reminder и напоминалку за {minutes} минут
+free daily_on пары присылай в {time}, | reminder а о начале сообщай за {minutes} минут
+free daily_on отправка занятий в {time.clock}, | reminder напоминания за {minutes} минут
+free daily_on каждое утро в {time} расписание | reminder и за {minutes} минут до начала буди
+free daily_on хочу получать занятия в {time.clock} | reminder и предупреждения за {minutes} минут до пары
+free daily_on присылай каждый день в {time.clock}, | reminder ещё напомни за {minutes} минут
+free daily_on по утрам кидай пары в {time} | reminder и уведомляй о каждой за {minutes} минут
+free daily_on включи ежедневку в {time.clock} | reminder и пиши когда до занятий {minutes} минут
+free daily_on расписание мне в {time}, | reminder а за {minutes} минут до пары оповещай
+free daily_on время доставки {time.clock}, | reminder уведомить за {minutes} мин
+free daily_on сделай в {time.clock} автоотправку | reminder и настрой за {minutes} минут напоминание
+free daily_on включи ежедневное расписание на {time}, | reminder а напоминалку за {minutes} минут
+free daily_on давай присылай к {time.clock} | reminder и предупреждай за {minutes} минут до занятий
+free daily_on расписание каждый день в {time} | reminder плюс напоминание за {minutes} минут
+free daily_on в {time} получаю расписание, | reminder за {minutes} минут напомни о паре
+free daily_on шли расписание пар в {time.clock} ежедневно | reminder и пингуй за {minutes} минут
+free daily_on установи время ежедневки на {time.clock} | reminder и оповещение за {minutes} минут
+free daily_on присылай график в {time}, | reminder за {minutes} мин до каждой пары напиши
+free lesson_room замени для {subject.gen} кабинет на {room} | note и добавь дз {note}
+free lesson_room {date.day} {subject} будет в {room}, | note на дом {note}
+free lesson_room по {subject.dat} ставь {room}, | note домашнее задание {note}
+free lesson_room поменяй у {subject.gen} аудиторию на {room} | note и запиши на дом {note}
+free lesson_room новый кабинет по {subject.dat} {room}, | note а задание {note}
+free lesson_room поменяй место {subject.gen} на {room} | note и добавь к паре {note}
+free lesson_room перемести {subject.acc} в {room}, | note ещё запиши {note}
+free lesson_room {date.day} у нас по {subject.dat} кабинет {room}, | note добавь к этому занятию {note}
+free lesson_room перенеси {subject.acc} в {room} {scope}, | note напиши в домашке {note}
+free lesson_room {date.day} {subject} в аудитории {room} | note и добавь в заметки {note}
+free lesson_room поставь {room} для {subject.gen}, | note в дз запиши {note}
+free lesson_room поправь кабинет для {subject.gen} на {room} | note и запиши что нужно {note}
+free lesson_room {date.day} {subject} будет в {room} | note и пометь задание {note}
+free lesson_room обнови аудиторию на {room} у {subject.gen}, | note задали {note}
+free lesson_room перенос {subject.gen} в {room}, | note запиши ещё заметку {note}
+lesson lesson_room измени на {room} | note и сохрани задание {note}
+lesson lesson_room внеси аудиторию {room}, | note запиши дз {note}
+lesson lesson_room это будет в {room}, | note надо добавить {note}
+lesson lesson_room у нас новый кабинет {room} | note и на дом {note}
+lesson lesson_room поставь {room} {scope}, | note ещё заметка {note}
+lesson lesson_room здесь исправь аудиторию на {room} | note и добавь домашку {note}
+lesson lesson_room кабинет {room}, | note ещё запиши сюда {note}
+lesson lesson_room замени кабинет на {room}, | note а задание будет {note}
+lesson lesson_room поменяй номер на {room} | note и укажи дз {note}
+lesson lesson_room {room} вместо старой аудитории | note и добавь к паре заметку {note}
+lesson lesson_room поставь {room}, | note по этой паре запиши {note}
+free register я {role.student} {university}, группа {group}, | daily_on хочу получать расписание ежедневно в {time.clock}
+free register запиши меня как {role.student_acc} группы {group} | daily_on и кидай пары в {time}
+free register вуз {university} группа {group}, | daily_on присылай расписание в {time.clock}
+free register я из {university.gen}, учусь в {group}, | daily_on включи отправку в {time}
+free register {role.student}, {university} {group}, | daily_on слать расписание каждый день в {time.clock}
+free register учусь в {university.prep} на {group}, | daily_on хочу рассылку в {time}
+free register регистрируюсь, группа {group} из {university.gen}, | daily_on скидывай план в {time.clock}
+free register я {role.staff} {university}, {teacher}, | daily_on расписание каждый день в {time}
+free register я {role.student} в {university.prep}, группа {group}, | daily_on по утрам хочу получать в {time.clock}
+free register я {role.staff}, {teacher}, | daily_on присылай мне занятия в {time.clock}
+setup register я {role.student} группы {group}, | daily_on расписание хочу в {time}
+setup register {university}, {group}, | daily_on ежедневно в {time.clock} присылай пары
+setup register {role.student} из {university.gen} {group} | daily_on и включи ежедневку в {time}
+setup register {role.staff} {teacher}, | daily_on шли расписание в {time.clock}
+setup register группа {group} в {university.prep}, | daily_on отправляй каждый день в {time.clock}

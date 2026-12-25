@@ -1,0 +1,96 @@
+first	free schedule.first мне {date:завтра} к которому часу на учёбу надо?
+first	free schedule.first скажи где будет первая пара у группы {group:1/617} {date:во вторник}
+first	free schedule.first во сколько {date:в пятницу} нам быть на первой паре
+first	free schedule.first а утренние занятия у {group:РЭ-19} когда начинаются
+first	free schedule.first какой предмет открывает день {date:в понедельник}
+first	free schedule.first во сколько в вуз ехать к началу пар {date:в четверг}
+last	free schedule.last мне до какого времени сидеть {date:в субботу} на учёбе
+last	free schedule.last какая у {group:КФ-46} самая последняя пара {date:сегодня}?
+last	free schedule.last глянь плиз когда у меня заканчивается последняя
+last	free schedule.last во сколько выйдем из универа {date:в среду} после занятий
+last	free schedule.last когда у {group:СД-35} финал учебного дня {date:завтра}
+last	free schedule.last хочу узнать до скольки я занят {date:послезавтра}
+count	free schedule.count пар то у меня {date:завтра} сколько по итогу?
+count	free schedule.count сколько всего пар нам влепили {date:на четверг}
+count	free schedule.count назови количество занятий {date:в субботу} у {group:2/390}
+count	free schedule.count сколько за день у меня получится пар {date:в пятницу}
+count	free schedule.count проверь число пар у {group:АВ-57} {date:на понедельник}
+count	free schedule.count сколько занятий {date:сегодня} в сумме по расписанию?
+gaps	free schedule.gaps найди длительные паузы между занятиями {date:завтра}
+gaps	free schedule.gaps какие у {group:2-ЭЛ-Ж} окна в течение дня {date:во вторник}
+gaps	free schedule.gaps сколько минут отдыха будет между парами?
+gaps	free schedule.gaps а у меня в какое время окно {date:в пятницу}
+gaps	free schedule.gaps посмотри когда самый длинный перерыв {date:на среду}
+gaps	free schedule.gaps как у группы {group:ОВ-87} с переменами {date:сегодня}?
+lunch	free schedule.lunch когда мне лучше идти в столовую {date:в четверг} между парами
+lunch	free schedule.lunch хватит ли мне на еду {minutes:37} минут в перерыве {date:завтра}
+lunch	free schedule.lunch {date:послезавтра} будет время сгонять пообедать?
+lunch	free schedule.lunch я хочу перекусить между занятиями, получится?
+lunch	free schedule.lunch у {group:3/825} есть окно для обеда {date:в понедельник}?
+lunch	free schedule.lunch на обед есть свободные {minutes:23} минуты {date:сегодня}
+current	free next_lesson.current в каком кабинете прямо сейчас занимается моя группа?
+current	free next_lesson.current что за пара у нас в эту минуту идёт
+current	free next_lesson.current кто сейчас должен вести у нас по расписанию?
+current	free next_lesson.current а мы щас на какой паре должны сидеть
+current	free next_lesson.current подскажи что за занятие у {group:СМ-83} сейчас
+current	free next_lesson.current назови текущую лекцию у меня
+next	free next_lesson.next напомни на какую пару идём после этой
+next	free next_lesson.next где следующая и во сколько на неё
+next	free next_lesson.next мне долго ещё ждать следующую пару?
+next	free next_lesson.next какой у нас следующий предмет по сетке
+next	free next_lesson.next у {group:КГ-44} скоро начнётся следующая пара?
+next	free next_lesson.next в какой аудитории ближайшее у меня занятие
+span	free schedule.span какое у меня начало и окончание занятий {date:завтра}
+span	free schedule.span время старта и финиша учёбы у {group:УС-92} {date:на субботу}
+span	free schedule.span к которому часу {date:в пятницу} приезжаем и когда можем домой
+span	free schedule.span со скольки {date:завтра} учимся и до скольки сидим?
+span	free schedule.span когда начало первой и конец последней пары у {group:4/723}
+span	free schedule.span {date:во вторник} когда я начинаю учиться и когда заканчиваю
+day	free schedule.day какие занятия в списке у меня {date:на завтра}?
+day	free schedule.day {date:в пятницу} выведи всё по группе {group:СП-76}
+day	free schedule.day хочу открыть график учёбы {date:на среду} целиком
+day	free schedule.day что там вообще есть у {group:3/260} {date:в четверг}
+day	free schedule.day можно по порядку все занятия {date:на понедельник}
+day	free schedule.day скинь сюда расписание целиком {date:на субботу}
+outside	free unknown когда сегодня последний трамвай
+outside	free unknown кто тут отвечает за питание в университете
+outside	free unknown а что посоветуешь на обед из меню?
+outside	free unknown во сколько начинает работу абонемент библиотеки
+outside	free unknown закажешь мне пиццу на большой перемене
+outside	free unknown мне бы узнать почту директора
+outside	free unknown когда в деканате можно забрать диплом
+outside	free unknown какое расписание у пригородных поездов?
+outside	free unknown сколько дней осталось до дня рождения
+outside	free unknown где сейчас дешевле снять квартиру рядом с институтом
+outside	free unknown подсчитай мне баллы за семестр
+outside	free unknown дай ссылку на беседу нашей группы
+outside	free unknown ты можешь провести за меня лекцию
+outside	free unknown на какой остановке лучше выйти у главного корпуса
+negation	free unknown оставь как есть, не надо убирать план на день
+negation	free unknown смотри случайно не отключай уведомления по утрам
+negation	free unknown не активируй пока расписание на {time:07:43}
+negation	free unknown менять на {group:ФМ-89} пока точно не будем
+negation	free unknown как бы мне отключить утренние сообщения самому?
+negation	free unknown я ещё не говорил что хочу напоминание за {minutes:39} минут
+negation	free unknown пока что никакой новой группы, всё оставь
+negation	lesson unknown номер {room:305в} писать не надо, он чужой
+negation	lesson unknown не надо запоминать {note:принести два портрета}, это шутка
+negation	free unknown если выберу основную {group:3/732}, на остальные подписка останется?
+negation	free unknown как потом отменить отправку в {time:07:05}?
+negation	free schedule {group:ОГ-84} открой на раз, мою группу не переключай
+negation	free schedule посмотри для меня {group:2/798} {date:на среду} без подключения
+negation	free schedule увидеть бы расписание {group:ТИ-74}, только не меняй мне основную
+control	free change_group вместо той что сейчас поставь основной {group:ЭТ-71}
+control	free daily_on сделай мне доставку пар по утрам к {time:06:33}
+control	free daily_off прекращай отправлять ежедневные сводки пар
+control	free reminder я хочу получать напоминание минут за {minutes:43} до занятий
+control	free export дай выгрузку расписания на всю группу {group:4/563} в {format:CSV}
+control	free teacher посмотри к кому {date:завтра} идёт {teacher:Власова Е. Н.}
+control	free register я тут новый, {role:студент} из {university:ИГЭУ} группы {group:1-ЭЭ-Р}
+control	setup register {role:препод}, зовут {teacher:Куликов Дмитрий Алексеевич}
+control	lesson lesson_room для текущей пары теперь кабинет {room:В-562}
+control	lesson note запиши здесь примечание {note:проверят пропуски на входе}
+control	free note закинь домой по {subject:психологии} задание {note:подготовить игру для детей}
+control	free daily_on расписание в {time:08:39} каждый день, | reminder ещё напомни за {minutes:22} минуты до начала
+control	free change_group переставь мою главную на {group:ТЛ-27} | daily_off и отмени утреннюю доставку пар
+control	lesson lesson_room это занятие в {room:А-792}, | note в комментариях оставь {note:прийти на защиту}

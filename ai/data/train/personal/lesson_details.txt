@@ -1,0 +1,428 @@
+lesson lesson_room тогда впиши сюда кабинет {room}
+lesson lesson_room тогда впиши сюда кабинет {room} {scope}
+lesson lesson_room тогда поменяй у занятия помещение на {room}
+lesson lesson_room тогда поменяй у занятия помещение на {room} {scope}
+lesson lesson_room тогда вместо старой аудитории впиши {room}
+lesson lesson_room тогда вместо старой аудитории впиши {room} {scope}
+lesson lesson_room тогда подправь кабинет у этой пары на {room}
+lesson lesson_room тогда подправь кабинет у этой пары на {room} {scope}
+lesson lesson_room тогда нужно вписать {room} как новую аудиторию
+lesson lesson_room тогда нужно вписать {room} как новую аудиторию {scope}
+lesson lesson_room тогда у занятия правильный кабинет {room}
+lesson lesson_room тогда у занятия правильный кабинет {room} {scope}
+lesson lesson_room тогда для этой лекции проставь ауд {room}
+lesson lesson_room тогда для этой лекции проставь ауд {room} {scope}
+lesson lesson_room тогда на паре замена, поставь {room}
+lesson lesson_room тогда на паре замена, поставь {room} {scope}
+lesson lesson_room тогда на самом деле занятие пройдёт в {room}
+lesson lesson_room тогда на самом деле занятие пройдёт в {room} {scope}
+lesson lesson_room тогда пару проведут в {room}
+lesson lesson_room тогда пару проведут в {room} {scope}
+lesson lesson_room тогда перенеси эту лабу в {room}
+lesson lesson_room тогда перенеси эту лабу в {room} {scope}
+lesson lesson_room в расписании впиши сюда кабинет {room}
+lesson lesson_room в расписании впиши сюда кабинет {room} {scope}
+lesson lesson_room в расписании поменяй у занятия помещение на {room}
+lesson lesson_room в расписании поменяй у занятия помещение на {room} {scope}
+lesson lesson_room в расписании вместо старой аудитории впиши {room}
+lesson lesson_room в расписании вместо старой аудитории впиши {room} {scope}
+lesson lesson_room в расписании подправь кабинет у этой пары на {room}
+lesson lesson_room в расписании подправь кабинет у этой пары на {room} {scope}
+lesson lesson_room в расписании нужно вписать {room} как новую аудиторию
+lesson lesson_room в расписании нужно вписать {room} как новую аудиторию {scope}
+lesson lesson_room в расписании у занятия правильный кабинет {room}
+lesson lesson_room в расписании у занятия правильный кабинет {room} {scope}
+lesson lesson_room в расписании для этой лекции проставь ауд {room}
+lesson lesson_room в расписании для этой лекции проставь ауд {room} {scope}
+lesson lesson_room в расписании на паре замена, поставь {room}
+lesson lesson_room в расписании на паре замена, поставь {room} {scope}
+lesson lesson_room в расписании на самом деле занятие пройдёт в {room}
+lesson lesson_room в расписании на самом деле занятие пройдёт в {room} {scope}
+lesson lesson_room в расписании пару проведут в {room}
+lesson lesson_room в расписании пару проведут в {room} {scope}
+lesson lesson_room в расписании перенеси эту лабу в {room}
+lesson lesson_room в расписании перенеси эту лабу в {room} {scope}
+lesson lesson_room помоги, впиши сюда кабинет {room}
+lesson lesson_room помоги, впиши сюда кабинет {room} {scope}
+lesson lesson_room помоги, поменяй у занятия помещение на {room}
+lesson lesson_room помоги, поменяй у занятия помещение на {room} {scope}
+lesson lesson_room помоги, вместо старой аудитории впиши {room}
+lesson lesson_room помоги, вместо старой аудитории впиши {room} {scope}
+lesson lesson_room помоги, подправь кабинет у этой пары на {room}
+lesson lesson_room помоги, подправь кабинет у этой пары на {room} {scope}
+lesson lesson_room помоги, нужно вписать {room} как новую аудиторию
+lesson lesson_room помоги, нужно вписать {room} как новую аудиторию {scope}
+lesson lesson_room помоги, у занятия правильный кабинет {room}
+lesson lesson_room помоги, у занятия правильный кабинет {room} {scope}
+lesson lesson_room помоги, для этой лекции проставь ауд {room}
+lesson lesson_room помоги, для этой лекции проставь ауд {room} {scope}
+lesson lesson_room помоги, на паре замена, поставь {room}
+lesson lesson_room помоги, на паре замена, поставь {room} {scope}
+lesson lesson_room помоги, на самом деле занятие пройдёт в {room}
+lesson lesson_room помоги, на самом деле занятие пройдёт в {room} {scope}
+lesson lesson_room помоги, пару проведут в {room}
+lesson lesson_room помоги, пару проведут в {room} {scope}
+lesson lesson_room помоги, перенеси эту лабу в {room}
+lesson lesson_room помоги, перенеси эту лабу в {room} {scope}
+lesson lesson_room внеси правку, впиши сюда кабинет {room}
+lesson lesson_room внеси правку, впиши сюда кабинет {room} {scope}
+lesson lesson_room внеси правку, поменяй у занятия помещение на {room}
+lesson lesson_room внеси правку, поменяй у занятия помещение на {room} {scope}
+lesson lesson_room внеси правку, вместо старой аудитории впиши {room}
+lesson lesson_room внеси правку, вместо старой аудитории впиши {room} {scope}
+lesson lesson_room внеси правку, подправь кабинет у этой пары на {room}
+lesson lesson_room внеси правку, подправь кабинет у этой пары на {room} {scope}
+lesson lesson_room внеси правку, нужно вписать {room} как новую аудиторию
+lesson lesson_room внеси правку, нужно вписать {room} как новую аудиторию {scope}
+lesson lesson_room внеси правку, у занятия правильный кабинет {room}
+lesson lesson_room внеси правку, у занятия правильный кабинет {room} {scope}
+lesson lesson_room внеси правку, для этой лекции проставь ауд {room}
+lesson lesson_room внеси правку, для этой лекции проставь ауд {room} {scope}
+lesson lesson_room внеси правку, на паре замена, поставь {room}
+lesson lesson_room внеси правку, на паре замена, поставь {room} {scope}
+lesson lesson_room внеси правку, на самом деле занятие пройдёт в {room}
+lesson lesson_room внеси правку, на самом деле занятие пройдёт в {room} {scope}
+lesson lesson_room внеси правку, пару проведут в {room}
+lesson lesson_room внеси правку, пару проведут в {room} {scope}
+lesson lesson_room внеси правку, перенеси эту лабу в {room}
+lesson lesson_room внеси правку, перенеси эту лабу в {room} {scope}
+lesson lesson_room слушай впиши сюда кабинет {room}
+lesson lesson_room слушай впиши сюда кабинет {room} {scope}
+lesson lesson_room слушай поменяй у занятия помещение на {room}
+lesson lesson_room слушай поменяй у занятия помещение на {room} {scope}
+lesson lesson_room слушай вместо старой аудитории впиши {room}
+lesson lesson_room слушай вместо старой аудитории впиши {room} {scope}
+lesson lesson_room слушай подправь кабинет у этой пары на {room}
+lesson lesson_room слушай подправь кабинет у этой пары на {room} {scope}
+lesson lesson_room слушай нужно вписать {room} как новую аудиторию
+lesson lesson_room слушай нужно вписать {room} как новую аудиторию {scope}
+lesson lesson_room слушай у занятия правильный кабинет {room}
+lesson lesson_room слушай у занятия правильный кабинет {room} {scope}
+lesson lesson_room слушай для этой лекции проставь ауд {room}
+lesson lesson_room слушай для этой лекции проставь ауд {room} {scope}
+lesson lesson_room слушай на паре замена, поставь {room}
+lesson lesson_room слушай на паре замена, поставь {room} {scope}
+lesson lesson_room слушай на самом деле занятие пройдёт в {room}
+lesson lesson_room слушай на самом деле занятие пройдёт в {room} {scope}
+lesson lesson_room слушай пару проведут в {room}
+lesson lesson_room слушай пару проведут в {room} {scope}
+lesson lesson_room слушай перенеси эту лабу в {room}
+lesson lesson_room слушай перенеси эту лабу в {room} {scope}
+lesson lesson_room давай сделаем так, впиши сюда кабинет {room}
+lesson lesson_room давай сделаем так, впиши сюда кабинет {room} {scope}
+lesson lesson_room давай сделаем так, поменяй у занятия помещение на {room}
+lesson lesson_room давай сделаем так, поменяй у занятия помещение на {room} {scope}
+lesson lesson_room давай сделаем так, вместо старой аудитории впиши {room}
+lesson lesson_room давай сделаем так, вместо старой аудитории впиши {room} {scope}
+lesson lesson_room давай сделаем так, подправь кабинет у этой пары на {room}
+lesson lesson_room давай сделаем так, подправь кабинет у этой пары на {room} {scope}
+lesson lesson_room давай сделаем так, нужно вписать {room} как новую аудиторию
+lesson lesson_room давай сделаем так, нужно вписать {room} как новую аудиторию {scope}
+lesson lesson_room давай сделаем так, у занятия правильный кабинет {room}
+lesson lesson_room давай сделаем так, у занятия правильный кабинет {room} {scope}
+lesson lesson_room давай сделаем так, для этой лекции проставь ауд {room}
+lesson lesson_room давай сделаем так, для этой лекции проставь ауд {room} {scope}
+lesson lesson_room давай сделаем так, на паре замена, поставь {room}
+lesson lesson_room давай сделаем так, на паре замена, поставь {room} {scope}
+lesson lesson_room давай сделаем так, на самом деле занятие пройдёт в {room}
+lesson lesson_room давай сделаем так, на самом деле занятие пройдёт в {room} {scope}
+lesson lesson_room давай сделаем так, пару проведут в {room}
+lesson lesson_room давай сделаем так, пару проведут в {room} {scope}
+lesson lesson_room давай сделаем так, перенеси эту лабу в {room}
+lesson lesson_room давай сделаем так, перенеси эту лабу в {room} {scope}
+lesson lesson_room смотри, семинар в {room}, отредактируй помещение
+lesson lesson_room смотри, семинар в {room}, отредактируй помещение {scope}
+lesson lesson_room смотри, эта пара в {room}, исправь у неё аудиторию
+lesson lesson_room смотри, эта пара в {room}, исправь у неё аудиторию {scope}
+lesson lesson_room смотри, занимаемся в {room}, учти это
+lesson lesson_room смотри, занимаемся в {room}, учти это {scope}
+lesson lesson_room смотри, тут {room} должен быть, исправь
+lesson lesson_room смотри, тут {room} должен быть, исправь {scope}
+lesson lesson_room смотри, лекцию читают в {room}, поправь
+lesson lesson_room смотри, лекцию читают в {room}, поправь {scope}
+lesson lesson_room смотри, по плану мы в {room}, замени здесь
+lesson lesson_room смотри, по плану мы в {room}, замени здесь {scope}
+lesson lesson_room смотри, надо {room} вписать к этой паре
+lesson lesson_room смотри, надо {room} вписать к этой паре {scope}
+lesson lesson_room нам сказали, семинар в {room}, отредактируй помещение
+lesson lesson_room нам сказали, семинар в {room}, отредактируй помещение {scope}
+lesson lesson_room нам сказали, эта пара в {room}, исправь у неё аудиторию
+lesson lesson_room нам сказали, эта пара в {room}, исправь у неё аудиторию {scope}
+lesson lesson_room нам сказали, занимаемся в {room}, учти это
+lesson lesson_room нам сказали, занимаемся в {room}, учти это {scope}
+lesson lesson_room нам сказали, тут {room} должен быть, исправь
+lesson lesson_room нам сказали, тут {room} должен быть, исправь {scope}
+lesson lesson_room нам сказали, лекцию читают в {room}, поправь
+lesson lesson_room нам сказали, лекцию читают в {room}, поправь {scope}
+lesson lesson_room нам сказали, по плану мы в {room}, замени здесь
+lesson lesson_room нам сказали, по плану мы в {room}, замени здесь {scope}
+lesson lesson_room нам сказали, надо {room} вписать к этой паре
+lesson lesson_room нам сказали, надо {room} вписать к этой паре {scope}
+lesson lesson_room в действительности семинар в {room}, отредактируй помещение
+lesson lesson_room в действительности семинар в {room}, отредактируй помещение {scope}
+lesson lesson_room в действительности эта пара в {room}, исправь у неё аудиторию
+lesson lesson_room в действительности эта пара в {room}, исправь у неё аудиторию {scope}
+lesson lesson_room в действительности занимаемся в {room}, учти это
+lesson lesson_room в действительности занимаемся в {room}, учти это {scope}
+lesson lesson_room в действительности тут {room} должен быть, исправь
+lesson lesson_room в действительности тут {room} должен быть, исправь {scope}
+lesson lesson_room в действительности лекцию читают в {room}, поправь
+lesson lesson_room в действительности лекцию читают в {room}, поправь {scope}
+lesson lesson_room в действительности по плану мы в {room}, замени здесь
+lesson lesson_room в действительности по плану мы в {room}, замени здесь {scope}
+lesson lesson_room в действительности надо {room} вписать к этой паре
+lesson lesson_room в действительности надо {room} вписать к этой паре {scope}
+lesson lesson_room оказывается семинар в {room}, отредактируй помещение
+lesson lesson_room оказывается семинар в {room}, отредактируй помещение {scope}
+lesson lesson_room оказывается эта пара в {room}, исправь у неё аудиторию
+lesson lesson_room оказывается эта пара в {room}, исправь у неё аудиторию {scope}
+lesson lesson_room оказывается занимаемся в {room}, учти это
+lesson lesson_room оказывается занимаемся в {room}, учти это {scope}
+lesson lesson_room оказывается тут {room} должен быть, исправь
+lesson lesson_room оказывается тут {room} должен быть, исправь {scope}
+lesson lesson_room оказывается лекцию читают в {room}, поправь
+lesson lesson_room оказывается лекцию читают в {room}, поправь {scope}
+lesson lesson_room оказывается по плану мы в {room}, замени здесь
+lesson lesson_room оказывается по плану мы в {room}, замени здесь {scope}
+lesson lesson_room оказывается надо {room} вписать к этой паре
+lesson lesson_room оказывается надо {room} вписать к этой паре {scope}
+lesson lesson_room вроде семинар в {room}, отредактируй помещение
+lesson lesson_room вроде семинар в {room}, отредактируй помещение {scope}
+lesson lesson_room вроде эта пара в {room}, исправь у неё аудиторию
+lesson lesson_room вроде эта пара в {room}, исправь у неё аудиторию {scope}
+lesson lesson_room вроде занимаемся в {room}, учти это
+lesson lesson_room вроде занимаемся в {room}, учти это {scope}
+lesson lesson_room вроде тут {room} должен быть, исправь
+lesson lesson_room вроде тут {room} должен быть, исправь {scope}
+lesson lesson_room вроде лекцию читают в {room}, поправь
+lesson lesson_room вроде лекцию читают в {room}, поправь {scope}
+lesson lesson_room вроде по плану мы в {room}, замени здесь
+lesson lesson_room вроде по плану мы в {room}, замени здесь {scope}
+lesson lesson_room вроде надо {room} вписать к этой паре
+lesson lesson_room вроде надо {room} вписать к этой паре {scope}
+lesson lesson_room мне написали, семинар в {room}, отредактируй помещение
+lesson lesson_room мне написали, семинар в {room}, отредактируй помещение {scope}
+lesson lesson_room мне написали, эта пара в {room}, исправь у неё аудиторию
+lesson lesson_room мне написали, эта пара в {room}, исправь у неё аудиторию {scope}
+lesson lesson_room мне написали, занимаемся в {room}, учти это
+lesson lesson_room мне написали, занимаемся в {room}, учти это {scope}
+lesson lesson_room мне написали, тут {room} должен быть, исправь
+lesson lesson_room мне написали, тут {room} должен быть, исправь {scope}
+lesson lesson_room мне написали, лекцию читают в {room}, поправь
+lesson lesson_room мне написали, лекцию читают в {room}, поправь {scope}
+lesson lesson_room мне написали, по плану мы в {room}, замени здесь
+lesson lesson_room мне написали, по плану мы в {room}, замени здесь {scope}
+lesson lesson_room мне написали, надо {room} вписать к этой паре
+lesson lesson_room мне написали, надо {room} вписать к этой паре {scope}
+lesson lesson_room тут ошибка, семинар в {room}, отредактируй помещение
+lesson lesson_room тут ошибка, семинар в {room}, отредактируй помещение {scope}
+lesson lesson_room тут ошибка, эта пара в {room}, исправь у неё аудиторию
+lesson lesson_room тут ошибка, эта пара в {room}, исправь у неё аудиторию {scope}
+lesson lesson_room тут ошибка, занимаемся в {room}, учти это
+lesson lesson_room тут ошибка, занимаемся в {room}, учти это {scope}
+lesson lesson_room тут ошибка, тут {room} должен быть, исправь
+lesson lesson_room тут ошибка, тут {room} должен быть, исправь {scope}
+lesson lesson_room тут ошибка, лекцию читают в {room}, поправь
+lesson lesson_room тут ошибка, лекцию читают в {room}, поправь {scope}
+lesson lesson_room тут ошибка, по плану мы в {room}, замени здесь
+lesson lesson_room тут ошибка, по плану мы в {room}, замени здесь {scope}
+lesson lesson_room тут ошибка, надо {room} вписать к этой паре
+lesson lesson_room тут ошибка, надо {room} вписать к этой паре {scope}
+lesson note к этому занятию подпиши: {note.task}
+lesson note для этой лекции в заметках напиши {note.task}
+lesson note для себя хочу записать {note.task}
+lesson note домашнее записываем следующее: {note.task}
+lesson note пометь у занятия на будущее {note.task}
+lesson note сюда впиши комментарий — {note.task}
+lesson note укажи в качестве задания {note.task}
+lesson note в коммент к этой паре запиши {note.task}
+lesson note сохрани у этой лабы на дом {note.task}
+lesson note в заметки к паре: {note.task}
+lesson note в эту запись допиши пожалуйста, что {note.task}
+lesson note в общем к этому занятию подпиши: {note.task}
+lesson note в общем для этой лекции в заметках напиши {note.task}
+lesson note в общем для себя хочу записать {note.task}
+lesson note в общем домашнее записываем следующее: {note.task}
+lesson note в общем пометь у занятия на будущее {note.task}
+lesson note в общем сюда впиши комментарий — {note.task}
+lesson note в общем укажи в качестве задания {note.task}
+lesson note в общем в коммент к этой паре запиши {note.task}
+lesson note в общем сохрани у этой лабы на дом {note.task}
+lesson note в общем в заметки к паре: {note.task}
+lesson note в общем в эту запись допиши пожалуйста, что {note.task}
+lesson note вот сюда к этому занятию подпиши: {note.task}
+lesson note вот сюда для этой лекции в заметках напиши {note.task}
+lesson note вот сюда для себя хочу записать {note.task}
+lesson note вот сюда домашнее записываем следующее: {note.task}
+lesson note вот сюда пометь у занятия на будущее {note.task}
+lesson note вот сюда сюда впиши комментарий — {note.task}
+lesson note вот сюда укажи в качестве задания {note.task}
+lesson note вот сюда в коммент к этой паре запиши {note.task}
+lesson note вот сюда сохрани у этой лабы на дом {note.task}
+lesson note вот сюда в заметки к паре: {note.task}
+lesson note вот сюда в эту запись допиши пожалуйста, что {note.task}
+lesson note если можно, к этому занятию подпиши: {note.task}
+lesson note если можно, для этой лекции в заметках напиши {note.task}
+lesson note если можно, для себя хочу записать {note.task}
+lesson note если можно, домашнее записываем следующее: {note.task}
+lesson note если можно, пометь у занятия на будущее {note.task}
+lesson note если можно, сюда впиши комментарий — {note.task}
+lesson note если можно, укажи в качестве задания {note.task}
+lesson note если можно, в коммент к этой паре запиши {note.task}
+lesson note если можно, сохрани у этой лабы на дом {note.task}
+lesson note если можно, в заметки к паре: {note.task}
+lesson note если можно, в эту запись допиши пожалуйста, что {note.task}
+lesson note давай сейчас к этому занятию подпиши: {note.task}
+lesson note давай сейчас для этой лекции в заметках напиши {note.task}
+lesson note давай сейчас для себя хочу записать {note.task}
+lesson note давай сейчас домашнее записываем следующее: {note.task}
+lesson note давай сейчас пометь у занятия на будущее {note.task}
+lesson note давай сейчас сюда впиши комментарий — {note.task}
+lesson note давай сейчас укажи в качестве задания {note.task}
+lesson note давай сейчас в коммент к этой паре запиши {note.task}
+lesson note давай сейчас сохрани у этой лабы на дом {note.task}
+lesson note давай сейчас в заметки к паре: {note.task}
+lesson note давай сейчас в эту запись допиши пожалуйста, что {note.task}
+lesson note секунду, к этому занятию подпиши: {note.task}
+lesson note секунду, для этой лекции в заметках напиши {note.task}
+lesson note секунду, для себя хочу записать {note.task}
+lesson note секунду, домашнее записываем следующее: {note.task}
+lesson note секунду, пометь у занятия на будущее {note.task}
+lesson note секунду, сюда впиши комментарий — {note.task}
+lesson note секунду, укажи в качестве задания {note.task}
+lesson note секунду, в коммент к этой паре запиши {note.task}
+lesson note секунду, сохрани у этой лабы на дом {note.task}
+lesson note секунду, в заметки к паре: {note.task}
+lesson note секунду, в эту запись допиши пожалуйста, что {note.task}
+lesson note а ещё к этому занятию подпиши: {note.task}
+lesson note а ещё для этой лекции в заметках напиши {note.task}
+lesson note а ещё для себя хочу записать {note.task}
+lesson note а ещё домашнее записываем следующее: {note.task}
+lesson note а ещё пометь у занятия на будущее {note.task}
+lesson note а ещё сюда впиши комментарий — {note.task}
+lesson note а ещё укажи в качестве задания {note.task}
+lesson note а ещё в коммент к этой паре запиши {note.task}
+lesson note а ещё сохрани у этой лабы на дом {note.task}
+lesson note а ещё в заметки к паре: {note.task}
+lesson note а ещё в эту запись допиши пожалуйста, что {note.task}
+lesson note помоги, к этому занятию подпиши: {note.task}
+lesson note помоги, для этой лекции в заметках напиши {note.task}
+lesson note помоги, для себя хочу записать {note.task}
+lesson note помоги, домашнее записываем следующее: {note.task}
+lesson note помоги, пометь у занятия на будущее {note.task}
+lesson note помоги, сюда впиши комментарий — {note.task}
+lesson note помоги, укажи в качестве задания {note.task}
+lesson note помоги, в коммент к этой паре запиши {note.task}
+lesson note помоги, сохрани у этой лабы на дом {note.task}
+lesson note помоги, в заметки к паре: {note.task}
+lesson note помоги, в эту запись допиши пожалуйста, что {note.task}
+lesson note хотелось бы вот так, к этому занятию подпиши: {note.task}
+lesson note хотелось бы вот так, для этой лекции в заметках напиши {note.task}
+lesson note хотелось бы вот так, для себя хочу записать {note.task}
+lesson note хотелось бы вот так, домашнее записываем следующее: {note.task}
+lesson note хотелось бы вот так, пометь у занятия на будущее {note.task}
+lesson note хотелось бы вот так, сюда впиши комментарий — {note.task}
+lesson note хотелось бы вот так, укажи в качестве задания {note.task}
+lesson note хотелось бы вот так, в коммент к этой паре запиши {note.task}
+lesson note хотелось бы вот так, сохрани у этой лабы на дом {note.task}
+lesson note хотелось бы вот так, в заметки к паре: {note.task}
+lesson note хотелось бы вот так, в эту запись допиши пожалуйста, что {note.task}
+free note давай для {subject.gen} сохрани комментарий {note.task}
+free note давай по {subject.dat} внеси заметку {note.task}
+free note давай у {subject.gen} надо записать задание {note.task}
+free note давай впиши по {subject.dat} напоминание в заметки {note.task}
+free note давай в комментарий по {subject.dat} напиши {note.task}
+free note давай к {subject.dat} допиши на дом {note.task}
+free note давай запиши в домашнее по {subject.dat} {note.task}
+free note давай запомни для {subject.gen} пометку {note.task}
+free note давай пометь в задании к {subject.dat} {note.task}
+free note давай к предмету {subject} прикрепи запись {note.task}
+free note давай для {subject.gen} хочу оставить пометку {note.task}
+free note сейчас для {subject.gen} сохрани комментарий {note.task}
+free note сейчас по {subject.dat} внеси заметку {note.task}
+free note сейчас у {subject.gen} надо записать задание {note.task}
+free note сейчас впиши по {subject.dat} напоминание в заметки {note.task}
+free note сейчас в комментарий по {subject.dat} напиши {note.task}
+free note сейчас к {subject.dat} допиши на дом {note.task}
+free note сейчас запиши в домашнее по {subject.dat} {note.task}
+free note сейчас запомни для {subject.gen} пометку {note.task}
+free note сейчас пометь в задании к {subject.dat} {note.task}
+free note сейчас к предмету {subject} прикрепи запись {note.task}
+free note сейчас для {subject.gen} хочу оставить пометку {note.task}
+free note ещё для {subject.gen} сохрани комментарий {note.task}
+free note ещё по {subject.dat} внеси заметку {note.task}
+free note ещё у {subject.gen} надо записать задание {note.task}
+free note ещё впиши по {subject.dat} напоминание в заметки {note.task}
+free note ещё в комментарий по {subject.dat} напиши {note.task}
+free note ещё к {subject.dat} допиши на дом {note.task}
+free note ещё запиши в домашнее по {subject.dat} {note.task}
+free note ещё запомни для {subject.gen} пометку {note.task}
+free note ещё пометь в задании к {subject.dat} {note.task}
+free note ещё к предмету {subject} прикрепи запись {note.task}
+free note ещё для {subject.gen} хочу оставить пометку {note.task}
+free note теперь для {subject.gen} сохрани комментарий {note.task}
+free note теперь по {subject.dat} внеси заметку {note.task}
+free note теперь у {subject.gen} надо записать задание {note.task}
+free note теперь впиши по {subject.dat} напоминание в заметки {note.task}
+free note теперь в комментарий по {subject.dat} напиши {note.task}
+free note теперь к {subject.dat} допиши на дом {note.task}
+free note теперь запиши в домашнее по {subject.dat} {note.task}
+free note теперь запомни для {subject.gen} пометку {note.task}
+free note теперь пометь в задании к {subject.dat} {note.task}
+free note теперь к предмету {subject} прикрепи запись {note.task}
+free note теперь для {subject.gen} хочу оставить пометку {note.task}
+free note пожалуйста, для {subject.gen} сохрани комментарий {note.task}
+free note пожалуйста, по {subject.dat} внеси заметку {note.task}
+free note пожалуйста, у {subject.gen} надо записать задание {note.task}
+free note пожалуйста, впиши по {subject.dat} напоминание в заметки {note.task}
+free note пожалуйста, в комментарий по {subject.dat} напиши {note.task}
+free note пожалуйста, к {subject.dat} допиши на дом {note.task}
+free note пожалуйста, запиши в домашнее по {subject.dat} {note.task}
+free note пожалуйста, запомни для {subject.gen} пометку {note.task}
+free note пожалуйста, пометь в задании к {subject.dat} {note.task}
+free note пожалуйста, к предмету {subject} прикрепи запись {note.task}
+free note пожалуйста, для {subject.gen} хочу оставить пометку {note.task}
+free note на потом для {subject.gen} сохрани комментарий {note.task}
+free note на потом по {subject.dat} внеси заметку {note.task}
+free note на потом у {subject.gen} надо записать задание {note.task}
+free note на потом впиши по {subject.dat} напоминание в заметки {note.task}
+free note на потом в комментарий по {subject.dat} напиши {note.task}
+free note на потом к {subject.dat} допиши на дом {note.task}
+free note на потом запиши в домашнее по {subject.dat} {note.task}
+free note на потом запомни для {subject.gen} пометку {note.task}
+free note на потом пометь в задании к {subject.dat} {note.task}
+free note на потом к предмету {subject} прикрепи запись {note.task}
+free note на потом для {subject.gen} хочу оставить пометку {note.task}
+free note мне для {subject.gen} сохрани комментарий {note.task}
+free note мне по {subject.dat} внеси заметку {note.task}
+free note мне у {subject.gen} надо записать задание {note.task}
+free note мне впиши по {subject.dat} напоминание в заметки {note.task}
+free note мне в комментарий по {subject.dat} напиши {note.task}
+free note мне к {subject.dat} допиши на дом {note.task}
+free note мне запиши в домашнее по {subject.dat} {note.task}
+free note мне запомни для {subject.gen} пометку {note.task}
+free note мне пометь в задании к {subject.dat} {note.task}
+free note мне к предмету {subject} прикрепи запись {note.task}
+free note мне для {subject.gen} хочу оставить пометку {note.task}
+free note тогда для {subject.gen} сохрани комментарий {note.task}
+free note тогда по {subject.dat} внеси заметку {note.task}
+free note тогда у {subject.gen} надо записать задание {note.task}
+free note тогда впиши по {subject.dat} напоминание в заметки {note.task}
+free note тогда в комментарий по {subject.dat} напиши {note.task}
+free note тогда к {subject.dat} допиши на дом {note.task}
+free note тогда запиши в домашнее по {subject.dat} {note.task}
+free note тогда запомни для {subject.gen} пометку {note.task}
+free note тогда пометь в задании к {subject.dat} {note.task}
+free note тогда к предмету {subject} прикрепи запись {note.task}
+free note тогда для {subject.gen} хочу оставить пометку {note.task}
+free note и да, для {subject.gen} сохрани комментарий {note.task}
+free note и да, по {subject.dat} внеси заметку {note.task}
+free note и да, у {subject.gen} надо записать задание {note.task}
+free note и да, впиши по {subject.dat} напоминание в заметки {note.task}
+free note и да, в комментарий по {subject.dat} напиши {note.task}
+free note и да, к {subject.dat} допиши на дом {note.task}
+free note и да, запиши в домашнее по {subject.dat} {note.task}
+free note и да, запомни для {subject.gen} пометку {note.task}
+free note и да, пометь в задании к {subject.dat} {note.task}
+free note и да, к предмету {subject} прикрепи запись {note.task}
+free note и да, для {subject.gen} хочу оставить пометку {note.task}

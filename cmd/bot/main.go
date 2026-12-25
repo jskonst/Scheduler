@@ -13,6 +13,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/J0es1ick/Scheduler/internal/assistant"
 	"github.com/J0es1ick/Scheduler/internal/buildinfo"
 	"github.com/J0es1ick/Scheduler/internal/config"
 	"github.com/J0es1ick/Scheduler/internal/database"
@@ -134,6 +135,10 @@ func main() {
 		universityService, stateManager, subscriptionService, supportRequestService,
 		metricsService, chatProfileService, telegramLimiter, cfg.Admin.PublicURL, cfg.ProjectURL,
 	)
+	if cfg.AssistantPort != 0 {
+		handler.Assistant = assistant.NewClient(uint16(cfg.AssistantPort))
+	}
+	handler.AI = &assistant.Engine{DB: db.DB, Parser: handler.Assistant, PublicURL: cfg.Admin.PublicURL}
 	handlerTracker := botpkg.NewHandlerTracker()
 	bot.Use(
 		botpkg.RecoverPanics(),

@@ -1,0 +1,522 @@
+free register вот сведения для регистрации: {role.student} в {university.prep}, номер группы {group}
+free register вот сведения для регистрации: я {role.student} из {university.gen}, учусь с {group}
+free register вот сведения для регистрации: {university}, {group}, учусь как {role.student}
+free register вот сведения для регистрации: {role.staff}, {teacher.full}, работаю в {university.prep}
+free register вот сведения для регистрации: как {role.staff} подписан {teacher.full}
+free register вот сведения для регистрации: на роль {role.staff_acc}, моя фамилия и инициалы {teacher.full}
+free register вот сведения для регистрации: в системе {university.gen} я {role.staff} {teacher.full}
+free register вот сведения для регистрации: меня зовут {teacher.full}, я {role.staff}
+free register вот сведения для регистрации: по документам я {teacher.full}, {role.staff} из {university.gen}
+free register начнём заполнение профиля, {role.student} в {university.prep}, номер группы {group}
+free register начнём заполнение профиля, я {role.student} из {university.gen}, учусь с {group}
+free register начнём заполнение профиля, {university}, {group}, учусь как {role.student}
+free register начнём заполнение профиля, {role.staff}, {teacher.full}, работаю в {university.prep}
+free register начнём заполнение профиля, как {role.staff} подписан {teacher.full}
+free register начнём заполнение профиля, на роль {role.staff_acc}, моя фамилия и инициалы {teacher.full}
+free register начнём заполнение профиля, в системе {university.gen} я {role.staff} {teacher.full}
+free register начнём заполнение профиля, меня зовут {teacher.full}, я {role.staff}
+free register начнём заполнение профиля, по документам я {teacher.full}, {role.staff} из {university.gen}
+free register если что, {role.student} в {university.prep}, номер группы {group}
+free register если что, я {role.student} из {university.gen}, учусь с {group}
+free register если что, {university}, {group}, учусь как {role.student}
+free register если что, {role.staff}, {teacher.full}, работаю в {university.prep}
+free register если что, как {role.staff} подписан {teacher.full}
+free register если что, на роль {role.staff_acc}, моя фамилия и инициалы {teacher.full}
+free register если что, в системе {university.gen} я {role.staff} {teacher.full}
+free register если что, меня зовут {teacher.full}, я {role.staff}
+free register если что, по документам я {teacher.full}, {role.staff} из {university.gen}
+free register указываю для анкеты {role.student} в {university.prep}, номер группы {group}
+free register указываю для анкеты я {role.student} из {university.gen}, учусь с {group}
+free register указываю для анкеты {university}, {group}, учусь как {role.student}
+free register указываю для анкеты {role.staff}, {teacher.full}, работаю в {university.prep}
+free register указываю для анкеты как {role.staff} подписан {teacher.full}
+free register указываю для анкеты на роль {role.staff_acc}, моя фамилия и инициалы {teacher.full}
+free register указываю для анкеты в системе {university.gen} я {role.staff} {teacher.full}
+free register указываю для анкеты меня зовут {teacher.full}, я {role.staff}
+free register указываю для анкеты по документам я {teacher.full}, {role.staff} из {university.gen}
+free register запиши мои данные, {role.student} в {university.prep}, номер группы {group}
+free register запиши мои данные, я {role.student} из {university.gen}, учусь с {group}
+free register запиши мои данные, {university}, {group}, учусь как {role.student}
+free register запиши мои данные, {role.staff}, {teacher.full}, работаю в {university.prep}
+free register запиши мои данные, как {role.staff} подписан {teacher.full}
+free register запиши мои данные, на роль {role.staff_acc}, моя фамилия и инициалы {teacher.full}
+free register запиши мои данные, в системе {university.gen} я {role.staff} {teacher.full}
+free register запиши мои данные, меня зовут {teacher.full}, я {role.staff}
+free register запиши мои данные, по документам я {teacher.full}, {role.staff} из {university.gen}
+free register про себя скажу так: {role.student} в {university.prep}, номер группы {group}
+free register про себя скажу так: я {role.student} из {university.gen}, учусь с {group}
+free register про себя скажу так: {university}, {group}, учусь как {role.student}
+free register про себя скажу так: {role.staff}, {teacher.full}, работаю в {university.prep}
+free register про себя скажу так: как {role.staff} подписан {teacher.full}
+free register про себя скажу так: на роль {role.staff_acc}, моя фамилия и инициалы {teacher.full}
+free register про себя скажу так: в системе {university.gen} я {role.staff} {teacher.full}
+free register про себя скажу так: меня зовут {teacher.full}, я {role.staff}
+free register про себя скажу так: по документам я {teacher.full}, {role.staff} из {university.gen}
+free register давай заведём аккаунт, {role.student} в {university.prep}, номер группы {group}
+free register давай заведём аккаунт, я {role.student} из {university.gen}, учусь с {group}
+free register давай заведём аккаунт, {university}, {group}, учусь как {role.student}
+free register давай заведём аккаунт, {role.staff}, {teacher.full}, работаю в {university.prep}
+free register давай заведём аккаунт, как {role.staff} подписан {teacher.full}
+free register давай заведём аккаунт, на роль {role.staff_acc}, моя фамилия и инициалы {teacher.full}
+free register давай заведём аккаунт, в системе {university.gen} я {role.staff} {teacher.full}
+free register давай заведём аккаунт, меня зовут {teacher.full}, я {role.staff}
+free register давай заведём аккаунт, по документам я {teacher.full}, {role.staff} из {university.gen}
+free register в профиле будет {role.student} в {university.prep}, номер группы {group}
+free register в профиле будет я {role.student} из {university.gen}, учусь с {group}
+free register в профиле будет {university}, {group}, учусь как {role.student}
+free register в профиле будет {role.staff}, {teacher.full}, работаю в {university.prep}
+free register в профиле будет как {role.staff} подписан {teacher.full}
+free register в профиле будет на роль {role.staff_acc}, моя фамилия и инициалы {teacher.full}
+free register в профиле будет в системе {university.gen} я {role.staff} {teacher.full}
+free register в профиле будет меня зовут {teacher.full}, я {role.staff}
+free register в профиле будет по документам я {teacher.full}, {role.staff} из {university.gen}
+free register для начала работы со мной: {role.student} в {university.prep}, номер группы {group}
+free register для начала работы со мной: я {role.student} из {university.gen}, учусь с {group}
+free register для начала работы со мной: {university}, {group}, учусь как {role.student}
+free register для начала работы со мной: {role.staff}, {teacher.full}, работаю в {university.prep}
+free register для начала работы со мной: как {role.staff} подписан {teacher.full}
+free register для начала работы со мной: на роль {role.staff_acc}, моя фамилия и инициалы {teacher.full}
+free register для начала работы со мной: в системе {university.gen} я {role.staff} {teacher.full}
+free register для начала работы со мной: меня зовут {teacher.full}, я {role.staff}
+free register для начала работы со мной: по документам я {teacher.full}, {role.staff} из {university.gen}
+free register вношу данные о себе: {role.student} в {university.prep}, номер группы {group}
+free register вношу данные о себе: я {role.student} из {university.gen}, учусь с {group}
+free register вношу данные о себе: {university}, {group}, учусь как {role.student}
+free register вношу данные о себе: {role.staff}, {teacher.full}, работаю в {university.prep}
+free register вношу данные о себе: как {role.staff} подписан {teacher.full}
+free register вношу данные о себе: на роль {role.staff_acc}, моя фамилия и инициалы {teacher.full}
+free register вношу данные о себе: в системе {university.gen} я {role.staff} {teacher.full}
+free register вношу данные о себе: меня зовут {teacher.full}, я {role.staff}
+free register вношу данные о себе: по документам я {teacher.full}, {role.staff} из {university.gen}
+setup register окей мои данные — {university}, учусь в {group}
+setup register окей {group} моя учебная
+setup register окей {group}, {role.student}, {university}
+setup register окей запиши как {role.staff_acc}, {teacher.full}
+setup register окей {teacher.full} веду занятия в {university.prep}
+setup register я тогда мои данные — {university}, учусь в {group}
+setup register я тогда {group} моя учебная
+setup register я тогда {group}, {role.student}, {university}
+setup register я тогда запиши как {role.staff_acc}, {teacher.full}
+setup register я тогда {teacher.full} веду занятия в {university.prep}
+setup register ввожу: мои данные — {university}, учусь в {group}
+setup register ввожу: {group} моя учебная
+setup register ввожу: {group}, {role.student}, {university}
+setup register ввожу: запиши как {role.staff_acc}, {teacher.full}
+setup register ввожу: {teacher.full} веду занятия в {university.prep}
+setup register если кратко мои данные — {university}, учусь в {group}
+setup register если кратко {group} моя учебная
+setup register если кратко {group}, {role.student}, {university}
+setup register если кратко запиши как {role.staff_acc}, {teacher.full}
+setup register если кратко {teacher.full} веду занятия в {university.prep}
+setup register короче говоря мои данные — {university}, учусь в {group}
+setup register короче говоря {group} моя учебная
+setup register короче говоря {group}, {role.student}, {university}
+setup register короче говоря запиши как {role.staff_acc}, {teacher.full}
+setup register короче говоря {teacher.full} веду занятия в {university.prep}
+setup register вот же мои данные — {university}, учусь в {group}
+setup register вот же {group} моя учебная
+setup register вот же {group}, {role.student}, {university}
+setup register вот же запиши как {role.staff_acc}, {teacher.full}
+setup register вот же {teacher.full} веду занятия в {university.prep}
+free change_group слушай, {group} мне нужна вместо основной
+free change_group слушай, вместо текущей выбери {group}
+free change_group слушай, меняем в профиле на {group}
+free change_group слушай, по дефолту у меня теперь {group}
+free change_group слушай, {group} привяжи как группу по умолчанию
+free change_group слушай, на {group} хочу перейти насовсем
+free change_group слушай, основная станет {group}, сделай так
+free change_group если можно, {group} мне нужна вместо основной
+free change_group если можно, вместо текущей выбери {group}
+free change_group если можно, меняем в профиле на {group}
+free change_group если можно, по дефолту у меня теперь {group}
+free change_group если можно, {group} привяжи как группу по умолчанию
+free change_group если можно, на {group} хочу перейти насовсем
+free change_group если можно, основная станет {group}, сделай так
+free change_group с понедельника {group} мне нужна вместо основной
+free change_group с понедельника вместо текущей выбери {group}
+free change_group с понедельника меняем в профиле на {group}
+free change_group с понедельника по дефолту у меня теперь {group}
+free change_group с понедельника {group} привяжи как группу по умолчанию
+free change_group с понедельника на {group} хочу перейти насовсем
+free change_group с понедельника основная станет {group}, сделай так
+free change_group ладно, тогда {group} мне нужна вместо основной
+free change_group ладно, тогда вместо текущей выбери {group}
+free change_group ладно, тогда меняем в профиле на {group}
+free change_group ладно, тогда по дефолту у меня теперь {group}
+free change_group ладно, тогда {group} привяжи как группу по умолчанию
+free change_group ладно, тогда на {group} хочу перейти насовсем
+free change_group ладно, тогда основная станет {group}, сделай так
+free change_group прямо сейчас {group} мне нужна вместо основной
+free change_group прямо сейчас вместо текущей выбери {group}
+free change_group прямо сейчас меняем в профиле на {group}
+free change_group прямо сейчас по дефолту у меня теперь {group}
+free change_group прямо сейчас {group} привяжи как группу по умолчанию
+free change_group прямо сейчас на {group} хочу перейти насовсем
+free change_group прямо сейчас основная станет {group}, сделай так
+free change_group поменяй пожалуйста, {group} мне нужна вместо основной
+free change_group поменяй пожалуйста, вместо текущей выбери {group}
+free change_group поменяй пожалуйста, меняем в профиле на {group}
+free change_group поменяй пожалуйста, по дефолту у меня теперь {group}
+free change_group поменяй пожалуйста, {group} привяжи как группу по умолчанию
+free change_group поменяй пожалуйста, на {group} хочу перейти насовсем
+free change_group поменяй пожалуйста, основная станет {group}, сделай так
+free change_group я перевёлся, {group} мне нужна вместо основной
+free change_group я перевёлся, вместо текущей выбери {group}
+free change_group я перевёлся, меняем в профиле на {group}
+free change_group я перевёлся, по дефолту у меня теперь {group}
+free change_group я перевёлся, {group} привяжи как группу по умолчанию
+free change_group я перевёлся, на {group} хочу перейти насовсем
+free change_group я перевёлся, основная станет {group}, сделай так
+free change_group ну всё, {group} мне нужна вместо основной
+free change_group ну всё, вместо текущей выбери {group}
+free change_group ну всё, меняем в профиле на {group}
+free change_group ну всё, по дефолту у меня теперь {group}
+free change_group ну всё, {group} привяжи как группу по умолчанию
+free change_group ну всё, на {group} хочу перейти насовсем
+free change_group ну всё, основная станет {group}, сделай так
+free change_group в настройках {group} мне нужна вместо основной
+free change_group в настройках вместо текущей выбери {group}
+free change_group в настройках меняем в профиле на {group}
+free change_group в настройках по дефолту у меня теперь {group}
+free change_group в настройках {group} привяжи как группу по умолчанию
+free change_group в настройках на {group} хочу перейти насовсем
+free change_group в настройках основная станет {group}, сделай так
+free daily_off не актуально, выключи сводку по утрам
+free daily_off не актуально, прекрати уже ежедневные сообщения с занятиями
+free daily_off не актуально, отключи мне автоотправку пар
+free daily_off не актуально, больше не надо слать утренние пары
+free daily_off не актуально, можно отключить доставку плана на каждый день
+free daily_off не актуально, давай без списков занятий каждое утро
+free daily_off не актуально, сделай так чтобы расписание не приходило само
+free daily_off не актуально, не хочу получать ежедневно пары, отмени
+free daily_off не актуально, убери у меня из профиля ежедневные уведомления о расписании
+free daily_off не актуально, от автоматических сообщений с планом откажусь
+free daily_off не актуально, рассылку по утрам хочу отрубить
+free daily_off не актуально, утренние оповещения о парах выключай
+free daily_off не актуально, сводку занятий каждый день присылать перестань
+free daily_off мне мешает, выключи сводку по утрам
+free daily_off мне мешает, прекрати уже ежедневные сообщения с занятиями
+free daily_off мне мешает, отключи мне автоотправку пар
+free daily_off мне мешает, больше не надо слать утренние пары
+free daily_off мне мешает, можно отключить доставку плана на каждый день
+free daily_off мне мешает, давай без списков занятий каждое утро
+free daily_off мне мешает, сделай так чтобы расписание не приходило само
+free daily_off мне мешает, не хочу получать ежедневно пары, отмени
+free daily_off мне мешает, убери у меня из профиля ежедневные уведомления о расписании
+free daily_off мне мешает, от автоматических сообщений с планом откажусь
+free daily_off мне мешает, рассылку по утрам хочу отрубить
+free daily_off мне мешает, утренние оповещения о парах выключай
+free daily_off мне мешает, сводку занятий каждый день присылать перестань
+free daily_off наверное лучше выключи сводку по утрам
+free daily_off наверное лучше прекрати уже ежедневные сообщения с занятиями
+free daily_off наверное лучше отключи мне автоотправку пар
+free daily_off наверное лучше больше не надо слать утренние пары
+free daily_off наверное лучше можно отключить доставку плана на каждый день
+free daily_off наверное лучше давай без списков занятий каждое утро
+free daily_off наверное лучше сделай так чтобы расписание не приходило само
+free daily_off наверное лучше не хочу получать ежедневно пары, отмени
+free daily_off наверное лучше убери у меня из профиля ежедневные уведомления о расписании
+free daily_off наверное лучше от автоматических сообщений с планом откажусь
+free daily_off наверное лучше рассылку по утрам хочу отрубить
+free daily_off наверное лучше утренние оповещения о парах выключай
+free daily_off наверное лучше сводку занятий каждый день присылать перестань
+free daily_off уже не надо, выключи сводку по утрам
+free daily_off уже не надо, прекрати уже ежедневные сообщения с занятиями
+free daily_off уже не надо, отключи мне автоотправку пар
+free daily_off уже не надо, больше не надо слать утренние пары
+free daily_off уже не надо, можно отключить доставку плана на каждый день
+free daily_off уже не надо, давай без списков занятий каждое утро
+free daily_off уже не надо, сделай так чтобы расписание не приходило само
+free daily_off уже не надо, не хочу получать ежедневно пары, отмени
+free daily_off уже не надо, убери у меня из профиля ежедневные уведомления о расписании
+free daily_off уже не надо, от автоматических сообщений с планом откажусь
+free daily_off уже не надо, рассылку по утрам хочу отрубить
+free daily_off уже не надо, утренние оповещения о парах выключай
+free daily_off уже не надо, сводку занятий каждый день присылать перестань
+free daily_off раз так, выключи сводку по утрам
+free daily_off раз так, прекрати уже ежедневные сообщения с занятиями
+free daily_off раз так, отключи мне автоотправку пар
+free daily_off раз так, больше не надо слать утренние пары
+free daily_off раз так, можно отключить доставку плана на каждый день
+free daily_off раз так, давай без списков занятий каждое утро
+free daily_off раз так, сделай так чтобы расписание не приходило само
+free daily_off раз так, не хочу получать ежедневно пары, отмени
+free daily_off раз так, убери у меня из профиля ежедневные уведомления о расписании
+free daily_off раз так, от автоматических сообщений с планом откажусь
+free daily_off раз так, рассылку по утрам хочу отрубить
+free daily_off раз так, утренние оповещения о парах выключай
+free daily_off раз так, сводку занятий каждый день присылать перестань
+free daily_off с сегодняшнего дня выключи сводку по утрам
+free daily_off с сегодняшнего дня прекрати уже ежедневные сообщения с занятиями
+free daily_off с сегодняшнего дня отключи мне автоотправку пар
+free daily_off с сегодняшнего дня больше не надо слать утренние пары
+free daily_off с сегодняшнего дня можно отключить доставку плана на каждый день
+free daily_off с сегодняшнего дня давай без списков занятий каждое утро
+free daily_off с сегодняшнего дня сделай так чтобы расписание не приходило само
+free daily_off с сегодняшнего дня не хочу получать ежедневно пары, отмени
+free daily_off с сегодняшнего дня убери у меня из профиля ежедневные уведомления о расписании
+free daily_off с сегодняшнего дня от автоматических сообщений с планом откажусь
+free daily_off с сегодняшнего дня рассылку по утрам хочу отрубить
+free daily_off с сегодняшнего дня утренние оповещения о парах выключай
+free daily_off с сегодняшнего дня сводку занятий каждый день присылать перестань
+free daily_off в общем выключи сводку по утрам
+free daily_off в общем прекрати уже ежедневные сообщения с занятиями
+free daily_off в общем отключи мне автоотправку пар
+free daily_off в общем больше не надо слать утренние пары
+free daily_off в общем можно отключить доставку плана на каждый день
+free daily_off в общем давай без списков занятий каждое утро
+free daily_off в общем сделай так чтобы расписание не приходило само
+free daily_off в общем не хочу получать ежедневно пары, отмени
+free daily_off в общем убери у меня из профиля ежедневные уведомления о расписании
+free daily_off в общем от автоматических сообщений с планом откажусь
+free daily_off в общем рассылку по утрам хочу отрубить
+free daily_off в общем утренние оповещения о парах выключай
+free daily_off в общем сводку занятий каждый день присылать перестань
+free daily_off если не сложно выключи сводку по утрам
+free daily_off если не сложно прекрати уже ежедневные сообщения с занятиями
+free daily_off если не сложно отключи мне автоотправку пар
+free daily_off если не сложно больше не надо слать утренние пары
+free daily_off если не сложно можно отключить доставку плана на каждый день
+free daily_off если не сложно давай без списков занятий каждое утро
+free daily_off если не сложно сделай так чтобы расписание не приходило само
+free daily_off если не сложно не хочу получать ежедневно пары, отмени
+free daily_off если не сложно убери у меня из профиля ежедневные уведомления о расписании
+free daily_off если не сложно от автоматических сообщений с планом откажусь
+free daily_off если не сложно рассылку по утрам хочу отрубить
+free daily_off если не сложно утренние оповещения о парах выключай
+free daily_off если не сложно сводку занятий каждый день присылать перестань
+free daily_off планы поменялись, выключи сводку по утрам
+free daily_off планы поменялись, прекрати уже ежедневные сообщения с занятиями
+free daily_off планы поменялись, отключи мне автоотправку пар
+free daily_off планы поменялись, больше не надо слать утренние пары
+free daily_off планы поменялись, можно отключить доставку плана на каждый день
+free daily_off планы поменялись, давай без списков занятий каждое утро
+free daily_off планы поменялись, сделай так чтобы расписание не приходило само
+free daily_off планы поменялись, не хочу получать ежедневно пары, отмени
+free daily_off планы поменялись, убери у меня из профиля ежедневные уведомления о расписании
+free daily_off планы поменялись, от автоматических сообщений с планом откажусь
+free daily_off планы поменялись, рассылку по утрам хочу отрубить
+free daily_off планы поменялись, утренние оповещения о парах выключай
+free daily_off планы поменялись, сводку занятий каждый день присылать перестань
+free daily_off на этом всё, выключи сводку по утрам
+free daily_off на этом всё, прекрати уже ежедневные сообщения с занятиями
+free daily_off на этом всё, отключи мне автоотправку пар
+free daily_off на этом всё, больше не надо слать утренние пары
+free daily_off на этом всё, можно отключить доставку плана на каждый день
+free daily_off на этом всё, давай без списков занятий каждое утро
+free daily_off на этом всё, сделай так чтобы расписание не приходило само
+free daily_off на этом всё, не хочу получать ежедневно пары, отмени
+free daily_off на этом всё, убери у меня из профиля ежедневные уведомления о расписании
+free daily_off на этом всё, от автоматических сообщений с планом откажусь
+free daily_off на этом всё, рассылку по утрам хочу отрубить
+free daily_off на этом всё, утренние оповещения о парах выключай
+free daily_off на этом всё, сводку занятий каждый день присылать перестань
+free reminder могу забыть, минут за {minutes} предупредишь что скоро пара?
+free reminder могу забыть, нужно до занятий сообщение за {minutes} мин
+free reminder могу забыть, сделай напоминалку заранее за {minutes} минут до первой пары
+free reminder могу забыть, за {minutes} мин до пары хочу получать пинг
+free reminder могу забыть, когда до пары {minutes} минут, отправь сигнал
+free reminder могу забыть, включи уведомления за {minutes} минут до начала лекции
+free reminder могу забыть, нужен запас в {minutes} мин для оповещения перед занятиями
+free reminder могу забыть, как останется {minutes} минут до занятия, напиши мне
+free reminder могу забыть, напомнить надо за {minutes} мин перед началом пар
+free reminder на будущее минут за {minutes} предупредишь что скоро пара?
+free reminder на будущее нужно до занятий сообщение за {minutes} мин
+free reminder на будущее сделай напоминалку заранее за {minutes} минут до первой пары
+free reminder на будущее за {minutes} мин до пары хочу получать пинг
+free reminder на будущее когда до пары {minutes} минут, отправь сигнал
+free reminder на будущее включи уведомления за {minutes} минут до начала лекции
+free reminder на будущее нужен запас в {minutes} мин для оповещения перед занятиями
+free reminder на будущее как останется {minutes} минут до занятия, напиши мне
+free reminder на будущее напомнить надо за {minutes} мин перед началом пар
+free reminder и ещё, минут за {minutes} предупредишь что скоро пара?
+free reminder и ещё, нужно до занятий сообщение за {minutes} мин
+free reminder и ещё, сделай напоминалку заранее за {minutes} минут до первой пары
+free reminder и ещё, за {minutes} мин до пары хочу получать пинг
+free reminder и ещё, когда до пары {minutes} минут, отправь сигнал
+free reminder и ещё, включи уведомления за {minutes} минут до начала лекции
+free reminder и ещё, нужен запас в {minutes} мин для оповещения перед занятиями
+free reminder и ещё, как останется {minutes} минут до занятия, напиши мне
+free reminder и ещё, напомнить надо за {minutes} мин перед началом пар
+free reminder давай теперь минут за {minutes} предупредишь что скоро пара?
+free reminder давай теперь нужно до занятий сообщение за {minutes} мин
+free reminder давай теперь сделай напоминалку заранее за {minutes} минут до первой пары
+free reminder давай теперь за {minutes} мин до пары хочу получать пинг
+free reminder давай теперь когда до пары {minutes} минут, отправь сигнал
+free reminder давай теперь включи уведомления за {minutes} минут до начала лекции
+free reminder давай теперь нужен запас в {minutes} мин для оповещения перед занятиями
+free reminder давай теперь как останется {minutes} минут до занятия, напиши мне
+free reminder давай теперь напомнить надо за {minutes} мин перед началом пар
+free reminder важно: минут за {minutes} предупредишь что скоро пара?
+free reminder важно: нужно до занятий сообщение за {minutes} мин
+free reminder важно: сделай напоминалку заранее за {minutes} минут до первой пары
+free reminder важно: за {minutes} мин до пары хочу получать пинг
+free reminder важно: когда до пары {minutes} минут, отправь сигнал
+free reminder важно: включи уведомления за {minutes} минут до начала лекции
+free reminder важно: нужен запас в {minutes} мин для оповещения перед занятиями
+free reminder важно: как останется {minutes} минут до занятия, напиши мне
+free reminder важно: напомнить надо за {minutes} мин перед началом пар
+free reminder помоги, минут за {minutes} предупредишь что скоро пара?
+free reminder помоги, нужно до занятий сообщение за {minutes} мин
+free reminder помоги, сделай напоминалку заранее за {minutes} минут до первой пары
+free reminder помоги, за {minutes} мин до пары хочу получать пинг
+free reminder помоги, когда до пары {minutes} минут, отправь сигнал
+free reminder помоги, включи уведомления за {minutes} минут до начала лекции
+free reminder помоги, нужен запас в {minutes} мин для оповещения перед занятиями
+free reminder помоги, как останется {minutes} минут до занятия, напиши мне
+free reminder помоги, напомнить надо за {minutes} мин перед началом пар
+free reminder просьба такая: минут за {minutes} предупредишь что скоро пара?
+free reminder просьба такая: нужно до занятий сообщение за {minutes} мин
+free reminder просьба такая: сделай напоминалку заранее за {minutes} минут до первой пары
+free reminder просьба такая: за {minutes} мин до пары хочу получать пинг
+free reminder просьба такая: когда до пары {minutes} минут, отправь сигнал
+free reminder просьба такая: включи уведомления за {minutes} минут до начала лекции
+free reminder просьба такая: нужен запас в {minutes} мин для оповещения перед занятиями
+free reminder просьба такая: как останется {minutes} минут до занятия, напиши мне
+free reminder просьба такая: напомнить надо за {minutes} мин перед началом пар
+free reminder не забудь, минут за {minutes} предупредишь что скоро пара?
+free reminder не забудь, нужно до занятий сообщение за {minutes} мин
+free reminder не забудь, сделай напоминалку заранее за {minutes} минут до первой пары
+free reminder не забудь, за {minutes} мин до пары хочу получать пинг
+free reminder не забудь, когда до пары {minutes} минут, отправь сигнал
+free reminder не забудь, включи уведомления за {minutes} минут до начала лекции
+free reminder не забудь, нужен запас в {minutes} мин для оповещения перед занятиями
+free reminder не забудь, как останется {minutes} минут до занятия, напиши мне
+free reminder не забудь, напомнить надо за {minutes} мин перед началом пар
+free reminder у меня пожелание, минут за {minutes} предупредишь что скоро пара?
+free reminder у меня пожелание, нужно до занятий сообщение за {minutes} мин
+free reminder у меня пожелание, сделай напоминалку заранее за {minutes} минут до первой пары
+free reminder у меня пожелание, за {minutes} мин до пары хочу получать пинг
+free reminder у меня пожелание, когда до пары {minutes} минут, отправь сигнал
+free reminder у меня пожелание, включи уведомления за {minutes} минут до начала лекции
+free reminder у меня пожелание, нужен запас в {minutes} мин для оповещения перед занятиями
+free reminder у меня пожелание, как останется {minutes} минут до занятия, напиши мне
+free reminder у меня пожелание, напомнить надо за {minutes} мин перед началом пар
+free change_group сделай основной {group} | daily_on и давай сводки в {time}
+free change_group сделай основной {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group сделай основной {group} | daily_on а пары каждый день присылай к {time}
+free change_group сделай основной {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group {group} теперь ставь главной | daily_on и давай сводки в {time}
+free change_group {group} теперь ставь главной | daily_on плюс утреннюю доставку на {time.clock}
+free change_group {group} теперь ставь главной | daily_on а пары каждый день присылай к {time}
+free change_group {group} теперь ставь главной | reminder и предупреждай за {minutes} минут до занятий
+free change_group поменяй мою группу на {group} | daily_on и давай сводки в {time}
+free change_group поменяй мою группу на {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group поменяй мою группу на {group} | daily_on а пары каждый день присылай к {time}
+free change_group поменяй мою группу на {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group установи группу {group} как основную | daily_on и давай сводки в {time}
+free change_group установи группу {group} как основную | daily_on плюс утреннюю доставку на {time.clock}
+free change_group установи группу {group} как основную | daily_on а пары каждый день присылай к {time}
+free change_group установи группу {group} как основную | reminder и предупреждай за {minutes} минут до занятий
+free change_group по умолчанию выставь {group} | daily_on и давай сводки в {time}
+free change_group по умолчанию выставь {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group по умолчанию выставь {group} | daily_on а пары каждый день присылай к {time}
+free change_group по умолчанию выставь {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group переключи меня на {group} | daily_on и давай сводки в {time}
+free change_group переключи меня на {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group переключи меня на {group} | daily_on а пары каждый день присылай к {time}
+free change_group переключи меня на {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group привяжи мою учётку к {group} | daily_on и давай сводки в {time}
+free change_group привяжи мою учётку к {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group привяжи мою учётку к {group} | daily_on а пары каждый день присылай к {time}
+free change_group привяжи мою учётку к {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group настрой мне основную {group} | daily_on и давай сводки в {time}
+free change_group настрой мне основную {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group настрой мне основную {group} | daily_on а пары каждый день присылай к {time}
+free change_group настрой мне основную {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group тогда сделай основной {group} | daily_on и давай сводки в {time}
+free change_group тогда сделай основной {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group тогда сделай основной {group} | daily_on а пары каждый день присылай к {time}
+free change_group тогда сделай основной {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group тогда {group} теперь ставь главной | daily_on и давай сводки в {time}
+free change_group тогда {group} теперь ставь главной | daily_on плюс утреннюю доставку на {time.clock}
+free change_group тогда {group} теперь ставь главной | daily_on а пары каждый день присылай к {time}
+free change_group тогда {group} теперь ставь главной | reminder и предупреждай за {minutes} минут до занятий
+free change_group тогда поменяй мою группу на {group} | daily_on и давай сводки в {time}
+free change_group тогда поменяй мою группу на {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group тогда поменяй мою группу на {group} | daily_on а пары каждый день присылай к {time}
+free change_group тогда поменяй мою группу на {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group тогда установи группу {group} как основную | daily_on и давай сводки в {time}
+free change_group тогда установи группу {group} как основную | daily_on плюс утреннюю доставку на {time.clock}
+free change_group тогда установи группу {group} как основную | daily_on а пары каждый день присылай к {time}
+free change_group тогда установи группу {group} как основную | reminder и предупреждай за {minutes} минут до занятий
+free change_group тогда по умолчанию выставь {group} | daily_on и давай сводки в {time}
+free change_group тогда по умолчанию выставь {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group тогда по умолчанию выставь {group} | daily_on а пары каждый день присылай к {time}
+free change_group тогда по умолчанию выставь {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group тогда переключи меня на {group} | daily_on и давай сводки в {time}
+free change_group тогда переключи меня на {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group тогда переключи меня на {group} | daily_on а пары каждый день присылай к {time}
+free change_group тогда переключи меня на {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group тогда привяжи мою учётку к {group} | daily_on и давай сводки в {time}
+free change_group тогда привяжи мою учётку к {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group тогда привяжи мою учётку к {group} | daily_on а пары каждый день присылай к {time}
+free change_group тогда привяжи мою учётку к {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group тогда настрой мне основную {group} | daily_on и давай сводки в {time}
+free change_group тогда настрой мне основную {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group тогда настрой мне основную {group} | daily_on а пары каждый день присылай к {time}
+free change_group тогда настрой мне основную {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group ладно сделай основной {group} | daily_on и давай сводки в {time}
+free change_group ладно сделай основной {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group ладно сделай основной {group} | daily_on а пары каждый день присылай к {time}
+free change_group ладно сделай основной {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group ладно {group} теперь ставь главной | daily_on и давай сводки в {time}
+free change_group ладно {group} теперь ставь главной | daily_on плюс утреннюю доставку на {time.clock}
+free change_group ладно {group} теперь ставь главной | daily_on а пары каждый день присылай к {time}
+free change_group ладно {group} теперь ставь главной | reminder и предупреждай за {minutes} минут до занятий
+free change_group ладно поменяй мою группу на {group} | daily_on и давай сводки в {time}
+free change_group ладно поменяй мою группу на {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group ладно поменяй мою группу на {group} | daily_on а пары каждый день присылай к {time}
+free change_group ладно поменяй мою группу на {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group ладно установи группу {group} как основную | daily_on и давай сводки в {time}
+free change_group ладно установи группу {group} как основную | daily_on плюс утреннюю доставку на {time.clock}
+free change_group ладно установи группу {group} как основную | daily_on а пары каждый день присылай к {time}
+free change_group ладно установи группу {group} как основную | reminder и предупреждай за {minutes} минут до занятий
+free change_group ладно по умолчанию выставь {group} | daily_on и давай сводки в {time}
+free change_group ладно по умолчанию выставь {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group ладно по умолчанию выставь {group} | daily_on а пары каждый день присылай к {time}
+free change_group ладно по умолчанию выставь {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group ладно переключи меня на {group} | daily_on и давай сводки в {time}
+free change_group ладно переключи меня на {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group ладно переключи меня на {group} | daily_on а пары каждый день присылай к {time}
+free change_group ладно переключи меня на {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group ладно привяжи мою учётку к {group} | daily_on и давай сводки в {time}
+free change_group ладно привяжи мою учётку к {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group ладно привяжи мою учётку к {group} | daily_on а пары каждый день присылай к {time}
+free change_group ладно привяжи мою учётку к {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group ладно настрой мне основную {group} | daily_on и давай сводки в {time}
+free change_group ладно настрой мне основную {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group ладно настрой мне основную {group} | daily_on а пары каждый день присылай к {time}
+free change_group ладно настрой мне основную {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group а можешь сделай основной {group} | daily_on и давай сводки в {time}
+free change_group а можешь сделай основной {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group а можешь сделай основной {group} | daily_on а пары каждый день присылай к {time}
+free change_group а можешь сделай основной {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group а можешь {group} теперь ставь главной | daily_on и давай сводки в {time}
+free change_group а можешь {group} теперь ставь главной | daily_on плюс утреннюю доставку на {time.clock}
+free change_group а можешь {group} теперь ставь главной | daily_on а пары каждый день присылай к {time}
+free change_group а можешь {group} теперь ставь главной | reminder и предупреждай за {minutes} минут до занятий
+free change_group а можешь поменяй мою группу на {group} | daily_on и давай сводки в {time}
+free change_group а можешь поменяй мою группу на {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group а можешь поменяй мою группу на {group} | daily_on а пары каждый день присылай к {time}
+free change_group а можешь поменяй мою группу на {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group а можешь установи группу {group} как основную | daily_on и давай сводки в {time}
+free change_group а можешь установи группу {group} как основную | daily_on плюс утреннюю доставку на {time.clock}
+free change_group а можешь установи группу {group} как основную | daily_on а пары каждый день присылай к {time}
+free change_group а можешь установи группу {group} как основную | reminder и предупреждай за {minutes} минут до занятий
+free change_group а можешь по умолчанию выставь {group} | daily_on и давай сводки в {time}
+free change_group а можешь по умолчанию выставь {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group а можешь по умолчанию выставь {group} | daily_on а пары каждый день присылай к {time}
+free change_group а можешь по умолчанию выставь {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group а можешь переключи меня на {group} | daily_on и давай сводки в {time}
+free change_group а можешь переключи меня на {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group а можешь переключи меня на {group} | daily_on а пары каждый день присылай к {time}
+free change_group а можешь переключи меня на {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group а можешь привяжи мою учётку к {group} | daily_on и давай сводки в {time}
+free change_group а можешь привяжи мою учётку к {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group а можешь привяжи мою учётку к {group} | daily_on а пары каждый день присылай к {time}
+free change_group а можешь привяжи мою учётку к {group} | reminder и предупреждай за {minutes} минут до занятий
+free change_group а можешь настрой мне основную {group} | daily_on и давай сводки в {time}
+free change_group а можешь настрой мне основную {group} | daily_on плюс утреннюю доставку на {time.clock}
+free change_group а можешь настрой мне основную {group} | daily_on а пары каждый день присылай к {time}
+free change_group а можешь настрой мне основную {group} | reminder и предупреждай за {minutes} минут до занятий

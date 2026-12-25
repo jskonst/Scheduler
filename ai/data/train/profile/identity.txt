@@ -1,0 +1,248 @@
+free register давайте сначала, я {role.staff}, {teacher}
+free register давайте сначала, моя роль {role.staff}, зовут {teacher}
+free register давайте сначала, меня зовут {teacher}, я {role.staff}
+free register давайте сначала, я {role.staff} в {university}, {teacher}
+free register я только пришёл, я {role.staff}, {teacher}
+free register я только пришёл, моя роль {role.staff}, зовут {teacher}
+free register я только пришёл, меня зовут {teacher}, я {role.staff}
+free register я только пришёл, я {role.staff} в {university}, {teacher}
+free register давай заведём профиль, я {role.staff}, {teacher}
+free register давай заведём профиль, моя роль {role.staff}, зовут {teacher}
+free register давай заведём профиль, меня зовут {teacher}, я {role.staff}
+free register давай заведём профиль, я {role.staff} в {university}, {teacher}
+free register хочу пройти настройку, я {role.staff}, {teacher}
+free register хочу пройти настройку, моя роль {role.staff}, зовут {teacher}
+free register хочу пройти настройку, меня зовут {teacher}, я {role.staff}
+free register хочу пройти настройку, я {role.staff} в {university}, {teacher}
+free register начнём с регистрации, я {role.staff}, {teacher}
+free register начнём с регистрации, моя роль {role.staff}, зовут {teacher}
+free register начнём с регистрации, меня зовут {teacher}, я {role.staff}
+free register начнём с регистрации, я {role.staff} в {university}, {teacher}
+free register по документам я {teacher}, работаю как {role.staff}
+free register по документам я {teacher}, я тут {role.staff}
+free register по документам я {teacher}, в списке {role.staff}
+free register моё полное имя {teacher}, работаю как {role.staff}
+free register моё полное имя {teacher}, я тут {role.staff}
+free register моё полное имя {teacher}, в списке {role.staff}
+free register зовут меня {teacher}, работаю как {role.staff}
+free register зовут меня {teacher}, я тут {role.staff}
+free register зовут меня {teacher}, в списке {role.staff}
+free register фамилия и инициалы {teacher}, работаю как {role.staff}
+free register фамилия и инициалы {teacher}, я тут {role.staff}
+free register фамилия и инициалы {teacher}, в списке {role.staff}
+free register мои данные {teacher}, работаю как {role.staff}
+free register мои данные {teacher}, я тут {role.staff}
+free register мои данные {teacher}, в списке {role.staff}
+free register меня зарегистрируй как {role.staff}, я {teacher}
+free register меня зарегистрируй как {role.staff}, ФИО {teacher}
+free register меня зарегистрируй как {role.staff}, вуз {university}, имя {teacher}
+free register хочу авторизоваться как {role.staff_acc}, я {teacher}
+free register хочу авторизоваться как {role.staff_acc}, ФИО {teacher}
+free register хочу авторизоваться как {role.staff_acc}, вуз {university}, имя {teacher}
+free register вхожу как {role.staff_acc}, я {teacher}
+free register вхожу как {role.staff_acc}, ФИО {teacher}
+free register вхожу как {role.staff_acc}, вуз {university}, имя {teacher}
+free register создаю профиль как {role.staff_acc}, я {teacher}
+free register создаю профиль как {role.staff_acc}, ФИО {teacher}
+free register создаю профиль как {role.staff_acc}, вуз {university}, имя {teacher}
+free register вошёл впервые я {role.student} из {university}, группа {group}
+free register вошёл впервые учусь в {university}, моя группа {group}
+free register настрой мой аккаунт я {role.student} из {university}, группа {group}
+free register настрой мой аккаунт учусь в {university}, моя группа {group}
+free register для регистрации я {role.student} из {university}, группа {group}
+free register для регистрации учусь в {university}, моя группа {group}
+setup register давайте сначала, я {role.staff}, {teacher}
+setup register давайте сначала, моя роль {role.staff}, зовут {teacher}
+setup register давайте сначала, меня зовут {teacher}, я {role.staff}
+setup register давайте сначала, я {role.staff} в {university}, {teacher}
+setup register я только пришёл, я {role.staff}, {teacher}
+setup register я только пришёл, моя роль {role.staff}, зовут {teacher}
+setup register я только пришёл, меня зовут {teacher}, я {role.staff}
+setup register я только пришёл, я {role.staff} в {university}, {teacher}
+setup register давай заведём профиль, я {role.staff}, {teacher}
+setup register давай заведём профиль, моя роль {role.staff}, зовут {teacher}
+setup register давай заведём профиль, меня зовут {teacher}, я {role.staff}
+setup register давай заведём профиль, я {role.staff} в {university}, {teacher}
+setup register хочу пройти настройку, я {role.staff}, {teacher}
+setup register хочу пройти настройку, моя роль {role.staff}, зовут {teacher}
+setup register хочу пройти настройку, меня зовут {teacher}, я {role.staff}
+setup register хочу пройти настройку, я {role.staff} в {university}, {teacher}
+setup register начнём с регистрации, я {role.staff}, {teacher}
+setup register начнём с регистрации, моя роль {role.staff}, зовут {teacher}
+setup register начнём с регистрации, меня зовут {teacher}, я {role.staff}
+setup register начнём с регистрации, я {role.staff} в {university}, {teacher}
+setup register по документам я {teacher}, работаю как {role.staff}
+setup register по документам я {teacher}, я тут {role.staff}
+setup register по документам я {teacher}, в списке {role.staff}
+setup register моё полное имя {teacher}, работаю как {role.staff}
+setup register моё полное имя {teacher}, я тут {role.staff}
+setup register моё полное имя {teacher}, в списке {role.staff}
+setup register зовут меня {teacher}, работаю как {role.staff}
+setup register зовут меня {teacher}, я тут {role.staff}
+setup register зовут меня {teacher}, в списке {role.staff}
+setup register фамилия и инициалы {teacher}, работаю как {role.staff}
+setup register фамилия и инициалы {teacher}, я тут {role.staff}
+setup register фамилия и инициалы {teacher}, в списке {role.staff}
+setup register мои данные {teacher}, работаю как {role.staff}
+setup register мои данные {teacher}, я тут {role.staff}
+setup register мои данные {teacher}, в списке {role.staff}
+setup register меня зарегистрируй как {role.staff}, я {teacher}
+setup register меня зарегистрируй как {role.staff}, ФИО {teacher}
+setup register меня зарегистрируй как {role.staff}, вуз {university}, имя {teacher}
+setup register хочу авторизоваться как {role.staff_acc}, я {teacher}
+setup register хочу авторизоваться как {role.staff_acc}, ФИО {teacher}
+setup register хочу авторизоваться как {role.staff_acc}, вуз {university}, имя {teacher}
+setup register вхожу как {role.staff_acc}, я {teacher}
+setup register вхожу как {role.staff_acc}, ФИО {teacher}
+setup register вхожу как {role.staff_acc}, вуз {university}, имя {teacher}
+setup register создаю профиль как {role.staff_acc}, я {teacher}
+setup register создаю профиль как {role.staff_acc}, ФИО {teacher}
+setup register создаю профиль как {role.staff_acc}, вуз {university}, имя {teacher}
+setup register вошёл впервые я {role.student} из {university}, группа {group}
+setup register вошёл впервые учусь в {university}, моя группа {group}
+setup register настрой мой аккаунт я {role.student} из {university}, группа {group}
+setup register настрой мой аккаунт учусь в {university}, моя группа {group}
+setup register для регистрации я {role.student} из {university}, группа {group}
+setup register для регистрации учусь в {university}, моя группа {group}
+free teacher дай нагрузку у {teacher.gen} {date.for}
+free teacher дай нагрузку преподавателя {teacher.gen} {date.for}
+free teacher дай нагрузку {teacher.gen} {date.for}
+free teacher покажи часы у {teacher.gen} {date.for}
+free teacher покажи часы преподавателя {teacher.gen} {date.for}
+free teacher покажи часы {teacher.gen} {date.for}
+free teacher посмотри занятия у {teacher.gen} {date.for}
+free teacher посмотри занятия преподавателя {teacher.gen} {date.for}
+free teacher посмотри занятия {teacher.gen} {date.for}
+free teacher хочу посмотреть сетку у {teacher.gen} {date.for}
+free teacher хочу посмотреть сетку преподавателя {teacher.gen} {date.for}
+free teacher хочу посмотреть сетку {teacher.gen} {date.for}
+free teacher какое расписание у {teacher.gen} {date.for}
+free teacher какое расписание преподавателя {teacher.gen} {date.for}
+free teacher какое расписание {teacher.gen} {date.for}
+free teacher можешь узнать нагрузку у {teacher.gen} {date.for}
+free teacher можешь узнать нагрузку преподавателя {teacher.gen} {date.for}
+free teacher можешь узнать нагрузку {teacher.gen} {date.for}
+free teacher хочу на консультацию к {teacher.gen}, когда есть занятия
+free teacher хочу на консультацию к {teacher.gen}, до скольки идут пары
+free teacher хочу на консультацию к {teacher.gen}, во сколько ведёт
+free teacher хочу на консультацию к {teacher.gen}, в какое время преподаёт
+free teacher надо успеть на сдачу к {teacher.gen}, когда есть занятия
+free teacher надо успеть на сдачу к {teacher.gen}, до скольки идут пары
+free teacher надо успеть на сдачу к {teacher.gen}, во сколько ведёт
+free teacher надо успеть на сдачу к {teacher.gen}, в какое время преподаёт
+free teacher зайду с долгами к {teacher.gen}, когда есть занятия
+free teacher зайду с долгами к {teacher.gen}, до скольки идут пары
+free teacher зайду с долгами к {teacher.gen}, во сколько ведёт
+free teacher зайду с долгами к {teacher.gen}, в какое время преподаёт
+free teacher у {teacher.gen} когда есть перерыв
+free teacher у {teacher.gen} во сколько заканчивается преподавание
+free teacher у {teacher.gen} когда последняя лекция
+free teacher у {teacher.gen} во сколько первая пара
+free teacher у {teacher.gen} до какого часа ведёт
+free teacher {teacher.gen} когда есть перерыв
+free teacher {teacher.gen} во сколько заканчивается преподавание
+free teacher {teacher.gen} когда последняя лекция
+free teacher {teacher.gen} во сколько первая пара
+free teacher {teacher.gen} до какого часа ведёт
+free teacher когда ведёт {teacher} {date.day}?
+free teacher когда освобождается {teacher} {date.day}?
+free teacher когда принимает {teacher} {date.day}?
+free teacher когда проводит лекции {teacher} {date.day}?
+free teacher когда заканчивает преподавать {teacher} {date.day}?
+free teacher во сколько ведёт {teacher} {date.day}?
+free teacher во сколько освобождается {teacher} {date.day}?
+free teacher во сколько принимает {teacher} {date.day}?
+free teacher во сколько проводит лекции {teacher} {date.day}?
+free teacher во сколько заканчивает преподавать {teacher} {date.day}?
+free teacher у каких групп ведёт {teacher} {date.day}?
+free teacher у каких групп освобождается {teacher} {date.day}?
+free teacher у каких групп принимает {teacher} {date.day}?
+free teacher у каких групп проводит лекции {teacher} {date.day}?
+free teacher у каких групп заканчивает преподавать {teacher} {date.day}?
+free teacher где ведёт {teacher} {date.day}?
+free teacher где освобождается {teacher} {date.day}?
+free teacher где принимает {teacher} {date.day}?
+free teacher где проводит лекции {teacher} {date.day}?
+free teacher где заканчивает преподавать {teacher} {date.day}?
+free teacher проверь когда ведёт {teacher}
+free teacher проверь где сейчас {teacher}
+free teacher проверь когда будет свободен {teacher}
+free teacher проверь когда освободится {teacher}
+free teacher проверь во сколько преподаёт {teacher}
+free teacher подскажи когда ведёт {teacher}
+free teacher подскажи где сейчас {teacher}
+free teacher подскажи когда будет свободен {teacher}
+free teacher подскажи когда освободится {teacher}
+free teacher подскажи во сколько преподаёт {teacher}
+free teacher покажи когда ведёт {teacher}
+free teacher покажи где сейчас {teacher}
+free teacher покажи когда будет свободен {teacher}
+free teacher покажи когда освободится {teacher}
+free teacher покажи во сколько преподаёт {teacher}
+free teacher {teacher} с какими группами занимается {date.day}?
+free teacher {teacher} где ведёт {date.day}?
+free teacher {teacher} у кого пары {date.day}?
+free teacher {teacher} в каком корпусе преподаёт {date.day}?
+free teacher {teacher} когда приходит на пары {date.day}?
+free teacher {teacher} к кому идёт на лекцию {date.day}?
+free teacher найди по преподавателю {teacher} в {university}
+free teacher найди по преподавателю {teacher} из {university}
+free teacher найди по преподавателю {teacher} {date.for}
+free teacher найди препода {teacher} в {university}
+free teacher найди препода {teacher} из {university}
+free teacher найди препода {teacher} {date.for}
+free teacher найди занятия {teacher.gen} в {university}
+free teacher найди занятия {teacher.gen} из {university}
+free teacher найди занятия {teacher.gen} {date.for}
+free teacher проверь по преподавателю {teacher} в {university}
+free teacher проверь по преподавателю {teacher} из {university}
+free teacher проверь по преподавателю {teacher} {date.for}
+free teacher проверь препода {teacher} в {university}
+free teacher проверь препода {teacher} из {university}
+free teacher проверь препода {teacher} {date.for}
+free teacher проверь занятия {teacher.gen} в {university}
+free teacher проверь занятия {teacher.gen} из {university}
+free teacher проверь занятия {teacher.gen} {date.for}
+free teacher глянь по преподавателю {teacher} в {university}
+free teacher глянь по преподавателю {teacher} из {university}
+free teacher глянь по преподавателю {teacher} {date.for}
+free teacher глянь препода {teacher} в {university}
+free teacher глянь препода {teacher} из {university}
+free teacher глянь препода {teacher} {date.for}
+free teacher глянь занятия {teacher.gen} в {university}
+free teacher глянь занятия {teacher.gen} из {university}
+free teacher глянь занятия {teacher.gen} {date.for}
+free change_group {group} будет вместо моей
+free change_group {group} теперь у меня главная
+free change_group {group} хочу поставить взамен текущей
+free change_group {group} поставь основной пожалуйста
+free change_group {group} вместо старой добавь как главную
+free change_group {group} сделай теперь моей группой
+free change_group я перешёл в {group}, поменяй профиль
+free change_group я перешёл в {group}, обнови основную
+free change_group я перешёл в {group}, перепривяжи меня
+free change_group я перешёл в {group}, исправь группу
+free change_group перевёлся в {group}, поменяй профиль
+free change_group перевёлся в {group}, обнови основную
+free change_group перевёлся в {group}, перепривяжи меня
+free change_group перевёлся в {group}, исправь группу
+free change_group перекинули меня в {group}, поменяй профиль
+free change_group перекинули меня в {group}, обнови основную
+free change_group перекинули меня в {group}, перепривяжи меня
+free change_group перекинули меня в {group}, исправь группу
+free change_group я теперь учусь в {group}, поменяй профиль
+free change_group я теперь учусь в {group}, обнови основную
+free change_group я теперь учусь в {group}, перепривяжи меня
+free change_group я теперь учусь в {group}, исправь группу
+free change_group я теперь в другой группе, ставь {group}
+free change_group я теперь в другой группе, исправь на {group}
+free change_group я теперь в другой группе, давай переключимся на {group}
+free change_group я теперь в другой группе, обнови на {group}
+free change_group сменил поток, ставь {group}
+free change_group сменил поток, исправь на {group}
+free change_group сменил поток, давай переключимся на {group}
+free change_group сменил поток, обнови на {group}
+free change_group у меня поменялась группа, ставь {group}
+free change_group у меня поменялась группа, исправь на {group}
+free change_group у меня поменялась группа, давай переключимся на {group}
+free change_group у меня поменялась группа, обнови на {group}

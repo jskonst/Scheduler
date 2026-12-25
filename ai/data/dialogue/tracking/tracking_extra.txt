@@ -1,0 +1,163 @@
+pass rrr писать курсовую по {subject.dat} будешь
+pass rrr кто преподает {subject.acc} у нас
+pass rrr отправь мне файл с занятиями по {subject.dat}
+pass rrr замени преподавателя {subject.gen}
+pass rrr сколько стоит учебник по {subject.dat}
+pass rrr как пройти на кафедру {subject.gen}
+pass rrr запиши по {subject.dat} контрольную
+pass rrr мне надо сдать {subject.acc}
+pass rrr будет ли дождь {date}
+pass rrr кто ведет {subject.acc}
+pass rrr на какую кафедру идти по {subject.dat}
+pass rrr кто эту пару у них ведёт
+pass rrr напомни сделать проект по {subject.dat}
+pass rrr подпишись на {group}
+pass rrr какое у них домашнее задание по {subject.dat}
+pass rrr лабораторную по {subject.dat} поставь
+pass rrr отметь посещение {subject.gen} за {date}
+pass rrr мне нужен список преподавателей {subject.gen}
+carry kkk по {subject.dat} на тот же день
+carry kkk по {subject.dat} ещё посчитай
+carry kkk давай на {date} повтори у {group}
+carry kkk а по тому же предмету у {group} на {date}
+carry kkk посчитай для меня то же у {group}
+carry kkk ещё этот вариант примени к {group}
+carry kkk дату только на {date} передвинь
+carry kkk для них также за {date}
+carry kkk проверь их на {date} тоже
+carry kkk так же в {date}
+carry kkk возьми теперь другой день {date}
+carry kkk на {date} предмет тот же
+carry rkk у моей группы тоже так будет
+carry rkk а если и для своей это посчитать
+carry bkk обратно к группе из прошлого вопроса
+carry bkk предыдущий номер группы укажи
+carry bkk верни группу с которой мы начинали
+carry kbk давай обратно на предыдущую дату
+carry kbk обратно тот день а остальное оставь
+carry kbk возвращаемся на прежнюю дату с той же группой
+carry kbk вернём дату из прошлого вопроса
+carry kkb вернись к предыдущей дисциплине
+carry kkb выбери предмет из прошлого вопроса
+carry kkb возьми прежний предмет у тех же ребят
+carry kkr сбрось фильтр по дисциплине
+carry kkr без ограничений по предметам
+carry kkr все дисциплины теперь без фильтра
+day kkk что у них по {subject.dat}
+day kkk у них в расписании {subject} будет
+day kkk в сетке на {date} у {group} есть {subject}
+day kkk отыщи пару по {subject.dat}
+day kkk глянь на {date} идёт ли {subject}
+day kkk а у ребят {subject} будет в этот день
+day kkk есть ли у них {date} предмет {subject}
+day kkk какая по {subject.dat} пара на {date}
+day kkk мне глянь на {date} пару по {subject.dat}
+day kkk оставь только занятия по {subject.dat}
+day kkk есть ли пары по этому предмету
+day kkk покажи всё по этой дисциплине в этот день
+day kkr что за пары у них вообще
+day kkr весь день у ребят по порядку
+day kkr лучше всех их за день в одном списке
+day rkr а мне расписание целиком за этот день
+count kkk пар по {subject.dat} сколько
+count kkk посмотри сколько будет {subject.gen}
+count kkk глянь сколько по ней будет занятий у них
+count kkk а по ней сколько штук
+count kkk сколько у ребят по ней пар
+count kkk количество занятий по этой дисциплине
+count kkk сколько всего по нему пар у {group}
+count kkr в сумме по всем дисциплинам сколько
+count kkr у них сколько всего штук
+count kkr давай им все пары посчитаем
+count kkr сколько у них там в общем за день
+count kkr за день в сумме по всем предметам сколько пар
+count rkr итого у нас сколько всего
+first kkk какая первая лекция по {subject.dat} у {group}
+first kkk к скольки им на первую по {subject.dat}
+first kkk первая пара по {subject.dat} когда
+first kkr к скольки первая у них
+first kkr ко скольки нужно им приехать
+first kkr во сколько у них старт
+last kkk когда последняя лекция по {subject.dat}
+last kkk во сколько закончится пара по {subject.dat}
+last kkk последняя по этому предмету когда кончается
+last kkr им когда уже с пар уходить
+last kkr они заканчивают учёбу во сколько
+last kkr до которого часа им сидеть
+span kkr сколько им всего по времени от начала до конца
+span kkr у них от первой до последней сколько
+span kkr у ребят со скольки до скольки
+gaps kkr какие окна они имеют за день
+lunch kkr в какой момент у ребят выйдет перекусить
+count kkr много у них всего намечено пар в этот день
+count kkr ну сколько всего пар запланировано на {date}
+count kkr на весь день у ребят занятий сколько выходит
+count kkr какое у них число пар если считать все вместе
+count kkr и сколько в расписании им поставили
+count kkr они на {date} сколько раз учатся
+day kkr что им поставили в сетке на {date}
+day kkr скинь их расписание на день
+day kkr что по занятиям в целом у них
+day kkr список им полностью покажи
+day kkr а в общем по графику что за пары
+day kkr верни все дисциплины в расписание
+day kkr можно все пары без фильтра
+day kkr без разницы какой предмет покажи всё
+day rkr глянь мой день без ограничений
+span kkr долго ли им торчать в универе
+span kkr сколько у ребят от старта до конца занятий
+first kkr когда ребятам приходить к началу учёбы
+last kkr им до скольки на занятиях быть
+gaps kkr в какие окна им можно отдохнуть
+lunch kkr в столовку успеть реально
+lunch kkr а они когда смогут поесть между парами
+carry kkk им аналогично на {date}
+carry kkk давай на {date} тем же ребятам
+carry kkk оставь все условия только на {date}
+carry kkk замени в вопросе группу на {group}
+carry kkk я про {group} уточняю
+carry kkk пересмотри для {group} так же
+carry kkk а если дисциплина {subject}
+carry kkk только вместо неё по {subject.dat}
+carry kkk а по {subject.dat} на {date} если
+carry kkk только теперь для {group} по {subject.dat}
+carry kkk сменим предмет на {subject.acc}
+carry kkk поменяем только предмет на {subject.acc}
+carry kkk у них аналогично по {subject.dat}
+carry kkk по этому курсу повтори на {date}
+carry kkr теперь по всем дисциплинам в сумме
+carry kkr без фильтра дисциплины посмотри
+carry kkb вернись к прошлому предмету для {group}
+carry kbk давай как раньше по дате
+carry bkk раньше какую группу смотрели давай её
+day kkk в какое время {subject} у {group} на {date}
+day kkk покажи расписание занятий по {subject.dat} для {group}
+day kkk хочу найти все пары по {subject.dat} на {date}
+day kkk оставь только {subject.acc} у {group} на {date}
+day kkk за {date} интересует предмет {subject}
+day kkk глянь на {date} уроки по {subject.dat} у {group}
+day kkk когда у них будет {subject}
+day kkk в какие часы по этому предмету пары
+day kkk глянь расписание по ней на {date}
+count kkk сколько раз по расписанию стоит {subject}
+count kkk а по нему вообще сколько
+count kkk её сколько раз поставили
+count kkk сколько пар по этому курсу у них на {date}
+count kkk сколько раз за день у {group} встречается {subject}
+count kkk пересчитай занятия по {subject.dat} на {date}
+first kkk когда у них начало по этому предмету
+first kkk во сколько первая по ней на {date}
+last kkk когда им с неё домой
+last kkk а последняя по нему во сколько кончится
+pass rrr сделай за меня задание по {subject.dat}
+pass rrr решишь задачку по {subject.dat}
+pass rrr подготовь доклад по {subject.dat} к паре на {date}
+pass rrr какой у меня балл по {subject.dat}
+pass rrr объясни тему по {subject.dat}
+pass rrr когда ходят автобусы в университет
+pass rrr где взять билеты на поезд
+pass rrr что с погодой на {date}
+pass rrr нужна помощь с экзаменом по {subject.dat}
+pass rrr это неправильный ответ
+pass rrr поменяй кабинет на первой паре по {subject.dat}
+pass rrr это не то что я имел в виду

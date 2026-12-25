@@ -172,6 +172,21 @@ func (r *LessonRepository) GetLessonsByTeacher(
 	return filtered, nil
 }
 
+func (r *LessonRepository) GetDisciplineNames(ctx context.Context, universityID string) ([]string, error) {
+	var names []string
+	err := r.db.SelectContext(ctx, &names, `
+		SELECT DISTINCT btrim(l.subject)
+		FROM effective_lessons l
+		JOIN groups g ON g.id=l.group_id AND g.university_id=l.university_id AND g.is_active
+		JOIN universities u ON u.id=l.university_id AND u.is_active
+		WHERE l.university_id=$1 AND btrim(l.subject)<>''
+		ORDER BY btrim(l.subject)`, universityID)
+	if err != nil {
+		return nil, fmt.Errorf("get disciplines by university=%s: %w", universityID, err)
+	}
+	return names, nil
+}
+
 func (r *LessonRepository) GetTeacherNames(
 	ctx context.Context,
 	universityID string,
@@ -203,7 +218,7 @@ func (r *LessonRepository) GetLessonsByRoom(
 	var lessons []domain.Lesson
 	err := r.db.SelectContext(ctx, &lessons,
 		lessonWithGroupSelect+` WHERE lesson.university_id = $1
-			AND $2<>'' AND STRPOS(REPLACE(LOWER(REGEXP_REPLACE(BTRIM(lesson.room), '[[:space:]]+', ' ', 'g')), 'ё', 'е'), $2)>0
+			AND $2<>'' AND STRPOS(TRANSLATE(LOWER(REGEXP_REPLACE(BTRIM(lesson.room), '[[:space:]]+', ' ', 'g')), 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯё', 'абвгдеежзийклмнопрстуфхцчшщъыьэюяе'), $2)>0
 			AND study_group.is_active
 			AND EXISTS (
 				SELECT 1 FROM universities study_university

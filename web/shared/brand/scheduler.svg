@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#340955"/>
+      <stop offset="1" stop-color="#0b0615"/>
+    </radialGradient>
+    <linearGradient id="lilac" x2="1" y2="0.35">
+      <stop stop-color="#e0ceff"/>
+      <stop offset="1" stop-color="#d5bbff"/>
+    </linearGradient>
+    <linearGradient id="amethyst" x2="1" y2="0.3">
+      <stop stop-color="#ab78ff"/>
+      <stop offset="1" stop-color="#b48aff"/>
+    </linearGradient>
+    <linearGradient id="violet" x2="1" y2="0.4">
+      <stop stop-color="#a36aff"/>
+      <stop offset="1" stop-color="#8740fa"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#400e70"/>
+      <stop offset="1" stop-color="#9348ed"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="960" rx="230" fill="url(#halo)"/>
+  <g transform="translate(91.5 180)">
+    <g id="upper" transform="matrix(1 0 -.375 1 225 0)">
+      <path fill="url(#shade)" d="M0 144H144V225L0 327Z"/>
+      <path fill="url(#lilac)" d="M0 200V56Q0 0 56 0H529Q552 0 552 23V108Q552 152 508 152H48Q0 152 0 200Z"/>
+    </g>
+    <g id="middle" transform="matrix(1 0 -.375 1 225 0)">
+      <path fill="url(#shade)" d="M408 374H552V472H408Z"/>
+      <path fill="url(#amethyst)" d="M0 326L144 224H529Q552 224 552 247V376H23Q0 376 0 353Z"/>
+    </g>
+    <g id="lower" transform="matrix(1 0 -.375 1 225 0)">
+      <path fill="url(#violet)" d="M0 492Q0 448 44 448H552V544Q552 600 496 600H23Q0 600 0 577Z"/>
+    </g>
+  </g>
+</svg>

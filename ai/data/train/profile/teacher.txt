@@ -1,0 +1,130 @@
+free teacher {teacher}
+free teacher найти {teacher}
+free teacher найди преподавателя {teacher}
+free teacher поиск {teacher}
+free teacher какие пары ведёт {teacher}
+free teacher расписание преподавателя {teacher}
+free teacher покажи препода {teacher}
+free teacher {teacher} {date}
+free teacher у препода {teacher} что {date}
+free teacher {date} ведёт {teacher}?
+free teacher что ведет {teacher} в {university}
+free teacher есть {teacher} в {university}
+free teacher {teacher} {university}
+free teacher где {teacher} {date}?
+free teacher преподаватель {teacher}
+free teacher у {teacher} {date} когда первая пара?
+free teacher можешь найти {teacher}?
+free teacher {teacher} читает лекцию {date}
+free teacher {teacher} принимает {date}?
+free teacher кто такой {teacher}
+free teacher есть ли в вузе {teacher}
+free teacher покажи пары преподавателя {teacher}
+free teacher найди расписание для {teacher}
+free teacher когда у {teacher} пары
+free teacher а {teacher} у какой группы
+free teacher что у {teacher} по расписанию
+free teacher где принимает {teacher}
+free teacher {teacher}, какие аудитории?
+free teacher покажи все занятия {teacher}
+free teacher посмотреть нагрузку {teacher}
+free teacher что сейчас у {teacher}
+free teacher поищи {teacher} в {university}
+free teacher нужен педагог {teacher}
+free teacher ищу {teacher}
+free teacher а есть в вузе {teacher}?
+free teacher {teacher} занят?
+free teacher глянь расписание {teacher} {date}
+free teacher скажи, препод {teacher} свободен?
+free teacher когда пары у {teacher} {date}
+free teacher пары у {teacher.gen}
+free teacher что за пары у {teacher.gen} {date.day}
+free teacher график работы {teacher.gen}
+free teacher где сейчас {teacher} преподаёт?
+free teacher где сейчас искать {teacher.gen}
+free teacher мне надо найти {teacher.gen}
+free teacher есть ли {teacher} у нас в списке преподов?
+free teacher знаешь преподавателя {teacher}?
+free teacher фамилия преподавателя {teacher}, покажи расписание
+free teacher препод {teacher} в какой аудитории?
+free teacher {date.day} у кого ведёт {teacher}
+free teacher можно узнать, {teacher} {date.day} в вузе?
+free teacher интересует расписание {teacher.gen}
+free teacher чем занят {teacher} {date.day}
+free teacher у {teacher.gen} где сейчас пара
+free teacher {date.day} у {teacher.gen} занятия до скольки
+free teacher когда у {teacher.gen} первая лекция?
+free teacher дай узнать когда преподаёт {teacher}
+free teacher именем препода можно? {teacher}
+free teacher посмотри учителя {teacher} из {university.gen}
+free teacher найди в {university.prep} {teacher}
+free teacher как найти {teacher.gen}, где его занятия
+free teacher {university}, покажи расписание {teacher.gen}
+free teacher пары педагога {teacher} {date.for}
+free teacher по фамилии {teacher} что есть?
+free teacher когда принимает {teacher} в {university.prep}
+free teacher скажи когда будет {teacher}
+free teacher поиск по преподавателю {teacher}
+free teacher интересует преподаватель {teacher}
+free teacher какие группы у {teacher.gen} {date.for}
+free teacher могу глянуть когда ведет {teacher}?
+free teacher хочу увидеть пары {teacher.gen}
+free teacher есть расписание {teacher.gen} из {university.gen}?
+free teacher аудитория преподавателя {teacher} {date.day}
+free teacher в каком кабинете будет {teacher} {date.day}?
+free teacher {teacher} у кого читает лекции
+free teacher {date.day} {teacher} до которого часа в универе
+free teacher посмотреть преподавателя {teacher} по фамилии
+free teacher {teacher} когда занятия заканчиваются?
+free teacher когда можно застать {teacher.gen}
+free teacher найди в расписании {teacher.gen}
+free teacher покажи что ведет {teacher} {date.day}
+free teacher в {university.prep} есть такой препод {teacher}?
+free teacher посмотри в базе преподавателей {teacher}
+free teacher {teacher} есть лекции {date.day}?
+free teacher поиск по фио {teacher}
+free teacher интересуют занятия {teacher.gen} {date.day}
+free teacher {date.day} {teacher} работает?
+free teacher у кого {date.day} будет проводить пару {teacher}
+free teacher пары {teacher} расписание
+free teacher расписание лектора {teacher} в {university.prep}
+free teacher {teacher} проводит {date.day} что-нибудь?
+free teacher у {teacher.gen} в расписании что стоит {date.for}?
+free teacher хочу расписание по преподавателю {teacher}
+free teacher у {teacher.gen} {date.for} весь график дай
+free teacher свободен ли {teacher}
+free teacher скинь расписание препода {teacher}
+free teacher подскажи, у {teacher.gen} сколько {date.day} занятий
+free teacher когда ближайшая пара у {teacher.gen}
+free teacher посмотри, кто {date.day} учится у {teacher.gen}
+free teacher {teacher} расписание {date.for} пожалуйста
+free teacher где у {teacher.gen} будет семинар {date.day}
+free teacher мне нужен график {teacher.gen} {date.for}
+free teacher загруженность {teacher.gen} {date.day}
+free teacher мне бы пары преподавателя {teacher} {date.for}
+free teacher {teacher} когда в вузе
+free teacher в аудитории какой сейчас {teacher}
+free teacher можешь показать занятия {teacher.gen}
+free teacher есть ли окна у {teacher.gen} {date.day}
+free teacher найдётся преподаватель {teacher} в {university.prep}?
+free teacher занятия {teacher.gen} в {university.prep}
+free teacher скинь время занятий {teacher.gen}
+free teacher посмотри {teacher} среди преподавателей
+free teacher пары у преподавателя {teacher} {date.day} ещё будут?
+free teacher пары препода из {university.gen}, {teacher}
+free teacher где найти преподавателя {teacher} {date.day}
+free teacher ФИО {teacher}, ищу пары
+free teacher есть ли преподаватель с фамилией {teacher}
+free teacher как у {teacher.gen} с парами {date.day}?
+free teacher {date.day} когда у преподавателя {teacher} перерыв
+free teacher найди по фамилии {teacher} в универе {university}
+free teacher кто на парах у {teacher.gen}
+free teacher мне надо расписание не группы, а {teacher.gen}
+free teacher {teacher}, расписание в {university.prep}
+free teacher покажи часы приёма {teacher}
+free teacher хочу посмотреть педагога {teacher} в {university.prep}
+free teacher какое расписание {date.day} у {teacher.gen}?
+free teacher напиши во сколько преподаёт {teacher}
+free teacher добрый день, ищу лектора {teacher}
+free teacher {teacher} когда начинает {date.day}
+free teacher мне бы график преподавателя {teacher}, если можно

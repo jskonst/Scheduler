@@ -1,0 +1,210 @@
+free schedule {group}
+free schedule {university} {group}
+free schedule {group} {date}
+free schedule {date} у {group}
+free schedule {group} {university}
+free schedule расписание {group}
+free schedule покажи группу {group}
+free schedule посмотри {group} {date}
+free schedule что там у группы {group}
+free schedule у {group} какие пары {date}
+free schedule расскажи что у {group} {date}
+free schedule хочу узнать расписание группы {group} в {university}
+free schedule скинь пары {group} {date}
+free schedule {university} у {group} что {date}
+free schedule скинь расписание для {group}
+free schedule что у меня {date}
+free schedule {date}
+free schedule какие пары {date}?
+free schedule а {date} учимся?
+free schedule а {date}?
+free schedule сколько занятий {date}
+free schedule есть ли пары {date} у меня
+free schedule {date} первая во сколько
+free schedule до скольки я {date}
+free schedule когда заканчивается последняя {date}
+free schedule {date} есть окна?
+free schedule во сколько {date} {subject}
+free schedule когда {subject} у {group}
+free schedule {date} где {subject}
+free schedule где у меня {subject}
+free schedule {subject} {date} будет?
+free schedule {date} {subject} в какой аудитории?
+free schedule что в аудитории {room} {date}
+free schedule занята ли {room} {date}
+free schedule расписание аудитории {room}
+free schedule глянуть бы {group}
+free schedule открой {group} {date:на сегодня}
+free schedule не меняй ничего, хочу посмотреть {group}
+free schedule не хочу подписку, просто покажи пары {group}
+free schedule не меняйте мою группу, дайте расписание {group}
+free schedule ничего не меняй, открой {group}
+free schedule не меняй основную группу, покажи пары {group} {date}
+free schedule не надо менять группу, я хочу увидеть расписание {group}
+free schedule не переключай меня, просто посмотри {group}
+free schedule не надо подписывать, только покажи {group}
+free schedule пока не меняй, покажи мне группу {group}
+free schedule мне просто посмотреть {group}
+free schedule без подписки покажи расписание {group}
+free schedule не трогай настройки, глянь расписание {group}
+free schedule открой {group}, основную не трогай
+free schedule я просто посмотреть, что у группы {group}
+free schedule что будет {date} у {group}?
+free schedule сколько занятий {date} у {group}?
+free schedule скинь пары {date} у {group}
+free schedule какие предметы {date} у группы {group}?
+free schedule что по парам {date} у {group}
+free schedule какое у нас расписание {date}?
+free schedule пришли {date} пары {group}
+free schedule покажи пары {group} {date} пожалуйста
+free schedule нет ли {date} отмен у {group}?
+free schedule а какие у нас пары {date}?
+free schedule привет! что будет {date} у {group}?
+free schedule пары {date} у группы {group} будут?
+free schedule что за пары у {group} {date}?
+free schedule какие пары стоят у {group} {date}
+free schedule {date} у {group} есть занятия?
+free schedule только посмотреть {group}, без подписки
+free schedule не переводи меня, покажи пары {group}
+free schedule не надо менять основную, что у {group}?
+free schedule покажи {group} без смены группы
+free schedule 📆 {date} расписание {group}
+free schedule {date} расписание
+free schedule распиание {date}
+free schedule покажи расписание
+free schedule какие пары
+free schedule расписание
+free schedule покажи мне расписание {group} {date}
+free schedule глянь у {group} занятия {date}
+free schedule можно узнать где {subject} {date}?
+free schedule мы {date} учимся или нет
+free schedule {date} какая пара у {group} первая?
+free schedule {date} какие у {group} занятия
+free schedule когда кончатся пары у {group}?
+free schedule что {date} у группы {group}?
+free schedule {date} у нас есть {subject}?
+free schedule будет {subject} {date} или отменили?
+free schedule какое расписание у {group}
+free schedule покажи мне {group}
+free schedule {date} {group}
+free schedule {date} у группы {group} что стоит
+free schedule покажи {date} пары
+free schedule hfcgbcfybt {group}
+lesson schedule кто ведёт?
+lesson schedule а где она проходит
+lesson schedule где эта пара?
+lesson schedule а когда заканчивается?
+lesson schedule в какой аудитории
+lesson schedule а преподаватель кто?
+lesson schedule когда конец
+free schedule расписание пар у {group} есть?
+free schedule пожалуйста, расскажи как мы {date.day} учимся
+free schedule что по учёбе у нас {date.day}
+free schedule {group} {date.day} когда стартуют занятия
+free schedule уточни график занятий группы {group}
+free schedule {group} {date.for} есть что-нибудь?
+free schedule во сколько я смогу уйти домой {date.day}
+free schedule мне бы сетку занятий {date.for}
+free schedule {group} в {university} какие там пары
+free schedule группа {group} в {university.prep}, накидай список пар
+free schedule доброе утро! у {group} {date.day} сколько лекций
+free schedule посмотри-ка пары {group} {date.for}
+free schedule факультативы для {group} будут {date.day}?
+free schedule много у меня занятий {date.day}?
+free schedule что {date.day} ведут для группы {group}
+free schedule кому из {group} {date.day} ко второй паре
+free schedule кто у нас {date.day} на первой
+free schedule к какой паре ехать {date.day}
+free schedule учебный план {date.for}
+free schedule есть ли что-нибудь у {group} после обеда {date.day}
+free schedule {date.day} только скажи когда начало
+free schedule группе {group} {date.day} к какому времени
+free schedule набросай план {date.for} пожалуйста
+free schedule хочу знать, чем занят {date.day}
+free schedule покажи {group} целиком {date.for}
+free schedule с первой учимся {date.day} или нет
+free schedule где будет первая пара у {group}
+free schedule во сколько начинается мой день {date.day}?
+free schedule напиши список предметов {date.for}
+free schedule напомни что стоит {date.for} в расписании
+free schedule будут ли окна у {group} {date.day}
+free schedule {date.day} у нас свободный день?
+free schedule {date.day} занятия отменены?
+free schedule есть кто в расписании {date.day}?
+free schedule есть ли пары {date.day} после четырёх
+free schedule когда первая лекция {date.day} и когда конец
+free schedule {date.day} можно не идти в универ?
+free schedule подскажи, у меня {date.day} выходной?
+free schedule до какого часа {group} в универе {date.day}
+free schedule список занятий {date.for}, плиз
+free schedule сколько у группы {group} {date.day} пар подряд
+free schedule где у нас {date.day} {subject} проходит
+free schedule по {subject.dat} что-нибудь есть {date.day}?
+free schedule кто читает {subject.acc} у {group}
+free schedule какая аудитория по {subject.dat} {date.day}
+free schedule {date.day} есть {subject.acc} в расписании?
+free schedule подскажи, {date.day} будет {subject} или окно?
+free schedule покажи {subject.acc} в графике
+free schedule {subject} когда ближайшая лекция у {group}
+free schedule пары по {subject.dat} {date.for}
+free schedule {date.day} что у группы {group} с {subject.gen}
+free schedule у кого {date.day} будет {subject}?
+free schedule в каком корпусе {subject} у нас {date.day}
+free schedule когда у {group} {date.day} конец занятий?
+free schedule проверь {group} {date.for}, есть замены?
+free schedule занят кабинет {room} {date.day}?
+free schedule кто сейчас в {room} сидит
+free schedule посмотри свободна ли аудитория {room}
+free schedule {date.day} можно занять {room} на вторую пару
+free schedule {date.day} аудитория {room} у кого
+free schedule где пары в {room} {date.day}
+free schedule покажи расписание кабинета {room} {date.for}
+free schedule что с кабинетом {room} {date.day}
+free schedule {group} пожалуйста, нужно их расписание
+free schedule посмотри мне {group} на пару минут
+free schedule дай глянуть {group} {date.for}
+free schedule кинь мне пары ребят из {group}
+free schedule у группы {group} что по расписанию {date.day}
+free schedule чисто посмотреть, {group}
+free schedule группа {group} — посмотреть без привязки
+free schedule мне не нужна подписка, интересуют пары {group}
+free schedule не надо меня переводить, хочу знать расписание {group}
+free schedule можно просто посмотреть занятия {group} без добавления
+free schedule покажи {group}, но мои настройки оставь
+free schedule не ставь {group} основной, покажи занятия
+free schedule не переключай на {group}, мне только их расписание
+free schedule я не из {group}, но покажи их занятия
+free schedule не трогая моё расписание открой {group}
+free schedule не хочу менять группу, глянь пары {group}
+free schedule {group} {date.day} глянь без изменений
+free schedule можно {group} посмотреть, оставив мою группу
+free schedule хочу заглянуть к {group} без подписки
+free schedule пары для {group} {date.for} скинь сюда
+free schedule уточнить бы расписание {date.for} в {university} для {group}
+free schedule какие у меня лекции {date.day} утром?
+free schedule {date.day} семинары есть?
+free schedule сможешь прислать мой график {date.for}?
+free schedule расписуха {date.for} давай
+free schedule шо у {group} {date.day}
+free schedule как там у нас с парами {date.day}
+free schedule чё стоит {date.day} в расписании
+free schedule {date.day} у {group} что по учёбе
+free schedule скинешь, чо там {date.for}
+free schedule а на занятия {date.day} к скольки прийти
+free schedule открой день {date.day} в календаре
+free schedule 📚 пары {group} {date.for} пожалуйста
+free schedule можешь сказать время первой и последней {date.day}?
+lesson schedule эта лекция в каком здании
+lesson schedule у неё кто препод
+lesson schedule назови номер аудитории для этой пары
+lesson schedule покажи подробности по этой
+lesson schedule а она когда начинается-то
+lesson schedule весь день покажи
+lesson schedule а это точно {date.day} будет?
+lesson schedule кто нам это читает
+lesson schedule она уже закончилась?
+lesson schedule это практика или лекция
+lesson schedule тут какая подгруппа
+lesson schedule мне нужен весь график {date.for}
+lesson schedule когда у этого занятия конец
+lesson schedule а эту пару не отменили?

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, CheckCheck, RotateCcw, Check } from "lucide-react";
+import { SchedulerMark } from "../../../../../../shared/brand/SchedulerMark";
 import { classNames } from "../../../../../../shared/classNames";
 import sectionStyles from "../../../../shared/ui/section/Section.module.css";
 import styles from "./WorkflowSection.module.css";
@@ -58,9 +59,7 @@ export function WorkflowSection({ botURL, universities }: { botURL: string; univ
         <div className={styles.dialog} data-surface-light>
           <header>
             <div className={styles.mark} aria-hidden="true">
-              <i />
-              <i />
-              <i />
+              <SchedulerMark size={26} />
             </div>
             <strong>Scheduler</strong> Пример
             <button onClick={() => setAnswers([])} aria-label="Начать пример заново">

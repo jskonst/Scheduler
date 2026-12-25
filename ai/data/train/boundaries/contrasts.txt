@@ -1,0 +1,123 @@
+free daily_off стоп рассылка с парами каждый день
+free daily_off утренние занятия присылать не надо больше
+free daily_off я передумал, отключи расписание по утрам
+free daily_off знаешь, убери всё-таки эту ежедневную доставку
+free daily_off отключи мне расписание и больше не шли его автоматически
+free daily_off не буду получать ежедневную сводку, выключи
+free daily_off перестаньте присылать мне занятия по утрам
+free daily_off так, отмени утреннюю доставку
+free daily_off убери пожалуйста сообщения о парах на каждый день
+free daily_off мне не нужно расписание каждый день, отключи
+free daily_off ежедневную рассылку можно выключить мне пожалуйста?
+free daily_off можешь убрать ежедневку мне прямо сейчас
+free daily_off выключить отправку каждое утро
+free daily_off прекращай отправлять очередное расписание утром
+free daily_off лучше отключи мне ежедневный план
+free daily_off не надо мне больше каждый день слать список пар
+free daily_off больше не хочу утром видеть автоматические сообщения
+free daily_off не хочу получать сводки каждый день, отмени
+free daily_off не пиши мне утренние сообщения больше
+free daily_off я же просил убрать ежедневную отправку расписания
+free daily_off решил отключить ежедневку, сделай пожалуйста
+free daily_off ежедневку отруби
+free daily_off заканчивай с утренними расписаниями
+free daily_off не присылайте мне пары каждый день
+free daily_off выключи у меня ежедневную автоотправку
+free daily_off прекрати уже присылать утром занятия
+free daily_off просьба отключить рассылку ежедневного расписания
+free daily_off отменить автоматическую рассылку расписания по утрам
+free daily_off хочу отписаться от ежедневных сообщений с расписанием
+free daily_off утром расписание слать хватит
+free daily_off отключите утреннее сообщение с планом
+free daily_off ежедневную рассылку стоп
+free daily_off сообщение с расписанием на каждый день не нужно больше
+free daily_off перестань по утрам отправлять занятия
+free daily_off отключите пожалуйста ежедневку, уже не актуально
+free daily_off шлёшь каждый день расписание, отмени это
+free daily_off можешь отключить ежедневную отправку, пожалуйста
+free daily_off ежедневное уведомление убери
+free daily_off хватит каждый день слать что там по парам
+free daily_off с этого дня выключи автоматическое расписание
+free daily_off давай больше без рассылок по утрам
+free daily_off рассылку каждый день отмени пожалуйста
+free daily_off утреннюю доставку отключи
+free daily_off отписываюсь от ежедневных сообщений
+free daily_off сделай чтобы больше не приходило расписание каждый день
+free daily_off устал от ежедневной рассылки выключи её
+free daily_on включите мне расписание на {time.clock} каждый день
+free daily_on настрой ежедневку, пусть приходит ровно в {time}
+free daily_on смести время сводки на {time.clock}
+free daily_on можно я буду получать план на день в {time.clock}
+free daily_on передвинь утреннюю отправку на {time}
+free daily_on пусть каждый день в {time.clock} будет сообщение с парами
+free daily_on мне надо по утрам получать расписание, в {time.clock}
+free daily_on подключи мне всё-таки ежедневку в {time}
+free daily_on установи время утреннего сообщения на {time.clock}
+free daily_on я передумал, верни рассылку в {time}
+free daily_on каждый день хочу чтобы в {time.clock} уже было расписание
+free daily_on на {time.clock} поставь рассылку пар
+free daily_on хочу получать ежедневно свои занятия в {time}
+free daily_on ежедневный план на день мне ставь в {time.clock}
+free reminder сообщи за {minutes} минут до того как начнётся учёба
+free reminder хочу за {minutes} минут до пары уже знать о ней
+free reminder напоминания о занятиях за {minutes} минут пожалуйста
+free reminder можешь за {minutes} минут напоминать о каждой паре
+free reminder когда до начала занятия {minutes} минут присылай уведомление
+free reminder до пары за {minutes} минут надо меня предупредить
+free reminder сделай уведомление перед каждой парой за {minutes} минут
+free reminder пингани про начало лекции за {minutes} минут
+free reminder поставь время напоминания за {minutes} минут до начала
+free reminder напоминать о начале занятий за {minutes} мин
+free reminder мне напоминание нужно за {minutes} мин
+free reminder пришли сообщение за {minutes} минут перед парой
+free reminder давай ставить предупреждение минут за {minutes}
+free reminder за {minutes} минут пришли напоминание о занятии
+lesson lesson_room исправь тут на {room}, ошиблись
+lesson lesson_room прошу сменить кабинет на {room}
+lesson lesson_room перенеси всё-таки в {room}
+lesson lesson_room нам поменяли кабинет, поставь {room}
+lesson lesson_room всё подтвердилось, кабинет {room}
+lesson lesson_room внеси правку, аудитория {room}
+lesson lesson_room исправь для меня номер кабинета на {room}
+lesson lesson_room тут теперь будет {room} {scope}
+lesson lesson_room поставь кабинет {room} вместо старого
+lesson lesson_room отредактируй место на {room}
+lesson lesson_room поменяй в расписании на {room} {scope}
+lesson lesson_room сейчас мы в аудитории {room}
+lesson lesson_room нужна замена аудитории, ставь {room}
+lesson lesson_room внеси вместо этого кабинет {room} {scope}
+lesson lesson_room изменить здесь кабинет на {room}
+lesson lesson_room кабинет {room} ставим {scope}
+lesson lesson_room впиши вместо него номер {room}
+lesson lesson_room можно мне исправить аудиторию на {room}?
+lesson lesson_room теперь ставь {room} {scope}
+free change_group наконец-то перевёлся, ставь {group} основной
+free change_group я всё-таки хочу сделать главной {group}
+free change_group давай теперь поменяем мою группу на {group}
+free change_group исправь в настройках, основная {group}
+free change_group неправильная группа, исправь на {group}
+free change_group да назначь мне уже {group} основной
+free change_group перепиши номер моей группы на {group}
+free change_group хочу перейти с моей группы на {group}
+free change_group мне нужно сделать группу {group} основной
+free change_group перевёлся, сохрани мне {group}
+free change_group подтверждаю выбор главной группы {group}
+free change_group поставьте для меня по умолчанию группу {group}
+free teacher мне нужны занятия {teacher.gen} {date.for}
+free teacher узнай когда будет вести {teacher}
+free teacher есть ли у {teacher.gen} окно {date.day}
+free teacher что там у преподавателя {teacher} {date.day}?
+free teacher до скольки преподаёт {teacher} {date.day}
+free teacher сколько пар ведёт {teacher} {date.day}
+free teacher во сколько у {teacher.gen} заканчиваются лекции
+free teacher мне к преподавателю {teacher}, где найти?
+free teacher у какого курса ведёт {teacher}
+free teacher когда у {teacher.gen} будет последняя пара?
+free teacher проверь расписание у {teacher.gen} {date.for}
+free teacher у {teacher.gen} есть пары {date.day} или выходной?
+free teacher с кем занимается преподаватель {teacher} {date.day}
+free teacher сколько занятий по расписанию у {teacher.gen}
+free teacher интересует преподаватель {teacher} {date.for}
+free teacher где пары у {teacher.gen} {date.day}
+free teacher подскажи где {date.day} ведёт {teacher}
+free teacher куда приходить к преподавателю {teacher} {date.day}

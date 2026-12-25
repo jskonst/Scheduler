@@ -16,9 +16,10 @@ import {
   Clock3,
   ExternalLink,
   MessageSquareText,
+  Trash2,
   X,
 } from "lucide-react";
-import { api } from "../../shared/api";
+import { api, APIError } from "../../shared/api";
 import { EmptyBlock, ErrorBlock, LoadingBlock, SearchField, type ToastMessage } from "../../ui";
 import { useDebounced, useRemote } from "../../shared/hooks";
 import type { SupportRequestView } from "../../shared/model";
@@ -47,38 +48,53 @@ export function SupportPage({
   useUnsavedChanges(
     Object.values(notes).some((note) => note.trim().length > 0),
   );
-  const [busy, setBusy] = useState("");
+  const [busy, setBusy] = useState(false);
   const debounced = useDebounced(query);
   const requests = useRemote(
     () => api.supportRequests({ status, type: requestType, q: debounced }),
     [status, requestType, debounced],
   );
 
-  async function resolve(
+  function clearNote(id: string) {
+    setNotes((current) => {
+      const remaining = { ...current };
+      delete remaining[id];
+      return remaining;
+    });
+  }
+
+  async function handleRequest(
     item: SupportRequestView,
-    nextStatus: "approved" | "rejected",
+    action: "approved" | "rejected" | "delete",
   ) {
     const note = (notes[item.id] ?? "").trim();
-    if (nextStatus === "rejected" && !note) {
+    if (busy) return;
+    if (
+      action === "delete" &&
+      !window.confirm(
+        `Удалить обращение ${item.id} без возможности восстановления? Пользователь не получит уведомление об удалении.`,
+      )
+    ) return;
+    if (action === "rejected" && !note) {
       notify(
         "Укажите причину отклонения — пользователь получит этот комментарий",
         "error",
       );
       return;
     }
-    setBusy(item.id);
+    setBusy(true);
     try {
-      await api.resolveSupportRequest(item.id, nextStatus, note);
-      setNotes((current) => {
-        const remaining = { ...current };
-        delete remaining[item.id];
-        return remaining;
-      });
-      notify(
-        nextStatus === "approved"
-          ? "Обращение принято в работу"
-          : "Обращение отклонено",
-      );
+      if (action === "delete") {
+        await api.deleteSupportRequest(item.id, item.status);
+      } else {
+        await api.resolveSupportRequest(item.id, action, note);
+      }
+      clearNote(item.id);
+      notify({
+        approved: "Обращение принято в работу",
+        rejected: "Обращение отклонено",
+        delete: "Обращение удалено",
+      }[action]);
       await requests.reload();
     } catch (caught) {
       notify(
@@ -87,8 +103,12 @@ export function SupportPage({
           : "Не удалось обработать обращение",
         "error",
       );
+      if (caught instanceof APIError && [404, 409].includes(caught.status)) {
+        clearNote(item.id);
+        await requests.reload();
+      }
     } finally {
-      setBusy("");
+      setBusy(false);
     }
   }
 
@@ -170,11 +190,23 @@ export function SupportPage({
                       : `Telegram ID ${item.user_id}`}
                   </h3>
                 </div>
-                <div className={classNames(styles["support-status"], statusPillStyles[`status-${item.status}`])}>
-                  {item.status === "pending" && <Clock3 size={13} />}
-                  {item.status === "approved" && <Check size={13} />}
-                  {item.status === "rejected" && <X size={13} />}
-                  {statusLabels[item.status]}
+                <div className={styles["support-actions"]}>
+                  <div className={classNames(styles["support-status"], statusPillStyles[`status-${item.status}`])}>
+                    {item.status === "pending" && <Clock3 size={13} />}
+                    {item.status === "approved" && <Check size={13} />}
+                    {item.status === "rejected" && <X size={13} />}
+                    {statusLabels[item.status]}
+                  </div>
+                  <button
+                    type="button"
+                    className={classNames(buttonStyles["icon-button"], buttonStyles["button-danger-soft"])}
+                    title="Удалить обращение"
+                    aria-label={`Удалить обращение ${item.id}`}
+                    disabled={busy}
+                    onClick={() => void handleRequest(item, "delete")}
+                  >
+                    <Trash2 size={17} aria-hidden="true" />
+                  </button>
                 </div>
               </header>
 
@@ -189,6 +221,7 @@ export function SupportPage({
                   <label>
                     <span>Комментарий пользователю</span>
                     <textarea
+                      disabled={busy}
                       maxLength={1000}
                       value={notes[item.id] ?? ""}
                       onChange={(event) =>
@@ -203,15 +236,15 @@ export function SupportPage({
                   <div>
                     <button
                       className={classNames(buttonStyles["button"], buttonStyles["button-danger-soft"])}
-                      disabled={busy === item.id}
-                      onClick={() => void resolve(item, "rejected")}
+                      disabled={busy}
+                      onClick={() => void handleRequest(item, "rejected")}
                     >
                       <X size={16} /> Отклонить
                     </button>
                     <button
                       className={classNames(buttonStyles["button"], buttonStyles["button-primary"])}
-                      disabled={busy === item.id}
-                      onClick={() => void resolve(item, "approved")}
+                      disabled={busy}
+                      onClick={() => void handleRequest(item, "approved")}
                     >
                       <Check size={16} /> Принять в работу
                     </button>
