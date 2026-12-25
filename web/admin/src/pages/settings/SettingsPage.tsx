@@ -6,7 +6,13 @@ import { AppearanceSettings } from "./AppearanceSettings";
 import styles from "./SettingsPage.module.css";
 
 export function SettingsPage({ owner }: { owner: boolean }) {
-  const [tab, setTab] = useState(owner ? "bots" : "appearance");
+  const [tab, select] = useState(
+    window.location.hash === "#/settings/ai" ? "ai" : owner ? "bots" : "appearance",
+  );
+  function setTab(next: string) {
+    select(next);
+    window.history.replaceState(window.history.state, "", next === "ai" ? "#/settings/ai" : "#/settings");
+  }
   const bots = tab === "bots";
   return (
     <section className={styles.page}>

@@ -93,11 +93,8 @@ func main() {
 	workerMonitor := worker.NewMonitor()
 	workerMonitor.Register(worker.ConnectorWorkerName, 35*time.Minute)
 	maxBot := maxbot.New(db.DB, cfg.MaxBotToken, cfg.MaxWebhookSecret, cfg.Admin.PublicURL)
-	var model assistant.Parser
-	if cfg.AssistantPort != 0 {
-		model = assistant.NewClient(uint16(cfg.AssistantPort))
-	}
-	if maxBot != nil && cfg.AssistantPort != 0 {
+	model := assistant.Connect(cfg.AssistantPort, cfg.AssistantSocket)
+	if maxBot != nil {
 		maxBot.Assistant = model
 	}
 	if maxBot != nil && cfg.MaxCACertPEM != "" {

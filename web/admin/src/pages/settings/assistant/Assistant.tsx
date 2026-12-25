@@ -1,64 +1,86 @@
-import { useState, useEffect } from "react";
-import { request } from "../../../shared/api/client";
+import { useState, useEffect, useRef } from "react";
+import { BrainCircuit, Power, RefreshCw } from "lucide-react";
+import { APIError, request } from "../../../shared/api/client";
+import { demo, getBots } from "../messengers";
+import { Controls } from "./Controls";
+import { Management } from "./Management";
+import { Versions } from "./Versions";
+import type { Overview } from "./model";
 import styles from "./Assistant.module.css";
 
-type Rights = { examples: boolean; stats: boolean; dictionary: boolean };
-type Settings = { enabled: boolean; threshold: number; interval_days: number };
-type Run = {
-  id: string;
-  status: string;
-  reason: string;
-  created_at: string;
-  version?: string;
-  invalidated: boolean;
-  published_at?: string;
-  active: boolean;
-  metrics: Record<string, unknown>;
+const panels = {
+  controls: "Управление",
+  versions: "Версии",
+  examples: "Примеры",
+  dictionary: "Словари",
+  admins: "Доступ",
 };
-type Overview = {
-  rights: Rights;
-  configured: boolean;
-  settings?: Settings[];
-  runs?: Run[];
-  admins?: (Rights & { name: string; id: string })[];
-  examples?: { id: string; phrase: string; reason: string; labels?: { label: string } }[];
-  dictionary?: { alias: string; value: string; kind: string; university_id?: string }[];
-  universities?: { id: string; name: string }[];
+type Panel = keyof typeof panels;
+async function load(signal?: AbortSignal) {
+  const overview = await request<Overview>("/api/ai/overview", { signal });
+  const settings = overview.settings?.[0];
+  if (demo && settings) {
+    const { items } = await getBots();
+    for (const bot of items) settings[`${bot.channel}_available`] = bot.enabled;
+  }
+  return overview;
+}
+const messages: Record<string, string> = {
+  settings: "Параметры обучения сохранены",
+  train: "Обучение добавлено в очередь",
+  refresh: "Данные обновлены",
+  publish: "Версия выбрана для публикации",
+  rollback: "Предыдущая версия выбрана для публикации",
+  permissions: "Права сохранены",
+  alias: "Сокращение сохранено",
+  remove_alias: "Сокращение удалено",
+  approve: "Пример одобрен",
+  reject: "Пример исключён",
 };
-const roles = { examples: "Проверка примеров", dictionary: "Словари", stats: "Статистика" };
-const labels = {
-  "schedule.day": "Расписание",
-  "schedule.first": "Начало",
-  "schedule.last": "Окончание",
-  "schedule.span": "Длительность",
-  "schedule.count": "Количество",
-  "schedule.gaps": "Окна",
-  "schedule.lunch": "Обед",
-  "next_lesson.current": "Текущая пара",
-  "next_lesson.next": "Следующая пара",
-  unknown: "Вне темы",
-};
-const statuses: Record<string, string> = {
-  queued: "В очереди",
-  running: "Обучение",
-  failed: "Проверки не пройдены",
-  verified: "Готова к выпуску",
-};
-const load = () => request<Overview>("/api/ai/overview");
+
 export function Assistant({ owner }: { owner: boolean }) {
   const [data, setData] = useState<Overview>();
+  const [panel, select] = useState<Panel>("controls");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
-  const [sample, setSample] = useState("");
-  const [kind, setKind] = useState("university");
-  const [compare, setCompare] = useState("");
+  const [error, setError] = useState("");
+  const [comparison, compare] = useState("");
+  const inflight = useRef(false);
   useEffect(() => {
-    void load()
+    const controller = new AbortController();
+    void load(controller.signal)
       .then(setData)
-      .catch(() => setNotice("Не удалось загрузить настройки Scheduler AI."));
+      .catch(() => {
+        if (!controller.signal.aborted) setError("Не удалось загрузить настройки Scheduler AI.");
+      });
+    return () => controller.abort();
   }, []);
+  const config = data?.settings?.[0];
+  const pending = data?.runs?.some((r) => r.status === "queued" || r.status === "running");
+  const selected = data?.runs?.find((r) => r.active);
+  const switching = data?.configured && selected?.version && selected.version !== data.loaded_version;
+  useEffect(() => {
+    if ((!pending && !switching) || busy) return;
+    const controller = new AbortController();
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !inflight.current)
+        void load(controller.signal)
+          .then((result) => {
+            if (!controller.signal.aborted && !inflight.current) setData(result);
+          })
+          .catch(() => {});
+    }, 15000);
+    return () => {
+      window.clearInterval(timer);
+      controller.abort();
+    };
+  }, [pending, switching, busy]);
+
   async function act(action: string, params: object = {}) {
+    if (inflight.current) return;
+    inflight.current = true;
     setBusy(true);
+    setError("");
     setNotice("");
     try {
       if (action !== "refresh") {
@@ -67,264 +89,182 @@ export function Assistant({ owner }: { owner: boolean }) {
           body: JSON.stringify({ action, ...params }),
         });
         if (action === "compare") {
-          setCompare(JSON.stringify(response, null, 2));
+          compare(JSON.stringify(response, null, 2));
           return;
         }
       }
       setData(await load());
-      setNotice("Обновлено");
+      if (action === "toggle" && "surface" in params && params.surface === "auto_training") {
+        setNotice(
+          "enabled" in params && params.enabled ? "Автообучение включено" : "Автообучение приостановлено",
+        );
+      } else {
+        setNotice(messages[action] ?? "Изменения применены");
+      }
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : "Не удалось сохранить");
-      void load()
-        .then(setData)
-        .catch(() => setData(undefined));
+      setError(
+        e instanceof APIError && e.status === 409
+          ? "Данные изменились или действие недоступно. Проверьте текущее состояние."
+          : e instanceof Error
+            ? e.message
+            : "Не удалось сохранить",
+      );
+      if (action !== "refresh") {
+        try {
+          setData(await load());
+        } catch {
+          setData(undefined);
+        }
+      }
     } finally {
+      inflight.current = false;
       setBusy(false);
     }
   }
-  const config = data?.settings?.[0];
+  const visible = (Object.keys(panels) as Panel[]).filter((key) =>
+    key === "controls"
+      ? config
+      : key === "versions"
+        ? data?.runs
+        : key === "admins"
+          ? owner && data?.admins
+          : data?.[key],
+  );
+  const active = visible.includes(panel) ? panel : visible[0];
+  const version = data?.loaded_version;
   return (
     <div className={styles.main}>
-      <section>
+      <section className={styles.hero}>
         <div className={styles.row}>
-          <h2>Scheduler AI</h2>
-          <button disabled={busy} onClick={() => void act("refresh")}>
-            Обновить
-          </button>
-        </div>
-        {notice && <p role="status">{notice}</p>}
-        {data && !Object.values(data.rights).some(Boolean) && (
-          <p>Для управления помощником нужны права владельца или индивидуальное разрешение.</p>
-        )}
-        {data && data.rights.stats && (
-          <p>
-            {data.configured ? "Подключение к локальному сервису настроено" : "Локальный сервис не настроен"}
-          </p>
-        )}
-        {owner && config && (
-          <form
-            key={JSON.stringify(config)}
-            onSubmit={(e) => {
-              e.preventDefault();
-              const f = new FormData(e.currentTarget);
-              void act("settings", {
-                enabled: f.has("enabled"),
-                threshold: Number(f.get("threshold")),
-                interval_days: Number(f.get("interval")),
-              });
-            }}
-          >
-            <label>
-              <input type="checkbox" name="enabled" defaultChecked={config.enabled} /> Обрабатывать запросы
-            </label>
-            <label>
-              Одобренных примеров до запуска
-              <input type="number" min={1} name="threshold" defaultValue={config.threshold} required />
-            </label>
-            <label>
-              Интервал в днях
-              <input type="number" min={1} name="interval" defaultValue={config.interval_days} required />
-            </label>
-            <button disabled={busy}>Сохранить</button>
-          </form>
-        )}
-      </section>
-      {data?.runs && (
-        <section>
-          <div className={styles.row}>
-            <h3>Версии модели</h3>
-            {owner && (
-              <button disabled={busy} onClick={() => void act("train")}>
-                Запланировать обучение
+          <div className={styles.heading}>
+            <span className={styles.brain}>
+              <BrainCircuit size={27} />
+            </span>
+            <div>
+              <h2>Scheduler AI</h2>
+              {config && (
+                <span className={styles.status} data-on={config.enabled}>
+                  {config.enabled ? "Включён" : "Выключен"}
+                </span>
+              )}
+            </div>
+          </div>
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={styles.refresh}
+              title="Обновить данные"
+              aria-label="Обновить данные"
+              disabled={busy || (!data && !error)}
+              onClick={() => void act("refresh")}
+            >
+              <RefreshCw size={17} />
+            </button>
+            {owner && config && (
+              <button
+                className={styles.power}
+                data-enabled={config.enabled}
+                disabled={busy}
+                onClick={() =>
+                  void act("toggle", { surface: "all", enabled: !config.enabled, version: config.version })
+                }
+              >
+                <Power size={17} />
+                {config.enabled ? "Выключить AI" : "Включить AI"}
               </button>
             )}
           </div>
-          <p>
-            Допуск к выпуску требует 95% точных простых запросов, 90% комбинированных, 95% поиска в тройке и
-            нуля критических ошибок.
+        </div>
+        {config && (
+          <div className={styles.info}>
+            <p>
+              {config.enabled
+                ? "Помощник включён для выбранных каналов."
+                : "Помощник на паузе во всех каналах. Выбранные настройки сохранены."}{" "}
+              Команды и уведомления бота работают независимо.
+            </p>
+            <div className={styles.service} data-ready={!!version}>
+              <span>
+                {version
+                  ? "Модель на связи"
+                  : data?.configured
+                    ? "Нет связи с моделью"
+                    : "Модель не подключена"}
+              </span>
+              {version && <code title={version}>{version.slice(0, 10)}</code>}
+            </div>
+          </div>
+        )}
+        {config && !version && (
+          <p className={styles.warning}>
+            {data?.configured
+              ? "Проверьте сервис модели и обновите данные."
+              : "Подключите сервис модели к боту и админке на сервере."}{" "}
+            Пока доступны только встроенные сценарии.
           </p>
-          {owner && (
-            <input
-              placeholder="Тестовая фраза для сравнения"
-              value={sample}
-              onChange={(e) => setSample(e.target.value)}
-            />
-          )}
-          {compare && <pre>{compare}</pre>}
-          {!data.runs.length && <p>Обучений пока нет.</p>}
-          {data.runs.map((run) => (
-            <article key={run.id}>
-              <strong>
-                {run.active
-                  ? "Активна"
-                  : run.invalidated
-                    ? "Выпуск заблокирован"
-                    : statuses[run.status] || run.status}{" "}
-                · {run.version?.slice(0, 10) || run.id.slice(0, 8)}
-              </strong>
-              <p>
-                {new Date(run.created_at).toLocaleString("ru-RU")} · {run.reason}
-              </p>
-              <details>
-                <summary>Показатели и проверка версии</summary>
-                <pre>{JSON.stringify(run.metrics, null, 2)}</pre>
-              </details>
-              {owner && run.version && !run.invalidated && (
-                <div className={styles.row}>
-                  <button
-                    disabled={busy || !sample.trim()}
-                    onClick={() => void act("compare", { id: run.id, value: sample })}
-                  >
-                    Сравнить разбор
-                  </button>
-                  {run.status === "verified" && !run.active && (
-                    <button
-                      disabled={busy}
-                      onClick={() => void act(run.published_at ? "rollback" : "publish", { id: run.id })}
-                    >
-                      {run.published_at ? "Откатить к версии" : "Опубликовать"}
-                    </button>
-                  )}
-                </div>
-              )}
-            </article>
-          ))}
-        </section>
-      )}
-      {data?.examples && (
-        <section>
-          <h3>Проверка примеров</h3>
-          {!data.examples.length && <p>Пока нет обезличенных примеров.</p>}
-          {data.examples.map((item) => (
-            <form
-              key={item.id}
-              onSubmit={(e) => {
-                e.preventDefault();
-                void act("approve", {
-                  id: item.id,
-                  value: new FormData(e.currentTarget).get("label"),
-                });
+        )}
+        {switching && version && (
+          <p>
+            Ожидаем загрузку версии {selected?.version?.slice(0, 10)}. Сейчас отвечает {version.slice(0, 10)}.
+          </p>
+        )}
+        {demo && <small>Демо · Тестовые данные. Изменения не влияют на рабочие боты.</small>}
+        {!data && !error && <p role="status">Загружаем настройки…</p>}
+        {data && visible.length === 0 && (
+          <p>Для управления помощником нужно индивидуальное разрешение владельца.</p>
+        )}
+      </section>
+      {visible.length > 1 && (
+        <nav aria-label="Настройки Scheduler AI" className={styles.tabs}>
+          {visible.map((key) => (
+            <button
+              key={key}
+              aria-pressed={key === active}
+              onClick={() => {
+                select(key);
+                setNotice("");
+                setError("");
               }}
             >
-              <label>
-                {item.phrase}
-                <small>{item.reason}</small>
-                <select
-                  name="label"
-                  disabled={!!item.labels}
-                  defaultValue={item.labels?.label || ""}
-                  required
-                >
-                  <option value="">Выберите смысл запроса</option>
-                  {Object.entries(labels).map(([v, name]) => (
-                    <option key={v} value={v}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {!item.labels && <button disabled={busy}>Одобрить</button>}
-              <button disabled={busy} type="button" onClick={() => void act("reject", { id: item.id })}>
-                {item.labels ? "Исключить" : "Отклонить"}
-              </button>
-            </form>
+              {panels[key]}
+            </button>
           ))}
-        </section>
+        </nav>
       )}
-      {data?.dictionary && (
-        <section>
-          <h3>Словари</h3>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void act("alias", Object.fromEntries(new FormData(e.currentTarget)));
-            }}
-          >
-            <select
-              name="kind"
-              aria-label="Тип сокращения"
-              value={kind}
-              onChange={(e) => setKind(e.target.value)}
-            >
-              <option value="university">Вуз</option>
-              <option value="subject">Дисциплина</option>
-            </select>
-            {kind === "subject" && (
-              <select name="university_id" aria-label="Вуз дисциплины">
-                <option value="">Все вузы</option>
-                {data.universities?.map(({ id, name }) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            )}
-            <input
-              required
-              name="id"
-              maxLength={100}
-              aria-label="Сокращение"
-              placeholder={kind === "subject" ? "Например, матан" : "Сокращение вуза"}
-            />
-            <input
-              required
-              name="value"
-              maxLength={512}
-              aria-label="Полное название"
-              placeholder={kind === "subject" ? "Название из расписания" : "Полное название"}
-            />
-            <button disabled={busy}>Сохранить</button>
-          </form>
-          {data.dictionary.map((row) => (
-            <div key={JSON.stringify([row.university_id, row.alias])} className={styles.row}>
-              <span className={styles.mapping}>
-                {row.alias} → {row.value}
-                <small>
-                  {row.kind === "university"
-                    ? "Вуз"
-                    : row.university_id
-                      ? (data.universities?.find((u) => u.id === row.university_id)?.name ??
-                        row.university_id)
-                      : "Все вузы"}
-                </small>
-              </span>
-              <button
-                disabled={busy}
-                onClick={() => void act("remove_alias", { id: row.alias, university_id: row.university_id })}
-              >
-                Удалить
-              </button>
-            </div>
-          ))}
-        </section>
+      {error && (
+        <p role="alert" className={styles.warning}>
+          {error}
+        </p>
       )}
-      {owner && data?.admins && (
-        <section>
-          <h3>Разрешения администраторов</h3>
-          {data.admins.map(({ id, name, ...rights }) => (
-            <article key={id}>
-              <strong>{name}</strong>
-              <div className={styles.row}>
-                {(Object.keys(roles) as (keyof Rights)[]).map((k) => (
-                  <label key={k}>
-                    <input
-                      type="checkbox"
-                      checked={rights[k]}
-                      disabled={busy}
-                      onChange={(e) =>
-                        void act("permissions", {
-                          id,
-                          rights: { ...rights, [k]: e.target.checked },
-                        })
-                      }
-                    />
-                    {roles[k]}
-                  </label>
-                ))}
-              </div>
-            </article>
-          ))}
-        </section>
+      {notice && (
+        <p role="status" className={styles.notice}>
+          {notice}
+        </p>
+      )}
+      {data && (
+        <div className={styles.body} key={active}>
+          {active === "controls" && config && (
+            <Controls
+              config={config}
+              busy={busy}
+              owner={owner}
+              act={act}
+              pending={!!pending}
+              connected={!!version}
+            />
+          )}
+          {active === "versions" && (
+            <Versions
+              data={data}
+              busy={busy}
+              owner={owner}
+              act={act}
+              comparison={comparison}
+              clear={() => compare("")}
+            />
+          )}
+          {active && <Management data={data} panel={active} busy={busy} act={act} />}
+        </div>
       )}
     </div>
   );

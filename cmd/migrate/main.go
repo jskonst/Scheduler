@@ -48,6 +48,7 @@ func main() {
 			os.Getenv("DATABASE_ADMIN_USER"),
 			os.Getenv("DATABASE_PARSER_USER"),
 			os.Getenv("DATABASE_PRIVACY_USER"),
+			os.Getenv("DATABASE_AI_USER"),
 		); err != nil {
 			logger.Error("runtime database permissions failed", "err", err)
 			os.Exit(1)

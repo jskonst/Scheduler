@@ -1,0 +1,108 @@
+x-ai-client: &ai-client
+  environment:
+    SCHEDULER_AI_SOCKET: /run/scheduler-ai/model.sock
+  volumes:
+    - ai-socket:/run/scheduler-ai:ro
+  depends_on:
+    scheduler-ai:
+      condition: service_started
+
+x-ai-runtime: &ai-runtime
+  image: ${SCHEDULER_AI_IMAGE:-scheduler-ai:local}
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 64
+
+x-models: &models
+  type: bind
+  source: ${SCHEDULER_AI_MODELS_DIR:?Set SCHEDULER_AI_MODELS_DIR to a directory containing model.npz}
+  target: /models
+  bind:
+    create_host_path: false
+
+services:
+  bot:
+    <<: *ai-client
+  admin:
+    <<: *ai-client
+  postgres-bootstrap:
+    environment:
+      DATABASE_AI_USER: ${DATABASE_AI_USER:-scheduler_ai}
+      DATABASE_AI_PASSWORD: ${DATABASE_AI_PASSWORD:?Set a separate database password for the AI worker}
+  migrator:
+    environment:
+      DATABASE_AI_USER: ${DATABASE_AI_USER:-scheduler_ai}
+
+  scheduler-ai:
+    <<: *ai-runtime
+    build:
+      context: .
+      dockerfile: docker/ai/Dockerfile
+    command: ["--model", "/models/model.npz", "--registry", "/models", "--socket", "/run/scheduler-ai/model.sock"]
+    network_mode: none
+    mem_limit: 512m
+    cpus: 1.0
+    volumes:
+      - ai-socket:/run/scheduler-ai
+      - <<: *models
+        read_only: true
+    healthcheck:
+      test: ["CMD", "python", "-m", "ai.health", "/run/scheduler-ai/model.sock"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  scheduler-ai-worker:
+    <<: *ai-runtime
+    entrypoint: ["python", "-m", "ai.worker"]
+    command: ["--registry", "/models"]
+    init: true
+    environment:
+      PGHOST: ${DATABASE_CONTAINER_HOST:-postgres}
+      PGPORT: ${DATABASE_CONTAINER_PORT:-5432}
+      PGDATABASE: ${DATABASE_NAME:-scheduler}
+      PGUSER: ${DATABASE_AI_USER:-scheduler_ai}
+      PGPASSWORD: ${DATABASE_AI_PASSWORD:?Set a separate database password for the AI worker}
+      PGSSLMODE: ${DATABASE_CONTAINER_SSLMODE:-disable}
+      TEST_DATABASE_URL: "postgres:///scheduler_check?user=scheduler_check&host=/run/ai-checks&sslmode=disable"
+    volumes:
+      - *models
+      - ai-checks-socket:/run/ai-checks:ro
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+      scheduler-ai-checks:
+        condition: service_healthy
+      scheduler-ai:
+        condition: service_started
+    cpus: 1.0
+
+  scheduler-ai-checks:
+    image: postgres:16
+    network_mode: none
+    restart: unless-stopped
+    command: ["postgres", "-c", "listen_addresses=", "-c", "shared_buffers=32MB", "-c", "max_wal_size=64MB"]
+    environment:
+      POSTGRES_USER: scheduler_check
+      POSTGRES_DB: scheduler_check
+      POSTGRES_PASSWORD_FILE: /proc/sys/kernel/random/uuid
+    volumes:
+      - ai-checks-socket:/var/run/postgresql
+    tmpfs:
+      - /var/lib/postgresql/data:size=256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scheduler_check -d scheduler_check"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    mem_limit: 384m
+    pids_limit: 64
+
+volumes:
+  ai-socket:
+  ai-checks-socket:

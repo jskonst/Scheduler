@@ -60,6 +60,7 @@ type contextState struct {
 type account struct {
 	ID, Owner, Role, Target, University, Stamp string
 	Revision                                   int64
+	SettingsVersion                            int64 `db:"settings_version"`
 	Consent, Enabled                           bool
 }
 
@@ -121,7 +122,8 @@ func (e *Engine) EnsureMax(ctx context.Context, user int64) (string, error) {
 }
 
 const stateQuery = `SELECT a.id::text AS id,a.owner_id AS owner,u.role,COALESCE(CASE WHEN u.role='teacher' THEN u.teacher_id ELSE u.default_group_id END,'') AS target,
- COALESCE(CASE WHEN u.role='teacher' THEN t.university_id ELSE g.university_id END,'') AS university,a.revision,a.training_consent AS consent,c.enabled,
+ COALESCE(CASE WHEN u.role='teacher' THEN t.university_id ELSE g.university_id END,'') AS university,a.revision,a.training_consent AS consent,c.version AS settings_version,
+ c.enabled AND CASE $3::text WHEN 'telegram' THEN c.telegram_enabled WHEN 'mini' THEN c.mini_enabled WHEN 'max' THEN c.max_enabled ELSE FALSE END AS enabled,
  md5(jsonb_build_array(u.role,u.teacher_id,u.default_group_id,u.daily_time,u.daily_enabled,u.reminder_enabled,u.reminder_minutes,u.daily_day_offset,u.daily_weekdays,u.daily_skip_empty,u.notifications_paused_until,u.quiet_hours_enabled,u.quiet_hours_start,u.quiet_hours_end,m.version,
  (SELECT to_jsonb(d) FROM max_delivery_settings d WHERE d.max_id=a.max_id),
  (SELECT jsonb_agg(jsonb_build_array(s.object_id,s.subgroup) ORDER BY s.id) FROM subscriptions s WHERE s.user_id=u.id),
@@ -148,8 +150,25 @@ func (e *Engine) Talk(ctx context.Context, in Input) (Result, error) {
 	t.scope = messenger.Scope{DB: e.DB, Channel: t.channel}
 	t.schedule = service.NewScheduleService(repository.NewLessonRepository(e.DB), repository.NewSemesterRepository(e.DB), repository.NewGroupRepository(e.DB))
 	t.schedule.Scope = t.scope
-	if err = e.DB.GetContext(ctx, &t.acct, stateQuery, t.channel, in.User); err != nil {
+	if err = e.DB.GetContext(ctx, &t.acct, stateQuery, t.channel, in.User, in.Surface); err != nil {
 		return Result{}, err
+	}
+	if !t.acct.Enabled {
+		local := *e
+		local.Parser = nil
+		t.Engine = &local
+		switch strings.ToLower(strings.Trim(in.Text, "!?. ")) {
+		case "/ai":
+			return say(DisabledMessage), nil
+		case "/today", "/tomorrow", "/week", "/new", "/cancel", "начать заново", "сбросить контекст",
+			"конфиденциальность", "/privacy", "отключить обучение", "помогать улучшать scheduler ai",
+			"да", "подтверждаю", "подтвердить", "нет", "отмена", "отменить":
+		default:
+			if in.Surface == "mini" {
+				return say(DisabledMessage), nil
+			}
+			return Result{}, nil
+		}
 	}
 	var data []byte
 	err = e.DB.GetContext(ctx, &data, `SELECT memory FROM ai_dialogs WHERE account_id=$1 AND expires_at>$2`, t.acct.ID, t.now)
@@ -171,11 +190,11 @@ func (e *Engine) Talk(ctx context.Context, in Input) (Result, error) {
 	} else if !errors.Is(err, sql.ErrNoRows) {
 		return Result{}, err
 	}
-	if result, ok, err := t.receipt(ctx, e.DB); ok || err != nil {
-		return result, err
-	}
 	if !t.acct.Enabled && t.pending != nil && t.pending.Consent == nil {
 		t.pending = nil
+	}
+	if result, ok, err := t.receipt(ctx, e.DB); ok || err != nil {
+		return result, err
 	}
 	if in.Ticket != "" && (t.pending == nil || in.Ticket != t.ticket) {
 		return say("Нет действующего подтверждения в этом чате."), nil
@@ -239,7 +258,10 @@ func (t *turn) commit(ctx context.Context, out Result) (Result, error) {
 	}
 	defer tx.Rollback()
 	var current account
-	if err = tx.GetContext(ctx, &current, stateQuery+" FOR UPDATE OF a,u", t.channel, t.User); err != nil {
+	if _, err = tx.ExecContext(ctx, "SELECT pg_advisory_xact_lock_shared(hashtext('scheduler_ai_settings'))"); err != nil {
+		return Result{}, err
+	}
+	if err = tx.GetContext(ctx, &current, stateQuery+" FOR UPDATE OF a,u", t.channel, t.User, t.Surface); err != nil {
 		return Result{}, err
 	}
 	if r, ok, err := t.receipt(ctx, tx); ok || err != nil {
@@ -301,8 +323,10 @@ func (t *turn) commit(ctx context.Context, out Result) (Result, error) {
 			return Result{}, err
 		}
 	}
-	if err = t.sample(ctx, tx); err != nil {
-		return Result{}, fmt.Errorf("sample: %w", err)
+	if t.acct.Enabled {
+		if err = t.sample(ctx, tx); err != nil {
+			return Result{}, fmt.Errorf("sample: %w", err)
+		}
 	}
 	return out, tx.Commit()
 }

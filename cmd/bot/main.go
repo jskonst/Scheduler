@@ -135,9 +135,7 @@ func main() {
 		universityService, stateManager, subscriptionService, supportRequestService,
 		metricsService, chatProfileService, telegramLimiter, cfg.Admin.PublicURL, cfg.ProjectURL,
 	)
-	if cfg.AssistantPort != 0 {
-		handler.Assistant = assistant.NewClient(uint16(cfg.AssistantPort))
-	}
+	handler.Assistant = assistant.Connect(cfg.AssistantPort, cfg.AssistantSocket)
 	handler.AI = &assistant.Engine{DB: db.DB, Parser: handler.Assistant, PublicURL: cfg.Admin.PublicURL}
 	handlerTracker := botpkg.NewHandlerTracker()
 	bot.Use(

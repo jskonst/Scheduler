@@ -1,0 +1,15 @@
+services:
+  scheduler-ai:
+    image: ${SCHEDULER_AI_IMAGE:?SCHEDULER_AI_IMAGE is required}
+    build: !reset null
+    pull_policy: always
+  scheduler-ai-worker:
+    image: ${SCHEDULER_AI_IMAGE:?SCHEDULER_AI_IMAGE is required}
+    pull_policy: always
+    environment:
+      PGHOST: ${PRODUCTION_DATABASE_HOST:?PRODUCTION_DATABASE_HOST is required}
+      PGPORT: ${PRODUCTION_DATABASE_PORT:-5432}
+      PGSSLMODE: verify-full
+      PGSSLROOTCERT: /run/certs/postgres-ca.pem
+    volumes:
+      - ${PRODUCTION_DB_CA_FILE:?PRODUCTION_DB_CA_FILE is required}:/run/certs/postgres-ca.pem:ro

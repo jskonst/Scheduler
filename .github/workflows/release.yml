@@ -21,6 +21,9 @@ jobs:
       backup_digest: ${{ steps.backup-build.outputs.digest }}
       vm_deploy: ${{ steps.vm-gate.outputs.enabled }}
     env:
+      COMPOSE_FILE: docker-compose.yml:docker-compose.ai.yml
+      SCHEDULER_AI_MODELS_DIR: /tmp/scheduler-release-models
+      DATABASE_AI_PASSWORD: release-ai-database-password
       BOT_TOKEN: 123456:release-smoke-not-a-real-token
       DATABASE_NAME: scheduler
       POSTGRES_SUPERUSER: postgres
@@ -84,6 +87,17 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository_owner }}/scheduler-backup
           tags: type=ref,event=tag
+      - uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051
+        id: ai-candidate-meta
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/scheduler-ai
+          tags: type=raw,value=candidate-${{ github.sha }}
+          flavor: latest=false
+      - uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051
+        id: ai-release-meta
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/scheduler-ai
+          tags: type=ref,event=tag
       - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
         id: build
         with:
@@ -109,13 +123,27 @@ jobs:
           platforms: linux/amd64,linux/arm64
           provenance: mode=max
           sbom: true
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
+        id: ai-build
+        with:
+          context: .
+          file: docker/ai/Dockerfile
+          push: true
+          tags: ${{ steps.ai-candidate-meta.outputs.tags }}
+          labels: ${{ steps.ai-release-meta.outputs.labels }}
+          platforms: linux/amd64,linux/arm64
+          provenance: mode=max
+          sbom: true
       - name: Smoke-test the exact candidate images
         id: smoke
         env:
           SCHEDULER_IMAGE: ${{ steps.candidate-meta.outputs.tags }}@${{ steps.build.outputs.digest }}
           SCHEDULER_BACKUP_IMAGE: ${{ steps.backup-candidate-meta.outputs.tags }}@${{ steps.backup-build.outputs.digest }}
+          SCHEDULER_AI_IMAGE: ${{ steps.ai-candidate-meta.outputs.tags }}@${{ steps.ai-build.outputs.digest }}
         run: |
           cp .env.example .env
+          docker pull "$SCHEDULER_AI_IMAGE"
+          bash scripts/smoke-ai.sh prepare
           docker pull "$SCHEDULER_BACKUP_IMAGE"
           docker image inspect "$SCHEDULER_BACKUP_IMAGE" >/dev/null
           docker compose --profile ci up -d --no-build telegram-mock postgres
@@ -134,6 +162,7 @@ jobs:
             -e POSTGRES_SUPERUSER -e POSTGRES_SUPERUSER_PASSWORD \
             -e DATABASE_MIGRATOR_PASSWORD -e DATABASE_BOT_PASSWORD \
             -e DATABASE_PARSER_PASSWORD -e DATABASE_PRIVACY_PASSWORD \
+            -e DATABASE_AI_USER=scheduler_ai -e DATABASE_AI_PASSWORD \
             -e DATABASE_ADMIN_PASSWORD -e DATABASE_SITE_PASSWORD \
             -e DATABASE_BACKUP_PASSWORD -e DATABASE_RESTORE_PASSWORD \
             backup
@@ -166,6 +195,7 @@ jobs:
             docker compose --profile ci ps
             exit 1
           fi
+          bash scripts/smoke-ai.sh verify
           docker run --rm --entrypoint /usr/local/bin/scheduler-backup-tests "$SCHEDULER_BACKUP_IMAGE"
           docker run --rm --entrypoint test "$SCHEDULER_BACKUP_IMAGE" -r /app/migrations/001_init.up.sql
       - name: Compose diagnostics
@@ -173,12 +203,14 @@ jobs:
         env:
           SCHEDULER_IMAGE: ${{ steps.candidate-meta.outputs.tags }}@${{ steps.build.outputs.digest }}
           SCHEDULER_BACKUP_IMAGE: ${{ steps.backup-candidate-meta.outputs.tags }}@${{ steps.backup-build.outputs.digest }}
+          SCHEDULER_AI_IMAGE: ${{ steps.ai-candidate-meta.outputs.tags }}@${{ steps.ai-build.outputs.digest }}
         run: docker compose --profile ci logs --no-color --tail=200
       - name: Stop candidate smoke stack
         if: always() && (steps.smoke.outcome == 'success' || steps.smoke.outcome == 'failure')
         env:
           SCHEDULER_IMAGE: ${{ steps.candidate-meta.outputs.tags }}@${{ steps.build.outputs.digest }}
           SCHEDULER_BACKUP_IMAGE: ${{ steps.backup-candidate-meta.outputs.tags }}@${{ steps.backup-build.outputs.digest }}
+          SCHEDULER_AI_IMAGE: ${{ steps.ai-candidate-meta.outputs.tags }}@${{ steps.ai-build.outputs.digest }}
         run: docker compose --profile ci down -v --remove-orphans
       - name: Promote the tested digests to the release tags
         id: promote
@@ -189,6 +221,9 @@ jobs:
           BACKUP_CANDIDATE_IMAGE: ${{ steps.backup-candidate-meta.outputs.tags }}
           BACKUP_RELEASE_TAGS: ${{ steps.backup-release-meta.outputs.tags }}
           BACKUP_DIGEST: ${{ steps.backup-build.outputs.digest }}
+          AI_CANDIDATE_IMAGE: ${{ steps.ai-candidate-meta.outputs.tags }}
+          AI_RELEASE_TAGS: ${{ steps.ai-release-meta.outputs.tags }}
+          AI_DIGEST: ${{ steps.ai-build.outputs.digest }}
         shell: bash
         run: |
           promote() {
@@ -211,6 +246,7 @@ jobs:
             echo "$output_name=$image" >> "$GITHUB_OUTPUT"
           }
           promote "$BACKUP_CANDIDATE_IMAGE" "$BACKUP_RELEASE_TAGS" "$BACKUP_DIGEST" backup_image
+          promote "$AI_CANDIDATE_IMAGE" "$AI_RELEASE_TAGS" "$AI_DIGEST" ai_image
           promote "$APP_CANDIDATE_IMAGE" "$APP_RELEASE_TAGS" "$APP_DIGEST" app_image
       - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
         with:
@@ -221,6 +257,11 @@ jobs:
         with:
           subject-name: ${{ steps.promote.outputs.backup_image }}
           subject-digest: ${{ steps.backup-build.outputs.digest }}
+          push-to-registry: true
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        with:
+          subject-name: ${{ steps.promote.outputs.ai_image }}
+          subject-digest: ${{ steps.ai-build.outputs.digest }}
           push-to-registry: true
       - name: Record whether VM deploy secrets are configured
         id: vm-gate

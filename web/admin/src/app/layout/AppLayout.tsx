@@ -104,7 +104,7 @@ export function canAccessView(view: ViewName, role: AdminRole): boolean {
 }
 
 const pageCopy: Record<ViewName, { title: string; subtitle: string }> = {
-  settings: { title: "Настройки", subtitle: "Мессенджеры и оформление" },
+  settings: { title: "Настройки", subtitle: "Мессенджеры, оформление и Scheduler AI" },
   broadcasts: {
     title: "Рассылки",
     subtitle: "Обновления сервиса и важные объявления",

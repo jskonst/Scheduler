@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -18,8 +19,41 @@ from ai.training.pipeline import run_pipeline
 LOCK = 817345703
 
 
+def register_initial_model(conn, registry):
+    manifest = registry / "model.json"
+    if not manifest.exists() or conn.execute("SELECT 1 FROM ai_runs LIMIT 1").fetchone():
+        return
+    source = registry / "model.npz"
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    report = data["metrics"]
+    with source.open("rb") as stream:
+        checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+    if checksum != data["sha256"] or not passed(report):
+        raise ValueError("invalid initial model manifest")
+    version = Model.load(source).version
+    if version != report["version"]:
+        raise ValueError("model version mismatch")
+    target = registry / (version + ".npz")
+    if not target.exists():
+        temp = registry / "initial.tmp"
+        shutil.copyfile(source, temp)
+        temp.replace(target)
+    elif Model.load(target).version != version:
+        raise ValueError("invalid model in registry")
+    conn.execute(
+        """
+        INSERT INTO ai_runs(reason,status,version,metrics,active,finished_at,published_at)
+        SELECT 'initial','verified',%s,%s,true,now(),now()
+        WHERE NOT EXISTS (SELECT 1 FROM ai_runs)
+        ON CONFLICT DO NOTHING
+        """,
+        (version, Jsonb(report)),
+    )
+
+
 def claim(conn):
     with conn.transaction():
+        conn.execute("SELECT pg_advisory_xact_lock_shared(hashtext('scheduler_ai_settings'))")
         conn.execute("DELETE FROM ai_pending WHERE expires_at<=now()")
         conn.execute("DELETE FROM ai_receipts WHERE expires_at<=now()")
         conn.execute("DELETE FROM ai_dialogs WHERE expires_at<=now()")
@@ -28,6 +62,11 @@ def claim(conn):
         conn.execute(
             "UPDATE ai_runs SET status='failed',finished_at=now() WHERE invalidated AND status IN ('queued','running')"
         )
+        conn.execute("""
+            UPDATE ai_runs SET status='failed',finished_at=now(),metrics='{"failure":"interrupted"}'
+            WHERE status IN ('queued','running') AND reason IN ('schedule','examples')
+            AND NOT (SELECT auto_training FROM ai_settings)
+        """)
         conn.execute("""
             WITH counts AS (
                 SELECT count(*) n FROM ai_examples e
@@ -39,7 +78,7 @@ def claim(conn):
             INSERT INTO ai_runs(reason)
             SELECT CASE WHEN n>=threshold THEN 'examples' ELSE 'schedule' END
             FROM ai_settings CROSS JOIN counts
-            WHERE (n>=threshold OR NOT EXISTS(
+            WHERE auto_training AND (n>=threshold OR NOT EXISTS(
                 SELECT 1 FROM ai_runs WHERE created_at>now()-interval '1 day'*interval_days))
             AND NOT EXISTS(SELECT 1 FROM ai_runs WHERE created_at>now()-interval '1 hour')
             ON CONFLICT DO NOTHING
@@ -141,12 +180,15 @@ def main():
     parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
     args.registry.mkdir(parents=True, exist_ok=True)
-    dsn = os.environ["SCHEDULER_AI_TRAIN_DATABASE_URL"]
+    dsn = os.getenv("SCHEDULER_AI_TRAIN_DATABASE_URL", "")
+    if not dsn and not all(os.getenv(key) for key in ("PGHOST", "PGUSER", "PGDATABASE", "PGPASSWORD")):
+        parser.error("provide a training database")
     if not os.getenv("TEST_DATABASE_URL") or dsn == os.getenv("TEST_DATABASE_URL"):
         parser.error("use an isolated test database")
     with psycopg.connect(dsn, autocommit=True) as conn:
         if not conn.execute("SELECT pg_try_advisory_lock(%s)", (LOCK,)).fetchone()[0]:
             return
+        register_initial_model(conn, args.registry)
         while True:
             tick(conn, args.registry)
             if args.once:

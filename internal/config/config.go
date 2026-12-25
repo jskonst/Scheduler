@@ -12,6 +12,7 @@ import (
 )
 
 type Config struct {
+	AssistantSocket          string         `mapstructure:"SCHEDULER_AI_SOCKET"`
 	AssistantPort            int            `mapstructure:"SCHEDULER_AI_PORT"`
 	MaxBotToken              string         `mapstructure:"MAX_BOT_TOKEN"`
 	MaxWebhookSecret         string         `mapstructure:"MAX_WEBHOOK_SECRET"`
@@ -123,6 +124,7 @@ func initConfig(requireBotToken bool) (*Config, error) {
 	reader.SetDefault("BOT_PUBLIC_URL", "https://t.me/schedule_free_bot")
 	for _, key := range []string{
 		"SCHEDULER_AI_PORT",
+		"SCHEDULER_AI_SOCKET",
 		"DEPLOYMENT_ENV",
 		"BOT_TOKEN",
 		"BOT_USERNAME",
@@ -186,6 +188,9 @@ func initConfig(requireBotToken bool) (*Config, error) {
 
 func (c *Config) validate(requireBotToken bool) error {
 	c.DeploymentEnvironment = strings.ToLower(strings.TrimSpace(c.DeploymentEnvironment))
+	if c.AssistantSocket != "" && (c.AssistantPort != 0 || !strings.HasPrefix(c.AssistantSocket, "/")) {
+		return errors.New("SCHEDULER_AI_SOCKET requires an absolute Unix path and SCHEDULER_AI_PORT=0")
+	}
 	if c.AssistantPort < 0 || c.AssistantPort > 65535 {
 		return errors.New("SCHEDULER_AI_PORT must be 0 (disabled) or a valid port")
 	}

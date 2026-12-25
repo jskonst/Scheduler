@@ -38,7 +38,7 @@ func (s *Server) handleChat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if out.Text == "" {
-		out.Text = "Scheduler AI сейчас выключен. Расписание и ручное редактирование остаются доступны."
+		out.Text = assistant.DisabledMessage
 	}
 	writeJSON(w, 200, out)
 }
@@ -73,8 +73,16 @@ func (s *Server) aiOverview(w http.ResponseWriter, r *http.Request) {
 	data := map[string]any{"rights": rights, "configured": s.ai.Parser != nil}
 	sections := map[string]string{}
 	if rights.Stats {
-		sections["runs"] = "SELECT id,version,status,created_at,finished_at,reason,metrics,active,invalidated,published_at FROM ai_runs ORDER BY created_at DESC LIMIT 25"
-		sections["settings"] = "SELECT enabled,threshold,interval_days FROM ai_settings"
+		sections["runs"] = "SELECT id,version,status,created_at,finished_at,reason,metrics,active,invalidated,published_at FROM ai_runs ORDER BY active DESC,created_at DESC LIMIT 25"
+		sections["settings"] = `SELECT enabled, telegram_enabled, max_enabled, mini_enabled, auto_training, threshold, interval_days, version,
+			(SELECT enabled FROM messenger_settings WHERE channel='telegram') AS telegram_available,
+			(SELECT enabled FROM messenger_settings WHERE channel='max') AS max_available FROM ai_settings`
+		if client, ok := s.ai.Parser.(*assistant.Client); ok {
+			version, err := client.Health(ctx)
+			if err == nil {
+				data["loaded_version"] = version
+			}
+		}
 	}
 	if rights.Examples {
 		sections["examples"] = "SELECT id,phrase,reason,labels FROM ai_examples ORDER BY labels IS NOT NULL,created_at LIMIT 100"
@@ -99,15 +107,18 @@ func (s *Server) aiOverview(w http.ResponseWriter, r *http.Request) {
 }
 
 type manageAI struct {
-	University string   `json:"university_id"`
-	Action     string   `json:"action"`
-	ID         string   `json:"id"`
-	Value      string   `json:"value"`
-	Kind       string   `json:"kind"`
-	Enabled    bool     `json:"enabled"`
-	Threshold  int      `json:"threshold"`
-	Interval   int      `json:"interval_days"`
-	Rights     aiRights `json:"rights"`
+	University   string   `json:"university_id"`
+	Action       string   `json:"action"`
+	ID           string   `json:"id"`
+	Value        string   `json:"value"`
+	Kind         string   `json:"kind"`
+	Enabled      *bool    `json:"enabled"`
+	AutoTraining *bool    `json:"auto_training"`
+	Version      int64    `json:"version"`
+	Surface      string   `json:"surface"`
+	Threshold    int      `json:"threshold"`
+	Interval     int      `json:"interval_days"`
+	Rights       aiRights `json:"rights"`
 }
 
 func (s *Server) aiManage(w http.ResponseWriter, r *http.Request) {
@@ -132,8 +143,18 @@ func (s *Server) aiManage(w http.ResponseWriter, r *http.Request) {
 	owner := user.Role == "owner"
 	var result sql.Result
 	switch {
-	case owner && in.Action == "settings" && in.Threshold > 0 && in.Interval > 0:
-		result, err = tx.ExecContext(ctx, "UPDATE ai_settings SET enabled=$1,threshold=$2,interval_days=$3", in.Enabled, in.Threshold, in.Interval)
+	case owner && (in.Action == "settings" || in.Action == "toggle"):
+		if !in.validSettings() {
+			writeAPIError(w, 400, "Проверьте параметры Scheduler AI")
+			return
+		}
+		result, err = in.updateSettings(ctx, tx)
+		if in.Action == "toggle" {
+			in.ID = in.Surface + ":off"
+			if *in.Enabled {
+				in.ID = in.Surface + ":on"
+			}
+		}
 	case owner && in.Action == "permissions":
 		result, err = tx.ExecContext(ctx, `INSERT INTO ai_permissions(user_id,examples,dictionary,stats) SELECT id,$2,$3,$4 FROM users WHERE id=$1 AND is_admin AND admin_role<>'owner' ON CONFLICT(user_id) DO UPDATE SET examples=$2,dictionary=$3,stats=$4`, in.ID, in.Rights.Examples, in.Rights.Dictionary, in.Rights.Stats)
 	case owner && in.Action == "train":
@@ -193,6 +214,10 @@ func (s *Server) aiManage(w http.ResponseWriter, r *http.Request) {
 	}
 	n, err := result.RowsAffected()
 	if err != nil || n != 1 {
+		if in.Action == "toggle" || in.Action == "settings" {
+			writeAPIError(w, 409, "Настройки уже изменились. Обновите данные.")
+			return
+		}
 		writeAPIError(w, 409, "Данные изменились или версия не прошла обязательные проверки")
 		return
 	}

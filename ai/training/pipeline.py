@@ -72,6 +72,10 @@ def run_pipeline(root: Path, examples=()) -> Path:
     previous = None
     for stage in stages(root):
         command = [sys.executable, "-m", stage.module, *stage.args]
+        tools = os.environ.get("SCHEDULER_AI_TOOLS")
+        if tools and stage.name in {"catalog", "grounding", "shorthand", "replay"}:
+            binary = "ai-replay" if stage.name == "replay" else "ai-catalog"
+            command.extend(("--bridge", str(Path(tools) / binary)))
         if previous is not None:
             command.extend(("--base", str(previous)))
         folder = root / stage.name

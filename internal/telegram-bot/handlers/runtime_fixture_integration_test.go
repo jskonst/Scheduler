@@ -88,7 +88,7 @@ func newRuntimeJourney(t *testing.T) *runtimeJourney {
 	if err := database.ApplyMigrations(ctx, db); err != nil {
 		t.Fatal(err)
 	}
-	if err := database.ApplyRuntimeGrants(ctx, db, roles[0], roles[1], roles[2], roles[3]); err != nil {
+	if err := database.ApplyRuntimeGrants(ctx, db, roles[0], roles[1], roles[2], roles[3], ""); err != nil {
 		t.Fatal(err)
 	}
 	connectRole := func(role string) *sqlx.DB {

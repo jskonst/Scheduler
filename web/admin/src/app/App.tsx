@@ -39,6 +39,7 @@ const knownViews: ViewName[] = [
 ];
 
 function viewFromHash(): ViewName {
+  if (window.location.hash === "#/settings/ai") return "settings";
   const candidate = window.location.hash.replace("#/", "") as ViewName;
   return knownViews.includes(candidate) ? candidate : "overview";
 }

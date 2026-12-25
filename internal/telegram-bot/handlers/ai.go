@@ -45,6 +45,11 @@ func (h *Handler) HandleAI(c tele.Context) error {
 	}
 	sent, err := h.assistantMessage(c, text, "")
 	if !sent && err == nil {
+		ctx, cancel := reqCtx()
+		defer cancel()
+		if !h.AI.Enabled(ctx, "telegram") {
+			return c.Send(assistant.DisabledMessage)
+		}
 		return c.Send("Уточните запрос или выберите действие в меню /start.")
 	}
 	return err

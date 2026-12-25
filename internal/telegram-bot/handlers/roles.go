@@ -31,7 +31,11 @@ func (h *Handler) HandleRole(c tele.Context) error {
 		_ = c.Respond()
 	}
 	if h.AI != nil && h.AI.Parser != nil {
-		return c.Send("Выберите роль или напишите вуз и группу либо ФИО одним сообщением. Восстановление аккаунта — /account.", menu)
+		ctx, cancel := reqCtx()
+		defer cancel()
+		if h.AI.Enabled(ctx, "telegram") {
+			return c.Send("Выберите роль или напишите вуз и группу либо ФИО одним сообщением. Восстановление аккаунта — /account.", menu)
+		}
 	}
 	return c.Send("Выберите роль:", menu)
 }

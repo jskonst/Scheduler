@@ -87,7 +87,7 @@ func (b *Bot) interact(ctx context.Context, id string, user int64, state *profil
 			}
 			input = "/today"
 		} else {
-			if state.Stage == "university" {
+			if state.Stage == "university" && engine.Enabled(ctx, "max") {
 				reply += "\nМожно также написать роль, вуз и группу или ФИО. Доступ и восстановление — /account. Отмена — /cancel."
 			}
 			return reply, nil

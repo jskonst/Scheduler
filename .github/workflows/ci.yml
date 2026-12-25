@@ -175,6 +175,10 @@ jobs:
     name: Migrations, Compose and restore smoke
     runs-on: ubuntu-latest
     env:
+      COMPOSE_FILE: docker-compose.yml:docker-compose.ai.yml
+      DATABASE_AI_PASSWORD: ci-worker-ai-database-password
+      SCHEDULER_AI_IMAGE: scheduler-ai:local
+      SCHEDULER_AI_MODELS_DIR: /tmp/scheduler-ci-models
       BOT_TOKEN: 123456:ci-only-not-a-real-token
       DATABASE_NAME: scheduler
       POSTGRES_SUPERUSER: postgres
@@ -231,6 +235,14 @@ jobs:
           jq -e '.services.sync.environment.DATABASE_USER == "scheduler_parser" and (.services.sync.environment | has("BOT_TOKEN") | not)' /tmp/scheduler-production-compose.json
           docker run --rm --entrypoint promtool -v "$PWD/docker/monitoring:/config:ro" prom/prometheus:v3.5.0 check rules /config/alerts.yml
           docker run --rm --entrypoint amtool -v "$PWD/docker/monitoring:/config:ro" prom/alertmanager:v0.28.1 check-config /config/alertmanager.yml
+          docker compose -f docker-compose.yml -f docker-compose.production.yml -f docker-compose.ai.yml -f docker-compose.ai.production.yml config --format json > /tmp/ai-production.json
+          jq -e '.services["scheduler-ai"] | .image == "scheduler-ai:local" and .network_mode == "none" and (has("build") | not) and (.ports == null)' /tmp/ai-production.json
+          jq -e '.services["scheduler-ai-worker"] | .image == "scheduler-ai:local" and .environment.PGSSLMODE == "verify-full" and .environment.PGHOST == "db.example.test" and (.environment | has("BOT_TOKEN") | not)' /tmp/ai-production.json
+          jq -e '.services | [.bot,.admin] | all(.environment.SCHEDULER_AI_SOCKET == "/run/scheduler-ai/model.sock")' /tmp/ai-production.json
+      - name: Build Scheduler AI and train a disposable model
+        run: |
+          docker compose build scheduler-ai
+          bash scripts/smoke-ai.sh prepare
       - name: Run the one-shot migrator and start HTTP services
         run: docker compose --profile ci up -d --build telegram-mock postgres admin site
       - name: Wait for reconciled services
@@ -263,6 +275,8 @@ jobs:
           done
           docker compose --profile ci ps
           exit 1
+      - name: Check Scheduler AI inference and worker access
+        run: bash scripts/smoke-ai.sh verify
       - name: Verify every embedded migration was applied
         run: |
           expected=$(find migration -name '*.up.sql' | wc -l | tr -d ' ')
@@ -374,6 +388,7 @@ jobs:
               -e POSTGRES_SUPERUSER -e POSTGRES_SUPERUSER_PASSWORD \
               -e DATABASE_MIGRATOR_PASSWORD -e DATABASE_BOT_PASSWORD \
               -e DATABASE_PARSER_PASSWORD -e DATABASE_PRIVACY_PASSWORD \
+              -e DATABASE_AI_USER=scheduler_ai -e DATABASE_AI_PASSWORD \
               -e DATABASE_ADMIN_PASSWORD -e DATABASE_SITE_PASSWORD \
               -e DATABASE_BACKUP_PASSWORD -e DATABASE_RESTORE_PASSWORD \
               "$@" backup
@@ -450,12 +465,12 @@ jobs:
             )")
           test "$owner_check" = t
           role_check=$(docker compose exec -T postgres psql -U postgres -d "$dr_database" -tAc "
-            SELECT COUNT(*)=9 AND bool_and(
+            SELECT COUNT(*)=10 AND bool_and(
               NOT rolsuper AND NOT rolcreaterole AND NOT rolreplication AND NOT rolbypassrls
               AND (rolname='scheduler_restore' OR NOT rolcreatedb)
             )
             FROM pg_roles
-            WHERE rolname IN ('scheduler_migrator','scheduler_bot','scheduler_parser','scheduler_privacy','scheduler_admin','scheduler_site','scheduler_public_reader','scheduler_backup','scheduler_restore')")
+            WHERE rolname IN ('scheduler_migrator','scheduler_bot','scheduler_parser','scheduler_privacy','scheduler_ai','scheduler_admin','scheduler_site','scheduler_public_reader','scheduler_backup','scheduler_restore')")
           test "$role_check" = t
           docker compose exec -T -e PGPASSWORD=ci-site-database-password postgres \
             psql -h 127.0.0.1 -U scheduler_site -d "$dr_database" -v ON_ERROR_STOP=1 \

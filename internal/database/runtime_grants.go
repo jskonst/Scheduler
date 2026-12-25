@@ -15,8 +15,12 @@ func ApplyRuntimeGrants(
 	adminRole string,
 	parserRole string,
 	privacyRole string,
+	aiRole string,
 ) error {
 	roles := []string{botRole, adminRole, parserRole, privacyRole}
+	if aiRole != "" {
+		roles = append(roles, aiRole)
+	}
 	seen := make(map[string]struct{}, len(roles))
 	for _, role := range roles {
 		if role == "" {
@@ -137,6 +141,16 @@ func ApplyRuntimeGrants(
 			"SELECT ON schema_migrations",
 			"SELECT, UPDATE, DELETE ON privacy_deletion_requests",
 		},
+	}
+	if aiRole != "" {
+		grants[aiRole] = []string{
+			"SELECT ON ai_settings, ai_runs, ai_run_examples, ai_contributions",
+			"SELECT (id, training_consent) ON scheduler_accounts",
+			"SELECT (id, phrase, labels), UPDATE (created_at) ON ai_examples",
+			"INSERT ON ai_run_examples",
+			"INSERT (reason, status, version, metrics, active, finished_at, published_at), UPDATE (status, started_at, finished_at, metrics, version) ON ai_runs",
+			"SELECT (expires_at), DELETE ON ai_pending, ai_receipts, ai_dialogs, scheduler_access, max_deliveries",
+		}
 	}
 	for role, statements := range grants {
 		for _, grant := range statements {

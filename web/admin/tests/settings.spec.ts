@@ -2,6 +2,18 @@ import { expect, test, type Page } from "@playwright/test";
 
 async function openSettings(page: Page, role = "owner") {
   const writes: unknown[] = [];
+  const settings = {
+    enabled: true,
+    version: 1,
+    auto_training: true,
+    threshold: 100,
+    interval_days: 7,
+    telegram_enabled: true,
+    mini_enabled: true,
+    max_enabled: false,
+    telegram_available: true,
+    max_available: false,
+  };
   await page.route(
     (url) => url.pathname.startsWith("/api/"),
     async (route) => {
@@ -35,6 +47,37 @@ async function openSettings(page: Page, role = "owner") {
             ],
           },
         });
+      if (path === "/api/ai/overview")
+        return route.fulfill({
+          json: {
+            configured: true,
+            loaded_version: "a".repeat(64),
+            rights: { stats: true, dictionary: true, examples: true },
+            settings: [settings],
+            runs: [],
+            examples: [],
+            dictionary: [],
+            admins: role === "owner" ? [] : undefined,
+          },
+        });
+      if (path === "/api/ai/manage") {
+        expect(role).toBe("owner");
+        expect(request.method()).toBe("POST");
+        expect(request.headers()["x-csrf-token"]).toBe("settings-token");
+        const body = request.postDataJSON();
+        expect(body.version).toBe(settings.version);
+        writes.push(body);
+        if (body.action === "toggle") {
+          if (body.surface === "all") settings.enabled = body.enabled;
+          else if (body.surface === "mini") settings.mini_enabled = body.enabled;
+          else if (body.surface === "auto_training") settings.auto_training = body.enabled;
+        } else if (body.action === "settings") {
+          settings.interval_days = body.interval_days;
+          settings.threshold = body.threshold;
+        }
+        settings.version++;
+        return route.fulfill({ json: { ok: true } });
+      }
       if (path === "/api/messengers") {
         expect(role).toBe("owner");
         return route.fulfill({
@@ -84,9 +127,7 @@ test("independent bot and university selection", async ({ page }) => {
   ]);
 });
 
-test("combined navigation, RGB and visible modules persist for the current operator", async ({
-  page,
-}) => {
+test("combined navigation, RGB and visible modules persist for the current operator", async ({ page }) => {
   await openSettings(page, "operator");
   await expect(page.getByRole("button", { name: "Боты", exact: true })).toHaveCount(0);
   await page.getByRole("checkbox", { name: /Боковая панель/ }).check();
@@ -141,4 +182,57 @@ test("compact sidebar follows section order, permissions and hidden modules", as
     .click();
   await expect(rail.locator("[aria-current]")).toHaveAttribute("aria-label", "Обзор");
   await expect(rail.locator("[aria-current]")).toBeInViewport({ ratio: 0.95 });
+});
+
+test("AI switches persist without saving the training draft", async ({ page }) => {
+  const writes = await openSettings(page);
+  await page.getByRole("button", { name: "Scheduler AI", exact: true }).click();
+  const interval = page.getByRole("spinbutton", { name: "Интервал в днях" });
+  await interval.fill("14");
+  await page.getByRole("button", { name: "Выключить AI" }).click();
+  await expect(page.getByRole("button", { name: "Включить AI" })).toBeVisible();
+  expect(writes).toEqual([{ action: "toggle", surface: "all", enabled: false, version: 1 }]);
+  await expect(interval).toHaveValue("14");
+  const mini = page.getByRole("switch", { name: "AI в миниаппе" });
+  await mini.click();
+  await expect(mini).not.toBeChecked();
+  const auto = page.getByRole("switch", { name: "Автообучение" });
+  await auto.click();
+  await expect(page.getByRole("status")).toContainText("Автообучение приостановлено");
+  await expect(auto).not.toBeChecked();
+  await expect(interval).toHaveValue("14");
+  expect(writes[2]).toEqual({ action: "toggle", surface: "auto_training", enabled: false, version: 3 });
+  await page.getByRole("button", { name: "Сохранить", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Параметры обучения сохранены");
+  expect(writes[3]).toEqual({
+    action: "settings",
+    interval_days: 14,
+    threshold: 100,
+    version: 4,
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Включить AI" }).click();
+  await expect(page.getByRole("button", { name: "Выключить AI" })).toBeVisible();
+  await expect(interval).toHaveValue("14");
+  await expect(mini).not.toBeChecked();
+  await expect(auto).not.toBeChecked();
+  await expect(page.getByRole("button", { name: "Запустить вручную" })).toBeEnabled();
+  await auto.click();
+  await expect(auto).toBeChecked();
+  await expect(page.getByRole("button", { name: "Сохранить", exact: true })).toBeDisabled();
+  await page.setViewportSize({ width: 320, height: 680 });
+  const tabs = page.getByRole("navigation", { name: "Настройки Scheduler AI" });
+  for (const name of ["Управление", "Версии", "Примеры", "Словари", "Доступ"]) {
+    await tabs.getByRole("button", { name }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});
+
+test("viewing AI statistics does not grant management access", async ({ page }) => {
+  await openSettings(page, "read_only");
+  await page.getByRole("button", { name: "Scheduler AI", exact: true }).click();
+  await expect(page.getByRole("switch", { name: "AI в Telegram" })).toBeDisabled();
+  await expect(page.getByRole("switch", { name: "Автообучение" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Выключить AI" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Запустить вручную" })).toHaveCount(0);
 });

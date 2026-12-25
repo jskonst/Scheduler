@@ -59,6 +59,32 @@ def score(model):
     )
 
 
+def verify_runtime(env):
+    tests = "TestSchedulerAI|TestMaxDialogAndChannelIsolation|TestPreviewDecisions|TestLinkedActionsStayTogether"
+    packages = ("admin", "maxbot", "assistant")
+    tools = env.get("SCHEDULER_AI_TOOLS")
+    if tools:
+        for name in packages:
+            folder = Path(tools) / "internal" / name
+            result = subprocess.run(
+                [str(folder / "check"), "-test.run", tests],
+                cwd=folder,
+                env=env,
+                timeout=300,
+                check=False,
+            )
+            if result.returncode:
+                return False
+        return True
+    result = subprocess.run(
+        ["go", "test", "-buildvcs=false", "-count=1", "-p", "1", "-run", tests, *(f"./internal/{name}" for name in packages)],
+        env=env,
+        timeout=300,
+        check=False,
+    )
+    return result.returncode == 0
+
+
 def acceptance(path, baseline=None):
     model = Model.load(path)
     result = score(model)
@@ -76,7 +102,7 @@ def acceptance(path, baseline=None):
             ]
             (Path(work) / "read.json").write_text(json.dumps(readonly), encoding="utf-8")
             env = {
-                **os.environ,
+                **{k: v for k, v in os.environ.items() if not k.startswith("PG")},
                 "SCHEDULER_AI_VERIFY": str(output),
                 "SCHEDULER_AI_TEST_MODEL": str(Path(path).resolve()),
             }
@@ -85,25 +111,7 @@ def acceptance(path, baseline=None):
                 env["SCHEDULER_AI_EXPECT_GROUNDING"] = "1"
             if model.shorthand:
                 env["SCHEDULER_AI_EXPECT_SHORTHAND"] = "1"
-            checks = subprocess.run(
-                [
-                    "go",
-                    "test",
-                    "-buildvcs=false",
-                    "-count=1",
-                    "-p",
-                    "1",
-                    "-run",
-                    "TestSchedulerAI|TestMaxDialogAndChannelIsolation|TestPreviewDecisions|TestLinkedActionsStayTogether",
-                    "./internal/admin",
-                    "./internal/maxbot",
-                    "./internal/assistant",
-                ],
-                env=env,
-                timeout=300,
-                check=False,
-            )
-            if checks.returncode == 0 and output.exists():
+            if verify_runtime(env) and output.exists():
                 checked = json.loads(output.read_text(encoding="utf-8"))
                 if checked.get("read_checked") == len(readonly) == result["read_only"]:
                     result.update(checked)

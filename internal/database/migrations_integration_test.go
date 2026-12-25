@@ -55,8 +55,9 @@ func TestRuntimeDatabasePrivileges(t *testing.T) {
 	adminRole := "admin_test_" + replaceHyphens(uuid.NewString())
 	parserRole := "parser_test_" + replaceHyphens(uuid.NewString())
 	privacyRole := "privacy_test_" + replaceHyphens(uuid.NewString())
+	aiRole := "ai_test_" + replaceHyphens(uuid.NewString())
 	siteRole := "site_test_" + replaceHyphens(uuid.NewString())
-	for _, role := range []string{botRole, adminRole, parserRole, privacyRole, siteRole} {
+	for _, role := range []string{botRole, adminRole, parserRole, privacyRole, siteRole, aiRole} {
 		if _, err = db.ExecContext(ctx, "CREATE ROLE "+pgx.Identifier{role}.Sanitize()); err != nil {
 			t.Fatal(err)
 		}
@@ -80,7 +81,7 @@ func TestRuntimeDatabasePrivileges(t *testing.T) {
 	if _, err = db.ExecContext(ctx, "GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO PUBLIC"); err != nil {
 		t.Fatal(err)
 	}
-	if err = ApplyRuntimeGrants(ctx, db, botRole, adminRole, parserRole, privacyRole); err != nil {
+	if err = ApplyRuntimeGrants(ctx, db, botRole, adminRole, parserRole, privacyRole, aiRole); err != nil {
 		t.Fatal(err)
 	}
 	var publicDefiners []string
@@ -120,6 +121,13 @@ func TestRuntimeDatabasePrivileges(t *testing.T) {
 		{parserRole, "broadcasts", "SELECT", false},
 		{parserRole, "broadcast_attachments", "SELECT", false},
 		{privacyRole, "broadcast_recipients", "SELECT", false},
+		{aiRole, "ai_settings", "SELECT", true},
+		{aiRole, "ai_settings", "UPDATE", false},
+		{aiRole, "ai_runs", "SELECT", true},
+		{aiRole, "ai_examples", "DELETE", false},
+		{aiRole, "users", "SELECT", false},
+		{aiRole, "ai_dialogs", "SELECT", false},
+		{aiRole, "admin_sessions", "SELECT", false},
 		{botRole, "admin_sessions", "INSERT", false},
 		{botRole, "schema_migrations", "UPDATE", false},
 		{botRole, "lessons", "INSERT", false},

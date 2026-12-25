@@ -40,7 +40,7 @@ func TestGroupSelectionWithRuntimeBotPermissions(t *testing.T) {
 			}
 		})
 	}
-	if err := database.ApplyRuntimeGrants(ctx, db, roles[0], roles[1], roles[2], roles[3]); err != nil {
+	if err := database.ApplyRuntimeGrants(ctx, db, roles[0], roles[1], roles[2], roles[3], ""); err != nil {
 		t.Fatal(err)
 	}
 	dsn, err := url.Parse(os.Getenv("TEST_DATABASE_URL"))

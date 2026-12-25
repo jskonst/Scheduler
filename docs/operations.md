@@ -55,6 +55,50 @@ UID, что и постоянный backup-процесс, и проверяет
 адреса обратного прокси по-прежнему настраивает оператор. Перед открытием доступа проверьте
 HTTPS снаружи, вход через Telegram и восстановление внешней копии.
 
+## Scheduler AI
+
+Для установки с AI используйте три образа одного выпуска. В `.env.production` укажите
+`SCHEDULER_IMAGE`, `SCHEDULER_BACKUP_IMAGE` и `SCHEDULER_AI_IMAGE` с их отдельными
+дайджестами. Образ AI публикуется как `ghcr.io/j0es1ick/scheduler-ai` для amd64 и arm64.
+Задайте `DATABASE_AI_USER=scheduler_ai` и отдельный `DATABASE_AI_PASSWORD` длиной от 24 символов.
+Оставьте `SCHEDULER_AI_PORT=0`. Бот и админка подключаются к модели через общий Unix-сокет.
+
+Перед первым запуском скопируйте архив весов и файл `.sha256` на сервер.
+Выполните проверку из каталога с архивом. Для уже работающего сервиса сохраните
+текущий реестр моделей вместе с маркером `active` и файлами опубликованных версий.
+
+```bash
+sha256sum -c scheduler-ai-v0.3.1-v37.zip.sha256 &&
+sudo install -d -o 65532 -g 65532 -m 750 /srv/scheduler/models &&
+sudo unzip -n scheduler-ai-v0.3.1-v37.zip -d /srv/scheduler/models &&
+sudo sh -c 'cd /srv/scheduler/models && sha256sum -c SHA256SUMS && chown 65532:65532 model.npz model.json SHA256SUMS'
+```
+
+Установите `SCHEDULER_AI_MODELS_DIR=/srv/scheduler/models`. Процесс с UID 65532 должен
+читать извлечённые файлы и создавать версии в этом каталоге. Сервер модели
+монтирует его только для чтения. Храните резервную копию реестра отдельно от дампа БД.
+
+Из корня проекта выполните обычные проверки production с дополнительными файлами Compose.
+Используйте тот же набор файлов и при последующих обновлениях.
+
+```bash
+export COMPOSE_FILE=docker-compose.yml:docker-compose.production.yml:docker-compose.ai.yml:docker-compose.ai.production.yml
+docker compose --env-file .env.production config --quiet
+docker compose --env-file .env.production run --rm --no-deps preflight
+docker compose --env-file .env.production run --rm --no-deps backup-preflight
+docker compose --env-file .env.production up -d --no-build bot admin site parser-worker privacy-worker backup scheduler-ai scheduler-ai-worker
+docker compose --env-file .env.production run --rm --no-deps preflight --database
+docker compose --env-file .env.production ps
+```
+
+При пустой истории воркер проверяет контрольную сумму, версию и результаты приёмки
+из `model.json` и регистрирует стартовую модель. В **Настройки → Scheduler AI**
+проверьте загруженную версию и статус каналов. Переключатель **Автообучение**
+действует сразу на новые задания. Воркер проверяет очередь каждые 15 секунд.
+Текущее обучение продолжится, ручной запуск и публикация доступны владельцу.
+Для проверки кандидатов служит отдельная временная PostgreSQL без сетевого доступа.
+Публикация и откат меняют модель после обработки выбора воркером.
+
 ## Права БД и обновление исторических данных
 
 Bootstrap создаёт роли, но не выдаёт runtime-процессам право изменения всех будущих таблиц. После

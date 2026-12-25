@@ -1,69 +1,307 @@
 .main,
+.body,
 .main section,
-.main article {
+.main article,
+.main form.training {
   display: grid;
   min-width: 0;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.main {
+  container-type: inline-size;
 }
 .main section {
+  align-content: start;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: clamp(16px, 3vw, 30px);
+  border-radius: 22px;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+.main section.hero {
+  background: linear-gradient(
+    112deg,
+    var(--surface) 30%,
+    color-mix(in srgb, var(--olive-soft) 64%, var(--surface))
+  );
+  gap: 14px;
+}
+.main h3,
+.heading,
+.row,
+.actions,
+.info,
+.service,
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.row,
+.actions,
+.info {
+  flex-wrap: wrap;
+}
+.row,
+.info {
+  justify-content: space-between;
+}
+.heading {
+  gap: 14px;
+}
+.heading h2 {
+  font-size: clamp(21px, 3vw, 26px);
+}
+.brain,
+.icon {
+  display: grid;
+  place-items: center;
+  background: var(--olive-soft);
+  color: var(--olive-dark);
+  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+}
+.brain {
+  background: var(--olive);
+  color: var(--on-accent);
+  border-radius: 17px;
+  width: 54px;
+  height: 54px;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--olive) 18%, transparent);
+}
+.status,
+.service {
+  font-size: 13px;
+  font-weight: 550;
+  gap: 7px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.status {
+  margin-top: 3px;
+}
+.status::before,
+.service::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  flex: none;
+}
+.status[data-on="true"],
+.service[data-ready="true"] {
+  color: var(--positive);
+}
+.service {
+  color: var(--warning-ink);
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+.service code {
+  color: var(--muted);
+  font-size: 12px;
+}
+.info p {
+  max-width: 60ch;
+}
+.main p.notice,
+.main p.warning {
+  padding: 12px 16px;
+  border-radius: 14px;
+  color: var(--positive);
+  background: var(--positive-soft);
+}
+.main p.warning {
+  color: var(--warning-ink);
+  background: var(--warning-surface);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.main .channel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+}
+.channel + .channel {
+  border-top: 1px solid var(--line);
+}
+.channel strong {
+  font-size: 15px;
+}
+.channel small {
+  margin-top: 1px;
+}
+.main :is(section, article) button {
+  cursor: pointer;
+  background: var(--olive-soft);
+  color: var(--olive-dark);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.main button:disabled {
+  cursor: default;
+}
+.main button:hover:enabled {
+  border-color: var(--hover-border);
+}
+.main button.refresh,
+.main button.power[data-enabled="true"] {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.main button.power[data-enabled="true"]:hover {
+  color: var(--red);
+  background: var(--rust-soft);
+  border-color: var(--danger-border);
+}
+.main button.refresh {
+  width: 44px;
+  padding: 0;
+}
+.main form:not(.training) button:not([type="button"]),
+.main button.primary,
+.main button.power {
+  background: var(--olive);
+  color: var(--on-accent);
+}
+.main button.switch {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 28px;
+  min-height: 28px;
+  border: none;
+  border-radius: 20px;
+  padding: 3px;
+  background: var(--muted-light);
+  flex: none;
+}
+.main button.switch::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+.main button.switch::after {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #0002;
+  transition: transform 0.23s var(--ease-out);
+}
+.main button.switch[aria-checked="true"] {
+  background: var(--olive);
+}
+.main button.switch[aria-checked="true"]::after {
+  transform: translateX(18px);
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.main .tabs button {
+  background: none;
+  color: var(--muted);
+  border-radius: 10px 10px 0 0;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+}
+.main .tabs button:hover:enabled {
+  background: var(--surface);
+}
+.main .tabs button[aria-pressed="true"] {
+  color: var(--olive-dark);
+  border-color: var(--olive);
 }
 .main article {
   border-top: 1px solid var(--line);
-  padding-top: 16px;
-  gap: 8px;
+  padding-top: 18px;
+  gap: 12px;
 }
-.main form,
-.row {
+.main form {
   display: flex;
+  flex-wrap: wrap;
   align-items: end;
   gap: 12px;
-  flex-wrap: wrap;
 }
-.row {
-  align-items: center;
-  justify-content: space-between;
+.fields,
+.metrics {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  font-size: 20px;
+  font-weight: 600;
+  background: var(--surface-muted);
+  padding: 14px 18px;
+  border-radius: 14px;
+}
+.metrics small {
+  font-weight: 400;
+}
+.main label,
 .mapping {
   display: grid;
-  gap: 4px;
   min-width: 0;
+  gap: 6px;
   overflow-wrap: anywhere;
-}
-.mapping small {
-  color: var(--muted);
-}
-.main label {
-  display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  min-width: 0;
-  font-size: 14px;
 }
-.main :is(input:not([type="checkbox"]), select, button) {
+.main form label {
+  flex: 1;
+  min-width: min(100%, 200px);
+}
+.main .fields label {
+  min-width: 0;
+  align-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+.main .row label {
+  display: flex;
+  gap: 8px;
+}
+.main :is(input:not([type="checkbox"]), select) {
   border: 1px solid var(--line-strong);
-  color: inherit;
   background: var(--surface);
+  color: var(--ink);
   border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
   min-height: 44px;
   min-width: 0;
   max-width: 100%;
-  padding: 10px 14px;
 }
-.main button,
+.main input[type="number"] {
+  width: 100%;
+  font-size: 16px;
+}
+.main input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--olive);
+}
 .main summary {
   cursor: pointer;
-}
-.main button {
-  color: var(--olive-dark);
-  background: var(--olive-soft);
-}
-.main button:disabled {
-  opacity: 0.55;
+  color: var(--muted);
 }
 .main pre {
   white-space: pre-wrap;
@@ -74,15 +312,71 @@
   padding: 16px;
   border-radius: 16px;
 }
-.main input[type="number"] {
-  width: 90px;
+@container (max-width:850px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
-@media (max-width: 600px) {
-  .main form {
+@container (max-width:540px) {
+  .main section {
+    border-radius: 18px;
+    gap: 14px;
+    padding: 16px;
+  }
+  .actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .actions button:not(.refresh) {
+    flex: 1 1 auto;
+  }
+  .main form:not(.training) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
-  .main label {
-    align-items: start;
+  .main .channel {
+    gap: 10px;
+  }
+  .tabs {
+    gap: 4px;
+    justify-content: center;
+    border: 0;
+  }
+  .main .tabs button {
+    font-size: 13px;
+    padding: 7px 4px;
+    flex: auto;
+    border-radius: 10px;
+    border: none;
+  }
+  .main .tabs:has(button:nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .main .tabs:has(button:nth-child(5)) button {
+    grid-column: span 2;
+  }
+  .main .tabs:has(button:nth-child(5)) button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .main .tabs button[aria-pressed="true"] {
+    background: var(--olive-soft);
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .main :is(input:not([type="checkbox"]), select) {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .body {
+    animation: open 0.22s var(--ease-out);
+  }
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
   }
 }

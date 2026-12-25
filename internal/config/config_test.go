@@ -24,6 +24,7 @@ func TestProductionConfigRejectsInsecureTransport(t *testing.T) {
 func TestInitConfigReadsEnvironmentWithoutDotEnv(t *testing.T) {
 	t.Setenv("DEPLOYMENT_ENV", "test")
 	t.Setenv("SCHEDULER_AI_PORT", "8791")
+	t.Setenv("SCHEDULER_AI_SOCKET", "")
 	t.Setenv("BOT_TOKEN", "test-token")
 	t.Setenv("BOT_USERNAME", "schedule_free_bot")
 	t.Setenv("BOT_TELEGRAM_API_URL", "http://telegram-mock:8080/")
@@ -53,6 +54,19 @@ func TestInitConfigReadsEnvironmentWithoutDotEnv(t *testing.T) {
 	production.DeploymentEnvironment = "production"
 	if production.validate(true) == nil {
 		t.Fatal("experimental assistant enabled in production")
+	}
+	withSocket := *cfg
+	withSocket.AssistantSocket = "/run/scheduler-ai/model.sock"
+	if withSocket.validate(true) == nil {
+		t.Fatal("multiple model transports")
+	}
+	withSocket.AssistantPort = 0
+	if err := withSocket.validate(true); err != nil {
+		t.Fatal(err)
+	}
+	withSocket.AssistantSocket = "relative.sock"
+	if withSocket.validate(true) == nil {
+		t.Fatal("relative socket accepted")
 	}
 	for _, port := range []int{-1, 65536} {
 		invalid := *cfg

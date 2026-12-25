@@ -1,8 +1,10 @@
 import argparse
 import json
 import re
+import socket
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from socketserver import TCPServer
 from zipfile import BadZipFile
 
 from ai.dialogue import History
@@ -150,20 +152,42 @@ class Server(HTTPServer):
             self.model = model
         return model
 
-    def __init__(self, model, port, registry=None):
+    def server_bind(self):
+        if self.address_family == socket.AF_INET:
+            super().server_bind()
+        else:
+            TCPServer.server_bind(self)
+
+    def __init__(self, model, port, registry=None, socket_path=None):
         self.registry = registry
         self.model = model
-        super().__init__(("127.0.0.1", port), Handler)
+        if socket_path is None:
+            super().__init__(("127.0.0.1", port), Handler)
+            return
+        self.address_family = socket.AF_UNIX
+        if socket_path.is_socket():
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as probe:
+                probe.settimeout(1)
+                try:
+                    probe.connect(str(socket_path))
+                except ConnectionRefusedError:
+                    socket_path.unlink()
+                else:
+                    raise RuntimeError("model socket is in use")
+        super().__init__(str(socket_path), Handler)
+        socket_path.chmod(0o660)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", type=Path, required=True)
-    parser.add_argument("--port", type=int, default=8791)
+    endpoint = parser.add_mutually_exclusive_group()
+    endpoint.add_argument("--port", type=int, default=8791)
+    endpoint.add_argument("--socket", type=Path)
     parser.add_argument("--registry", type=Path)
     args = parser.parse_args()
-    with Server(Model.load(args.model), args.port, args.registry) as httpd:
-        print(f"http://127.0.0.1:{httpd.server_port}", flush=True)
+    with Server(Model.load(args.model), args.port, args.registry, args.socket) as httpd:
+        print(args.socket or f"http://127.0.0.1:{httpd.server_port}", flush=True)
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:

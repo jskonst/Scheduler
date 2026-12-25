@@ -103,6 +103,10 @@ func (c *Client) post(ctx context.Context, input, output any) error {
 		return err
 	}
 	req.Header.Set("Content-Type", "application/json")
+	return c.send(req, output)
+}
+
+func (c *Client) send(req *http.Request, output any) error {
 	res, err := c.http.Do(req)
 	if err != nil {
 		return fmt.Errorf("%w: %w", ErrUnavailable, err)

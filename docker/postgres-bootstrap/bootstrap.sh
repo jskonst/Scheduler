@@ -88,6 +88,12 @@ validate_role "$DATABASE_SITE_USER"
 validate_role "$DATABASE_BACKUP_USER"
 validate_role "$DATABASE_RESTORE_USER"
 validate_role "$DATABASE_SITE_READER_ROLE"
+ai_role="${DATABASE_AI_USER:-}"
+ai_password="${DATABASE_AI_PASSWORD:-}"
+if [ -n "$ai_role$ai_password" ]; then
+  validate_role "$ai_role"
+  validate_password DATABASE_AI_PASSWORD "$ai_password"
+fi
 
 validate_password POSTGRES_SUPERUSER_PASSWORD "$postgres_superuser_password"
 validate_password DATABASE_MIGRATOR_PASSWORD "$database_migrator_password"
@@ -117,6 +123,7 @@ unsafe_attributes="$(psql_super "$DATABASE_NAME" --tuples-only --no-align \
   --set bot="$DATABASE_BOT_USER" \
   --set admin="$DATABASE_ADMIN_USER" \
   --set parser="$DATABASE_PARSER_USER" \
+  --set ai="$ai_role" \
   --set privacy="$DATABASE_PRIVACY_USER" \
   --set site="$DATABASE_SITE_USER" \
   --set site_reader="$DATABASE_SITE_READER_ROLE" \
@@ -127,7 +134,7 @@ SELECT COALESCE(string_agg(
     rolname, rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls, rolcanlogin),
   ',' ORDER BY rolname), '')
 FROM pg_roles
-WHERE rolname IN (:'migrator', :'bot', :'admin', :'parser', :'privacy', :'site', :'site_reader', :'backup', :'restore')
+WHERE rolname IN (:'migrator', :'bot', :'admin', :'parser', :'privacy', :'ai', :'site', :'site_reader', :'backup', :'restore')
   AND (
     rolsuper OR rolcreaterole OR rolreplication OR rolbypassrls
     OR (rolcreatedb AND rolname <> :'restore')
@@ -146,6 +153,7 @@ unsafe_memberships="$(psql_super "$DATABASE_NAME" --tuples-only --no-align \
   --set bot="$DATABASE_BOT_USER" \
   --set admin="$DATABASE_ADMIN_USER" \
   --set parser="$DATABASE_PARSER_USER" \
+  --set ai="$ai_role" \
   --set privacy="$DATABASE_PRIVACY_USER" \
   --set site="$DATABASE_SITE_USER" \
   --set site_reader="$DATABASE_SITE_READER_ROLE" \
@@ -156,8 +164,8 @@ FROM pg_auth_members membership
 JOIN pg_roles granted_role ON granted_role.oid=membership.roleid
 JOIN pg_roles member_role ON member_role.oid=membership.member
 WHERE (
-    member_role.rolname IN (:'migrator', :'bot', :'admin', :'parser', :'privacy', :'site', :'site_reader', :'backup', :'restore')
-    OR granted_role.rolname IN (:'migrator', :'bot', :'admin', :'parser', :'privacy', :'site', :'site_reader', :'backup', :'restore')
+    member_role.rolname IN (:'migrator', :'bot', :'admin', :'parser', :'privacy', :'ai', :'site', :'site_reader', :'backup', :'restore')
+    OR granted_role.rolname IN (:'migrator', :'bot', :'admin', :'parser', :'privacy', :'ai', :'site', :'site_reader', :'backup', :'restore')
   )
   AND NOT (member_role.rolname=:'site' AND granted_role.rolname=:'site_reader');
 SQL
@@ -177,7 +185,9 @@ psql_super "$DATABASE_NAME" --single-transaction \
   --set admin_password="$database_admin_password" \
   --set parser="$DATABASE_PARSER_USER" \
   --set parser_password="$database_parser_password" \
+  --set ai="$ai_role" \
   --set privacy="$DATABASE_PRIVACY_USER" \
+  --set ai_password="$ai_password" \
   --set privacy_password="$database_privacy_password" \
   --set site="$DATABASE_SITE_USER" \
   --set site_password="$database_site_password" \
@@ -214,6 +224,11 @@ SELECT format('ALTER ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATERO
 SELECT format('ALTER ROLE %I NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS INHERIT', :'site_reader') \gexec
 SELECT format('ALTER ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS INHERIT VALID UNTIL %L', :'backup', :'backup_password', 'infinity') \gexec
 SELECT format('ALTER ROLE %I LOGIN PASSWORD %L NOSUPERUSER CREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS INHERIT VALID UNTIL %L', :'restore', :'restore_password', 'infinity') \gexec
+SELECT format('CREATE ROLE %I LOGIN', :'ai')
+WHERE :'ai' <> '' AND NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname=:'ai') \gexec
+SELECT format('ALTER ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS INHERIT VALID UNTIL %L', :'ai', :'ai_password', 'infinity')
+WHERE :'ai' <> '' \gexec
+SELECT format('GRANT CONNECT ON DATABASE %I TO %I', :'database', :'ai') WHERE :'ai' <> '' \gexec
 SELECT format('GRANT %I TO %I', :'site_reader', :'site') \gexec
 
 SELECT format('ALTER DATABASE %I OWNER TO %I', :'database', :'migrator') \gexec

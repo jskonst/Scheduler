@@ -25,6 +25,7 @@ class PipelineTest(unittest.TestCase):
             "BOT_TOKEN": "key",
             "PGPASSWORD": "secret",
             "SCHEDULER_AI_REVIEWED": "old",
+            "SCHEDULER_AI_TOOLS": "/app",
         }
         previous = None
         reviewed = []
@@ -34,6 +35,12 @@ class PipelineTest(unittest.TestCase):
             self.assertTrue(check)
             self.assertTrue(callable(import_module(command[2]).main))
             self.assertFalse({"SCHEDULER_AI_TRAIN_DATABASE_URL", "BOT_TOKEN", "PGPASSWORD"} & env.keys())
+            stage = command[2].split(".")[-2]
+            if stage in ("catalog", "shorthand", "grounding", "replay"):
+                expected = "ai-replay" if stage == "replay" else "ai-catalog"
+                self.assertEqual(Path(command[command.index("--bridge") + 1]), Path("/app") / expected)
+            else:
+                self.assertNotIn("--bridge", command)
             if input is not None:
                 reviewed.append(command[2])
                 self.assertEqual(env["SCHEDULER_AI_REVIEWED"], "stdin")

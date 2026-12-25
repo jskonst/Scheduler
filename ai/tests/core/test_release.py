@@ -1,3 +1,5 @@
+import json
+import socket
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +14,24 @@ from ai.training.corpus import annotate
 
 
 class ReleaseTest(unittest.TestCase):
+    @unittest.skipUnless(hasattr(socket, "AF_UNIX"), "Unix socket transport")
+    def test_model_socket_health_and_restart(self):
+        vocab = features.vocabulary([annotate("free schedule.day занятия завтра")])
+        model = Model(network.initialize(len(vocab), np.random.default_rng(42)), vocab)
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "model.sock"
+            for _ in range(2):
+                with Server(model, 0, socket_path=path) as server, socket.socket(socket.AF_UNIX) as client:
+                    self.assertEqual(path.stat().st_mode & 0o777, 0o660)
+                    client.settimeout(3)
+                    client.connect(str(path))
+                    client.sendall(b"GET /healthz HTTP/1.0\r\n\r\n")
+                    server.handle_request()
+                    with client.makefile("rb") as stream:
+                        headers, body = stream.read().split(b"\r\n\r\n", 1)
+                    self.assertIn(b"200 OK", headers)
+                    self.assertEqual(json.loads(body), {"version": model.version})
+
     def test_incomplete_or_failed_checks_block_release(self):
         report = dict(
             simple_count=100,

@@ -9,7 +9,13 @@
 .runtime
 __pycache__
 *.py[cod]
+*.npz
+*.npy
+ai/artifacts
+ai/checkpoints
 *.egg-info
+internal/adminui/dist
+internal/siteui/dist
 web/admin/node_modules
 web/site/node_modules
 bot.zip

@@ -299,3 +299,24 @@ func TestLocalModel(t *testing.T) {
 		})
 	}
 }
+
+func TestModelHealth(t *testing.T) {
+	for _, version := range []string{strings.Repeat("a", 64), "broken"} {
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.Method != "GET" || r.URL.Path != "/healthz" {
+				t.Error("wrong endpoint")
+			}
+			_ = json.NewEncoder(w).Encode(map[string]string{"version": version})
+		}))
+		client := NewClient(uint16(server.Listener.Addr().(*net.TCPAddr).Port))
+		v, err := client.Health(t.Context())
+		server.Close()
+		if version == "broken" {
+			if !errors.Is(err, ErrProtocol) {
+				t.Fatal(err)
+			}
+		} else if err != nil || v != version {
+			t.Fatal(v, err)
+		}
+	}
+}
